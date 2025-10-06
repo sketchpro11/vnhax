@@ -25,15 +25,19 @@ const FloatingDock = () => {
         { title: 'Reseller', icon: Store, href: '#reseller' },
         { title: 'changeLog', icon: FileText, href: '#changelog' },
         { title: 'Proof', icon: Mail, href: '#proof' },
-        { title: 'theme change', icon: Palette, href: '#theme' },
+        { title: 'theme change', icon: Palette, href: '#' },
     ];
 
     const handleMouseEnter = (title: string) => {
-        setActiveTooltip(title);
+        if (!isMobile) {
+            setActiveTooltip(title);
+        }
     };
 
     const handleMouseLeave = () => {
-        setActiveTooltip(null);
+        if (!isMobile) {
+            setActiveTooltip(null);
+        }
     };
 
     const handleTouchStart = (title: string, e: React.TouchEvent) => {
@@ -43,18 +47,16 @@ const FloatingDock = () => {
             setActiveTooltip(null);
         }, 1000);
     };
-    
-    const handleClick = (e: React.MouseEvent, item: typeof dockItems[0]) => {
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, item: typeof dockItems[0]) => {
         if (item.title === 'theme change') {
             e.preventDefault();
             toggleTheme();
-        } else {
-             if (isMobile) {
-                e.preventDefault();
-                setTimeout(() => {
-                    window.location.href = item.href;
-                }, 300);
-            }
+        } else if (isMobile) {
+            e.preventDefault();
+            setTimeout(() => {
+                window.location.href = item.href;
+            }, 150);
         }
     };
 
