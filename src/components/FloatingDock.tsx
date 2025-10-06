@@ -54,11 +54,18 @@ const FloatingDock = () => {
             toggleTheme();
         } else if (isMobile) {
             e.preventDefault();
+            // Allow tooltip to show, then navigate
             setTimeout(() => {
-                window.location.href = item.href;
+                if (item.href.startsWith('#')) {
+                    const element = document.querySelector(item.href);
+                    element?.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.location.href = item.href;
+                }
             }, 150);
         }
     };
+
 
     return (
         <div className="floating-dock-wrapper">
