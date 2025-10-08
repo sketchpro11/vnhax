@@ -119,7 +119,7 @@ export default function Home() {
         <article className="grid py-32 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-12">
-            <span className="md:text-5xl text-4xl text-black dark:text-white">
+            <span className="md:text-5xl text-4xl text-black dark:text-white block pb-2">
               Don't Just Visit, Use Vnhax.
             </span>{" "}
             <span className="relative translate-x-0 flex gap-2 justify-center xl:text-7xl md:text-6xl sm:text-5xl text-4xl">
