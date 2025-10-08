@@ -283,26 +283,3 @@
   -ms-transform: translateY(-50%);
   transform: translateY(-50%);
 }
-
-.shiny-button {
-  --shine-angle: 90deg;
-  --shine-size: 100%;
-  --shine-color-1: hsla(0, 0%, 100%, 0);
-  --shine-color-2: hsla(0, 0%, 100%, 0.8);
-  --shine-color-3: hsla(0, 0%, 100%, 0);
-  background-image: linear-gradient(
-      var(--shine-angle),
-      var(--shine-color-1),
-      var(--shine-color-2),
-      var(--shine-color-3)
-    );
-  background-size: var(--shine-size) 100%;
-  background-position: -200% 0;
-  background-repeat: no-repeat;
-  transition: background-position 0.5s ease-out;
-}
-
-.shiny-button:hover,
-.shiny-button:focus-within {
-  background-position: 200% 0;
-}
