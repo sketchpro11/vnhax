@@ -117,9 +117,9 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid py-40 relative z-[2] sm:px-0 px-4">
+        <article className="grid py-24 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
-          <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-6">
+          <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-2">
             <span className="md:text-5xl text-4xl text-black dark:text-white block pb-2">
               Don't Just Visit, Use Vnhax.
             </span>{" "}
@@ -141,12 +141,13 @@ export default function Home() {
           <div className="flex gap-4 justify-center items-center mt-6">
             <ShimmerButton
               borderRadius={"100px"}
+              background="#ffffff"
               className={cn(
-                "flex items-center justify-center gap-2 w-48 rounded-full text-white border sm:px-5 px-3 py-2",
+                "flex items-center justify-center gap-2 w-48 rounded-full border sm:px-5 px-3 py-2",
               )}
             >
               <Image src="https://iili.io/KjEPx99.png" alt="Download" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black dark:from-white dark:to-slate-900/10 lg:text-lg">
                 Download
               </span>
             </ShimmerButton>
