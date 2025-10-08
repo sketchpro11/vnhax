@@ -158,6 +158,7 @@ export default function Home() {
               )}
               background={"#334cec"}
             >
+              <Image src="https://iili.io/KjEPn87.png" alt="Discord" width={20} height={20} />
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                 Join Discord
               </span>
