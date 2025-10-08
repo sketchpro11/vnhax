@@ -115,10 +115,10 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid 2xl:pt-52 2xl:pb-24 py-40 relative text-primary-foreground z-[2] sm:px-0 px-4">
+        <article className="grid 2xl:pt-60 2xl:pb-28 py-48 relative text-primary-foreground z-[2] sm:px-0 px-4">
           <NewItemsLoading />
-          <h1 className="xl:text-7xl md:text-6xl sm:text-5xl text-3xl text-center font-semibold  tracking-tight">
-            <span className="text-[2.5rem]">Don&apos;t Just Ship Website,</span>{" "}
+          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-semibold  tracking-tight">
+            <span className="md:text-5xl text-4xl">Don&apos;t Just Ship Website,</span>{" "}
             <span className="relative translate-x-0  flex gap-2 justify-center">
               Ship{" "}
               <WordAnimator
@@ -129,14 +129,14 @@ export default function Home() {
               Ones.
             </span>
           </h1>
-          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-lg text-sm mt-5">
+          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-base mt-6">
             50+ Stunning Sections and Templates Powered by{" "}
             <strong>React</strong>, <strong>TypeScript</strong>,
             <strong> Tailwind CSS</strong>, and <strong> Tailwind CSS</strong>.
             Save countless hours⏳, craft eye-catching landing pages, and turn
             visitors into loyal customers
           </p>
-          <div className="flex gap-2 justify-center items-center mt-4">
+          <div className="flex gap-2 justify-center items-center mt-6">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
