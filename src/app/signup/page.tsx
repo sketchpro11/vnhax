@@ -33,7 +33,7 @@ export default function SignupPage() {
 
   return (
     <div className="w-full h-full min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
-      <div className="flex flex-col md:flex-row w-full h-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
