@@ -77,7 +77,7 @@ export default function SignupPage() {
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
             <Link
-              href="/"
+              href="https://vnhax.site"
               className="w-10 h-10 bg-black/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-black/30 transition-all"
             >
               <ArrowLeft className="w-5 h-5 text-white" />
@@ -258,19 +258,27 @@ export default function SignupPage() {
 
             <div className="mt-6 grid grid-cols-1 gap-4">
                <motion.button
-                whileHover={{ scale: 1.02 }}
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                  transition: { duration: 0.2 },
+                }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign up with Google
               </motion.button>
               <motion.button
-                whileHover={{ scale: 1.02 }}
+                 whileHover={{
+                  scale: 1.02,
+                  boxShadow: '0px 4px 20px rgba(24, 119, 242, 0.3)',
+                  transition: { duration: 0.2 },
+                }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm bg-[#1877F2] text-sm font-medium text-white hover:bg-[#166ee1] transition-colors"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm bg-[#1877F2] text-sm font-medium text-white hover:bg-[#166ee1]"
               >
                 <FacebookIcon className="w-5 h-5 mr-3 fill-white" />
                 Sign up with Facebook
