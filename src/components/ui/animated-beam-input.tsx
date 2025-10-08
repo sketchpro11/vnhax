@@ -12,7 +12,7 @@ const AnimatedBeamInput = React.forwardRef<
   AnimatedBeamInputProps
 >(({ className, ...props }, ref) => {
   return (
-    <div className="group relative w-full rounded-lg border border-gray-300 bg-background focus-within:border-transparent transition-all">
+    <div className="group relative w-full rounded-lg border border-gray-300 bg-background transition-all">
       <input
         ref={ref}
         className={cn(
