@@ -116,13 +116,13 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid 2xl:py-48 py-48 relative z-[2] sm:px-0 px-4">
+        <article className="grid py-48 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
-          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white">
-            <span className="md:text-6xl text-5xl text-black">
+          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-8">
+            <span className="md:text-6xl text-5xl text-black dark:text-white">
               Don&apos;t Just Ship Website,
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-9xl md:text-8xl sm:text-7xl text-5xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-9xl md:text-8xl sm:text-7xl text-6xl">
               Ship{" "}
               <WordAnimator
                 words={words}
@@ -132,14 +132,14 @@ export default function Home() {
               Ones.
             </span>
           </h1>
-          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-base mt-6 text-black/80 dark:text-white/80">
+          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-lg mt-6 text-black/80 dark:text-white/80">
             50+ Stunning Sections and Templates Powered by{" "}
             <strong>React</strong>, <strong>TypeScript</strong>,
             <strong> Tailwind CSS</strong>, and <strong> Tailwind CSS</strong>.
             Save countless hours⏳, craft eye-catching landing pages, and turn
             visitors into loyal customers
           </p>
-          <div className="flex gap-2 justify-center items-center mt-6">
+          <div className="flex gap-4 justify-center items-center mt-6">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
