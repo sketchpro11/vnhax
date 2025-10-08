@@ -64,9 +64,6 @@ export default function HomeHeader({
                     <a href="/" className="flex items-center pl-2">
                       <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
                         <span className="text-2xl font-headline font-bold">VNHAX</span>
-                        <span className="dark:bg-blue-50 -translate-y-2 uppercase bg-blue-100 inline-block border-2 text-xs border-blue-600 text-blue-600 px-1 font-semibold rounded-md ">
-                          pro
-                        </span>
                       </div>
                     </a>
                     <button
@@ -101,9 +98,6 @@ export default function HomeHeader({
               <a href="/" className="flex items-center pl-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
                   <span className="text-2xl font-headline font-bold">VNHAX</span>
-                  <span className="dark:bg-blue-50 -translate-y-2 uppercase bg-blue-100 inline-block border-2 text-xs border-blue-600 text-blue-600 px-1 font-semibold rounded-md ">
-                    pro
-                  </span>
                 </div>
               </a>
               {navItems.map((item) => (
