@@ -33,7 +33,6 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
       }}
       className={cn(" text-left overflow-hidden border rounded-md ", className)}
     >
-      <span className="absolute top-0 left-0 w-full h-full content-[''] z-10 pointer-events-none bg-[url('/noise.gif')] opacity-10"></span>
       <AnimatePresence mode="popLayout">
         <motion.span
           key={currentIndex}
