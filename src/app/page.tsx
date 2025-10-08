@@ -151,6 +151,18 @@ export default function Home() {
                 Get Unlimited Access
               </span>
             </ShimmerButton>
+            <ShimmerButton
+              borderRadius={"100px"}
+              className={cn(
+                "flex items-center gap-2 w-fit rounded-full  text-white  border sm:px-4 px-2  py-2 ",
+              )}
+              background={"#334cec"}
+            >
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+                Browse Components
+              </span>
+              <ChevronsRight />
+            </ShimmerButton>
           </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
