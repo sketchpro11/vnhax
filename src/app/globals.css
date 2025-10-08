@@ -284,24 +284,13 @@
   transform: translateY(-50%);
 }
 
-@keyframes beam {
-  0% {
-    offset-distance: 0%;
-  }
-  100% {
-    offset-distance: 100%;
-  }
-}
-
-.animated-beam-input > div:first-child {
-    offset-path: path("M0.5,0.5 Hcalc(100% - 1px) Vcalc(100% - 1px) H0.5 Z");
-    animation: beam 1s linear infinite;
+#border-beam {
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
 }
 
-.animated-beam-input:hover > div:first-child,
-.animated-beam-input:focus-within > div:first-child {
+.group:hover #border-beam,
+.group:focus-within #border-beam {
     opacity: 1;
 }
     
