@@ -66,7 +66,7 @@ export default function SignupPage() {
 
   return (
     <div className="w-full h-full min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
-      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white dark:bg-gray-900 rounded-3xl shadow-2xl overflow-hidden">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
@@ -91,8 +91,8 @@ export default function SignupPage() {
         {/* Right Panel */}
         <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Create an Account</h1>
-            <p className="text-gray-600">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Create an Account</h1>
+            <p className="text-gray-600 dark:text-gray-400">
               Already have an account?{' '}
               <Link href="/login" className="text-blue-600 hover:text-blue-700 font-medium">
                 Log in
@@ -104,7 +104,7 @@ export default function SignupPage() {
             {/* Name Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   First Name
                 </label>
                 <AnimatedBeamInput
@@ -118,7 +118,7 @@ export default function SignupPage() {
                 />
               </div>
               <div>
-                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   Last Name
                 </label>
                 <AnimatedBeamInput
@@ -135,7 +135,7 @@ export default function SignupPage() {
 
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                 Email Address
               </label>
               <AnimatedBeamInput
@@ -151,7 +151,7 @@ export default function SignupPage() {
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -168,7 +168,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5 text-gray-500" />
@@ -190,9 +190,9 @@ export default function SignupPage() {
                 className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                 required
               />
-              <label htmlFor="agreeToTerms" className="text-sm text-gray-600">
+              <label htmlFor="agreeToTerms" className="text-sm text-gray-600 dark:text-gray-400">
                 I agree to the{' '}
-                <button type="button" className="text-black font-medium hover:underline">
+                <button type="button" className="text-black dark:text-white font-medium hover:underline">
                   Terms & Conditions
                 </button>
               </label>
@@ -201,7 +201,7 @@ export default function SignupPage() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-black text-white py-2.5 px-4 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              className="w-full bg-black dark:bg-blue-600 text-white py-2.5 px-4 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-blue-700 transition-colors"
             >
               Create Account
             </button>
@@ -211,24 +211,24 @@ export default function SignupPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-gray-300" />
+                <span className="w-full border-t border-gray-300 dark:border-gray-700" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-white px-2 text-gray-500">OR</span>
+                <span className="bg-white dark:bg-gray-900 px-2 text-gray-500">OR</span>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-4">
               <button
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign up with Google
               </button>
               <button
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm bg-[#1877F2] text-sm font-medium text-white hover:bg-[#166e_e1] transition-colors"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm bg-[#1877F2] text-sm font-medium text-white hover:bg-[#166ee1] transition-colors"
               >
                 <FacebookIcon className="w-5 h-5 mr-3 fill-white" />
                 Sign up with Facebook
