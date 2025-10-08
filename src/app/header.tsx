@@ -1,7 +1,7 @@
 
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import ThemeSwitch from "@/lib/theme-switch";
+import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
 import { AlignJustify, X } from "lucide-react";
 import Link from "next/link";
@@ -125,9 +125,9 @@ export default function HomeHeader({
           </nav>
         )}
         <nav className="flex items-center gap-2">
-          <ThemeSwitch
-            localTheme={localTheme}
-            setLocalTheme={setLocalTheme}
+          <SkyToggle
+            isDark={localTheme === "dark"}
+            onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
           />
           <a
             href="https://pro.ui-layouts.com/login"
