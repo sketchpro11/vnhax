@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
+import Image from "next/image";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -145,6 +146,7 @@ export default function Home() {
               )}
               background={"#334cec"}
             >
+              <Image src="https://iili.io/KjEPx99.png" alt="Download" width={20} height={20} />
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                 Download Tools
               </span>
