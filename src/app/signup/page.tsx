@@ -257,20 +257,24 @@ export default function SignupPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-4">
-              <button
+               <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign up with Google
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="button"
                 className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm bg-[#1877F2] text-sm font-medium text-white hover:bg-[#166ee1] transition-colors"
               >
                 <FacebookIcon className="w-5 h-5 mr-3 fill-white" />
                 Sign up with Facebook
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
