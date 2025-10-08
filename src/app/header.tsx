@@ -39,7 +39,7 @@ export default function HomeHeader({
     { href: "/products", label: "Products" },
     { href: "/courses", label: "Courses" },
     { href: "/free-tools", label: "Free Tools" },
-    { href: "/ligal", label: "Ligal" },
+    { href: "/legal", label: "Legal" },
     { href: "/components", label: "Components" },
   ];
   return (
@@ -86,7 +86,7 @@ export default function HomeHeader({
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue rounded-md transition-colors duration-200 flex items-center justify-start",
+                          "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue rounded-md transition-colors duration-200 flex items-center justify-start font-headline",
                           pathname.startsWith(item.href) &&
                             "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
                         )}
@@ -113,7 +113,7 @@ export default function HomeHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue   rounded-md transition-colors duration-200 flex items-center justify-center",
+                  "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                   pathname.startsWith(item.href) &&
                     "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
                 )}
