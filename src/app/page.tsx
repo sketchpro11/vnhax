@@ -119,10 +119,10 @@ export default function Home() {
         <article className="grid 2xl:pt-60 2xl:pb-28 py-48 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
           <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white">
-            <span className="md:text-6xl text-5xl">
+            <span className="md:text-6xl text-5xl text-black">
               Don&apos;t Just Ship Website,
             </span>{" "}
-            <span className="relative translate-x-0  flex gap-2 justify-center">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-8xl md:text-7xl sm:text-6xl text-4xl">
               Ship{" "}
               <WordAnimator
                 words={words}
