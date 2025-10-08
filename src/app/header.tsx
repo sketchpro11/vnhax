@@ -44,7 +44,7 @@ export default function HomeHeader({
     { href: "/components", label: "Components" },
   ];
   return (
-    <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center lg:px-8 lg:py-0 text-primary-foreground mt-4">
+    <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center lg:px-8 lg:py-0 mt-4">
       <div className="flex md:max-w-screen-xl mx-auto w-full items-center relative justify-between  h-16 px-4  p-2 bg-white border dark:border-neutral-800 border-neutral-200   rounded-b-xl  dark:bg-zinc-950">
         <div className="flex items-center gap-2">
           {isMobile && (
@@ -114,7 +114,7 @@ export default function HomeHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                  "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                   pathname.startsWith(item.href) &&
                     "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
                 )}
