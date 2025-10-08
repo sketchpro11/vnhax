@@ -1,3 +1,4 @@
+
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ThemeSwitch from "@/lib/theme-switch";
@@ -132,9 +133,15 @@ export default function HomeHeader({
           />
           <a
             href="https://pro.ui-layouts.com/login"
-            className=" bg-[#334cec] text-white border dark:border-neutral-800 border-neutral-200 h-10 items-center flex justify-center px-3 rounded-md"
+            className="text-black dark:text-white h-10 items-center flex justify-center px-3 rounded-md"
           >
             Login
+          </a>
+           <a
+            href="https://pro.ui-layouts.com/signup"
+            className="bg-[#334cec] text-white border dark:border-neutral-800 border-neutral-200 h-10 items-center flex justify-center px-3 rounded-md"
+          >
+            Signup
           </a>
         </nav>
       </div>
