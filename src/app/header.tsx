@@ -87,9 +87,9 @@ export default function HomeHeader({
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue rounded-md transition-colors duration-200 flex items-center justify-start font-headline",
+                          "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-headline",
                           pathname.startsWith(item.href) &&
-                            "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
+                            "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
                         )}
                       >
                         <span>{item.label}</span>
@@ -114,9 +114,9 @@ export default function HomeHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-200 hover:text-base-blue rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                  "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                   pathname.startsWith(item.href) &&
-                    "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
+                    "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
                 )}
               >
                 <span>{item.label}</span>
