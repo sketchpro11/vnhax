@@ -120,9 +120,9 @@ export default function Home() {
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-12">
             <span className="md:text-5xl text-4xl text-black dark:text-white">
-              Don&apos;t Just Ship Website,
+              Don&apos;t Just Visit, Use Vnhax.
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-8xl md:text-7xl sm:text-6xl text-4xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-7xl md:text-6xl sm:text-5xl text-4xl">
               Ship{" "}
               <WordAnimator
                 words={words}
