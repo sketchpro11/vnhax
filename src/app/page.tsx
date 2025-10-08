@@ -142,7 +142,7 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center gap-2 w-fit rounded-full  text-white  border sm:px-4 px-2  py-2 ",
+                "flex items-center gap-2 w-fit rounded-full  text-white  border sm:px-5 px-3  py-2 ",
               )}
               background={"#334cec"}
             >
