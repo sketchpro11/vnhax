@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
+import { motion } from 'framer-motion'
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -42,6 +43,7 @@ function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function SignupPage() {
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -60,8 +62,12 @@ export default function SignupPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    setIsSubmitting(true)
     console.log('Signup submitted:', formData)
-    router.push('/dashboard') // replace with actual route
+    // Simulate API call
+    setTimeout(() => {
+      router.push('/dashboard') // replace with actual route
+    }, 2000)
   }
 
   return (
@@ -199,12 +205,44 @@ export default function SignupPage() {
             </div>
 
             {/* Submit Button */}
-            <button
+             <motion.button
               type="submit"
-              className="w-full bg-black dark:bg-blue-600 text-white py-2.5 px-4 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-blue-700 transition-colors"
+              disabled={isSubmitting}
+              className="w-full relative overflow-hidden py-2.5 px-4 rounded-lg font-medium"
+              initial={{
+                backgroundColor: 'rgb(0 0 0)',
+                color: 'rgb(255 255 255)',
+                borderColor: 'rgb(0 0 0)',
+              }}
+              animate={{
+                backgroundColor: isSubmitting ? 'rgb(255 255 255)' : 'rgb(0 0 0)',
+                color: isSubmitting ? 'rgb(0 0 0)' : 'rgb(255 255 255)',
+                borderColor: isSubmitting ? 'rgb(0 0 0)' : 'rgb(0 0 0)',
+              }}
+              transition={{ duration: 0.3 }}
+              style={{
+                borderWidth: '1px',
+              }}
             >
-              Create Account
-            </button>
+              <motion.span
+                initial={{ opacity: 1 }}
+                animate={{ opacity: isSubmitting ? 0 : 1 }}
+                transition={{ duration: 0.1 }}
+              >
+                Create Account
+              </motion.span>
+              <motion.span
+                className="absolute inset-0 flex items-center justify-center"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{
+                  opacity: isSubmitting ? 1 : 0,
+                  y: isSubmitting ? 0 : 10,
+                }}
+                transition={{ duration: 0.2, delay: 0.1 }}
+              >
+                Creating Account...
+              </motion.span>
+            </motion.button>
           </form>
 
           {/* Social Login */}
