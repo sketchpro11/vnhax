@@ -125,14 +125,6 @@ export default function HomeHeader({
           </nav>
         )}
         <nav className="flex items-center gap-2">
-          <a
-            href="https://twitter.com/naymur_dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 border dark:border-neutral-800 border-neutral-200  px-3 rounded-md items-center justify-center"
-          >
-            <XIcon className="h-4 w-4 fill-zinc-950 dark:fill-white" />
-          </a>
           <ThemeSwitch
             localTheme={localTheme}
             setLocalTheme={setLocalTheme}
