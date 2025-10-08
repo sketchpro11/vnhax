@@ -116,13 +116,13 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid py-48 relative z-[2] sm:px-0 px-4">
+        <article className="grid py-32 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
-          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-8">
+          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-12">
             <span className="md:text-6xl text-5xl text-black dark:text-white">
               Don&apos;t Just Ship Website,
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-9xl md:text-8xl sm:text-7xl text-6xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-9xl md:text-8xl sm:text-7xl text-5xl">
               Ship{" "}
               <WordAnimator
                 words={words}
