@@ -3,7 +3,6 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ThemeSwitch from "@/lib/theme-switch";
 import { cn } from "@/lib/utils";
 import { AlignJustify, X } from "lucide-react";
-import { Component, Layout, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -37,9 +36,9 @@ export default function HomeHeader({
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { href: "/blocks", label: "Blocks", icon: Component },
-    { href: "/templates", label: "Templates", icon: Layout },
-    { href: "/pricing", label: "Pricing", icon: Wallet },
+    { href: "/blocks", label: "Blocks" },
+    { href: "/templates", label: "Templates" },
+    { href: "/pricing", label: "Pricing" },
   ];
   return (
     <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center lg:px-8 lg:py-0 text-primary-foreground">
@@ -90,7 +89,6 @@ export default function HomeHeader({
                             "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
                         )}
                       >
-                        <item.icon size={20} />
                         <span>{item.label}</span>
                       </Link>
                     ))}
@@ -118,7 +116,6 @@ export default function HomeHeader({
                     "dark:text-blue-200 dark:border dark:border-blue-950 text-base-blue dark:bg-neutral-900 bg-neutral-200",
                 )}
               >
-                <item.icon size={20} />
                 <span>{item.label}</span>
               </Link>
             ))}
