@@ -5,6 +5,7 @@ import { Eye, EyeOff, ArrowLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -106,14 +107,13 @@ export default function SignupPage() {
                 <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1.5">
                   First Name
                 </label>
-                <input
+                <AnimatedBeamInput
                   type="text"
                   id="firstName"
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleInputChange}
                   placeholder="John"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all hover:ring-1 hover:ring-blue-500"
                   required
                 />
               </div>
@@ -121,14 +121,13 @@ export default function SignupPage() {
                 <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1.5">
                   Last Name
                 </label>
-                <input
+                <AnimatedBeamInput
                   type="text"
                   id="lastName"
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleInputChange}
                   placeholder="Doe"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all hover:ring-1 hover:ring-blue-500"
                   required
                 />
               </div>
@@ -139,14 +138,13 @@ export default function SignupPage() {
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
                 Email Address
               </label>
-              <input
+              <AnimatedBeamInput
                 type="email"
                 id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="Email Address"
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all hover:ring-1 hover:ring-blue-500"
                 required
               />
             </div>
@@ -157,15 +155,15 @@ export default function SignupPage() {
                 Password
               </label>
               <div className="relative">
-                <input
+                <AnimatedBeamInput
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   name="password"
                   value={formData.password}
                   onChange={handleInputChange}
                   placeholder="Password"
-                  className="w-full px-4 py-2.5 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all hover:ring-1 hover:ring-blue-500"
                   required
+                  className="pr-12"
                 />
                 <button
                   type="button"
