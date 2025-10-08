@@ -128,8 +128,6 @@ export default function HomeHeader({
           <ThemeSwitch
             localTheme={localTheme}
             setLocalTheme={setLocalTheme}
-            className="border w-10 rounded-md h-10 dark:border-neutral-800 border-neutral-200
-          "
           />
           <a
             href="https://pro.ui-layouts.com/login"
