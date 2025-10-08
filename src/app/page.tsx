@@ -116,7 +116,7 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid py-32 relative z-[2] sm:px-0 px-4">
+        <article className="grid py-40 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-6">
             <span className="md:text-5xl text-4xl text-black dark:text-white block pb-2">
