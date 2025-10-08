@@ -122,7 +122,7 @@ export default function Home() {
             <span className="md:text-6xl text-5xl text-black">
               Don&apos;t Just Ship Website,
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-8xl md:text-7xl sm:text-6xl text-4xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-9xl md:text-8xl sm:text-7xl text-5xl">
               Ship{" "}
               <WordAnimator
                 words={words}
