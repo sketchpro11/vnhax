@@ -1,6 +1,6 @@
 const item = {
   href: "/components/buy-me-coffee",
-  title: "Saas App",
+  title: "Buy Accounts Securely",
 };
 
 function NewItemsLoading() {
@@ -14,7 +14,7 @@ function NewItemsLoading() {
           Update
         </div>
         <p className="text-white sm:text-base text-xs inline-block">
-          ✨ Introducing
+          ✨ 
           <span className="px-1 font-semibold">{item.title}</span>
         </p>
 
