@@ -97,7 +97,13 @@ export default {
           },
         },
         "shimmer-slide-in-out": {
-          "0%, 100%": {
+          "0%": {
+            transform: "translate3d(calc(-100% - var(--spread)), 0, 0)",
+          },
+          "50%": {
+            transform: "translate3d(calc(100% + var(--spread)), 0, 0)",
+          },
+          "100%": {
             transform: "translate3d(calc(-100% - var(--spread)), 0, 0)",
           },
         },
@@ -113,8 +119,8 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        "shimmer-slide": "shimmer-slide var(--speed) 0s ease-in-out forwards",
-        "shimmer-slide-in-out": "shimmer-slide-in-out var(--speed) 0s ease-in-out infinite",
+        "shimmer-slide": "shimmer-slide var(--speed) 0s ease-in-out infinite",
+        "shimmer-slide-in-out": "shimmer-slide-in-out var(--speed) 0s ease-in-out forwards",
         "spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
       },
     },
