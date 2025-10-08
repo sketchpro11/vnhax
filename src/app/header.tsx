@@ -1,6 +1,7 @@
 
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
 import { AlignJustify, X } from "lucide-react";
@@ -135,12 +136,16 @@ export default function HomeHeader({
           >
             Login
           </a>
-           <a
-            href="/signup"
-            className="bg-[#334cec] text-white border dark:border-neutral-800 border-neutral-200 h-10 items-center flex justify-center px-3 rounded-md"
-          >
-            Signup
-          </a>
+          <Link href="/signup">
+            <ShimmerButton
+              background="#334cec"
+              className="h-10 items-center flex justify-center px-3 rounded-md"
+            >
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
+                Signup
+              </span>
+            </ShimmerButton>
+          </Link>
         </nav>
       </div>
     </header>
