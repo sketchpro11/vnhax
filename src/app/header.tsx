@@ -36,9 +36,11 @@ export default function HomeHeader({
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { href: "/blocks", label: "Blocks" },
-    { href: "/templates", label: "Templates" },
-    { href: "/pricing", label: "Pricing" },
+    { href: "/products", label: "Products" },
+    { href: "/courses", label: "Courses" },
+    { href: "/free-tools", label: "Free Tools" },
+    { href: "/ligal", label: "Ligal" },
+    { href: "/components", label: "Components" },
   ];
   return (
     <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center lg:px-8 lg:py-0 text-primary-foreground">
