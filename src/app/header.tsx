@@ -130,13 +130,13 @@ export default function HomeHeader({
             onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
           />
           <a
-            href="https://pro.ui-layouts.com/login"
+            href="/login"
             className="text-black dark:text-white h-10 items-center flex justify-center px-3 rounded-md"
           >
             Login
           </a>
            <a
-            href="https://pro.ui-layouts.com/signup"
+            href="/signup"
             className="bg-[#334cec] text-white border dark:border-neutral-800 border-neutral-200 h-10 items-center flex justify-center px-3 rounded-md"
           >
             Signup
