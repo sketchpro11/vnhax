@@ -31,6 +31,7 @@ export default function Home() {
   );
   useEffect(() => {
     const updateBlocks = () => {
+      if (typeof window === 'undefined') return;
       const { innerWidth, innerHeight } = window;
       const blockSize = innerWidth * 0.06; // Using 6vw for the block size
       const amountOfBlocks = Math.ceil(innerHeight / blockSize);
@@ -115,9 +116,9 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid 2xl:pt-60 2xl:pb-28 py-48 relative text-primary-foreground z-[2] sm:px-0 px-4">
+        <article className="grid 2xl:pt-60 2xl:pb-28 py-48 relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
-          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight">
+          <h1 className="xl:text-8xl md:text-7xl sm:text-6xl text-4xl text-center font-headline font-semibold tracking-tight text-black dark:text-white">
             <span className="md:text-6xl text-5xl">
               Don&apos;t Just Ship Website,
             </span>{" "}
@@ -131,7 +132,7 @@ export default function Home() {
               Ones.
             </span>
           </h1>
-          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-base mt-6">
+          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-base mt-6 text-black/80 dark:text-white/80">
             50+ Stunning Sections and Templates Powered by{" "}
             <strong>React</strong>, <strong>TypeScript</strong>,
             <strong> Tailwind CSS</strong>, and <strong> Tailwind CSS</strong>.
