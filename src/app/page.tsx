@@ -157,9 +157,8 @@ export default function Home() {
               background={"#334cec"}
             >
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-                Browse Components
+                Join Discord
               </span>
-              <ChevronsRight />
             </ShimmerButton>
           </div>
         </article>
