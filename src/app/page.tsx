@@ -144,7 +144,6 @@ export default function Home() {
               className={cn(
                 "flex items-center justify-center gap-2 w-48 rounded-full text-white border sm:px-5 px-3 py-2",
               )}
-              background={"#334cec"}
             >
               <Image src="https://iili.io/KjEPx99.png" alt="Download" width={20} height={20} />
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
