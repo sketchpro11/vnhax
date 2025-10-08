@@ -151,11 +151,6 @@ export default function Home() {
                 Get Unlimited Access
               </span>
             </ShimmerButton>
-
-            <Button className=" rounded-full px-4 h-12">
-              Browse Templates
-              <ChevronsRight />
-            </Button>
           </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
