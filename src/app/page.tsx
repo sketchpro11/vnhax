@@ -120,7 +120,7 @@ export default function Home() {
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-12">
             <span className="md:text-5xl text-4xl text-black dark:text-white">
-              Don&apos;t Just Visit, Use Vnhax.
+              Don't Just Visit, Use Vnhax.
             </span>{" "}
             <span className="relative translate-x-0 flex gap-2 justify-center xl:text-7xl md:text-6xl sm:text-5xl text-4xl">
               Vnahx{" "}
@@ -133,11 +133,9 @@ export default function Home() {
             </span>
           </h1>
           <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-lg mt-6 text-black/80 dark:text-white/80">
-            50+ Stunning Sections and Templates Powered by{" "}
-            <strong>React</strong>, <strong>TypeScript</strong>,
-            <strong> Tailwind CSS</strong>, and <strong> Tailwind CSS</strong>.
-            Save countless hours⏳, craft eye-catching landing pages, and turn
-            visitors into loyal customers
+            Vnhax provides powerful tools and drivers for PUBG Mobile —
+            improving performance, boosting gameplay, and ensuring a safe,
+            secure experience for every gamer.
           </p>
           <div className="flex gap-4 justify-center items-center mt-6">
             <ShimmerButton
