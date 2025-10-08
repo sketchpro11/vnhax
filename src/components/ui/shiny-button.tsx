@@ -32,7 +32,7 @@ interface ShinyButtonProps
   className?: string;
 }
 
-const ShinyButton: React.FC<ShinyButtonProps> = ({
+export const ShinyButton: React.FC<ShinyButtonProps> = ({
   children,
   className,
   ...props
@@ -47,7 +47,7 @@ const ShinyButton: React.FC<ShinyButtonProps> = ({
       )}
     >
       <span
-        className="relative block size-full text-sm uppercase tracking-wide text-[rgb(0,0,0,65%)] dark:font-light dark:text-[rgb(255,255,255,90%)]"
+        className="relative flex items-center justify-center gap-2 size-full text-sm uppercase tracking-wide text-[rgb(0,0,0,65%)] dark:font-light dark:text-[rgb(255,255,255,90%)]"
         style={{
           maskImage:
             "linear-gradient(-75deg,hsl(var(--primary)) calc(var(--x) + 20%),transparent calc(var(--x) + 30%),hsl(var(--primary)) calc(var(--x) + 100%))",
