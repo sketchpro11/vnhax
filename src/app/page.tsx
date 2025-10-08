@@ -137,7 +137,7 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex gap-4 justify-center items-center mt-6">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6">
             <ShinyButton
               className={cn(
                 "flex items-center justify-center gap-2 w-48 rounded-full border border-neutral-200 dark:border-neutral-800 sm:px-5 px-3 py-2",
