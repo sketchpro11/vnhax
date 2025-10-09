@@ -138,16 +138,6 @@ export default function Home() {
             secure experience for every gamer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs mx-auto sm:max-w-md">
-            <ShinyButton
-              className={cn(
-                "flex items-center justify-center gap-2 w-full sm:w-48 rounded-full border border-neutral-200 dark:border-neutral-800 px-3 py-2",
-              )}
-            >
-              <Image src="https://iili.io/KwJWlmG.gif" alt="Download" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black dark:text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-                Download
-              </span>
-            </ShinyButton>
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
