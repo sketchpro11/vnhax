@@ -148,9 +148,8 @@ export default function Home() {
               background={localTheme === 'dark' ? "#000000" : "#ffffff"}
               shimmerColor={localTheme === 'dark' ? "#ffffff" : "#000000"}
             >
-              <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={20} height={20} />
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight lg:text-lg">
-                Join Discord
+                Download
               </span>
             </ShimmerButton>
             <ShimmerButton
