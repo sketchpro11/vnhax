@@ -4,11 +4,21 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X } from "lucide-react";
+import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Drawer } from "vaul";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Card, CardTitle, CardDescription, CardHeader } from "@/components/ui/card";
+
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -37,8 +47,52 @@ export default function HomeHeader({
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  const productCards = [
+    {
+      title: "Enterprise",
+      description: "A complete solution for large-scale businesses.",
+      icon: <Building size={24} />,
+      href: "/products/enterprise",
+    },
+    {
+      title: "Publishers",
+      description: "Tools for content creators and publishers.",
+      icon: <Newspaper size={24} />,
+      href: "/products/publishers",
+    },
+    {
+      title: "Startups",
+      description: "Affordable and scalable plans for new businesses.",
+      icon: <Briefcase size={24} />,
+      href: "/products/startups",
+    },
+  ];
+
+  const productLinks = [
+    {
+      title: "Documentation",
+      href: "/docs",
+    },
+    {
+      title: "API Reference",
+      href: "/docs/api",
+    },
+    {
+      title: "Integrations",
+      href: "/integrations",
+    },
+    {
+      title: "Community",
+      href: "/community",
+    },
+  ];
+
   const navItems = [
-    { href: "/products", label: "Products" },
+    {
+      href: "/products",
+      label: "Products",
+      isDropdown: true,
+    },
     { href: "/courses", label: "Courses" },
     { href: "/free-tools", label: "Free Tools" },
     { href: "/legal", label: "Legal" },
@@ -46,7 +100,7 @@ export default function HomeHeader({
   ];
   return (
     <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
-      <div className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between  h-16 p-2 bg-white border dark:border-neutral-800 border-neutral-200   rounded-xl  dark:bg-zinc-950">
+      <div className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2 bg-white border dark:border-neutral-800 border-neutral-200 rounded-xl dark:bg-zinc-950">
         <div className="flex items-center gap-2">
           {isMobile && (
             <Drawer.Root
@@ -110,19 +164,56 @@ export default function HomeHeader({
 
         {!isMobile && (
           <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
-                  pathname.startsWith(item.href) &&
-                    "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
-                )}
-              >
-                <span>{item.label}</span>
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.isDropdown ? (
+                <DropdownMenu key={item.href}>
+                  <DropdownMenuTrigger
+                    className={cn(
+                      "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                      pathname.startsWith(item.href) &&
+                        "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-96 p-2">
+                    <div className="grid grid-cols-3 gap-2 mb-2">
+                      {productCards.map((card) => (
+                        <Link href={card.href} key={card.title}>
+                          <Card className="hover:bg-accent transition-colors">
+                            <CardHeader>
+                              <div className="text-primary">{card.icon}</div>
+                              <CardTitle className="text-sm mt-2">{card.title}</CardTitle>
+                              <CardDescription className="text-xs">{card.description}</CardDescription>
+                            </CardHeader>
+                          </Card>
+                        </Link>
+                      ))}
+                    </div>
+                    <DropdownMenuSeparator />
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      {productLinks.map((link) => (
+                        <DropdownMenuItem key={link.href} asChild>
+                          <Link href={link.href}>{link.title}</Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </div>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                    pathname.startsWith(item.href) &&
+                      "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                  )}
+                >
+                  <span>{item.label}</span>
+                </Link>
+              )
+            )}
           </nav>
         )}
         <nav className="flex items-center gap-2">
