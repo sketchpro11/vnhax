@@ -57,10 +57,10 @@ const bottomCards = [
 
 export default function Featured() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-background dark:bg-black">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-black">
+      <div className="max-w-screen-xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {largeCards.map((card, index) => (
               <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
                 <div 
@@ -74,7 +74,7 @@ export default function Featured() {
                 </CardHeader>
               </Card>
             ))}
-            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {bottomCards.map((card, index) => (
                 <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
                   <CardHeader>
@@ -88,7 +88,7 @@ export default function Featured() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-8">
+          <div className="grid grid-cols-1 gap-4">
             {rightCards.map((card, index) => (
               <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
                 <CardHeader>
