@@ -9,13 +9,11 @@ const largeCards = [
     icon: <Users className="w-8 h-8 text-muted-foreground" />,
     title: "About Us",
     description: "Learn more about our story and team",
-    backgroundUrl: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(228 228 231 / 0.5)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e\")",
   },
   {
     icon: <Star className="w-8 h-8 text-muted-foreground" />,
     title: "Customer Stories",
     description: "See how we've helped our clients succeed",
-    backgroundUrl: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(228 228 231 / 0.5)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e\")",
   },
 ]
 
@@ -62,13 +60,16 @@ export default function Featured() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {largeCards.map((card, index) => (
-              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,theme(colors.gray.100),transparent)] dark:bg-[radial-gradient(circle_at_center,theme(colors.gray.800),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div 
-                  className="absolute inset-0 opacity-50 dark:opacity-20" 
-                  style={{ backgroundImage: card.backgroundUrl }}
+                  className="absolute inset-0 bg-[url('data:image/svg+xml,<svg_xmlns=\"http://www.w3.org/2000/svg\"_viewBox=\"0_0_32_32\"_width=\"32\"_height=\"32\"_fill=\"none\"_stroke=\"rgb(228_228_231)\"><path_d=\"M0_.5H31.5V32\"/></svg>')] dark:bg-[url('data:image/svg+xml,<svg_xmlns=\"http://www.w3.org/2000/svg\"_viewBox=\"0_0_32_32\"_width=\"32\"_height=\"32\"_fill=\"none\"_stroke=\"rgb(55_65_81)\"><path_d=\"M0_.5H31.5V32\"/></svg>')] [mask-image:linear-gradient(transparent,black)] group-hover:-translate-y-4 transition-transform duration-500"
                 />
                 <CardHeader className="h-full flex flex-col justify-between">
-                  <div>{card.icon}</div>
+                  <div className="flex justify-between items-start">
+                    {card.icon}
+                    <ArrowRight className="w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -rotate-45 group-hover:rotate-0" />
+                  </div>
                   <div>
                     <CardTitle>{card.title}</CardTitle>
                     <CardDescription>{card.description}</CardDescription>
