@@ -143,7 +143,7 @@ export default function Home() {
                 "flex items-center justify-center gap-2 w-full sm:w-48 rounded-full border border-neutral-200 dark:border-neutral-800 px-3 py-2",
               )}
             >
-              <Image src="https://iili.io/KjEPx99.png" alt="Download" width={20} height={20} />
+              <Image src="https://iili.io/KwJlrRR.gif" alt="Download" width={20} height={20} />
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black dark:text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                 Download
               </span>
