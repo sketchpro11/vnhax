@@ -137,10 +137,10 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs mx-auto sm:max-w-md">
             <ShinyButton
               className={cn(
-                "flex items-center justify-center gap-2 w-48 rounded-full border border-neutral-200 dark:border-neutral-800 sm:px-5 px-3 py-2",
+                "flex items-center justify-center gap-2 w-full sm:w-48 rounded-full border border-neutral-200 dark:border-neutral-800 px-3 py-2",
               )}
             >
               <Image src="https://iili.io/KjEPx99.png" alt="Download" width={20} height={20} />
@@ -151,7 +151,7 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-2 w-48 rounded-full text-white border sm:px-5 px-3 py-2",
+                "flex items-center justify-center gap-2 w-full sm:w-48 rounded-full text-white border px-3 py-2",
               )}
               background={"#334cec"}
             >
