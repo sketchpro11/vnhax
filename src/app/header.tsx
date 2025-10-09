@@ -4,7 +4,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap } from "lucide-react";
+import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -49,41 +49,50 @@ export default function HomeHeader({
 
   const productCards = [
     {
-      title: "Enterprise",
-      description: "A complete solution for large-scale businesses.",
-      icon: <Building size={24} />,
-      href: "/products/enterprise",
+      title: "Website Builder",
+      description: "Create responsive websites with ease.",
+      icon: <Globe size={24} />,
+      href: "/products/website-builder",
     },
     {
-      title: "Publishers",
-      description: "Tools for content creators and publishers.",
-      icon: <Newspaper size={24} />,
-      href: "/products/publishers",
+      title: "Cloud Platform",
+      description: "Deploy and scale apps in the cloud.",
+      icon: <Layers size={24} />,
+      href: "/products/cloud-platform",
     },
     {
-      title: "Startups",
-      description: "Affordable and scalable plans for new businesses.",
-      icon: <Briefcase size={24} />,
-      href: "/products/startups",
+      title: "Team Collaboration",
+      description: "Tools to help your teams work better together.",
+      icon: <UserPlus size={24} />,
+      href: "/products/team-collaboration",
     },
   ];
 
   const productLinks = [
     {
-      title: "Documentation",
+      title: "Analytics",
       href: "/docs",
-    },
-    {
-      title: "API Reference",
-      href: "/docs/api",
+      icon: <LineChart size={20} />,
     },
     {
       title: "Integrations",
-      href: "/integrations",
+      href: "/docs/api",
+      icon: <Plug size={20} />,
     },
     {
-      title: "Community",
+      title: "E-Commerce",
+      href: "/integrations",
+      icon: <DollarSign size={20} />,
+    },
+    {
+      title: "Security",
       href: "/community",
+      icon: <Shield size={20} />,
+    },
+    {
+      title: "API",
+      href: "/api",
+      icon: <Code size={20} />,
     },
   ];
 
@@ -176,27 +185,31 @@ export default function HomeHeader({
                   >
                     <span>{item.label}</span>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-96 p-2">
-                    <div className="grid grid-cols-3 gap-2 mb-2">
-                      {productCards.map((card) => (
-                        <Link href={card.href} key={card.title}>
-                          <Card className="hover:bg-accent transition-colors">
-                            <CardHeader>
-                              <div className="text-primary">{card.icon}</div>
-                              <CardTitle className="text-sm mt-2">{card.title}</CardTitle>
-                              <CardDescription className="text-xs">{card.description}</CardDescription>
-                            </CardHeader>
-                          </Card>
-                        </Link>
-                      ))}
-                    </div>
-                    <DropdownMenuSeparator />
-                    <div className="grid grid-cols-2 gap-2 mt-2">
-                      {productLinks.map((link) => (
-                        <DropdownMenuItem key={link.href} asChild>
-                          <Link href={link.href}>{link.title}</Link>
-                        </DropdownMenuItem>
-                      ))}
+                  <DropdownMenuContent className="w-[600px] p-4">
+                    <div className="flex gap-4">
+                      <div className="w-2/3 grid grid-cols-3 gap-4">
+                        {productCards.map((card) => (
+                          <Link href={card.href} key={card.title}>
+                            <Card className="hover:bg-accent transition-colors h-full">
+                              <CardHeader>
+                                <div className="text-primary">{card.icon}</div>
+                                <CardTitle className="text-base mt-2">{card.title}</CardTitle>
+                                <CardDescription className="text-sm">{card.description}</CardDescription>
+                              </CardHeader>
+                            </Card>
+                          </Link>
+                        ))}
+                      </div>
+                      <div className="w-1/3 flex flex-col gap-2">
+                         {productLinks.map((link) => (
+                          <DropdownMenuItem key={link.href} asChild>
+                            <Link href={link.href} className="flex items-center gap-2">
+                              {link.icon}
+                              <span>{link.title}</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </div>
                     </div>
                   </DropdownMenuContent>
                 </DropdownMenu>
