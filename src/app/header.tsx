@@ -185,7 +185,7 @@ export default function HomeHeader({
                   >
                     <span>{item.label}</span>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-[600px] p-4">
+                  <DropdownMenuContent className="w-[700px] p-4">
                     <div className="flex gap-4">
                       <div className="w-2/3 grid grid-cols-3 gap-4">
                         {productCards.map((card) => (
