@@ -61,16 +61,14 @@ export default function Featured() {
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {largeCards.map((card, index) => (
               <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] hover:bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)]">
-                <CardHeader className="h-full flex flex-row items-center justify-between">
-                  <div className="flex flex-col h-full justify-between">
-                    {card.icon}
-                    <div>
-                        <CardTitle className="pt-2">{card.title}</CardTitle>
-                        <CardDescription>{card.description}</CardDescription>
-                    </div>
+                <CardHeader className="h-full flex flex-col justify-between">
+                  {card.icon}
+                  <div>
+                      <CardTitle className="pt-2">{card.title}</CardTitle>
+                      <CardDescription>{card.description}</CardDescription>
                   </div>
-                  <ArrowRight className="w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0" />
                 </CardHeader>
+                <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0" />
               </Card>
             ))}
             <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
