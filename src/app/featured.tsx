@@ -60,7 +60,7 @@ export default function Featured() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {largeCards.map((card, index) => (
-              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px]">
+              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] hover:bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)]">
                 <CardHeader className="h-full flex flex-col justify-between">
                   <div className="flex justify-between items-start">
                     {card.icon}
