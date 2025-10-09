@@ -88,15 +88,6 @@ export default {
             height: '0',
           },
         },
-        "shimmer-slide": {
-          "0%": {},
-          "100%": {},
-        },
-        "shimmer-slide-in-out": {
-          "0%": {},
-          "50%": {},
-          "100%": {},
-        },
         "spin-around": {
           "0%": {
             transform: "rotate(0deg)",
@@ -109,8 +100,6 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        "shimmer-slide": "shimmer-slide var(--speed) 0s ease-in-out infinite",
-        "shimmer-slide-in-out": "shimmer-slide-in-out var(--speed) 0s ease-in-out forwards",
         "spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
       },
     },
