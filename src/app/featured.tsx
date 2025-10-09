@@ -57,7 +57,7 @@ const bottomCards = [
 
 export default function Featured() {
   return (
-    <section className="px-4 sm:px-6 lg:px-8">
+    <section>
       <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -79,12 +79,12 @@ export default function Featured() {
             <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
               {bottomCards.map((card, index) => (
                 <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <CardTitle className="text-base">{card.title}</CardTitle>
+                  <CardHeader className="flex flex-col items-center justify-center text-center h-full">
                       {card.icon}
-                    </div>
-                    <CardDescription>{card.description}</CardDescription>
+                      <div className="mt-2">
+                          <CardTitle className="text-base">{card.title}</CardTitle>
+                          <CardDescription>{card.description}</CardDescription>
+                      </div>
                   </CardHeader>
                 </Card>
               ))}
@@ -93,12 +93,12 @@ export default function Featured() {
           <div className="grid grid-cols-1 gap-2">
             {rightCards.map((card, index) => (
               <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <CardTitle>{card.title}</CardTitle>
+                <CardHeader className="flex flex-col items-center justify-center text-center h-full">
                     {card.icon}
-                  </div>
-                  <CardDescription>{card.description}</CardDescription>
+                    <div className="mt-2">
+                        <CardTitle>{card.title}</CardTitle>
+                        <CardDescription>{card.description}</CardDescription>
+                    </div>
                 </CardHeader>
               </Card>
             ))}
