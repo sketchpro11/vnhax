@@ -79,12 +79,12 @@ export default function Featured() {
             <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
               {bottomCards.map((card, index) => (
                 <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                  <CardHeader className="flex flex-col items-center justify-center text-center h-full">
-                      {card.icon}
-                      <div className="mt-2">
-                          <CardTitle className="text-base">{card.title}</CardTitle>
-                          <CardDescription>{card.description}</CardDescription>
-                      </div>
+                  <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                    <div>
+                        <CardTitle className="text-base">{card.title}</CardTitle>
+                        <CardDescription>{card.description}</CardDescription>
+                    </div>
+                    {card.icon}
                   </CardHeader>
                 </Card>
               ))}
@@ -93,12 +93,12 @@ export default function Featured() {
           <div className="grid grid-cols-1 gap-2">
             {rightCards.map((card, index) => (
               <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                <CardHeader className="flex flex-col items-center justify-center text-center h-full">
-                    {card.icon}
-                    <div className="mt-2">
+                <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                    <div>
                         <CardTitle>{card.title}</CardTitle>
                         <CardDescription>{card.description}</CardDescription>
                     </div>
+                    {card.icon}
                 </CardHeader>
               </Card>
             ))}
