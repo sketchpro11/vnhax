@@ -18,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardTitle, CardDescription, CardHeader } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -185,25 +186,26 @@ export default function HomeHeader({
                   >
                     <span>{item.label}</span>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-[700px] p-4">
+                  <DropdownMenuContent className="w-[600px] p-4">
                     <div className="flex gap-4">
-                      <div className="w-2/3 grid grid-cols-3 gap-4">
+                      <div className="w-2/3 grid grid-cols-1 md:grid-cols-3 gap-2">
                         {productCards.map((card) => (
                           <Link href={card.href} key={card.title}>
-                            <Card className="hover:bg-accent transition-colors h-full">
+                            <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
                               <CardHeader>
                                 <div className="text-primary">{card.icon}</div>
-                                <CardTitle className="text-base mt-2">{card.title}</CardTitle>
-                                <CardDescription className="text-sm">{card.description}</CardDescription>
+                                <CardTitle>{card.title}</CardTitle>
+                                <CardDescription>{card.description}</CardDescription>
                               </CardHeader>
                             </Card>
                           </Link>
                         ))}
                       </div>
-                      <div className="w-1/3 flex flex-col gap-2">
+                      <Separator orientation="vertical" className="h-auto" />
+                      <div className="w-1/3 flex flex-col justify-center gap-2">
                          {productLinks.map((link) => (
                           <DropdownMenuItem key={link.href} asChild>
-                            <Link href={link.href} className="flex items-center gap-2">
+                            <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
                               {link.icon}
                               <span>{link.title}</span>
                             </Link>
