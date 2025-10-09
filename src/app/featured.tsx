@@ -64,7 +64,7 @@ export default function Featured() {
                 <CardHeader className="h-full flex flex-col justify-between">
                   <div className="flex justify-between items-start">
                     {card.icon}
-                    <ArrowRight className="w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -rotate-45 group-hover:rotate-0" />
+                    <ArrowRight className="w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0" />
                   </div>
                   <div>
                     <CardTitle>{card.title}</CardTitle>
