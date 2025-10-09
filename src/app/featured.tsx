@@ -68,7 +68,7 @@ export default function Featured() {
                   style={{ backgroundImage: card.backgroundUrl }}
                 />
                 <CardHeader>
-                  <div className="mb-4">{card.icon}</div>
+                  <div className="mb-2">{card.icon}</div>
                   <CardTitle>{card.title}</CardTitle>
                   <CardDescription>{card.description}</CardDescription>
                 </CardHeader>
