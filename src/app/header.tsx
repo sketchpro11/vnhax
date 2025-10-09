@@ -188,7 +188,7 @@ export default function HomeHeader({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-[600px] p-4">
                     <div className="flex gap-4">
-                      <div className="w-2/3 grid grid-cols-1 md:grid-cols-3 gap-2">
+                      <div className="w-2/3 grid grid-cols-3 gap-2">
                         {productCards.map((card) => (
                           <Link href={card.href} key={card.title}>
                             <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
