@@ -62,8 +62,7 @@ export default function Featured() {
             {largeCards.map((card, index) => (
               <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900">
                 <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                  <div className="absolute inset-0 w-1/2 left-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] transition-opacity duration-300 opacity-100 group-hover:opacity-50"></div>
-                  <div className="absolute inset-0 w-1/2 right-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] transition-opacity duration-300 opacity-50 group-hover:opacity-100"></div>
+                  <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] transition-opacity duration-300 opacity-100 group-hover:opacity-50"></div>
                 </div>
                 <CardHeader className="h-full flex flex-col justify-between relative z-10">
                   {card.icon}
