@@ -141,7 +141,6 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs mx-auto sm:max-w-md">
             <ShimmerButton
               borderRadius={"100px"}
-              shimmerDuration="0s"
               className={cn(
                 "flex items-center justify-center gap-2 w-full sm:w-60 rounded-full text-black border border-neutral-200 dark:border-neutral-800 px-3 py-2",
               )}
