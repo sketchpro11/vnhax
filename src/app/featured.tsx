@@ -61,10 +61,6 @@ export default function Featured() {
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {largeCards.map((card, index) => (
               <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,theme(colors.gray.100),transparent)] dark:bg-[radial-gradient(circle_at_center,theme(colors.gray.800),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div 
-                  className="absolute inset-0 bg-[url('data:image/svg+xml,<svg_xmlns=\"http://www.w3.org/2000/svg\"_viewBox=\"0_0_32_32\"_width=\"32\"_height=\"32\"_fill=\"none\"_stroke=\"rgb(228_228_231)\"><path_d=\"M0_.5H31.5V32\"/></svg>')] dark:bg-[url('data:image/svg+xml,<svg_xmlns=\"http://www.w3.org/2000/svg\"_viewBox=\"0_0_32_32\"_width=\"32\"_height=\"32\"_fill=\"none\"_stroke=\"rgb(55_65_81)\"><path_d=\"M0_.5H31.5V32\"/></svg>')] [mask-image:linear-gradient(transparent,black)] group-hover:-translate-y-4 transition-transform duration-500"
-                />
                 <CardHeader className="h-full flex flex-col justify-between">
                   <div className="flex justify-between items-start">
                     {card.icon}
