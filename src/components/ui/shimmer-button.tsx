@@ -57,7 +57,7 @@ const ShimmerButton = React.forwardRef<HTMLButtonElement, ShimmerButtonProps>(
           {/* spark */}
           <div className="absolute top-[-50%] left-[-50%] h-[200%] w-[200%] [aspect-ratio:1] [border-radius:0] [mask:none]">
             {/* spark before */}
-            <div className="absolute -inset-full w-auto rotate-0 animate-spin-around [background:conic-gradient(from_0deg,transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]" />
+            <div className="animate-spin-around absolute -inset-full w-auto rotate-0 [background:conic-gradient(from_0deg,transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]" />
           </div>
         </div>
         {children}
