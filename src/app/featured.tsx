@@ -68,7 +68,7 @@ export default function Featured() {
                   style={{ backgroundImage: card.backgroundUrl }}
                 />
                 <CardHeader>
-                  <div className="mb-2">{card.icon}</div>
+                  <div className="mb-1">{card.icon}</div>
                   <CardTitle>{card.title}</CardTitle>
                   <CardDescription>{card.description}</CardDescription>
                 </CardHeader>
@@ -82,7 +82,7 @@ export default function Featured() {
                       <CardTitle className="text-base">{card.title}</CardTitle>
                       {card.icon}
                     </div>
-                    <CardDescription className="pt-2">{card.description}</CardDescription>
+                    <CardDescription>{card.description}</CardDescription>
                   </CardHeader>
                 </Card>
               ))}
@@ -96,7 +96,7 @@ export default function Featured() {
                     <CardTitle>{card.title}</CardTitle>
                     {card.icon}
                   </div>
-                  <CardDescription className="pt-2">{card.description}</CardDescription>
+                  <CardDescription>{card.description}</CardDescription>
                 </CardHeader>
               </Card>
             ))}
