@@ -89,23 +89,13 @@ export default {
           },
         },
         "shimmer-slide": {
-          "0%": {
-            transform: "translate3d(calc(-100% - var(--spread)), 0, 0)",
-          },
-          "100%": {
-            transform: "translate3d(calc(100% + var(--spread)), 0, 0)",
-          },
+          "0%": {},
+          "100%": {},
         },
         "shimmer-slide-in-out": {
-          "0%": {
-            transform: "translate3d(calc(-100% - var(--spread)), 0, 0)",
-          },
-          "50%": {
-            transform: "translate3d(calc(100% + var(--spread)), 0, 0)",
-          },
-          "100%": {
-            transform: "translate3d(calc(-100% - var(--spread)), 0, 0)",
-          },
+          "0%": {},
+          "50%": {},
+          "100%": {},
         },
         "spin-around": {
           "0%": {
