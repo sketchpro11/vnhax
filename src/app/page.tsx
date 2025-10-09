@@ -142,13 +142,14 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-2 w-full sm:w-60 rounded-full text-black border border-neutral-200 dark:border-neutral-800 px-3 py-2",
+                "flex items-center justify-center gap-2 w-full sm:w-60 rounded-full border border-neutral-200 dark:border-neutral-800 px-3 py-2",
+                localTheme === 'dark' ? 'text-white' : 'text-black'
               )}
-              background={"#ffffff"}
-              shimmerColor={localTheme === "dark" ? "#334cec" : "#000000"}
+              background={localTheme === 'dark' ? "#000000" : "#ffffff"}
+              shimmerColor={localTheme === 'dark' ? "#ffffff" : "#000000"}
             >
               <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black lg:text-lg">
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight lg:text-lg">
                 Join Discord
               </span>
             </ShimmerButton>
