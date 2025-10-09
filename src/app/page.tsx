@@ -150,6 +150,18 @@ export default function Home() {
                 Join Discord
               </span>
             </ShimmerButton>
+            <ShimmerButton
+              borderRadius={"100px"}
+              className={cn(
+                "flex items-center justify-center gap-2 w-full sm:w-60 rounded-full text-white border px-3 py-2",
+              )}
+              background={"#334cec"}
+            >
+              <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={20} height={20} />
+              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+                Join Discord
+              </span>
+            </ShimmerButton>
           </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
