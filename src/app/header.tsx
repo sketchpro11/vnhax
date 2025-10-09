@@ -187,8 +187,8 @@ export default function HomeHeader({
                     <span>{item.label}</span>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-[600px] p-4">
-                    <div className="flex gap-4">
-                      <div className="w-2/3 grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-[2fr,1fr] gap-4">
+                      <div className="grid grid-cols-3 gap-2">
                         {productCards.map((card) => (
                           <Link href={card.href} key={card.title}>
                             <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
@@ -201,16 +201,18 @@ export default function HomeHeader({
                           </Link>
                         ))}
                       </div>
-                      <Separator orientation="vertical" className="h-auto" />
-                      <div className="w-1/3 flex flex-col justify-center gap-2">
-                         {productLinks.map((link) => (
-                          <DropdownMenuItem key={link.href} asChild>
-                            <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
-                              {link.icon}
-                              <span>{link.title}</span>
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
+                      <div className="flex flex-col">
+                        <div className="h-full w-px bg-border mx-4" />
+                        <div className="flex flex-col justify-center gap-2">
+                          {productLinks.map((link) => (
+                            <DropdownMenuItem key={link.href} asChild>
+                              <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
+                                {link.icon}
+                                <span>{link.title}</span>
+                              </Link>
+                            </DropdownMenuItem>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </DropdownMenuContent>
