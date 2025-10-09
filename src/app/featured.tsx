@@ -59,26 +59,28 @@ export default function Featured() {
   return (
     <section className="px-4 sm:px-6 lg:px-8">
       <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {largeCards.map((card, index) => (
               <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
                 <div 
                   className="absolute inset-0 opacity-50 dark:opacity-20" 
                   style={{ backgroundImage: card.backgroundUrl }}
                 />
-                <CardHeader>
-                  <div className="mb-1">{card.icon}</div>
-                  <CardTitle>{card.title}</CardTitle>
-                  <CardDescription>{card.description}</CardDescription>
+                <CardHeader className="h-full flex flex-col justify-between">
+                  <div>{card.icon}</div>
+                  <div>
+                    <CardTitle>{card.title}</CardTitle>
+                    <CardDescription>{card.description}</CardDescription>
+                  </div>
                 </CardHeader>
               </Card>
             ))}
-            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
               {bottomCards.map((card, index) => (
                 <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
                   <CardHeader>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start justify-between">
                       <CardTitle className="text-base">{card.title}</CardTitle>
                       {card.icon}
                     </div>
@@ -88,11 +90,11 @@ export default function Featured() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-2">
             {rightCards.map((card, index) => (
               <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-start justify-between">
                     <CardTitle>{card.title}</CardTitle>
                     {card.icon}
                   </div>
