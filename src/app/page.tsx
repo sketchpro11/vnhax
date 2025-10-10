@@ -276,7 +276,7 @@ export default function Home() {
 
       <section className="py-10 px-4">
         <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
-           <div className="grid grid-cols-1 md:grid-cols-[3fr,1fr] gap-4">
+           <div className="grid grid-cols-1 md:grid-cols-[4fr,1fr] gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {productCards.map((card) => (
                   <Link href={card.href} key={card.title}>
