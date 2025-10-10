@@ -1,6 +1,7 @@
 
 
 
+
 "use client";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -120,13 +121,13 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] sm:px-0 px-4 pt-52">
+        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-40 sm:pt-52">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
-            <span className="md:text-6xl text-5xl text-black dark:text-white block pb-2">
+            <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
               Don't Just Visit, Use Vnhax.
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-8xl md:text-7xl sm:text-6xl text-5xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
               Vnahx{" "}
               <WordAnimator
                 words={words}
@@ -136,7 +137,7 @@ export default function Home() {
               Ones.
             </span>
           </h1>
-          <p className="mx-auto lg:w-[800px] sm:w-[85%] text-center sm:text-xl text-lg mt-6 text-black/80 dark:text-white/80">
+          <p className="mx-auto w-full sm:w-[85%] lg:w-[800px] text-center text-base sm:text-lg mt-6 text-black/80 dark:text-white/80">
             Vnhax provides powerful tools and drivers for PUBG Mobile —
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
