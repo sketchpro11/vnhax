@@ -8,7 +8,7 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle as FaqIcon, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck } from 'lucide-react';
+import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -63,50 +63,50 @@ const productCards = [
 
   const legalLargeCards = [
     {
-      icon: <Users className="w-8 h-8 text-muted-foreground" />,
+      icon: <Users className="w-8 h-8 text-primary" style={{color: '#334CEC'}} />,
       title: "About Us",
       description: "Learn more about our story and team",
     },
     {
-      icon: <Star className="w-8 h-8 text-muted-foreground" />,
-      title: "Customer Stories",
-      description: "See how our customers are succeeding.",
+      icon: <Phone className="w-8 h-8 text-primary" style={{color: '#334CEC'}} />,
+      title: "Contact Us",
+      description: "Get in touch with our team for support.",
     },
   ]
 
   const legalRightCards = [
     {
-      icon: <Handshake className="w-6 h-6 text-muted-foreground" />,
-      title: "Partnerships",
-      description: "Work with us to drive growth.",
+      icon: <Map className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      title: "Sitemap",
+      description: "Explore our site for SEO and crawling.",
     },
     {
-      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
+      icon: <Leaf className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
       title: "Blog",
       description: "Insights, tutorials, and announcements.",
     },
     {
-      icon: <FaqIcon className="w-6 h-6 text-muted-foreground" />,
-      title: "Help Center",
+      icon: <HelpCircle className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      title: "FAQ",
       description: "Find answers to your questions.",
     },
   ]
 
   const legalBottomCards = [
     {
-      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
+      icon: <FileText className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
       title: "Terms of Service",
       description: "Understand how we operate.",
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
+      icon: <ShieldCheck className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
       title: "Privacy Policy",
       description: "How we protect your data.",
     },
     {
-      icon: <RefreshCcw className="w-6 h-6 text-muted-foreground" />,
-      title: "Refund Policy",
-      description: "Our policy for refunds.",
+      icon: <FileWarning className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      title: "Disclaimer",
+      description: "Important legal information.",
     },
   ]
 
@@ -280,7 +280,7 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {productCards.map((card) => (
                   <Link href={card.href} key={card.title}>
-                    <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg">
+                    <Card className="bg-white hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg">
                       <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
