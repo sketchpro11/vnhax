@@ -146,26 +146,26 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full border border-neutral-200 dark:border-neutral-800 px-6 py-3",
+                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
                 localTheme === 'dark' ? 'text-white' : 'text-black'
               )}
               background={localTheme === 'dark' ? "#000000" : "#ffffff"}
               shimmerColor={localTheme === 'dark' ? "#ffffff" : "#000000"}
             >
-              <Image src="https://iili.io/KwWNaLX.png" alt="Download" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight">
+              <Image src="https://iili.io/KwWNaLX.png" alt="Download" width={24} height={24} />
+              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight">
                 Download
               </span>
             </ShimmerButton>
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full text-white border px-6 py-3",
+                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full text-white border px-8 py-4",
               )}
               background={"#334cec"}
             >
-              <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
+              <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={24} height={24} />
+              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
                 Join Discord
               </span>
             </ShimmerButton>
