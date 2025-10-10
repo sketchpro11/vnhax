@@ -1,7 +1,4 @@
 
-
-
-
 "use client";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -142,11 +139,11 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 w-full max-w-sm sm:max-w-md">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 w-full max-w-xs sm:max-w-md">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
+                "flex items-center justify-center gap-3 w-full sm:w-60 rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
                 localTheme === 'dark' ? 'text-white' : 'text-black'
               )}
               background={localTheme === 'dark' ? "#000000" : "#ffffff"}
@@ -160,7 +157,7 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full text-white border px-8 py-4",
+                "flex items-center justify-center gap-3 w-full sm:w-60 rounded-full text-white border px-8 py-4",
               )}
               background={"#334cec"}
             >
