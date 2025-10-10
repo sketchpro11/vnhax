@@ -1,83 +1,82 @@
-'use client'
-import React, { useState } from 'react';
-import { Home, Search, Mail, Settings, User, Heart, Star, Camera } from 'lucide-react';
+'use client';
+import React from 'react';
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { Home, Search, Mail, Settings, User, Star, Camera } from 'lucide-react';
+import { useRef } from 'react';
 
-interface DockItem {
-  id: string;
-  icon: React.ReactNode;
-  label: string;
-  onClick?: () => void;
-}
-
-const dockItems: DockItem[] = [
-  { id: 'home', icon: <Home size={20} />, label: 'Home' },
-  { id: 'search', icon: <Search size={20} />, label: 'Search' },
-  { id: 'mail', icon: <Mail size={20} />, label: 'Mail' },
-  { id: 'camera', icon: <Camera size={20} />, label: 'Camera' },
-  { id: 'favorites', icon: <Star size={20} />, label: 'Favorites' },
-  { id: 'profile', icon: <User size={20} />, label: 'Profile' },
-  { id: 'settings', icon: <Settings size={20} />, label: 'Settings' },
+const dockItems = [
+  { id: 'home', icon: <Home className="h-full w-full" />, label: 'Home' },
+  { id: 'search', icon: <Search className="h-full w-full" />, label: 'Search' },
+  { id: 'mail', icon: <Mail className="h-full w-full" />, label: 'Mail' },
+  { id: 'camera', icon: <Camera className="h-full w-full" />, label: 'Camera' },
+  { id: 'favorites', icon: <Star className="h-full w-full" />, label: 'Favorites' },
+  { id: 'profile', icon: <User className="h-full w-full" />, label: 'Profile' },
+  { id: 'settings', icon: <Settings className="h-full w-full" />, label: 'Settings' },
 ];
 
+const MinimalistDock: React.FC = () => {
+  const mouseX = useMotionValue(Infinity);
+
+  return (
+    <div className="relative">
+      <motion.div
+        onMouseMove={(e) => mouseX.set(e.pageX)}
+        onMouseLeave={() => mouseX.set(Infinity)}
+        className="flex items-end h-16 gap-3 px-4 pb-3 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl"
+      >
+        {dockItems.map((item) => (
+          <DockItem key={item.id} mouseX={mouseX} item={item} />
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
 interface DockItemProps {
-  item: DockItem;
-  isHovered: boolean;
-  onHover: (id: string | null) => void;
+  mouseX: ReturnType<typeof useMotionValue>;
+  item: {
+    id: string;
+    icon: React.ReactNode;
+    label: string;
+  };
 }
 
-const DockItemComponent: React.FC<DockItemProps> = ({ item, isHovered, onHover }) => {
+const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const distance = useTransform(mouseX, (val) => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+    return val - bounds.x - bounds.width / 2;
+  });
+
+  const widthSync = useTransform(distance, [-100, 0, 100], [44, 80, 44]);
+  const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
+
+  const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.8, 1]);
+  const iconScale = useSpring(iconScaleSync, { mass: 0.1, stiffness: 150, damping: 12 });
+
   return (
-    <div
-      className="relative group"
-      onMouseEnter={() => onHover(item.id)}
-      onMouseLeave={() => onHover(null)}
-    >
-      <div
-        className={`
-          relative flex items-center justify-center
-          w-11 h-11 rounded-lg
-          bg-white/5 backdrop-blur-[2px]
-          border border-white/10
-          transition-all duration-300 ease-out
-          cursor-pointer
-          shadow-none
-          ${isHovered 
-            ? 'scale-110 bg-white/10 border-white/20 -translate-y-1 shadow-lg shadow-white/10' 
-            : 'hover:scale-105 hover:bg-white/7 hover:-translate-y-0.5'
-          }
-        `}
-        onClick={item.onClick}
-        style={{
-          boxShadow: isHovered
-            ? '0 4px 24px 0 rgba(255,255,255,0.08)'
-            : undefined,
-          transitionProperty: 'box-shadow, transform, background, border-color'
-        }}
+    <div className="relative group">
+      <motion.div
+        ref={ref}
+        style={{ width }}
+        className="aspect-square flex items-center justify-center rounded-full bg-white/5 cursor-pointer"
       >
-        <div className={`
-          text-white transition-all duration-300
-          ${isHovered ? 'scale-105 drop-shadow-[0_1px_4px_rgba(255,255,255,0.10)]' : ''}
-        `}>
+        <motion.div
+          style={{ scale: iconScale }}
+          className="w-5 h-5 text-white/80"
+        >
           {item.icon}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
       
       {/* Tooltip */}
-      <div className={`
-        absolute -top-10 left-1/2 transform -translate-x-1/2
-        px-2.5 py-1 rounded-md
-        bg-black/70 backdrop-blur
-        text-white text-xs font-normal
-        border border-white/5
-        transition-all duration-200
-        pointer-events-none
-        whitespace-nowrap
-        ${isHovered 
-          ? 'opacity-100 translate-y-0' 
-          : 'opacity-0 translate-y-1'
-        }
-        shadow-sm
-      `}>
+      <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur text-white text-xs font-normal border border-white/5 transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
         {item.label}
         <div className="absolute top-full left-1/2 transform -translate-x-1/2">
           <div className="w-2 h-2 bg-black/70 rotate-45 border-r border-b border-white/5"></div>
@@ -87,32 +86,5 @@ const DockItemComponent: React.FC<DockItemProps> = ({ item, isHovered, onHover }
   );
 };
 
-const MinimalistDock: React.FC = () => {
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
-
-  return (
-    <div className="relative">
-      {/* Dock Container */}
-      <div className={`
-        flex items-end gap-3 px-6 py-4
-        rounded-2xl
-        bg-black/40 backdrop-blur-xl
-        border border-white/10
-        shadow-2xl
-        transition-all duration-500 ease-out
-        ${hoveredItem ? 'scale-105' : ''}
-      `}>
-        {dockItems.map((item) => (
-          <DockItemComponent
-            key={item.id}
-            item={item}
-            isHovered={hoveredItem === item.id}
-            onHover={setHoveredItem}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
 
 export default MinimalistDock;
