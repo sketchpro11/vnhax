@@ -1,16 +1,16 @@
-"use client";
-import ShimmerButton from "@/components/ui/shimmer-button";
-import ShinyButton from "@/components/ui/shiny-button";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import HomeHeader from "./header";
-import NewItemsLoading from "./new-items-loading";
-import WordAnimator from "./word-animator";
-import MinimalistDock from "@/components/ui/minimal-dock";
+'use client';
+import ShimmerButton from '@/components/ui/shimmer-button';
+import ShinyButton from '@/components/ui/shiny-button';
+import { cn } from '@/lib/utils';
+import Image from 'next/image';
+import { useEffect, useMemo, useState } from 'react';
+import HomeHeader from './header';
+import NewItemsLoading from './new-items-loading';
+import WordAnimator from './word-animator';
+import MinimalistDock from '@/components/ui/minimal-dock';
 
 export default function Home() {
-  const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
+  const [localTheme, setLocalTheme] = useState<'light' | 'dark'>('light');
 
   const [blocks, setBlocks] = useState<JSX.Element[]>([]);
 
@@ -44,8 +44,8 @@ export default function Home() {
               key={rowIndex}
               className={`h-[6vw] w-full border-[1px] dark:border-[rgba(255,255,255,0.015)] border-gray-50 ${
                 activeDivs[columnIndex]?.has(rowIndex)
-                  ? "dark:bg-[rgba(255,255,255,0.03)] bg-gray-50"
-                  : ""
+                  ? 'dark:bg-[rgba(255,255,255,0.03)] bg-gray-50'
+                  : ''
               }`}
               style={{ height: `${blockSize}px` }}
             ></div>
@@ -56,13 +56,13 @@ export default function Home() {
     };
 
     updateBlocks();
-    window.addEventListener("resize", updateBlocks);
+    window.addEventListener('resize', updateBlocks);
 
-    return () => window.removeEventListener("resize", updateBlocks);
+    return () => window.removeEventListener('resize', updateBlocks);
   }, [activeDivs]);
-  const words = ["Better ", "Perfect", "Modern ", "Unique "];
+  const words = ['Better ', 'Perfect', 'Modern ', 'Unique '];
   return (
-    <div className={localTheme === "dark" ? "dark" : "light"}>
+    <div className={localTheme === 'dark' ? 'dark' : 'light'}>
       <HomeHeader localTheme={localTheme} setLocalTheme={setLocalTheme} />
       <section className=" h-screen  overflow-hidden  relative pb-20 dark:bg-black bg-white  ">
         <div className="absolute inset-0 -z-0 h-screen w-full  dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
@@ -122,14 +122,14 @@ export default function Home() {
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
             <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
               Don't Just Visit, Use Vnhax.
-            </span>{" "}
+            </span>{' '}
             <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-              Vnahx{" "}
+              Vnahx{' '}
               <WordAnimator
                 words={words}
                 duration={5}
                 className=" italic w-fit pr-3 dark:bg-gray-800 bg-gray-200 dark:border-neutral-800 border-neutral-200"
-              />{" "}
+              />{' '}
               Ones.
             </span>
           </h1>
@@ -139,32 +139,32 @@ export default function Home() {
             secure experience for every gamer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
-            <ShimmerButton
-              borderRadius={"100px"}
-              className={cn(
-                "flex items-center justify-center gap-4 w-full rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
-                localTheme === 'dark' ? 'text-white' : 'text-black'
-              )}
-              background={localTheme === 'dark' ? "#000000" : "#ffffff"}
-              shimmerColor={localTheme === 'dark' ? "#ffffff" : "#000000"}
+            <ShinyButton
+              className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4"
             >
-              <Image src="https://iili.io/KwWNaLX.png" alt="Download" width={24} height={24} />
-              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight">
+              <Image
+                src="https://iili.io/KwWNaLX.png"
+                alt="Download"
+                width={24}
+                height={24}
+              />
+              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
                 Download
               </span>
-            </ShimmerButton>
-            <ShimmerButton
-              borderRadius={"100px"}
-              className={cn(
-                "flex items-center justify-center gap-4 w-full rounded-full text-white border px-8 py-4",
-              )}
-              background={"#334cec"}
+            </ShinyButton>
+            <ShinyButton
+              className="w-full rounded-full !bg-[#334cec] !py-4"
             >
-              <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={24} height={24} />
-              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
+               <Image
+                src="https://iili.io/KjDgb1V.png"
+                alt="Discord"
+                width={24}
+                height={24}
+              />
+              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
                 Join Discord
               </span>
-            </ShimmerButton>
+            </ShinyButton>
           </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
@@ -172,7 +172,7 @@ export default function Home() {
         </div>
       </section>
       <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
-         <MinimalistDock />
+        <MinimalistDock />
       </div>
     </div>
   );
