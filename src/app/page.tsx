@@ -121,7 +121,7 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-40 sm:pt-52">
+        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-28 sm:pt-40">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
             <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
@@ -142,30 +142,30 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-md">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 w-full max-w-sm sm:max-w-md">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-60 rounded-full border border-neutral-200 dark:border-neutral-800 px-3 py-2",
+                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full border border-neutral-200 dark:border-neutral-800 px-6 py-3",
                 localTheme === 'dark' ? 'text-white' : 'text-black'
               )}
               background={localTheme === 'dark' ? "#000000" : "#ffffff"}
               shimmerColor={localTheme === 'dark' ? "#ffffff" : "#000000"}
             >
               <Image src="https://iili.io/KwWNaLX.png" alt="Download" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight lg:text-lg">
+              <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight">
                 Download
               </span>
             </ShimmerButton>
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full sm:w-60 rounded-full text-white border px-3 py-2",
+                "flex items-center justify-center gap-3 w-full sm:w-auto rounded-full text-white border px-6 py-3",
               )}
               background={"#334cec"}
             >
               <Image src="https://iili.io/KjDgb1V.png" alt="Discord" width={20} height={20} />
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+              <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
                 Join Discord
               </span>
             </ShimmerButton>
