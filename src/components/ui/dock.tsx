@@ -113,7 +113,7 @@ function Dock({
       style={{
         height: height,
       }}
-      className='flex items-end'
+      className='flex'
     >
       <motion.div
         onMouseMove={({ pageX }) => {
