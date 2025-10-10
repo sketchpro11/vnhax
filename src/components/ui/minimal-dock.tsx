@@ -78,9 +78,6 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       {/* Tooltip */}
       <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur text-white text-xs font-normal border border-white/5 transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
         {item.label}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2">
-          <div className="w-2 h-2 bg-black/70 rotate-45 border-r border-b border-white/5"></div>
-        </div>
       </div>
     </div>
   );
