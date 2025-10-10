@@ -9,7 +9,6 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
-import StickyDock from "./sticky-dock";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -119,7 +118,7 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] sm:px-0 px-4 pt-48">
+        <article className="h-full w-full flex flex-col items-center relative z-[2] sm:px-0 px-4 pt-52">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
             <span className="md:text-6xl text-5xl text-black dark:text-white block pb-2">
@@ -172,7 +171,6 @@ export default function Home() {
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
           {blocks}
         </div>
-        <StickyDock />
       </section>
     </div>
   );
