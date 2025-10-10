@@ -143,7 +143,7 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
+                "flex items-center justify-center gap-4 w-full rounded-full border border-neutral-200 dark:border-neutral-800 px-8 py-4",
                 localTheme === 'dark' ? 'text-white' : 'text-black'
               )}
               background={localTheme === 'dark' ? "#000000" : "#ffffff"}
@@ -157,7 +157,7 @@ export default function Home() {
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
-                "flex items-center justify-center gap-3 w-full rounded-full text-white border px-8 py-4",
+                "flex items-center justify-center gap-4 w-full rounded-full text-white border px-8 py-4",
               )}
               background={"#334cec"}
             >
