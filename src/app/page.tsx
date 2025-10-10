@@ -1,4 +1,3 @@
-
 "use client";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -118,7 +117,7 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-28 sm:pt-40">
+        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-36 sm:pt-48">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
             <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
