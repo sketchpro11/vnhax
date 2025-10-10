@@ -117,13 +117,13 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="grid py-48 relative z-[2] sm:px-0 px-4">
+        <article className="h-full w-full flex flex-col items-center justify-center relative z-[2] sm:px-0 px-4">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
-            <span className="md:text-5xl text-4xl text-black dark:text-white block pb-2">
+            <span className="md:text-6xl text-5xl text-black dark:text-white block pb-2">
               Don't Just Visit, Use Vnhax.
             </span>{" "}
-            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-7xl md:text-6xl sm:text-5xl text-4xl">
+            <span className="relative translate-x-0 flex gap-2 justify-center xl:text-8xl md:text-7xl sm:text-6xl text-5xl">
               Vnahx{" "}
               <WordAnimator
                 words={words}
@@ -133,7 +133,7 @@ export default function Home() {
               Ones.
             </span>
           </h1>
-          <p className="mx-auto lg:w-[700px] sm:w-[80%] text-center sm:text-xl text-lg mt-6 text-black/80 dark:text-white/80">
+          <p className="mx-auto lg:w-[800px] sm:w-[85%] text-center sm:text-xl text-lg mt-6 text-black/80 dark:text-white/80">
             Vnhax provides powerful tools and drivers for PUBG Mobile —
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
