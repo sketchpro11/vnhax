@@ -245,7 +245,7 @@ export default function HomeHeader({
            {navItems.map((item) => {
               if (item.dropdownType === 'products') {
                 return (
-                  <div key={item.href} className="relative" onMouseEnter={() => setIsProductsOpen(true)}>
+                  <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); }}>
                     <button
                       className={cn(
                         "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
@@ -266,7 +266,7 @@ export default function HomeHeader({
               }
              if (item.dropdownType === 'legal') {
                return (
-                 <div key={item.href} className="relative" onMouseEnter={() => setIsLegalOpen(true)}>
+                 <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); }}>
                    <button
                      className={cn(
                        "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
@@ -289,6 +289,7 @@ export default function HomeHeader({
                <Link
                  key={item.href}
                  href={item.href}
+                 onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); }}
                  className={cn(
                    "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                    pathname.startsWith(item.href) &&
