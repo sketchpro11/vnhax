@@ -111,40 +111,6 @@ const MinimalistDock: React.FC = () => {
           />
         ))}
       </div>
-      
-      {/* Reflection Effect */}
-      <div className="absolute top-full left-0 right-0 h-16 overflow-hidden pointer-events-none">
-        <div className={`
-          flex items-start gap-3 px-6 py-4
-          rounded-2xl
-          bg-black/20
-          opacity-30
-          transform scale-y-[-1]
-          transition-all duration-500 ease-out
-          blur-md
-          ${hoveredItem ? 'scale-105 scale-y-[-1.05]' : ''}
-        `}>
-          {dockItems.map((item) => (
-            <div
-              key={`reflection-${item.id}`}
-              className={`
-                flex items-center justify-center
-                w-12 h-12 rounded-xl
-                bg-white/5
-                transition-all duration-300 ease-out
-                ${hoveredItem === item.id 
-                  ? 'scale-110 bg-white/10 -translate-y-1' 
-                  : ''
-                }
-              `}
-            >
-              <div className="text-white/50">
-                {item.icon}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };
