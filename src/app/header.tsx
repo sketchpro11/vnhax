@@ -52,6 +52,7 @@ export default function HomeHeader({
   const [isOpen, setIsOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const productCards = [
     {
@@ -238,16 +239,6 @@ export default function HomeHeader({
               <span className="text-2xl font-headline font-bold">VNHAX</span>
             </div>
           </a>
-            {!isMobile && (
-                 <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <input
-                      placeholder="Search..."
-                      className="h-10 w-full rounded-lg border border-transparent bg-neutral-100 dark:bg-neutral-900 pl-10 pr-4 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-300 md:w-64"
-                      type="search"
-                    />
-                  </div>
-            )}
         </div>
 
         {!isMobile && (
@@ -255,7 +246,7 @@ export default function HomeHeader({
            {navItems.map((item) => {
               if (item.dropdownType === 'products') {
                 return (
-                  <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); }}>
+                  <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); setIsSearchOpen(false); }}>
                     <button
                       className={cn(
                         "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
@@ -276,7 +267,7 @@ export default function HomeHeader({
               }
              if (item.dropdownType === 'legal') {
                return (
-                 <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); }}>
+                 <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); setIsSearchOpen(false); }}>
                    <button
                      className={cn(
                        "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
@@ -299,7 +290,7 @@ export default function HomeHeader({
                <Link
                  key={item.href}
                  href={item.href}
-                 onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); }}
+                 onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); setIsSearchOpen(false); }}
                  className={cn(
                    "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                    pathname.startsWith(item.href) &&
@@ -313,6 +304,17 @@ export default function HomeHeader({
          </nav>
         )}
         <nav className="flex items-center gap-2">
+           <button
+              onClick={() => {
+                setIsSearchOpen(!isSearchOpen);
+                setIsProductsOpen(false);
+                setIsLegalOpen(false);
+              }}
+              className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              aria-label="Toggle search"
+            >
+              <Search className="w-5 h-5 text-foreground" />
+            </button>
           <SkyToggle
             isDark={localTheme === "dark"}
             onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
@@ -373,6 +375,29 @@ export default function HomeHeader({
                 </div>
             </div>
           </div>
+        )}
+        
+        {isSearchOpen && !isMobile && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="absolute top-full left-0 right-0 w-full pt-2"
+            onMouseLeave={() => setIsSearchOpen(false)}
+          >
+            <div className="max-w-screen-xl mx-auto p-4 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <input
+                  placeholder="Search products, tools, and courses..."
+                  className="h-12 w-full rounded-lg border-transparent bg-transparent pl-12 pr-4 text-lg focus:outline-none focus:ring-0"
+                  type="search"
+                  autoFocus
+                />
+              </div>
+            </div>
+          </motion.div>
         )}
 
         {isLegalOpen && !isMobile && (
