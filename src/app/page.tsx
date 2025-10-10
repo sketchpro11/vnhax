@@ -8,7 +8,7 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code } from 'lucide-react';
+import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle as FaqIcon, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -60,6 +60,55 @@ const productCards = [
       icon: <Code size={20} />,
     },
   ];
+
+  const legalLargeCards = [
+    {
+      icon: <Users className="w-8 h-8 text-muted-foreground" />,
+      title: "About Us",
+      description: "Learn more about our story and team",
+    },
+    {
+      icon: <Star className="w-8 h-8 text-muted-foreground" />,
+      title: "Customer Stories",
+      description: "See how our customers are succeeding.",
+    },
+  ]
+
+  const legalRightCards = [
+    {
+      icon: <Handshake className="w-6 h-6 text-muted-foreground" />,
+      title: "Partnerships",
+      description: "Work with us to drive growth.",
+    },
+    {
+      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
+      title: "Blog",
+      description: "Insights, tutorials, and announcements.",
+    },
+    {
+      icon: <FaqIcon className="w-6 h-6 text-muted-foreground" />,
+      title: "Help Center",
+      description: "Find answers to your questions.",
+    },
+  ]
+
+  const legalBottomCards = [
+    {
+      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
+      title: "Terms of Service",
+      description: "Understand how we operate.",
+    },
+    {
+      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
+      title: "Privacy Policy",
+      description: "How we protect your data.",
+    },
+    {
+      icon: <RefreshCcw className="w-6 h-6 text-muted-foreground" />,
+      title: "Refund Policy",
+      description: "Our policy for refunds.",
+    },
+  ]
 
 
 export default function Home() {
@@ -227,7 +276,7 @@ export default function Home() {
 
       <section className="py-10 px-4">
         <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
-           <div className="grid grid-cols-1 md:grid-cols-[2fr,1fr] gap-4">
+           <div className="grid grid-cols-1 md:grid-cols-[3fr,1fr] gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {productCards.map((card) => (
                   <Link href={card.href} key={card.title}>
