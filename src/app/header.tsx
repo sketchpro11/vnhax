@@ -346,7 +346,7 @@ export default function HomeHeader({
 
         {isLegalOpen && !isMobile && (
           <div 
-            className="absolute top-full left-0 right-0 mt-2 w-full"
+            className="absolute top-full left-0 right-0 w-full pt-2"
             onMouseLeave={() => setIsLegalOpen(false)}
             onMouseEnter={() => setIsLegalOpen(true)}
           >
@@ -406,6 +406,8 @@ export default function HomeHeader({
 }
 
     
+    
+
     
 
     
