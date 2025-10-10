@@ -27,7 +27,7 @@ const MinimalistDock: React.FC = () => {
       <motion.div
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex items-end h-16 gap-3 px-4 pb-3 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl"
+        className="flex items-end h-16 gap-3 px-4 pb-3 rounded-2xl bg-[#F9FAFB]/80 backdrop-blur-lg border border-gray-200 shadow-lg"
       >
         {dockItems.map((item) => (
           <DockItem key={item.id} mouseX={mouseX} item={item} />
@@ -65,18 +65,18 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       <motion.div
         ref={ref}
         style={{ width }}
-        className="aspect-square flex items-center justify-center rounded-full bg-gray-200/20 cursor-pointer"
+        className="aspect-square flex items-center justify-center rounded-full bg-gray-200/50 cursor-pointer"
       >
         <motion.div
           style={{ scale: iconScale }}
-          className="w-5 h-5 text-white"
+          className="w-5 h-5 text-gray-700"
         >
           {item.icon}
         </motion.div>
       </motion.div>
       
       {/* Tooltip */}
-      <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur text-white text-xs font-normal border border-white/5 transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
+      <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-white border border-gray-200 text-gray-800 text-xs font-medium transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
         {item.label}
       </div>
     </div>
