@@ -8,7 +8,6 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
-import LogoCloud from "./logo-cloud";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -167,7 +166,6 @@ export default function Home() {
               </span>
             </ShimmerButton>
           </div>
-          <LogoCloud />
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
           {blocks}
