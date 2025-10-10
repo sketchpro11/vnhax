@@ -54,7 +54,7 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthSync = useTransform(distance, [-100, 0, 100], [44, 70, 44]);
+  const widthSync = useTransform(distance, [-100, 0, 100], [40, 60, 40]);
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.5, 1]);
@@ -69,7 +69,7 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       >
         <motion.div
           style={{ scale: iconScale }}
-          className="w-5 h-5 text-gray-700"
+          className="w-4 h-4 text-gray-700"
         >
           {item.icon}
         </motion.div>
