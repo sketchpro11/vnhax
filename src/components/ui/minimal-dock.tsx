@@ -16,7 +16,7 @@ const dockItems = [
   { id: 'reseller', icon: <Handshake className="h-full w-full" />, label: 'Reseller' },
   { id: 'changelog', icon: <ScrollText className="h-full w-full" />, label: 'Changelog' },
   { id: 'errors', icon: <ShieldAlert className="h-full w-full" />, label: 'Errors' },
-  { id: 'theme', icon: <Sun className="h-full w-full dark:hidden" />, label: 'Theme' },
+  { id: 'theme', icon: <Sun className="h-full w-full" />, label: 'Theme' },
 ];
 
 const MinimalistDock: React.FC = () => {
