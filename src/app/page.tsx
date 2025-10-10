@@ -299,7 +299,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col justify-center gap-2 border-l border-border pl-6">
                 {productLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md">
+                  <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground dark:hover:text-black hover:bg-accent dark:hover:bg-white transition-colors p-1 rounded-md">
                     {link.icon}
                     <span>{link.title}</span>
                   </Link>
@@ -367,4 +367,5 @@ export default function Home() {
   );
 }
 
+    
     
