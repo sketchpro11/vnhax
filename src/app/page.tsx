@@ -8,57 +8,58 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Users, Phone, Map, Leaf, HelpCircle as FaqIcon, FileText, ShieldCheck, FileWarning, ArrowRight } from 'lucide-react';
+import { Users, Star, FileText, Shield, RefreshCcw, Handshake, Leaf, HelpCircle } from 'lucide-react';
 
 
-const legalLargeCards = [
+const largeCards = [
     {
       icon: <Users className="w-8 h-8 text-muted-foreground" />,
       title: "About Us",
       description: "Learn more about our story and team",
     },
     {
-      icon: <Phone className="w-8 h-8 text-muted-foreground" />,
-      title: "Contact Us",
-      description: "Get in touch with our team for support.",
+      icon: <Star className="w-8 h-8 text-muted-foreground" />,
+      title: "Customer Stories",
+      description: "See how we've helped our clients succeed",
     },
   ]
 
-  const legalRightCards = [
+  const bottomCards = [
     {
-      icon: <Map className="w-6 h-6 text-muted-foreground" />,
-      title: "Sitemap",
-      description: "Explore our site for SEO and crawling.",
+      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
+      title: "Terms of Service",
+      description: "Understand how we...",
+    },
+    {
+      icon: <Shield className="w-6 h-6 text-muted-foreground" />,
+      title: "Privacy Policy",
+      description: "How we protect your...",
+    },
+    {
+      icon: <RefreshCcw className="w-6 h-6 text-muted-foreground" />,
+      title: "Refund Policy",
+      description: "Details about refunds...",
+    },
+  ]
+
+  const rightCards = [
+    {
+      icon: <Handshake className="w-6 h-6 text-muted-foreground" />,
+      title: "Partnerships",
+      description: "Collaborate with us for mutu...",
     },
     {
       icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
       title: "Blog",
-      description: "Insights, tutorials, and announcements.",
+      description: "Insights, tutorials, and...",
     },
     {
-      icon: <FaqIcon className="w-6 h-6 text-muted-foreground" />,
-      title: "FAQ",
-      description: "Find answers to your questions.",
+      icon: <HelpCircle className="w-6 h-6 text-muted-foreground" />,
+      title: "Help Center",
+      description: "Find answers to your...",
     },
   ]
 
-  const legalBottomCards = [
-    {
-      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
-      title: "Terms of Service",
-      description: "Understand how we operate.",
-    },
-    {
-      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
-      title: "Privacy Policy",
-      description: "How we protect your data.",
-    },
-    {
-      icon: <FileWarning className="w-6 h-6 text-muted-foreground" />,
-      title: "Disclaimer",
-      description: "Important legal information.",
-    },
-  ]
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<'light' | 'dark'>('light');
@@ -223,47 +224,49 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 px-4">
-        <div className="max-w-screen-xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {legalLargeCards.map((card, index) => (
-                    <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
-                      <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
-                         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      </div>
-                      <CardHeader className="h-full flex flex-col justify-between relative z-10">
-                        {card.icon}
-                        <div>
-                            <CardTitle className="pt-2">{card.title}</CardTitle>
-                            <CardDescription>{card.description}</CardDescription>
-                        </div>
-                      </CardHeader>
-                      <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
-                    </Card>
-                  ))}
-                  <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {legalBottomCards.map((card, index) => (
-                      <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
-                        <CardHeader className="flex flex-row items-center justify-between w-full h-full">
-                          <div>
-                              <CardTitle className="text-base">{card.title}</CardTitle>
-                              <CardDescription>{card.description}</CardDescription>
-                          </div>
-                          {card.icon}
-                        </CardHeader>
-                      </Card>
-                    ))}
-                  </div>
+      <section className="py-10 px-4">
+        <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200 relative">
+            <div className="absolute top-0 left-0 right-0 h-px bg-repeat" style={{backgroundImage: `radial-gradient(ellipse at center, hsl(var(--border)), transparent 50%)`}}></div>
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-repeat" style={{backgroundImage: `radial-gradient(ellipse at center, hsl(var(--border)), transparent 50%)`}}></div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="md:col-span-2 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {largeCards.map((card, index) => (
+                            <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+                            <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                                <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            </div>
+                            <CardHeader className="h-full flex flex-col justify-between relative z-10">
+                                {card.icon}
+                                <div>
+                                    <CardTitle className="pt-20 text-lg font-bold">{card.title}</CardTitle>
+                                    <CardDescription>{card.description}</CardDescription>
+                                </div>
+                            </CardHeader>
+                            </Card>
+                        ))}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {bottomCards.map((card, index) => (
+                        <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
+                            <CardHeader className="flex flex-row items-center justify-between w-full h-full p-4">
+                            <div>
+                                <CardTitle className="text-base font-bold">{card.title}</CardTitle>
+                                <CardDescription className="text-xs">{card.description}</CardDescription>
+                            </div>
+                            {card.icon}
+                            </CardHeader>
+                        </Card>
+                        ))}
+                    </div>
                 </div>
-                <div className="grid grid-cols-1 gap-2">
-                  {legalRightCards.map((card, index) => (
+                <div className="grid grid-cols-1 gap-4">
+                  {rightCards.map((card, index) => (
                     <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
-                      <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                      <CardHeader className="flex flex-row items-start justify-between w-full h-full p-4">
                           <div>
-                              <CardTitle>{card.title}</CardTitle>
-                              <CardDescription>{card.description}</CardDescription>
+                              <CardTitle className="text-base font-bold">{card.title}</CardTitle>
+                              <CardDescription className="text-xs">{card.description}</CardDescription>
                           </div>
                           {card.icon}
                       </CardHeader>
@@ -280,5 +283,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
