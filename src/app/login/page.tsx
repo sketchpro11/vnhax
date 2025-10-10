@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState } from 'react'
@@ -8,6 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import { motion } from 'framer-motion'
+import { DottedGlowBackground } from '@/components/ui/dotted-glow-background'
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -69,8 +69,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full h-full min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex items-center justify-center p-4">
-      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white dark:bg-gray-900 rounded-3xl shadow-2xl overflow-hidden">
+    <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative">
+       <DottedGlowBackground />
+      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white dark:bg-gray-900 rounded-3xl shadow-2xl overflow-hidden z-10">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
@@ -93,10 +94,10 @@ export default function LoginPage() {
         </div>
 
         {/* Right Panel */}
-        <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
+        <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center bg-white">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Welcome Back</h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+            <p className="text-gray-600">
               Don't have an account?{' '}
               <Link href="/signup" className="text-blue-600 hover:text-blue-700 font-medium">
                 Sign up
@@ -107,7 +108,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
                 Email Address
               </label>
               <AnimatedBeamInput
@@ -123,7 +124,7 @@ export default function LoginPage() {
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -140,7 +141,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5 text-gray-500" />
@@ -159,7 +160,7 @@ export default function LoginPage() {
                         name="rememberMe"
                         className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                     />
-                    <label htmlFor="rememberMe" className="text-sm text-gray-600 dark:text-gray-400">
+                    <label htmlFor="rememberMe" className="text-sm text-gray-600">
                         Remember me
                     </label>
                 </div>
@@ -214,10 +215,10 @@ export default function LoginPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-gray-300 dark:border-gray-700" />
+                <span className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-white dark:bg-gray-900 px-2 text-gray-500">OR</span>
+                <span className="bg-white px-2 text-gray-500">OR</span>
               </div>
             </div>
 
@@ -230,7 +231,7 @@ export default function LoginPage() {
                 }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign in with Google
