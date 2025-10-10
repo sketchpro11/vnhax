@@ -49,7 +49,7 @@ const ParticleButton = ({
     <motion.button
       onClick={handleClick}
       className={cn(
-        "relative flex items-center justify-center gap-4 overflow-hidden rounded-lg font-medium backdrop-blur-xl transition-shadow duration-300 ease-in-out hover:shadow",
+        "relative flex items-center justify-center gap-4 overflow-hidden rounded-full font-medium backdrop-blur-xl transition-shadow duration-300 ease-in-out hover:shadow",
         className
       )}
       whileTap={{ scale: 0.95 }}
