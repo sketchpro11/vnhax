@@ -27,7 +27,7 @@ const MinimalistDock: React.FC = () => {
       <motion.div
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex items-center h-16 gap-3 px-4 rounded-2xl bg-[#F9FAFB]/95 backdrop-blur-lg border border-gray-200/80 shadow-lg"
+        className="flex items-center h-16 gap-3 px-4 rounded-2xl bg-[#F9FAFB]/95 dark:bg-black/80 backdrop-blur-xl border border-gray-200/80 dark:border-white/20 shadow-lg"
       >
         {dockItems.map((item) => (
           <DockItem key={item.id} mouseX={mouseX} item={item} />
@@ -54,10 +54,10 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthSync = useTransform(distance, [-100, 0, 100], [32, 52, 32]);
+  const widthSync = useTransform(distance, [-100, 0, 100], [32, 64, 32]);
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
-  const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.5, 1]);
+  const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.8, 1]);
   const iconScale = useSpring(iconScaleSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
@@ -65,11 +65,11 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       <motion.div
         ref={ref}
         style={{ width }}
-        className="aspect-square flex items-center justify-center rounded-full bg-gray-200/50 cursor-pointer"
+        className="aspect-square flex items-center justify-center rounded-full bg-gray-200/50 dark:bg-gray-700/50 cursor-pointer"
       >
         <motion.div
           style={{ scale: iconScale }}
-          className="w-4 h-4 text-gray-700"
+          className="w-4 h-4 text-gray-700 dark:text-gray-300"
         >
           {item.id === 'theme' ? 
             <>
@@ -81,7 +81,7 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       </motion.div>
       
       {/* Tooltip */}
-      <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-white border border-gray-200 text-gray-800 text-xs font-medium transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
+      <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 px-2.5 py-1 rounded-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium transition-opacity duration-200 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-sm">
         {item.label}
       </div>
     </div>
