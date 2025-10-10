@@ -5,7 +5,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert } from "lucide-react";
+import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert, Search } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -179,7 +179,7 @@ export default function HomeHeader({
           setIsProductsOpen(false);
         }}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           {isMobile && (
             <Drawer.Root
               direction="left"
@@ -238,6 +238,16 @@ export default function HomeHeader({
               <span className="text-2xl font-headline font-bold">VNHAX</span>
             </div>
           </a>
+            {!isMobile && (
+                 <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <input
+                      placeholder="Search..."
+                      className="h-10 w-full rounded-lg border border-transparent bg-neutral-100 dark:bg-neutral-900 pl-10 pr-4 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-300 md:w-64"
+                      type="search"
+                    />
+                  </div>
+            )}
         </div>
 
         {!isMobile && (
