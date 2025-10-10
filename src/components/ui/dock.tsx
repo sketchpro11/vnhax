@@ -113,7 +113,7 @@ function Dock({
       style={{
         height: height,
       }}
-      className='flex'
+      className='flex items-end'
     >
       <motion.div
         onMouseMove={({ pageX }) => {
@@ -125,7 +125,7 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-2 md:gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800 overflow-x-auto',
+          'mx-auto flex w-fit gap-2 md:gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800',
           className
         )}
         style={{ height: panelHeight, scrollbarWidth: 'none' }}
