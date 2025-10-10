@@ -227,7 +227,7 @@ export default function Home() {
               Don't Just Visit, Use Vnhax.
             </span>{' '}
             <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-              Vnahx{' '}
+              Vnhax{' '}
               <WordAnimator
                 words={words}
                 duration={5}
