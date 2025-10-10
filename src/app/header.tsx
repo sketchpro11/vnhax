@@ -47,6 +47,7 @@ export default function HomeHeader({
   const isMobile = useMediaQuery("(max-width: 992px)");
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLegalOpen, setIsLegalOpen] = useState(false);
 
   const productCards = [
     {
@@ -164,9 +165,13 @@ export default function HomeHeader({
     },
     { href: "/components", label: "Components" },
   ];
+
   return (
     <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
-      <div className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2 bg-white border dark:border-neutral-800 border-neutral-200 rounded-xl dark:bg-zinc-950">
+      <div 
+        className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2 bg-white border dark:border-neutral-800 border-neutral-200 rounded-xl dark:bg-zinc-950"
+        onMouseLeave={() => setIsLegalOpen(false)}
+      >
         <div className="flex items-center gap-2">
           {isMobile && (
             <Drawer.Root
@@ -229,119 +234,85 @@ export default function HomeHeader({
         </div>
 
         {!isMobile && (
-          <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
-            {navItems.map((item) =>
-              item.isDropdown ? (
-                <DropdownMenu key={item.href}>
-                  <DropdownMenuTrigger
-                    className={cn(
-                      "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
-                      pathname.startsWith(item.href) &&
-                        "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                  </DropdownMenuTrigger>
-                  {item.dropdownType === 'products' && (
-                    <DropdownMenuContent className="w-[600px] p-4">
-                      <div className="grid grid-cols-[2fr,1fr] gap-4">
-                        <div className="grid grid-cols-3 gap-2">
-                          {productCards.map((card) => (
-                            <Link href={card.href} key={card.title}>
-                              <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
-                                <CardHeader>
-                                  <div className="text-primary">{card.icon}</div>
-                                  <CardTitle>{card.title}</CardTitle>
-                                  <CardDescription>{card.description}</CardDescription>
-                                </CardHeader>
-                              </Card>
-                            </Link>
-                          ))}
-                        </div>
-                        <div className="flex flex-col">
-                          <div className="h-full w-px bg-border mx-4" />
-                          <div className="flex flex-col justify-center gap-2">
-                            {productLinks.map((link) => (
-                              <DropdownMenuItem key={link.href} asChild>
-                                <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
-                                  {link.icon}
-                                  <span>{link.title}</span>
-                                </Link>
-                              </DropdownMenuItem>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </DropdownMenuContent>
-                  )}
-                  {item.dropdownType === 'legal' && (
-                    <DropdownMenuContent className="p-0 w-full max-w-screen-xl">
-                      <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {legalLargeCards.map((card, index) => (
-                              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900">
-                                <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                                  <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] transition-opacity duration-300 opacity-100 group-hover:opacity-50"></div>
-                                  <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                </div>
-                                <CardHeader className="h-full flex flex-col justify-between relative z-10">
-                                  {card.icon}
-                                  <div>
-                                      <CardTitle className="pt-2">{card.title}</CardTitle>
-                                      <CardDescription>{card.description}</CardDescription>
-                                  </div>
-                                </CardHeader>
-                                <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
-                              </Card>
-                            ))}
-                            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                              {legalBottomCards.map((card, index) => (
-                                <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                                  <CardHeader className="flex flex-row items-center justify-between w-full h-full">
-                                    <div>
-                                        <CardTitle className="text-base">{card.title}</CardTitle>
-                                        <CardDescription>{card.description}</CardDescription>
-                                    </div>
-                                    {card.icon}
-                                  </CardHeader>
-                                </Card>
-                              ))}
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-1 gap-2">
-                            {legalRightCards.map((card, index) => (
-                              <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-                                <CardHeader className="flex flex-row items-center justify-between w-full h-full">
-                                    <div>
-                                        <CardTitle>{card.title}</CardTitle>
-                                        <CardDescription>{card.description}</CardDescription>
-                                    </div>
-                                    {card.icon}
-                                </CardHeader>
-                              </Card>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </DropdownMenuContent>
-                  )}
-                </DropdownMenu>
-              ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
-                    pathname.startsWith(item.href) &&
-                      "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                  )}
-                >
-                  <span>{item.label}</span>
-                </Link>
-              )
-            )}
-          </nav>
+           <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
+           {navItems.map((item) => {
+             if (item.dropdownType === 'legal') {
+               return (
+                 <div key={item.href} className="relative" onMouseEnter={() => setIsLegalOpen(true)}>
+                   <button
+                     className={cn(
+                       "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                       (pathname.startsWith(item.href) || isLegalOpen) &&
+                         "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                     )}
+                   >
+                     <span>{item.label}</span>
+                   </button>
+                 </div>
+               );
+             }
+             if (item.isDropdown) {
+               return (
+                 <DropdownMenu key={item.href}>
+                   <DropdownMenuTrigger
+                     className={cn(
+                       "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                       pathname.startsWith(item.href) &&
+                         "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                     )}
+                   >
+                     <span>{item.label}</span>
+                   </DropdownMenuTrigger>
+                   {item.dropdownType === 'products' && (
+                     <DropdownMenuContent className="w-[600px] p-4">
+                       <div className="grid grid-cols-[2fr,1fr] gap-4">
+                         <div className="grid grid-cols-3 gap-2">
+                           {productCards.map((card) => (
+                             <Link href={card.href} key={card.title}>
+                               <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
+                                 <CardHeader>
+                                   <div className="text-primary">{card.icon}</div>
+                                   <CardTitle>{card.title}</CardTitle>
+                                   <CardDescription>{card.description}</CardDescription>
+                                 </CardHeader>
+                               </Card>
+                             </Link>
+                           ))}
+                         </div>
+                         <div className="flex flex-col">
+                           <div className="h-full w-px bg-border mx-4" />
+                           <div className="flex flex-col justify-center gap-2">
+                             {productLinks.map((link) => (
+                               <DropdownMenuItem key={link.href} asChild>
+                                 <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
+                                   {link.icon}
+                                   <span>{link.title}</span>
+                                 </Link>
+                               </DropdownMenuItem>
+                             ))}
+                           </div>
+                         </div>
+                       </div>
+                     </DropdownMenuContent>
+                   )}
+                 </DropdownMenu>
+               );
+             }
+             return (
+               <Link
+                 key={item.href}
+                 href={item.href}
+                 className={cn(
+                   "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                   pathname.startsWith(item.href) &&
+                     "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                 )}
+               >
+                 <span>{item.label}</span>
+               </Link>
+             );
+           })}
+         </nav>
         )}
         <nav className="flex items-center gap-2">
           <SkyToggle
@@ -365,6 +336,63 @@ export default function HomeHeader({
             </ShimmerButton>
           </Link>
         </nav>
+
+        {isLegalOpen && !isMobile && (
+          <div 
+            className="absolute top-full left-0 right-0 mt-2 w-full"
+            onMouseLeave={() => setIsLegalOpen(false)}
+            onMouseEnter={() => setIsLegalOpen(true)}
+          >
+            <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {legalLargeCards.map((card, index) => (
+                    <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-zinc-900">
+                      <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
+                         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      </div>
+                      <CardHeader className="h-full flex flex-col justify-between relative z-10">
+                        {card.icon}
+                        <div>
+                            <CardTitle className="pt-2">{card.title}</CardTitle>
+                            <CardDescription>{card.description}</CardDescription>
+                        </div>
+                      </CardHeader>
+                      <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
+                    </Card>
+                  ))}
+                  <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {legalBottomCards.map((card, index) => (
+                      <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
+                        <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                          <div>
+                              <CardTitle className="text-base">{card.title}</CardTitle>
+                              <CardDescription>{card.description}</CardDescription>
+                          </div>
+                          {card.icon}
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 gap-2">
+                  {legalRightCards.map((card, index) => (
+                    <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
+                      <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                          <div>
+                              <CardTitle>{card.title}</CardTitle>
+                              <CardDescription>{card.description}</CardDescription>
+                          </div>
+                          {card.icon}
+                      </CardHeader>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
