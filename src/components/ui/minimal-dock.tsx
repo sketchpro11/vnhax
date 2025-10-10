@@ -27,7 +27,7 @@ const MinimalistDock: React.FC = () => {
       <motion.div
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex items-end h-16 gap-3 px-4 pb-3 rounded-2xl bg-[#F9FAFB]/80 backdrop-blur-lg border border-gray-200 shadow-lg"
+        className="flex items-center h-16 gap-3 px-4 rounded-2xl bg-[#F9FAFB]/95 backdrop-blur-lg border border-gray-200/80 shadow-lg"
       >
         {dockItems.map((item) => (
           <DockItem key={item.id} mouseX={mouseX} item={item} />
@@ -54,7 +54,7 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthSync = useTransform(distance, [-100, 0, 100], [40, 60, 40]);
+  const widthSync = useTransform(distance, [-100, 0, 100], [32, 52, 32]);
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.5, 1]);
