@@ -54,10 +54,10 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthSync = useTransform(distance, [-100, 0, 100], [44, 80, 44]);
+  const widthSync = useTransform(distance, [-100, 0, 100], [44, 70, 44]);
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
-  const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.8, 1]);
+  const iconScaleSync = useTransform(distance, [-100, 0, 100], [1, 1.5, 1]);
   const iconScale = useSpring(iconScaleSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
