@@ -38,11 +38,11 @@ export default function Toolbar({
   onDownload,
 }: ToolbarProps) {
   return (
-    <Card className="w-full max-w-sm sm:max-w-md md:max-w-lg shadow-md">
-      <CardContent className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4 p-2">
+    <Card className="w-full max-w-xs sm:max-w-sm md:max-w-md shadow-md">
+      <CardContent className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 p-2">
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="Select color">
+            <Button variant="outline" size="icon" className="h-10 w-10 sm:h-9 sm:w-9" aria-label="Select color">
               <Palette style={{ color }} />
             </Button>
           </PopoverTrigger>
@@ -65,7 +65,7 @@ export default function Toolbar({
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="Adjust brush size">
+            <Button variant="outline" size="icon" className="h-10 w-10 sm:h-9 sm:w-9" aria-label="Adjust brush size">
               <Brush />
             </Button>
           </PopoverTrigger>
@@ -91,10 +91,10 @@ export default function Toolbar({
 
         <Separator orientation="vertical" className="h-8" />
 
-        <Button variant="outline" size="icon" onClick={onClear} aria-label="Clear canvas">
+        <Button variant="outline" size="icon" onClick={onClear} className="h-10 w-10 sm:h-9 sm:w-9" aria-label="Clear canvas">
           <Trash2 />
         </Button>
-        <Button variant="outline" size="icon" onClick={onDownload} aria-label="Download image">
+        <Button variant="outline" size="icon" onClick={onDownload} className="h-10 w-10 sm:h-9 sm:w-9" aria-label="Download image">
           <Download />
         </Button>
       </CardContent>
