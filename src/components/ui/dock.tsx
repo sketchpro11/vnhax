@@ -20,6 +20,7 @@ import {
   useState,
 } from 'react';
 import { cn } from '@/lib/utils';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
 const DOCK_HEIGHT = 128;
 const DEFAULT_MAGNIFICATION = 80;
@@ -76,12 +77,29 @@ function Dock({
   children,
   className,
   spring = { mass: 0.1, stiffness: 150, damping: 12 },
-  magnification = DEFAULT_MAGNIFICATION,
-  distance = DEFAULT_DISTANCE,
-  panelHeight = DEFAULT_PANEL_HEIGHT,
+  magnification: defaultMagnification = DEFAULT_MAGNIFICATION,
+  distance: defaultDistance = DEFAULT_DISTANCE,
+  panelHeight: defaultPanelHeight = DEFAULT_PANEL_HEIGHT,
 }: DockProps) {
   const mouseX = useMotionValue(Infinity);
   const isHovered = useMotionValue(0);
+  const isMobile = useMediaQuery('(max-width: 768px)');
+
+  const { magnification, distance, panelHeight } = useMemo(() => {
+    if (isMobile) {
+      return {
+        magnification: 60,
+        distance: 120,
+        panelHeight: 48,
+      };
+    }
+    return {
+      magnification: defaultMagnification,
+      distance: defaultDistance,
+      panelHeight: defaultPanelHeight,
+    };
+  }, [isMobile, defaultMagnification, defaultDistance, defaultPanelHeight]);
+
 
   const maxHeight = useMemo(() => {
     return Math.max(DOCK_HEIGHT, magnification + magnification / 2 + 4);
@@ -107,7 +125,7 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800 overflow-x-auto',
+          'mx-auto flex w-fit gap-2 md:gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800 overflow-x-auto',
           className
         )}
         style={{ height: panelHeight, scrollbarWidth: 'none' }}
@@ -124,8 +142,10 @@ function Dock({
 
 function DockItem({ children, className }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const isMobile = useMediaQuery('(max-width: 768px)');
 
   const { distance, magnification, mouseX, spring } = useDock();
+  const baseWidth = isMobile ? 32 : 40;
 
   const isHovered = useMotionValue(0);
 
@@ -137,7 +157,7 @@ function DockItem({ children, className }: DockItemProps) {
   const widthTransform = useTransform(
     mouseDistance,
     [-distance, 0, distance],
-    [40, magnification, 40]
+    [baseWidth, magnification, baseWidth]
   );
 
   const width = useSpring(widthTransform, spring);
@@ -203,8 +223,10 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  const iconSize = isMobile ? 1.5 : 2;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width, (val) => val / iconSize);
 
   return (
     <motion.div
