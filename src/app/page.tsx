@@ -9,28 +9,28 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck } from 'lucide-react';
+import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 
 
 const productCards = [
     {
-      title: "Website Builder",
-      description: "Create responsive websites with ease.",
-      icon: <Globe size={24} />,
-      href: "/products/website-builder",
+      title: "PC Products",
+      description: "PC Gaming Tools and Drivers",
+      icon: <Laptop size={24} />,
+      href: "/products/pc",
     },
     {
-      title: "Cloud Platform",
-      description: "Deploy and scale apps in the cloud.",
-      icon: <Layers size={24} />,
-      href: "/products/cloud-platform",
+      title: "iOS Products",
+      description: "iOS iPhone & iPad Gaming Tools and Drivers",
+      icon: <Smartphone size={24} />,
+      href: "/products/ios",
     },
     {
-      title: "Team Collaboration",
-      description: "Tools to help your teams work better together.",
-      icon: <UserPlus size={24} />,
-      href: "/products/team-collaboration",
+      title: "Android Products",
+      description: "Android Root & Non-Rooted Gaming Tools",
+      icon: <Tablet size={24} />,
+      href: "/products/android",
     },
   ];
 
@@ -366,6 +366,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-    
