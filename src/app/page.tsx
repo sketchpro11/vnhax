@@ -286,7 +286,7 @@ export default function Home() {
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </div>
                       <CardHeader className="relative z-10">
-                        <div className="text-primary">{card.icon}</div>
+                        <div className="text-primary" style={{color: '#334CEC'}}>{card.icon}</div>
                         <CardTitle className="pt-4">{card.title}</CardTitle>
                         <CardDescription>{card.description}</CardDescription>
                       </CardHeader>
