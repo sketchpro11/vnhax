@@ -1,3 +1,4 @@
+
 'use client';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
@@ -280,7 +281,7 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {productCards.map((card) => (
                   <Link href={card.href} key={card.title}>
-                    <Card className="bg-white hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg">
+                    <Card className="bg-white dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg">
                       <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -311,7 +312,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
               {legalLargeCards.map((card, index) => (
-                <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+                <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card">
                   <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                       <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -328,7 +329,7 @@ export default function Home() {
               ))}
               <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {legalBottomCards.map((card, index) => (
-                  <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
+                  <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
                     <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                       <div>
                           <CardTitle className="text-base">{card.title}</CardTitle>
@@ -342,7 +343,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 gap-2">
               {legalRightCards.map((card, index) => (
-                <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
+                <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
                   <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                       <div>
                           <CardTitle>{card.title}</CardTitle>
