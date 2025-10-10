@@ -9,7 +9,7 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck, Laptop, Smartphone, Tablet } from 'lucide-react';
+import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -36,29 +36,29 @@ const productCards = [
 
   const productLinks = [
     {
-      title: "Analytics",
-      href: "/docs",
-      icon: <LineChart size={20} />,
+      title: "Errors",
+      href: "/errors",
+      icon: <ShieldAlert size={20} />,
     },
     {
-      title: "Integrations",
-      href: "/docs/api",
-      icon: <Plug size={20} />,
+      title: "Changelog",
+      href: "/changelog",
+      icon: <ScrollText size={20} />,
     },
     {
-      title: "E-Commerce",
-      href: "/integrations",
-      icon: <DollarSign size={20} />,
+      title: "Apply Reseller",
+      href: "/reseller",
+      icon: <Handshake size={20} />,
     },
     {
-      title: "Security",
-      href: "/community",
-      icon: <Shield size={20} />,
+      title: "Apply Streaming",
+      href: "/streaming",
+      icon: <Radio size={20} />,
     },
     {
-      title: "API",
-      href: "/api",
-      icon: <Code size={20} />,
+      title: "Apply Social Media",
+      href: "/social-media",
+      icon: <Users size={20} />,
     },
   ];
 
@@ -366,3 +366,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
