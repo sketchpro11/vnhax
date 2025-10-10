@@ -371,7 +371,7 @@ export default function HomeHeader({
                   ))}
                   <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {legalBottomCards.map((card, index) => (
-                      <Card key={index} className="group hover:shadow-lg transition-all duration-300 dark:group-hover:-translate-y-1">
+                      <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                         <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                           <div>
                               <CardTitle className="text-base">{card.title}</CardTitle>
@@ -385,7 +385,7 @@ export default function HomeHeader({
                 </div>
                 <div className="grid grid-cols-1 gap-2">
                   {legalRightCards.map((card, index) => (
-                    <Card key={index} className="group hover:shadow-lg transition-all duration-300 dark:group-hover:-translate-y-1">
+                    <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                       <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                           <div>
                               <CardTitle>{card.title}</CardTitle>
@@ -405,4 +405,5 @@ export default function HomeHeader({
   );
 }
 
+    
     
