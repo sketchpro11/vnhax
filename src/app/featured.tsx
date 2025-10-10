@@ -2,7 +2,7 @@
 'use client'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Users, Star, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, HelpCircle, ArrowRight } from "lucide-react"
+import { Users, Star, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, HelpCircle as FaqIcon } from "lucide-react"
 
 const largeCards = [
   {
@@ -11,17 +11,17 @@ const largeCards = [
     description: "Learn more about our story and team",
   },
   {
-    icon: <Star className="w-8 h-8 text-muted-foreground" />,
-    title: "Customer Stories",
-    description: "See how we've helped our clients succeed",
+    icon: <Phone className="w-8 h-8 text-muted-foreground" />,
+    title: "Contact Us",
+    description: "Get in touch with our team for support.",
   },
 ]
 
 const rightCards = [
   {
-    icon: <Handshake className="w-6 h-6 text-muted-foreground" />,
-    title: "Partnerships",
-    description: "Collaborate with us for mutual success.",
+    icon: <Map className="w-6 h-6 text-muted-foreground" />,
+    title: "Sitemap",
+    description: "Explore our site for SEO and crawling.",
   },
   {
     icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
@@ -29,8 +29,8 @@ const rightCards = [
     description: "Insights, tutorials, and announcements.",
   },
   {
-    icon: <HelpCircle className="w-6 h-6 text-muted-foreground" />,
-    title: "Help Center",
+    icon: <FaqIcon className="w-6 h-6 text-muted-foreground" />,
+    title: "FAQ",
     description: "Find answers to your questions.",
   },
 ]
@@ -47,9 +47,9 @@ const bottomCards = [
     description: "How we protect your data.",
   },
   {
-    icon: <RefreshCcw className="w-6 h-6 text-muted-foreground" />,
-    title: "Refund Policy",
-    description: "Details about refunds.",
+    icon: <FileWarning className="w-6 h-6 text-muted-foreground" />,
+    title: "Disclaimer",
+    description: "Important legal information.",
   },
 ]
 
