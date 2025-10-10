@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useState } from 'react'
@@ -77,7 +78,7 @@ export default function SignupPage() {
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
             <Link
-              href="https://vnhax.site"
+              href="/"
               className="w-10 h-10 bg-black/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-black/30 transition-all"
             >
               <ArrowLeft className="w-5 h-5 text-white" />
