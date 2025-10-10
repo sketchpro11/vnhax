@@ -6,17 +6,17 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { Home, Search, Mail, Settings, User, Star, Camera } from 'lucide-react';
+import { Home, Download, Radio, Handshake, ScrollText, ShieldAlert, Sun, Moon } from 'lucide-react';
 import { useRef } from 'react';
 
 const dockItems = [
   { id: 'home', icon: <Home className="h-full w-full" />, label: 'Home' },
-  { id: 'search', icon: <Search className="h-full w-full" />, label: 'Search' },
-  { id: 'mail', icon: <Mail className="h-full w-full" />, label: 'Mail' },
-  { id: 'camera', icon: <Camera className="h-full w-full" />, label: 'Camera' },
-  { id: 'favorites', icon: <Star className="h-full w-full" />, label: 'Favorites' },
-  { id: 'profile', icon: <User className="h-full w-full" />, label: 'Profile' },
-  { id: 'settings', icon: <Settings className="h-full w-full" />, label: 'Settings' },
+  { id: 'download', icon: <Download className="h-full w-full" />, label: 'Download' },
+  { id: 'streaming', icon: <Radio className="h-full w-full" />, label: 'Streaming' },
+  { id: 'reseller', icon: <Handshake className="h-full w-full" />, label: 'Reseller' },
+  { id: 'changelog', icon: <ScrollText className="h-full w-full" />, label: 'Changelog' },
+  { id: 'errors', icon: <ShieldAlert className="h-full w-full" />, label: 'Errors' },
+  { id: 'theme', icon: <Sun className="h-full w-full dark:hidden" />, label: 'Theme' },
 ];
 
 const MinimalistDock: React.FC = () => {
@@ -71,7 +71,12 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
           style={{ scale: iconScale }}
           className="w-4 h-4 text-gray-700"
         >
-          {item.icon}
+          {item.id === 'theme' ? 
+            <>
+              <Sun className="h-full w-full dark:hidden" />
+              <Moon className="h-full w-full hidden dark:block" />
+            </>
+           : item.icon}
         </motion.div>
       </motion.div>
       
