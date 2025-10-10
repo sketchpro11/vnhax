@@ -7,6 +7,58 @@ import NewItemsLoading from './new-items-loading';
 import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Users, Phone, Map, Leaf, HelpCircle as FaqIcon, FileText, ShieldCheck, FileWarning, ArrowRight } from 'lucide-react';
+
+
+const legalLargeCards = [
+    {
+      icon: <Users className="w-8 h-8 text-muted-foreground" />,
+      title: "About Us",
+      description: "Learn more about our story and team",
+    },
+    {
+      icon: <Phone className="w-8 h-8 text-muted-foreground" />,
+      title: "Contact Us",
+      description: "Get in touch with our team for support.",
+    },
+  ]
+
+  const legalRightCards = [
+    {
+      icon: <Map className="w-6 h-6 text-muted-foreground" />,
+      title: "Sitemap",
+      description: "Explore our site for SEO and crawling.",
+    },
+    {
+      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
+      title: "Blog",
+      description: "Insights, tutorials, and announcements.",
+    },
+    {
+      icon: <FaqIcon className="w-6 h-6 text-muted-foreground" />,
+      title: "FAQ",
+      description: "Find answers to your questions.",
+    },
+  ]
+
+  const legalBottomCards = [
+    {
+      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
+      title: "Terms of Service",
+      description: "Understand how we operate.",
+    },
+    {
+      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
+      title: "Privacy Policy",
+      description: "How we protect your data.",
+    },
+    {
+      icon: <FileWarning className="w-6 h-6 text-muted-foreground" />,
+      title: "Disclaimer",
+      description: "Important legal information.",
+    },
+  ]
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<'light' | 'dark'>('light');
@@ -170,9 +222,63 @@ export default function Home() {
           {blocks}
         </div>
       </section>
+
+      <section className="py-20 px-4">
+        <div className="max-w-screen-xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {legalLargeCards.map((card, index) => (
+                    <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+                      <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
+                         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      </div>
+                      <CardHeader className="h-full flex flex-col justify-between relative z-10">
+                        {card.icon}
+                        <div>
+                            <CardTitle className="pt-2">{card.title}</CardTitle>
+                            <CardDescription>{card.description}</CardDescription>
+                        </div>
+                      </CardHeader>
+                      <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
+                    </Card>
+                  ))}
+                  <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {legalBottomCards.map((card, index) => (
+                      <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
+                        <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                          <div>
+                              <CardTitle className="text-base">{card.title}</CardTitle>
+                              <CardDescription>{card.description}</CardDescription>
+                          </div>
+                          {card.icon}
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 gap-2">
+                  {legalRightCards.map((card, index) => (
+                    <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
+                      <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                          <div>
+                              <CardTitle>{card.title}</CardTitle>
+                              <CardDescription>{card.description}</CardDescription>
+                          </div>
+                          {card.icon}
+                      </CardHeader>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+        </div>
+      </section>
+
       <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
         <MinimalistDock />
       </div>
     </div>
   );
 }
+
+    
