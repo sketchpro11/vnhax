@@ -8,57 +8,58 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Users, Star, FileText, Shield, RefreshCcw, Handshake, Leaf, HelpCircle } from 'lucide-react';
+import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code } from 'lucide-react';
+import Link from 'next/link';
 
 
-const largeCards = [
+const productCards = [
     {
-      icon: <Users className="w-8 h-8 text-muted-foreground" />,
-      title: "About Us",
-      description: "Learn more about our story and team",
+      title: "Website Builder",
+      description: "Create responsive websites with ease.",
+      icon: <Globe size={24} />,
+      href: "/products/website-builder",
     },
     {
-      icon: <Star className="w-8 h-8 text-muted-foreground" />,
-      title: "Customer Stories",
-      description: "See how we've helped our clients succeed",
+      title: "Cloud Platform",
+      description: "Deploy and scale apps in the cloud.",
+      icon: <Layers size={24} />,
+      href: "/products/cloud-platform",
     },
-  ]
+    {
+      title: "Team Collaboration",
+      description: "Tools to help your teams work better together.",
+      icon: <UserPlus size={24} />,
+      href: "/products/team-collaboration",
+    },
+  ];
 
-  const bottomCards = [
+  const productLinks = [
     {
-      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
-      title: "Terms of Service",
-      description: "Understand how we...",
+      title: "Analytics",
+      href: "/docs",
+      icon: <LineChart size={20} />,
     },
     {
-      icon: <Shield className="w-6 h-6 text-muted-foreground" />,
-      title: "Privacy Policy",
-      description: "How we protect your...",
+      title: "Integrations",
+      href: "/docs/api",
+      icon: <Plug size={20} />,
     },
     {
-      icon: <RefreshCcw className="w-6 h-6 text-muted-foreground" />,
-      title: "Refund Policy",
-      description: "Details about refunds...",
-    },
-  ]
-
-  const rightCards = [
-    {
-      icon: <Handshake className="w-6 h-6 text-muted-foreground" />,
-      title: "Partnerships",
-      description: "Collaborate with us for mutu...",
+      title: "E-Commerce",
+      href: "/integrations",
+      icon: <DollarSign size={20} />,
     },
     {
-      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
-      title: "Blog",
-      description: "Insights, tutorials, and...",
+      title: "Security",
+      href: "/community",
+      icon: <Shield size={20} />,
     },
     {
-      icon: <HelpCircle className="w-6 h-6 text-muted-foreground" />,
-      title: "Help Center",
-      description: "Find answers to your...",
+      title: "API",
+      href: "/api",
+      icon: <Code size={20} />,
     },
-  ]
+  ];
 
 
 export default function Home() {
@@ -225,55 +226,33 @@ export default function Home() {
       </section>
 
       <section className="py-10 px-4">
-        <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200 relative">
-            <div className="absolute top-0 left-0 right-0 h-px bg-repeat" style={{backgroundImage: `radial-gradient(ellipse at center, hsl(var(--border)), transparent 50%)`}}></div>
-            <div className="absolute bottom-0 left-0 right-0 h-px bg-repeat" style={{backgroundImage: `radial-gradient(ellipse at center, hsl(var(--border)), transparent 50%)`}}></div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="md:col-span-2 space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {largeCards.map((card, index) => (
-                            <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
-                            <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                                <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            </div>
-                            <CardHeader className="h-full flex flex-col justify-between relative z-10">
-                                {card.icon}
-                                <div>
-                                    <CardTitle className="pt-20 text-lg font-bold">{card.title}</CardTitle>
-                                    <CardDescription>{card.description}</CardDescription>
-                                </div>
-                            </CardHeader>
-                            </Card>
-                        ))}
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        {bottomCards.map((card, index) => (
-                        <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
-                            <CardHeader className="flex flex-row items-center justify-between w-full h-full p-4">
-                            <div>
-                                <CardTitle className="text-base font-bold">{card.title}</CardTitle>
-                                <CardDescription className="text-xs">{card.description}</CardDescription>
-                            </div>
-                            {card.icon}
-                            </CardHeader>
-                        </Card>
-                        ))}
-                    </div>
-                </div>
-                <div className="grid grid-cols-1 gap-4">
-                  {rightCards.map((card, index) => (
-                    <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1">
-                      <CardHeader className="flex flex-row items-start justify-between w-full h-full p-4">
-                          <div>
-                              <CardTitle className="text-base font-bold">{card.title}</CardTitle>
-                              <CardDescription className="text-xs">{card.description}</CardDescription>
-                          </div>
-                          {card.icon}
+        <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
+           <div className="grid grid-cols-1 md:grid-cols-[2fr,1fr] gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {productCards.map((card) => (
+                  <Link href={card.href} key={card.title}>
+                    <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group">
+                       <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                          <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
+                       </div>
+                      <CardHeader className="relative z-10">
+                        <div className="text-primary">{card.icon}</div>
+                        <CardTitle className="pt-4">{card.title}</CardTitle>
+                        <CardDescription>{card.description}</CardDescription>
                       </CardHeader>
                     </Card>
-                  ))}
-                </div>
+                  </Link>
+                ))}
               </div>
+              <div className="flex flex-col justify-center gap-2 border-l border-border pl-6">
+                {productLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md">
+                    {link.icon}
+                    <span>{link.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
         </div>
       </section>
 
