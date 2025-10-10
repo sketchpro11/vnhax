@@ -139,7 +139,7 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 w-full max-w-xs sm:max-w-md">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 w-full max-w-sm sm:max-w-xl">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
