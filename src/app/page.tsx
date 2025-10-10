@@ -9,7 +9,7 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText } from 'lucide-react';
+import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -17,19 +17,19 @@ const productCards = [
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} />,
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} /></div>,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} />,
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} /></div>,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} />,
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
       href: "/products/android",
     },
   ];
@@ -366,5 +366,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
