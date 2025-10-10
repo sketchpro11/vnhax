@@ -65,7 +65,7 @@ const DockItem: React.FC<DockItemProps> = ({ mouseX, item }) => {
       <motion.div
         ref={ref}
         style={{ width }}
-        className="aspect-square flex items-center justify-center rounded-full bg-white/5 cursor-pointer"
+        className="aspect-square flex items-center justify-center rounded-full bg-[#F9FAFB]/5 cursor-pointer"
       >
         <motion.div
           style={{ scale: iconScale }}
