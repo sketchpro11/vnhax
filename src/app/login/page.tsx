@@ -70,9 +70,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative bg-black">
-      <DottedGlowBackground darkColor="#ffffff" color="rgba(255,255,255,0.7)" />
-      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10">
+    <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative bg-background">
+      <DottedGlowBackground />
+      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-card rounded-3xl shadow-2xl overflow-hidden z-10">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
@@ -97,10 +97,10 @@ export default function LoginPage() {
         {/* Right Panel */}
         <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h1>
-            <p className="text-gray-600">
+            <h1 className="text-2xl font-bold text-foreground mb-2">Welcome Back</h1>
+            <p className="text-muted-foreground">
               Don't have an account?{' '}
-              <Link href="/signup" className="text-blue-500 hover:text-blue-600 font-medium">
+              <Link href="/signup" className="text-primary hover:text-primary/80 font-medium">
                 Sign up
               </Link>
             </p>
@@ -109,7 +109,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
                 Email Address
               </label>
               <AnimatedBeamInput
@@ -118,14 +118,14 @@ export default function LoginPage() {
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                placeholder="Email Address"
+                placeholder="you@example.com"
                 required
               />
             </div>
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-foreground mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -135,19 +135,19 @@ export default function LoginPage() {
                   name="password"
                   value={formData.password}
                   onChange={handleInputChange}
-                  placeholder="Password"
+                  placeholder="••••••••"
                   required
                   className="pr-12"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-muted rounded-full transition-colors"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5 text-gray-500" />
+                    <EyeOff className="w-5 h-5 text-muted-foreground" />
                   ) : (
-                    <Eye className="w-5 h-5 text-gray-500" />
+                    <Eye className="w-5 h-5 text-muted-foreground" />
                   )}
                 </button>
               </div>
@@ -159,13 +159,13 @@ export default function LoginPage() {
                         type="checkbox"
                         id="rememberMe"
                         name="rememberMe"
-                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                        className="w-4 h-4 text-primary bg-muted border-border rounded focus:ring-ring"
                     />
-                    <label htmlFor="rememberMe" className="text-sm text-gray-600">
+                    <label htmlFor="rememberMe" className="text-sm text-muted-foreground">
                         Remember me
                     </label>
                 </div>
-                <Link href="#" className="text-sm text-blue-500 hover:text-blue-600 font-medium">
+                <Link href="#" className="text-sm text-primary hover:text-primary/80 font-medium">
                     Forgot Password?
                 </Link>
             </div>
@@ -175,11 +175,11 @@ export default function LoginPage() {
              <motion.button
               type="submit"
               disabled={isSubmitting}
-              className="w-full relative overflow-hidden py-2.5 px-4 rounded-lg font-medium bg-black text-white"
+              className="w-full relative overflow-hidden py-2.5 px-4 rounded-lg font-medium bg-primary text-primary-foreground"
               initial={false}
               animate={{
-                backgroundColor: isSubmitting ? 'rgb(55 65 81)' : 'rgb(0 0 0)',
-                color: isSubmitting ? 'rgb(209 213 219)' : 'rgb(255 255 255)',
+                backgroundColor: isSubmitting ? 'hsl(var(--muted))' : 'hsl(var(--primary))',
+                color: isSubmitting ? 'hsl(var(--muted-foreground))' : 'hsl(var(--primary-foreground))',
               }}
               transition={{ duration: 0.3 }}
             >
@@ -208,10 +208,10 @@ export default function LoginPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-gray-300" />
+                <span className="w-full border-t border-border" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-white px-2 text-gray-500">OR</span>
+                <span className="bg-card px-2 text-muted-foreground">OR</span>
               </div>
             </div>
 
@@ -219,12 +219,12 @@ export default function LoginPage() {
                <motion.button
                 whileHover={{
                   scale: 1.02,
-                  boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
+                  boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.05)',
                   transition: { duration: 0.2 },
                 }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-border rounded-lg shadow-sm bg-card text-sm font-medium text-foreground hover:bg-muted"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign in with Google
@@ -232,7 +232,7 @@ export default function LoginPage() {
               <motion.button
                  whileHover={{
                   scale: 1.02,
-                  boxShadow: '0px 4px 20px rgba(24, 119, 242, 0.3)',
+                  boxShadow: '0px 4px 20px rgba(24, 119, 242, 0.2)',
                   transition: { duration: 0.2 },
                 }}
                 whileTap={{ scale: 0.98 }}
