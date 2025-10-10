@@ -9,7 +9,6 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
-import StickyDock from "./sticky-dock";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -173,7 +172,6 @@ export default function Home() {
           {blocks}
         </div>
       </section>
-      <StickyDock />
     </div>
   );
 }
