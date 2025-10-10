@@ -94,9 +94,8 @@ function Dock({
     <motion.div
       style={{
         height: height,
-        scrollbarWidth: 'none',
       }}
-      className='mx-2 flex max-w-full items-end overflow-x-auto'
+      className='flex items-end'
     >
       <motion.div
         onMouseMove={({ pageX }) => {
@@ -108,10 +107,10 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800',
+          'mx-auto flex w-fit gap-4 rounded-2xl border bg-white px-4 dark:bg-black dark:border-neutral-800 overflow-x-auto',
           className
         )}
-        style={{ height: panelHeight }}
+        style={{ height: panelHeight, scrollbarWidth: 'none' }}
         role='toolbar'
         aria-label='Application dock'
       >
