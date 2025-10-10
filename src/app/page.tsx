@@ -286,10 +286,12 @@ export default function Home() {
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </div>
-                      <CardHeader className="relative z-10">
+                      <CardHeader className="relative z-10 h-full flex flex-col justify-between">
                         <div style={{color: '#71717A'}}>{card.icon}</div>
-                        <CardTitle className="pt-4">{card.title}</CardTitle>
-                        <CardDescription>{card.description}</CardDescription>
+                        <div>
+                          <CardTitle>{card.title}</CardTitle>
+                          <CardDescription>{card.description}</CardDescription>
+                        </div>
                       </CardHeader>
                     </Card>
                   </Link>
@@ -318,7 +320,7 @@ export default function Home() {
                       <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
                   <CardHeader className="h-full flex flex-col justify-between relative z-10">
-                    {card.icon}
+                    <div style={{ color: '#334CEC' }}>{card.icon}</div>
                     <div>
                         <CardTitle className="pt-2">{card.title}</CardTitle>
                         <CardDescription>{card.description}</CardDescription>
@@ -335,7 +337,7 @@ export default function Home() {
                           <CardTitle className="text-base">{card.title}</CardTitle>
                           <CardDescription>{card.description}</CardDescription>
                       </div>
-                      {card.icon}
+                      <div style={{ color: '#334CEC' }}>{card.icon}</div>
                     </CardHeader>
                   </Card>
                 ))}
@@ -349,7 +351,7 @@ export default function Home() {
                           <CardTitle>{card.title}</CardTitle>
                           <CardDescription>{card.description}</CardDescription>
                       </div>
-                      {card.icon}
+                      <div style={{ color: '#334CEC' }}>{card.icon}</div>
                   </CardHeader>
                 </Card>
               ))}
@@ -364,3 +366,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
