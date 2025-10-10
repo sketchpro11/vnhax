@@ -6,8 +6,8 @@ import { motion, type AnimationProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const animationProps: AnimationProps = {
-  initial: { "--x": "100%", scale: 0.8 },
-  animate: { "--x": "-100%", scale: 1 },
+  initial: { "--x": "100%", scale: 1 },
+  animate: { "--x": "-100%" },
   whileTap: { scale: 0.95 },
   transition: {
     repeat: Infinity,
@@ -47,7 +47,7 @@ export const ShinyButton: React.FC<ShinyButtonProps> = ({
       )}
     >
       <span
-        className="relative flex items-center justify-center gap-2 size-full text-sm uppercase tracking-wide text-[rgb(0,0,0,65%)] dark:font-light dark:text-[rgb(255,255,255,90%)]"
+        className="relative flex items-center justify-center gap-4 size-full text-sm uppercase tracking-wide text-[rgb(0,0,0,65%)] dark:font-light dark:text-[rgb(255,255,255,90%)]"
         style={{
           maskImage:
             "linear-gradient(-75deg,hsl(var(--primary)) calc(var(--x) + 20%),transparent calc(var(--x) + 30%),hsl(var(--primary)) calc(var(--x) + 100%))",

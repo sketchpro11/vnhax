@@ -1,6 +1,4 @@
 'use client';
-import ShimmerButton from '@/components/ui/shimmer-button';
-import ShinyButton from '@/components/ui/shiny-button';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
@@ -8,6 +6,7 @@ import HomeHeader from './header';
 import NewItemsLoading from './new-items-loading';
 import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
+import ParticleButton from '@/components/ui/particle-button';
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<'light' | 'dark'>('light');
@@ -139,7 +138,7 @@ export default function Home() {
             secure experience for every gamer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
-            <ShinyButton
+            <ParticleButton
               className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4"
             >
               <Image
@@ -151,8 +150,8 @@ export default function Home() {
               <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
                 Download
               </span>
-            </ShinyButton>
-            <ShinyButton
+            </ParticleButton>
+            <ParticleButton
               className="w-full rounded-full !bg-[#334cec] !py-4"
             >
                <Image
@@ -164,7 +163,7 @@ export default function Home() {
               <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
                 Join Discord
               </span>
-            </ShinyButton>
+            </ParticleButton>
           </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
