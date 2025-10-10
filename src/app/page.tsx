@@ -48,17 +48,17 @@ const productCards = [
     {
       title: "Apply Reseller",
       href: "/reseller",
-      icon: <Handshake size={20} />,
+      icon: <Users size={20} />,
     },
     {
       title: "Apply Streaming",
       href: "/streaming",
-      icon: <Radio size={20} />,
+      icon: <Handshake size={20} />,
     },
     {
       title: "Apply Social Media",
       href: "/social-media",
-      icon: <Users size={20} />,
+      icon: <Radio size={20} />,
     },
   ];
 
