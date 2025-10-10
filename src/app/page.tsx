@@ -1,4 +1,5 @@
 
+
 "use client";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -8,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
+import StickyDock from "./sticky-dock";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -138,7 +140,7 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs mx-auto sm:max-w-md">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-md">
             <ShimmerButton
               borderRadius={"100px"}
               className={cn(
@@ -170,6 +172,7 @@ export default function Home() {
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
           {blocks}
         </div>
+        <StickyDock />
       </section>
     </div>
   );
