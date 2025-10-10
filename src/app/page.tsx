@@ -117,7 +117,7 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] sm:px-0 px-4 pt-40">
+        <article className="h-full w-full flex flex-col items-center relative z-[2] sm:px-0 px-4 pt-48">
           <NewItemsLoading />
           <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
             <span className="md:text-6xl text-5xl text-black dark:text-white block pb-2">
