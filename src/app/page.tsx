@@ -9,7 +9,7 @@ import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
 import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, RefreshCcw, FileText, HelpCircle, ArrowRight, Phone, FileWarning, Map, ChevronDown, Star, Users, Leaf, ShieldCheck, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert } from 'lucide-react';
+import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText } from 'lucide-react';
 import Link from 'next/link';
 
 
@@ -17,19 +17,19 @@ const productCards = [
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <Laptop size={24} />,
+      icon: <Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} />,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <Smartphone size={24} />,
+      icon: <Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} />,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <Tablet size={24} />,
+      icon: <Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} />,
       href: "/products/android",
     },
   ];
@@ -287,7 +287,7 @@ export default function Home() {
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </div>
                       <CardHeader className="relative z-10 h-full flex flex-col justify-between">
-                        <div style={{color: '#71717A'}}>{card.icon}</div>
+                        <div>{card.icon}</div>
                         <div>
                           <CardTitle className="pb-1">{card.title}</CardTitle>
                           <CardDescription>{card.description}</CardDescription>
