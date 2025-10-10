@@ -5,8 +5,9 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet } from "lucide-react";
+import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Drawer } from "vaul";
@@ -49,54 +50,55 @@ export default function HomeHeader({
   const isMobile = useMediaQuery("(max-width: 992px)");
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
 
   const productCards = [
     {
-      title: "Website Builder",
-      description: "Create responsive websites with ease.",
-      icon: <Globe size={24} />,
-      href: "/products/website-builder",
+      title: "PC Products",
+      description: "PC Gaming Tools and Drivers",
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} /></div>,
+      href: "/products/pc",
     },
     {
-      title: "Cloud Platform",
-      description: "Deploy and scale apps in the cloud.",
-      icon: <Layers size={24} />,
-      href: "/products/cloud-platform",
+      title: "iOS Products",
+      description: "iOS iPhone & iPad Gaming Tools and Drivers",
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} /></div>,
+      href: "/products/ios",
     },
     {
-      title: "Team Collaboration",
-      description: "Tools to help your teams work better together.",
-      icon: <UserPlus size={24} />,
-      href: "/products/team-collaboration",
+      title: "Android Products",
+      description: "Android Root & Non-Rooted Gaming Tools",
+      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
+      href: "/products/android",
     },
   ];
 
   const productLinks = [
     {
-      title: "Analytics",
-      href: "/docs",
-      icon: <LineChart size={20} />,
+      title: "Errors",
+      href: "/errors",
+      icon: <ShieldAlert size={20} />,
     },
     {
-      title: "Integrations",
-      href: "/docs/api",
-      icon: <Plug size={20} />,
+      title: "Changelog",
+      href: "/changelog",
+      icon: <ScrollText size={20} />,
     },
     {
-      title: "E-Commerce",
-      href: "/integrations",
-      icon: <DollarSign size={20} />,
+      title: "Apply Reseller",
+      href: "/reseller",
+      icon: <Users size={20} />,
     },
     {
-      title: "Security",
-      href: "/community",
-      icon: <Shield size={20} />,
+      title: "Apply Streaming",
+      href: "/streaming",
+      icon: <Handshake size={20} />,
     },
     {
-      title: "API",
-      href: "/api",
-      icon: <Code size={20} />,
+      title: "Apply Social Media",
+      href: "/social-media",
+      icon: <Radio size={20} />,
     },
   ];
 
@@ -172,7 +174,10 @@ export default function HomeHeader({
     <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
       <div 
         className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border dark:border-neutral-800 border-neutral-200 rounded-xl"
-        onMouseLeave={() => setIsLegalOpen(false)}
+        onMouseLeave={() => {
+          setIsLegalOpen(false);
+          setIsProductsOpen(false);
+        }}
       >
         <div className="flex items-center gap-2">
           {isMobile && (
@@ -238,6 +243,27 @@ export default function HomeHeader({
         {!isMobile && (
            <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
            {navItems.map((item) => {
+              if (item.dropdownType === 'products') {
+                return (
+                  <div key={item.href} className="relative" onMouseEnter={() => setIsProductsOpen(true)}>
+                    <button
+                      className={cn(
+                        "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                        (pathname.startsWith(item.href) || isProductsOpen) &&
+                          "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                       <motion.div
+                         animate={{ rotate: isProductsOpen ? 180 : 0 }}
+                         transition={{ duration: 0.2 }}
+                       >
+                         <ChevronDown className="w-4 h-4" />
+                       </motion.div>
+                    </button>
+                  </div>
+                );
+              }
              if (item.dropdownType === 'legal') {
                return (
                  <div key={item.href} className="relative" onMouseEnter={() => setIsLegalOpen(true)}>
@@ -257,53 +283,6 @@ export default function HomeHeader({
                       </motion.div>
                    </button>
                  </div>
-               );
-             }
-             if (item.isDropdown) {
-               return (
-                 <DropdownMenu key={item.href}>
-                   <DropdownMenuTrigger
-                     className={cn(
-                       "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
-                       pathname.startsWith(item.href) &&
-                         "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                     )}
-                   >
-                     <span>{item.label}</span>
-                   </DropdownMenuTrigger>
-                   {item.dropdownType === 'products' && (
-                     <DropdownMenuContent className="w-[600px] p-4">
-                       <div className="grid grid-cols-[2fr,1fr] gap-4">
-                         <div className="grid grid-cols-3 gap-2">
-                           {productCards.map((card) => (
-                             <Link href={card.href} key={card.title}>
-                               <Card className="hover:bg-accent transition-colors h-full border-transparent hover:border-border">
-                                 <CardHeader>
-                                   <div className="text-primary">{card.icon}</div>
-                                   <CardTitle>{card.title}</CardTitle>
-                                   <CardDescription>{card.description}</CardDescription>
-                                 </CardHeader>
-                               </Card>
-                             </Link>
-                           ))}
-                         </div>
-                         <div className="flex flex-col">
-                           <div className="h-full w-px bg-border mx-4" />
-                           <div className="flex flex-col justify-center gap-2">
-                             {productLinks.map((link) => (
-                               <DropdownMenuItem key={link.href} asChild>
-                                 <Link href={link.href} className="flex items-center gap-2 cursor-pointer">
-                                   {link.icon}
-                                   <span>{link.title}</span>
-                                 </Link>
-                               </DropdownMenuItem>
-                             ))}
-                           </div>
-                         </div>
-                       </div>
-                     </DropdownMenuContent>
-                   )}
-                 </DropdownMenu>
                );
              }
              return (
@@ -344,6 +323,46 @@ export default function HomeHeader({
             </ShimmerButton>
           </Link>
         </nav>
+
+        {isProductsOpen && !isMobile && (
+          <div 
+            className="absolute top-full left-0 right-0 w-full pt-2"
+            onMouseLeave={() => setIsProductsOpen(false)}
+            onMouseEnter={() => setIsProductsOpen(true)}
+          >
+            <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
+              <div className="grid grid-cols-1 md:grid-cols-[4fr,1fr] gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {productCards.map((card) => (
+                      <Link href={card.href} key={card.title}>
+                        <Card className="dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg bg-white">
+                          <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                            <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
+                             <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                          </div>
+                          <CardHeader className="relative z-10 h-full flex flex-col justify-between">
+                            <div>{card.icon}</div>
+                            <div>
+                              <CardTitle className="pb-1">{card.title}</CardTitle>
+                              <CardDescription>{card.description}</CardDescription>
+                            </div>
+                          </CardHeader>
+                        </Card>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-col justify-center gap-2 border-l border-border pl-6">
+                    {productLinks.map((link) => (
+                      <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground dark:hover:bg-white dark:hover:text-black hover:bg-accent transition-colors p-1 rounded-md">
+                        {link.icon}
+                        <span>{link.title}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+            </div>
+          </div>
+        )}
 
         {isLegalOpen && !isMobile && (
           <div 
@@ -405,12 +424,3 @@ export default function HomeHeader({
     </header>
   );
 }
-
-    
-    
-
-    
-
-    
-
-    

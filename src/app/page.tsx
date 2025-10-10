@@ -275,47 +275,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-10 px-4">
-        <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
-           <div className="grid grid-cols-1 md:grid-cols-[4fr,1fr] gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {productCards.map((card) => (
-                  <Link href={card.href} key={card.title}>
-                    <Card className="dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg bg-white">
-                      <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
-                         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      </div>
-                      <CardHeader className="relative z-10 h-full flex flex-col justify-between">
-                        <div>{card.icon}</div>
-                        <div>
-                          <CardTitle className="pb-1">{card.title}</CardTitle>
-                          <CardDescription>{card.description}</CardDescription>
-                        </div>
-                      </CardHeader>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-              <div className="flex flex-col justify-center gap-2 border-l border-border pl-6">
-                {productLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground dark:hover:bg-white dark:hover:text-black hover:bg-accent transition-colors p-1 rounded-md">
-                    {link.icon}
-                    <span>{link.title}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-        </div>
-      </section>
-
       <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
         <MinimalistDock />
       </div>
     </div>
   );
 }
-
-    
-
-    
