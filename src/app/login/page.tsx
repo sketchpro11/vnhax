@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState,useMemo, useRef, useEffect } from "react";
@@ -5,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-
 import * as THREE from "three";
 
 type Uniforms = {
@@ -29,6 +29,78 @@ interface ShaderProps {
 interface SignInPageProps {
   className?: string;
 }
+
+const fragmentShaderSource = `
+precision mediump float;
+in vec2 fragCoord;
+
+uniform float u_time;
+uniform float u_opacities[10];
+uniform vec3 u_colors[6];
+uniform float u_total_size;
+uniform float u_dot_size;
+uniform vec2 u_resolution;
+uniform int u_reverse; // Changed from bool to int
+
+out vec4 fragColor;
+
+float PHI = 1.61803398874989484820459;
+float random(vec2 xy) {
+    return fract(tan(distance(xy * PHI, xy) * 0.5) * xy.x);
+}
+float map(float value, float min1, float max1, float min2, float max2) {
+    return min2 + (value - min1) * (max2 - min2) / (max1 - min1);
+}
+
+void main() {
+    vec2 st = fragCoord.xy;
+    float opacity = step(0.0, st.x);
+    opacity *= step(0.0, st.y);
+
+    vec2 st2 = vec2(int(st.x / u_total_size), int(st.y / u_total_size));
+
+    float frequency = 5.0;
+    float show_offset = random(st2); // Used for initial opacity random pick and color
+    float rand = random(st2 * floor((u_time / frequency) + show_offset + frequency));
+    opacity *= u_opacities[int(rand * 10.0)];
+    opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.x / u_total_size));
+    opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.y / u_total_size));
+
+    vec3 color = u_colors[int(show_offset * 6.0)];
+
+    // --- Animation Timing Logic ---
+    float animation_speed_factor = 0.5; // Extract speed from shader string
+    vec2 center_grid = u_resolution / 2.0 / u_total_size;
+    float dist_from_center = distance(center_grid, st2);
+
+    // Calculate timing offset for Intro (from center)
+    float timing_offset_intro = dist_from_center * 0.01 + (random(st2) * 0.15);
+
+    // Calculate timing offset for Outro (from edges)
+    // Max distance from center to a corner of the grid
+    float max_grid_dist = distance(center_grid, vec2(0.0, 0.0));
+    float timing_offset_outro = (max_grid_dist - dist_from_center) * 0.02 + (random(st2 + 42.0) * 0.2);
+
+
+    float current_timing_offset;
+    if (u_reverse == 1) {
+        current_timing_offset = timing_offset_outro;
+         // Outro logic: opacity starts high, goes to 0 when time passes offset
+         opacity *= 1.0 - step(current_timing_offset, u_time * animation_speed_factor);
+         // Clamp for fade-out transition
+         opacity *= clamp((step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
+    } else {
+        current_timing_offset = timing_offset_intro;
+         // Intro logic: opacity starts 0, goes to base opacity when time passes offset
+         opacity *= step(current_timing_offset, u_time * animation_speed_factor);
+         // Clamp for fade-in transition
+         opacity *= clamp((1.0 - step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
+    }
+
+
+    fragColor = vec4(color, opacity);
+    fragColor.rgb *= fragColor.a; // Premultiply alpha
+}`;
       
 export const CanvasRevealEffect = ({
   animationSpeed = 10,
@@ -37,7 +109,7 @@ export const CanvasRevealEffect = ({
   containerClassName,
   dotSize,
   showGradient = true,
-  reverse = false, // This controls the direction
+  reverse = false,
 }: {
   animationSpeed?: number;
   opacities?: number[];
@@ -45,10 +117,10 @@ export const CanvasRevealEffect = ({
   containerClassName?: string;
   dotSize?: number;
   showGradient?: boolean;
-  reverse?: boolean; // This prop determines the direction
+  reverse?: boolean;
 }) => {
   return (
-    <div className={cn("h-full relative w-full", containerClassName)}> {/* Removed bg-white */}
+    <div className={cn("h-full relative w-full", containerClassName)}>
       <div className="h-full w-full">
         <DotMatrix
           colors={colors ?? [[0, 255, 255]]}
@@ -56,7 +128,6 @@ export const CanvasRevealEffect = ({
           opacities={
             opacities ?? [0.3, 0.3, 0.3, 0.5, 0.5, 0.5, 0.8, 0.8, 0.8, 1]
           }
-          // Pass reverse state and speed via string flags in the empty shader prop
           shader={`
             ${reverse ? 'u_reverse_active' : 'false'}_;
             animation_speed_factor_${animationSpeed.toFixed(1)}_;
@@ -65,14 +136,11 @@ export const CanvasRevealEffect = ({
         />
       </div>
       {showGradient && (
-        // Adjust gradient colors if needed based on background (was bg-white, now likely uses containerClassName bg)
-        // Example assuming a dark background like the SignInPage uses:
          <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
       )}
     </div>
   );
 };
-
     
 interface DotMatrixProps {
   colors?: number[][];
@@ -88,10 +156,9 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
   opacities = [0.04, 0.04, 0.04, 0.04, 0.04, 0.08, 0.08, 0.08, 0.08, 0.14],
   totalSize = 20,
   dotSize = 2,
-  shader = "", // This shader string will now contain the animation logic
+  shader = "",
   center = ["x", "y"],
 }) => {
-  // ... uniforms calculation remains the same for colors, opacities, etc.
   const uniforms = React.useMemo(() => {
     let colorsArray = [
       colors[0],
@@ -142,97 +209,98 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
         type: "uniform1f",
       },
       u_reverse: {
-        value: shader.includes("u_reverse_active") ? 1 : 0, // Convert boolean to number (1 or 0)
-        type: "uniform1i", // Use 1i for bool in WebGL1/GLSL100, or just bool for GLSL300+ if supported
+        value: shader.includes("u_reverse_active") ? 1 : 0,
+        type: "uniform1i",
       },
     };
-  }, [colors, opacities, totalSize, dotSize, shader]); // Add shader to dependencies
+  }, [colors, opacities, totalSize, dotSize, shader]);
+
+  const source = `
+  precision mediump float;
+  in vec2 fragCoord;
+
+  uniform float u_time;
+  uniform float u_opacities[10];
+  uniform vec3 u_colors[6];
+  uniform float u_total_size;
+  uniform float u_dot_size;
+  uniform vec2 u_resolution;
+  uniform int u_reverse; // Changed from bool to int
+
+  out vec4 fragColor;
+
+  float PHI = 1.61803398874989484820459;
+  float random(vec2 xy) {
+      return fract(tan(distance(xy * PHI, xy) * 0.5) * xy.x);
+  }
+  float map(float value, float min1, float max1, float min2, float max2) {
+      return min2 + (value - min1) * (max2 - min2) / (max1 - min1);
+  }
+
+  void main() {
+      vec2 st = fragCoord.xy;
+      ${
+        center.includes("x")
+          ? "st.x -= abs(floor((mod(u_resolution.x, u_total_size) - u_dot_size) * 0.5));"
+          : ""
+      }
+      ${
+        center.includes("y")
+          ? "st.y -= abs(floor((mod(u_resolution.y, u_total_size) - u_dot_size) * 0.5));"
+          : ""
+      }
+
+      float opacity = step(0.0, st.x);
+      opacity *= step(0.0, st.y);
+
+      vec2 st2 = vec2(int(st.x / u_total_size), int(st.y / u_total_size));
+
+      float frequency = 5.0;
+      float show_offset = random(st2); // Used for initial opacity random pick and color
+      float rand = random(st2 * floor((u_time / frequency) + show_offset + frequency));
+      opacity *= u_opacities[int(rand * 10.0)];
+      opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.x / u_total_size));
+      opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.y / u_total_size));
+
+      vec3 color = u_colors[int(show_offset * 6.0)];
+
+      // --- Animation Timing Logic ---
+      float animation_speed_factor = 0.5; // Extract speed from shader string
+      vec2 center_grid = u_resolution / 2.0 / u_total_size;
+      float dist_from_center = distance(center_grid, st2);
+
+      // Calculate timing offset for Intro (from center)
+      float timing_offset_intro = dist_from_center * 0.01 + (random(st2) * 0.15);
+
+      // Calculate timing offset for Outro (from edges)
+      // Max distance from center to a corner of the grid
+      float max_grid_dist = distance(center_grid, vec2(0.0, 0.0));
+      float timing_offset_outro = (max_grid_dist - dist_from_center) * 0.02 + (random(st2 + 42.0) * 0.2);
+
+
+      float current_timing_offset;
+      if (u_reverse == 1) {
+          current_timing_offset = timing_offset_outro;
+           // Outro logic: opacity starts high, goes to 0 when time passes offset
+           opacity *= 1.0 - step(current_timing_offset, u_time * animation_speed_factor);
+           // Clamp for fade-out transition
+           opacity *= clamp((step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
+      } else {
+          current_timing_offset = timing_offset_intro;
+           // Intro logic: opacity starts 0, goes to base opacity when time passes offset
+           opacity *= step(current_timing_offset, u_time * animation_speed_factor);
+           // Clamp for fade-in transition
+           opacity *= clamp((1.0 - step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
+      }
+
+
+      fragColor = vec4(color, opacity);
+      fragColor.rgb *= fragColor.a; // Premultiply alpha
+  }`;
 
   return (
     <Shader
-      // The main animation logic is now built *outside* the shader prop
-      source={`
-        precision mediump float;
-        in vec2 fragCoord;
-
-        uniform float u_time;
-        uniform float u_opacities[10];
-        uniform vec3 u_colors[6];
-        uniform float u_total_size;
-        uniform float u_dot_size;
-        uniform vec2 u_resolution;
-        uniform int u_reverse; // Changed from bool to int
-
-        out vec4 fragColor;
-
-        float PHI = 1.61803398874989484820459;
-        float random(vec2 xy) {
-            return fract(tan(distance(xy * PHI, xy) * 0.5) * xy.x);
-        }
-        float map(float value, float min1, float max1, float min2, float max2) {
-            return min2 + (value - min1) * (max2 - min2) / (max1 - min1);
-        }
-
-        void main() {
-            vec2 st = fragCoord.xy;
-            ${
-              center.includes("x")
-                ? "st.x -= abs(floor((mod(u_resolution.x, u_total_size) - u_dot_size) * 0.5));"
-                : ""
-            }
-            ${
-              center.includes("y")
-                ? "st.y -= abs(floor((mod(u_resolution.y, u_total_size) - u_dot_size) * 0.5));"
-                : ""
-            }
-
-            float opacity = step(0.0, st.x);
-            opacity *= step(0.0, st.y);
-
-            vec2 st2 = vec2(int(st.x / u_total_size), int(st.y / u_total_size));
-
-            float frequency = 5.0;
-            float show_offset = random(st2); // Used for initial opacity random pick and color
-            float rand = random(st2 * floor((u_time / frequency) + show_offset + frequency));
-            opacity *= u_opacities[int(rand * 10.0)];
-            opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.x / u_total_size));
-            opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.y / u_total_size));
-
-            vec3 color = u_colors[int(show_offset * 6.0)];
-
-            // --- Animation Timing Logic ---
-            float animation_speed_factor = 0.5; // Extract speed from shader string
-            vec2 center_grid = u_resolution / 2.0 / u_total_size;
-            float dist_from_center = distance(center_grid, st2);
-
-            // Calculate timing offset for Intro (from center)
-            float timing_offset_intro = dist_from_center * 0.01 + (random(st2) * 0.15);
-
-            // Calculate timing offset for Outro (from edges)
-            // Max distance from center to a corner of the grid
-            float max_grid_dist = distance(center_grid, vec2(0.0, 0.0));
-            float timing_offset_outro = (max_grid_dist - dist_from_center) * 0.02 + (random(st2 + 42.0) * 0.2);
-
-
-            float current_timing_offset;
-            if (u_reverse == 1) {
-                current_timing_offset = timing_offset_outro;
-                 // Outro logic: opacity starts high, goes to 0 when time passes offset
-                 opacity *= 1.0 - step(current_timing_offset, u_time * animation_speed_factor);
-                 // Clamp for fade-out transition
-                 opacity *= clamp((step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
-            } else {
-                current_timing_offset = timing_offset_intro;
-                 // Intro logic: opacity starts 0, goes to base opacity when time passes offset
-                 opacity *= step(current_timing_offset, u_time * animation_speed_factor);
-                 // Clamp for fade-in transition
-                 opacity *= clamp((1.0 - step(current_timing_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
-            }
-
-
-            fragColor = vec4(color, opacity);
-            fragColor.rgb *= fragColor.a; // Premultiply alpha
-        }`}
+      source={source}
       uniforms={uniforms}
       maxFps={60}
     />
@@ -314,7 +382,6 @@ const ShaderMaterial = ({
     return preparedUniforms;
   };
 
-  // Shader material
   const material = useMemo(() => {
     const materialObject = new THREE.ShaderMaterial({
       vertexShader: `
@@ -506,7 +573,6 @@ const SignInPage = ({ className }: SignInPageProps) => {
     }
   };
 
-  // Focus first input when code screen appears
   useEffect(() => {
     if (step === "code") {
       setTimeout(() => {
@@ -521,24 +587,19 @@ const SignInPage = ({ className }: SignInPageProps) => {
       newCode[index] = value;
       setCode(newCode);
       
-      // Focus next input if value is entered
       if (value && index < 5) {
         codeInputRefs.current[index + 1]?.focus();
       }
       
-      // Check if code is complete
       if (index === 5 && value) {
         const isComplete = newCode.every(digit => digit.length === 1);
         if (isComplete) {
-          // First show the new reverse canvas
           setReverseCanvasVisible(true);
           
-          // Then hide the original canvas after a small delay
           setTimeout(() => {
             setInitialCanvasVisible(false);
           }, 50);
           
-          // Transition to success screen after animation
           setTimeout(() => {
             setStep("success");
           }, 2000);
@@ -556,7 +617,6 @@ const SignInPage = ({ className }: SignInPageProps) => {
   const handleBackClick = () => {
     setStep("email");
     setCode(["", "", "", "", "", ""]);
-    // Reset animations if going back
     setReverseCanvasVisible(false);
     setInitialCanvasVisible(true);
   };
@@ -564,7 +624,6 @@ const SignInPage = ({ className }: SignInPageProps) => {
   return (
     <div className={cn("flex w-[100%] flex-col min-h-screen bg-black relative", className)}>
       <div className="absolute inset-0 z-0">
-        {/* Initial canvas (forward animation) */}
         {initialCanvasVisible && (
           <div className="absolute inset-0">
             <CanvasRevealEffect
@@ -580,7 +639,6 @@ const SignInPage = ({ className }: SignInPageProps) => {
           </div>
         )}
         
-        {/* Reverse canvas (appears when code is complete) */}
         {reverseCanvasVisible && (
           <div className="absolute inset-0">
             <CanvasRevealEffect
@@ -600,14 +658,10 @@ const SignInPage = ({ className }: SignInPageProps) => {
         <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-black to-transparent" />
       </div>
       
-      {/* Content Layer */}
       <div className="relative z-10 flex flex-col flex-1">
-        {/* Top navigation */}
         <MiniNavbar />
 
-        {/* Main content container */}
         <div className="flex flex-1 flex-col lg:flex-row ">
-          {/* Left side (form) */}
           <div className="flex-1 flex flex-col justify-center items-center">
             <div className="w-full mt-[150px] max-w-sm">
               <AnimatePresence mode="wait">
