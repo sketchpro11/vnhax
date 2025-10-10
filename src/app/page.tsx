@@ -1,5 +1,6 @@
 
 
+
 "use client";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -9,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import HomeHeader from "./header";
 import NewItemsLoading from "./new-items-loading";
 import WordAnimator from "./word-animator";
+import MinimalistDock from "@/components/ui/minimal-dock";
 
 export default function Home() {
   const [localTheme, setLocalTheme] = useState<"light" | "dark">("light");
@@ -172,6 +174,9 @@ export default function Home() {
           {blocks}
         </div>
       </section>
+      <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
+         <MinimalistDock />
+      </div>
     </div>
   );
 }
