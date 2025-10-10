@@ -8,6 +8,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import { motion } from 'framer-motion'
+import { DottedGlowBackground } from '@/components/ui/dotted-glow-background'
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -70,6 +71,7 @@ export default function LoginPage() {
 
   return (
     <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative bg-black">
+      <DottedGlowBackground darkColor="#ffffff" color="rgba(255,255,255,0.7)" />
       <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
