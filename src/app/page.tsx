@@ -281,7 +281,7 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {productCards.map((card) => (
                   <Link href={card.href} key={card.title}>
-                    <Card className="bg-white dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg">
+                    <Card className="dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg bg-white">
                       <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -289,7 +289,7 @@ export default function Home() {
                       <CardHeader className="relative z-10 h-full flex flex-col justify-between">
                         <div style={{color: '#71717A'}}>{card.icon}</div>
                         <div>
-                          <CardTitle>{card.title}</CardTitle>
+                          <CardTitle className="pb-1">{card.title}</CardTitle>
                           <CardDescription>{card.description}</CardDescription>
                         </div>
                       </CardHeader>
