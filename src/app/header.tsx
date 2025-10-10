@@ -343,8 +343,8 @@ export default function HomeHeader({
                           <CardHeader className="relative z-10 h-full flex flex-col justify-between">
                             <div>{card.icon}</div>
                             <div>
-                              <CardTitle className="pb-1">{card.title}</CardTitle>
-                              <CardDescription>{card.description}</CardDescription>
+                              <CardTitle className="pb-1 font-headline">{card.title}</CardTitle>
+                              <CardDescription className="font-headline">{card.description}</CardDescription>
                             </div>
                           </CardHeader>
                         </Card>
@@ -355,7 +355,7 @@ export default function HomeHeader({
                     {productLinks.map((link) => (
                       <Link key={link.href} href={link.href} className="flex items-center gap-2 text-muted-foreground hover:text-foreground dark:hover:bg-white dark:hover:text-black hover:bg-accent transition-colors p-1 rounded-md">
                         {link.icon}
-                        <span>{link.title}</span>
+                        <span className="font-headline">{link.title}</span>
                       </Link>
                     ))}
                   </div>
@@ -382,8 +382,8 @@ export default function HomeHeader({
                       <CardHeader className="h-full flex flex-col justify-between relative z-10">
                         {card.icon}
                         <div>
-                            <CardTitle className="pt-2">{card.title}</CardTitle>
-                            <CardDescription>{card.description}</CardDescription>
+                            <CardTitle className="pt-2 font-headline">{card.title}</CardTitle>
+                            <CardDescription className="font-headline">{card.description}</CardDescription>
                         </div>
                       </CardHeader>
                       <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
@@ -394,8 +394,8 @@ export default function HomeHeader({
                       <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
                         <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                           <div>
-                              <CardTitle className="text-base">{card.title}</CardTitle>
-                              <CardDescription>{card.description}</CardDescription>
+                              <CardTitle className="text-base font-headline">{card.title}</CardTitle>
+                              <CardDescription className="font-headline">{card.description}</CardDescription>
                           </div>
                           {card.icon}
                         </CardHeader>
@@ -408,8 +408,8 @@ export default function HomeHeader({
                     <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
                       <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                           <div>
-                              <CardTitle>{card.title}</CardTitle>
-                              <CardDescription>{card.description}</CardDescription>
+                              <CardTitle className="font-headline">{card.title}</CardTitle>
+                              <CardDescription className="font-headline">{card.description}</CardDescription>
                           </div>
                           {card.icon}
                       </CardHeader>
