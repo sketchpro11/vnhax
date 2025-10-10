@@ -8,7 +8,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import { motion } from 'framer-motion'
-import { DottedGlowBackground } from '@/components/ui/dotted-glow-background'
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -70,9 +69,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative">
-       <DottedGlowBackground />
-      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white dark:bg-gray-900/80 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden z-10">
+    <div className="w-full h-full min-h-screen flex items-center justify-center p-4 relative bg-black">
+      <div className="flex flex-col md:flex-row w-full h-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden z-10">
         {/* Left Panel */}
         <div className="flex-1 relative overflow-hidden md:block hidden">
           <div className="absolute top-6 left-6 z-10">
@@ -97,10 +95,10 @@ export default function LoginPage() {
         {/* Right Panel */}
         <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Welcome Back</h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <h1 className="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h1>
+            <p className="text-gray-600">
               Don't have an account?{' '}
-              <Link href="/signup" className="text-blue-500 hover:text-blue-400 font-medium">
+              <Link href="/signup" className="text-blue-500 hover:text-blue-600 font-medium">
                 Sign up
               </Link>
             </p>
@@ -109,7 +107,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
                 Email Address
               </label>
               <AnimatedBeamInput
@@ -125,7 +123,7 @@ export default function LoginPage() {
 
             {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -142,7 +140,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-800 rounded-full transition-colors"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5 text-gray-500" />
@@ -159,13 +157,13 @@ export default function LoginPage() {
                         type="checkbox"
                         id="rememberMe"
                         name="rememberMe"
-                        className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-500"
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                     />
-                    <label htmlFor="rememberMe" className="text-sm text-gray-400">
+                    <label htmlFor="rememberMe" className="text-sm text-gray-600">
                         Remember me
                     </label>
                 </div>
-                <Link href="#" className="text-sm text-blue-500 hover:text-blue-400 font-medium">
+                <Link href="#" className="text-sm text-blue-500 hover:text-blue-600 font-medium">
                     Forgot Password?
                 </Link>
             </div>
@@ -175,11 +173,11 @@ export default function LoginPage() {
              <motion.button
               type="submit"
               disabled={isSubmitting}
-              className="w-full relative overflow-hidden py-2.5 px-4 rounded-lg font-medium bg-white text-black"
+              className="w-full relative overflow-hidden py-2.5 px-4 rounded-lg font-medium bg-black text-white"
               initial={false}
               animate={{
-                backgroundColor: isSubmitting ? 'rgb(31 41 55)' : 'rgb(255 255 255)',
-                color: isSubmitting ? 'rgb(255 255 255)' : 'rgb(0 0 0)',
+                backgroundColor: isSubmitting ? 'rgb(55 65 81)' : 'rgb(0 0 0)',
+                color: isSubmitting ? 'rgb(209 213 219)' : 'rgb(255 255 255)',
               }}
               transition={{ duration: 0.3 }}
             >
@@ -208,10 +206,10 @@ export default function LoginPage() {
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-gray-700" />
+                <span className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-gray-900 px-2 text-gray-500">OR</span>
+                <span className="bg-white px-2 text-gray-500">OR</span>
               </div>
             </div>
 
@@ -219,12 +217,12 @@ export default function LoginPage() {
                <motion.button
                 whileHover={{
                   scale: 1.02,
-                  boxShadow: '0px 4px 20px rgba(255, 255, 255, 0.1)',
+                  boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.1)',
                   transition: { duration: 0.2 },
                 }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
-                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-700 rounded-lg shadow-sm bg-gray-800 text-sm font-medium text-gray-200 hover:bg-gray-700"
+                className="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 <GoogleIcon className="w-5 h-5 mr-3" />
                 Sign in with Google
@@ -249,5 +247,3 @@ export default function LoginPage() {
     </div>
   )
 }
-
-    
