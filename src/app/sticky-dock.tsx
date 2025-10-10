@@ -1,11 +1,11 @@
 
 "use client"
 import {
-  Activity,
-  Component,
+  Download,
+  Handshake,
   HomeIcon,
-  Mail,
-  Package,
+  Podcast,
+  FileWarning,
   ScrollText,
   SunMoon,
 } from 'lucide-react';
@@ -23,21 +23,21 @@ const data = [
   {
     title: 'Products',
     icon: (
-      <Package className='h-full w-full text-neutral-600 dark:text-neutral-300' />
+      <Download className='h-full w-full text-neutral-600 dark:text-neutral-300' />
     ),
     href: '#',
   },
   {
-    title: 'Components',
+    title: 'Streaming',
     icon: (
-      <Component className='h-full w-full text-neutral-600 dark:text-neutral-300' />
+      <Podcast className='h-full w-full text-neutral-600 dark:text-neutral-300' />
     ),
     href: '#',
   },
   {
-    title: 'Activity',
+    title: 'Reseller',
     icon: (
-      <Activity className='h-full w-full text-neutral-600 dark:text-neutral-300' />
+      <Handshake className='h-full w-full text-neutral-600 dark:text-neutral-300' />
     ),
     href: '#',
   },
@@ -49,9 +49,9 @@ const data = [
     href: '#',
   },
   {
-    title: 'Email',
+    title: 'Errors',
     icon: (
-      <Mail className='h-full w-full text-neutral-600 dark:text-neutral-300' />
+      <FileWarning className='h-full w-full text-neutral-600 dark:text-neutral-300' />
     ),
     href: '#',
   },
