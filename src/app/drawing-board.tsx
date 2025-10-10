@@ -18,7 +18,7 @@ export default function DrawingBoard() {
   };
 
   return (
-    <div className="flex h-full w-full flex-col items-center gap-4">
+    <div className="flex h-full w-full flex-col items-center gap-2 sm:gap-4 p-2 sm:p-4">
       <div className="flex-grow w-full h-full rounded-lg border border-border bg-white shadow-lg overflow-hidden">
         <Canvas ref={canvasRef} color={color} brushSize={brushSize} />
       </div>

@@ -38,8 +38,8 @@ export default function Toolbar({
   onDownload,
 }: ToolbarProps) {
   return (
-    <Card className="w-full max-w-sm shadow-md sm:max-w-md md:max-w-lg">
-      <CardContent className="flex items-center justify-center gap-2 p-2 sm:gap-4">
+    <Card className="w-full max-w-sm sm:max-w-md md:max-w-lg shadow-md">
+      <CardContent className="flex items-center justify-center gap-1 sm:gap-2 md:gap-4 p-2">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="icon" aria-label="Select color">
