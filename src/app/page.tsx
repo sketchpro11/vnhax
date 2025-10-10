@@ -64,12 +64,12 @@ const productCards = [
 
   const legalLargeCards = [
     {
-      icon: <Users className="w-8 h-8 text-primary" style={{color: '#334CEC'}} />,
+      icon: <Users className="w-8 h-8 text-muted-foreground" />,
       title: "About Us",
       description: "Learn more about our story and team",
     },
     {
-      icon: <Phone className="w-8 h-8 text-primary" style={{color: '#334CEC'}} />,
+      icon: <Phone className="w-8 h-8 text-muted-foreground" />,
       title: "Contact Us",
       description: "Get in touch with our team for support.",
     },
@@ -77,17 +77,17 @@ const productCards = [
 
   const legalRightCards = [
     {
-      icon: <Map className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <Map className="w-6 h-6 text-muted-foreground" />,
       title: "Sitemap",
       description: "Explore our site for SEO and crawling.",
     },
     {
-      icon: <Leaf className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
       title: "Blog",
       description: "Insights, tutorials, and announcements.",
     },
     {
-      icon: <HelpCircle className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <HelpCircle className="w-6 h-6 text-muted-foreground" />,
       title: "FAQ",
       description: "Find answers to your questions.",
     },
@@ -95,17 +95,17 @@ const productCards = [
 
   const legalBottomCards = [
     {
-      icon: <FileText className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
       title: "Terms of Service",
       description: "Understand how we operate.",
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
       title: "Privacy Policy",
       description: "How we protect your data.",
     },
     {
-      icon: <FileWarning className="w-6 h-6 text-primary" style={{color: '#334CEC'}} />,
+      icon: <FileWarning className="w-6 h-6 text-muted-foreground" />,
       title: "Disclaimer",
       description: "Important legal information.",
     },
@@ -287,7 +287,7 @@ export default function Home() {
                          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </div>
                       <CardHeader className="relative z-10">
-                        <div className="text-primary" style={{color: '#334CEC'}}>{card.icon}</div>
+                        <div style={{color: '#F9FAFB'}}>{card.icon}</div>
                         <CardTitle className="pt-4">{card.title}</CardTitle>
                         <CardDescription>{card.description}</CardDescription>
                       </CardHeader>
