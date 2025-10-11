@@ -49,7 +49,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             left: 0,
             right: 0,
           }}
-          className="w-full bg-gradient-to-t from-primary to-primary/70 bg-clip-text text-transparent"
+          className="w-full bg-gradient-to-r from-blue-600 via-pink-500 to-purple-600 bg-clip-text text-transparent"
         >
           {words[currentIndex]}
         </motion.span>
