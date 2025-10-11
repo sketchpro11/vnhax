@@ -7,7 +7,7 @@ const people = [
     id: 1,
     name: "Ahmed Khan",
     designation: "Pro Gamer",
-    image: "https://images.unsplash.com/photo-1639747280804-dd2d6b3d883e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHBha2lzdGFuaSUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+    image: "https://iili.io/KNW5b72.jpg",
   },
   {
     id: 2,
