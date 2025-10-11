@@ -241,7 +241,7 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
             <ParticleButton
-              className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4"
+              className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4 hover-shimmer-button"
             >
               <Image
                 src="https://iili.io/KwWNaLX.png"
@@ -254,7 +254,7 @@ export default function Home() {
               </span>
             </ParticleButton>
             <ParticleButton
-              className="w-full rounded-full !bg-primary !py-4"
+              className="w-full rounded-full !bg-primary !py-4 hover-shimmer-button"
             >
                <Image
                 src="https://iili.io/KjDgb1V.png"

@@ -297,3 +297,34 @@
   -ms-transform: translateY(-50%);
   transform: translateY(-50%);
 }
+
+.hover-shimmer-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-shimmer-button:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: shimmer-button 1.5s infinite;
+}
+
+@keyframes shimmer-button {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
