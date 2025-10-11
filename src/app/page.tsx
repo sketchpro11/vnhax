@@ -256,7 +256,7 @@ export default function Home() {
               </span>
             </ParticleButton>
             <ParticleButton
-              className="w-full rounded-full !bg-[#334cec] !py-4"
+              className="w-full rounded-full !bg-primary !py-4"
             >
                <Image
                 src="https://iili.io/KjDgb1V.png"

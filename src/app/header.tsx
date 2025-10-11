@@ -214,7 +214,7 @@ export default function HomeHeader({
                   <Button
                     variant="default"
                     size="icon"
-                    className="md:hidden z-50 bg-blue-600 hover:bg-blue-700 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
+                    className="md:hidden z-50 bg-primary hover:bg-primary/90 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
                   >
                     <Menu className="h-5 w-5" />
                   </Button>
@@ -237,9 +237,9 @@ export default function HomeHeader({
                      <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); }}>
                        <button
                          className={cn(
-                           "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                           "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
                            (pathname.startsWith(item.href) || isProductsOpen) &&
-                             "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                             "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
                          )}
                        >
                          <span>{item.label}</span>
@@ -258,9 +258,9 @@ export default function HomeHeader({
                     <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); }}>
                       <button
                         className={cn(
-                          "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                          "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
                           (pathname.startsWith(item.href) || isLegalOpen) &&
-                            "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                            "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
                         )}
                       >
                         <span>{item.label}</span>
@@ -280,9 +280,9 @@ export default function HomeHeader({
                     href={item.href}
                     onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); setIsSearchOpen(false); }}
                     className={cn(
-                      "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                      "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                       pathname.startsWith(item.href) &&
-                        "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                        "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
                     )}
                   >
                     <span>{item.label}</span>
@@ -314,7 +314,7 @@ export default function HomeHeader({
              </a>
              <Link href="/signup">
                <ShimmerButton
-                 background="#334cec"
+                 background="hsl(var(--primary))"
                  className="h-10 items-center flex justify-center px-3 rounded-md"
                >
                  <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">

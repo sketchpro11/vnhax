@@ -8,7 +8,7 @@ function NewItemsLoading() {
     <>
       <a
         href={item?.href}
-        className=" inline-flex justify-center w-fit mx-auto items-center gap-1 rounded-full  bg-[#334cec] border-4 dark:border-neutral-800 border-neutral-200  shadow-[#080808]  py-0.5 pl-0.5 pr-3 text-xs "
+        className=" inline-flex justify-center w-fit mx-auto items-center gap-1 rounded-full  bg-primary border-4 dark:border-neutral-800 border-neutral-200  shadow-[#080808]  py-0.5 pl-0.5 pr-3 text-xs "
       >
         <div className="rounded-full bg-[#fcfdff] px-2 py-1 text-xs text-black ">
           Update
