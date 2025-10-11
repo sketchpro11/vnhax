@@ -1,5 +1,4 @@
 
-
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
@@ -79,27 +78,27 @@ export default function HomeHeader() {
     {
       title: "Errors",
       href: "/errors",
-      icon: <Image src="https://iili.io/KNa2O41.png" alt="Errors" width={20} height={20} />,
+      icon: <Image src="https://iili.io/KN09Nuj.png" alt="Errors" width={20} height={20} />,
     },
     {
       title: "Changelog",
       href: "/changelog",
-      icon: <Image src="https://iili.io/KNa2NEP.png" alt="Changelog" width={20} height={20} />,
+      icon: <Image src="https://iili.io/KN0JM7e.png" alt="Changelog" width={20} height={20} />,
     },
     {
       title: "Apply Reseller",
       href: "/reseller",
-      icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={20} height={20} />,
+      icon: <Image src="https://iili.io/KN0dWFI.png" alt="Apply Reseller" width={20} height={20} />,
     },
     {
       title: "Apply Streaming",
       href: "/streaming",
-      icon: <Image src="https://iili.io/KNa2Mpj.png" alt="Apply Streaming" width={20} height={20} />,
+      icon: <Image src="https://iili.io/KN0FSPR.png" alt="Apply Streaming" width={20} height={20} />,
     },
     {
       title: "Apply Social Media",
       href: "/social-media",
-      icon: <Image src="https://iili.io/KNa2XhQ.png" alt="Apply Social Media" width={20} height={20} />,
+      icon: <Image src="https://iili.io/KN0f2dN.png" alt="Apply Social Media" width={20} height={20} />,
     },
   ];
 

@@ -1,3 +1,4 @@
+
 "use client";
 import { useState } from "react";
 import {
@@ -62,11 +63,11 @@ const productCards = [
   ];
 
   const productLinks = [
-    { title: "Errors", href: "/errors", icon: <Image src="https://iili.io/KNa2O41.png" alt="Errors" width={18} height={18} /> },
-    { title: "Changelog", href: "/changelog", icon: <Image src="https://iili.io/KNa2NEP.png" alt="Changelog" width={18} height={18} /> },
-    { title: "Apply Reseller", href: "/reseller", icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={18} height={18} /> },
-    { title: "Apply Streaming", href: "/streaming", icon: <Image src="https://iili.io/KNa2Mpj.png" alt="Apply Streaming" width={18} height={18} />},
-    { title: "Apply Social Media", href: "/social-media", icon: <Image src="https://iili.io/KNa2XhQ.png" alt="Apply Social Media" width={18} height={18} />},
+    { title: "Errors", href: "/errors", icon: <Image src="https://iili.io/KN09Nuj.png" alt="Errors" width={18} height={18} /> },
+    { title: "Changelog", href: "/changelog", icon: <Image src="https://iili.io/KN0JM7e.png" alt="Changelog" width={18} height={18} /> },
+    { title: "Apply Reseller", href: "/reseller", icon: <Image src="https://iili.io/KN0dWFI.png" alt="Apply Reseller" width={18} height={18} /> },
+    { title: "Apply Streaming", href: "/streaming", icon: <Image src="https://iili.io/KN0FSPR.png" alt="Apply Streaming" width={18} height={18} />},
+    { title: "Apply Social Media", href: "/social-media", icon: <Image src="https://iili.io/KN0f2dN.png" alt="Apply Social Media" width={18} height={18} />},
   ];
 
   const legalLinks = [
@@ -163,7 +164,7 @@ export const MobileNavDrawer = ({
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl md:rounded-r-none rounded-tr-2xl rounded-br-2xl"
+        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl rounded-tr-2xl rounded-br-2xl"
       >
         <SheetHeader className="p-5 pb-0">
             <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
