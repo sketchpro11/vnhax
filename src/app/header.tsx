@@ -210,7 +210,7 @@ export default function HomeHeader({
               open={isOpen}
               onOpenChange={setIsOpen}
             >
-              <Drawer.Trigger className="px-3 text-white h-10 grid place-content-center bg-primary hover:bg-primary/90 w-fit rounded-lg">
+              <Drawer.Trigger className="px-3 text-white h-10 grid place-content-center bg-blue-600 hover:bg-blue-700 w-fit rounded-lg">
                 <AlignJustify />
               </Drawer.Trigger>
               <Drawer.Portal>
