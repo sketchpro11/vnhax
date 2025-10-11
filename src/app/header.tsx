@@ -57,19 +57,19 @@ export default function HomeHeader() {
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={24} height={24} /></div>,
+      icon: <Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={24} height={24} className="p-1.5"/>,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={24} height={24} /></div>,
+      icon: <Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={24} height={24} className="p-1.5"/>,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={24} height={24} /></div>,
+      icon: <Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={24} height={24} className="p-1.5"/>,
       href: "/products/android",
     },
   ];
@@ -448,4 +448,6 @@ export default function HomeHeader() {
 }
 
     
+    
+
     
