@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card, CardTitle, CardDescription, CardHeader, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -52,6 +53,7 @@ export default function HomeHeader({
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<string | null>(null);
 
   const productCards = [
     {
@@ -249,10 +251,77 @@ export default function HomeHeader({
                         />
                       </div>
                     <nav className="flex flex-col gap-1 p-2">
+                    <Accordion type="single" collapsible value={openAccordion} onValueChange={setOpenAccordion}>
                     {navItems.map((item) => (
+                      item.isDropdown ? (
+                         <AccordionItem value={item.dropdownType!} key={item.href} className="border-b-0">
+                          <AccordionTrigger className={cn("cursor-pointer gap-3 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-medium text-foreground no-underline hover:no-underline",
+                          (pathname.startsWith(item.href) || openAccordion === item.dropdownType) && "dark:text-blue-500 text-blue-500 dark:bg-neutral-900 bg-neutral-200")}>
+                            <div className="flex items-center gap-3">
+                              {item.icon}
+                              <span>{item.label}</span>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="overflow-hidden">
+                            <AnimatePresence>
+                            {openAccordion === item.dropdownType && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                                className="pl-4 border-l border-border ml-5"
+                              >
+                                {item.dropdownType === 'products' && (
+                                  <div className="pt-2 flex flex-col gap-2">
+                                    {productCards.map(card => (
+                                      <Link key={card.href} href={card.href} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800">
+                                        {card.icon}
+                                        <div>
+                                          <p className="font-semibold text-sm">{card.title}</p>
+                                          <p className="text-xs text-muted-foreground">{card.description}</p>
+                                        </div>
+                                      </Link>
+                                    ))}
+                                    <Separator className="my-2"/>
+                                    {productLinks.map(link => (
+                                       <Link key={link.href} href={link.href} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800 text-sm">
+                                         {link.icon}
+                                         <span>{link.title}</span>
+                                       </Link>
+                                    ))}
+                                  </div>
+                                )}
+                                {item.dropdownType === 'legal' && (
+                                  <div className="pt-2 flex flex-col gap-2">
+                                     {legalLargeCards.map((card, index) => (
+                                       <Link key={index} href="#" className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800">
+                                         {card.icon}
+                                         <div>
+                                          <p className="font-semibold text-sm">{card.title}</p>
+                                          <p className="text-xs text-muted-foreground">{card.description}</p>
+                                        </div>
+                                       </Link>
+                                     ))}
+                                     <Separator className="my-2"/>
+                                     {[...legalRightCards, ...legalBottomCards].map((card, index) => (
+                                       <Link key={index} href="#" className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800 text-sm">
+                                         {card.icon}
+                                          <span>{card.title}</span>
+                                       </Link>
+                                     ))}
+                                  </div>
+                                )}
+                              </motion.div>
+                            )}
+                            </AnimatePresence>
+                          </AccordionContent>
+                         </AccordionItem>
+                      ) : (
                       <Link
                         key={item.href}
                         href={item.href}
+                        onClick={() => setOpenAccordion(null)}
                         className={cn(
                           "cursor-pointer gap-3 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-medium text-foreground",
                           pathname.startsWith(item.href) &&
@@ -262,7 +331,9 @@ export default function HomeHeader({
                          {item.icon}
                         <span>{item.label}</span>
                       </Link>
+                      )
                     ))}
+                    </Accordion>
                     </nav>
                   </div>
                 </Drawer.Content>
