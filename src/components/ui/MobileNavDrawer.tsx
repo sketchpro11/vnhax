@@ -159,8 +159,8 @@ export const MobileNavDrawer = ({
         side="left"
         className="w-[300px] p-0 bg-drawer-bg border-drawer-divider flex flex-col shadow-2xl"
       >
-        <SheetHeader className="sr-only">
-            <SheetTitle>Mobile Navigation Menu</SheetTitle>
+        <SheetHeader className="p-5 pb-0">
+            <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
         </SheetHeader>
         
         {/* Header with User Profile */}
