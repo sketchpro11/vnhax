@@ -127,14 +127,6 @@ export const MobileNavDrawer = ({
                 </p>
               </div>
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => onOpenChange(false)}
-              className="h-9 w-9 rounded-full hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item transition-all duration-200"
-            >
-              <X className="h-5 w-5" />
-            </Button>
           </div>
           <div className="h-px bg-gradient-to-r from-transparent via-drawer-divider to-transparent" />
         </div>
