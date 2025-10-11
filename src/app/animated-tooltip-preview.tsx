@@ -13,7 +13,7 @@ const people = [
     id: 2,
     name: "Jessica Miller",
     designation: "Content Creator",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+    image: "https://iili.io/KNWT4PR.jpg",
   },
   {
     id: 3,
