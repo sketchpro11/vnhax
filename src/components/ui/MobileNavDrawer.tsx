@@ -48,17 +48,17 @@ const productCards = [
     {
       title: "PC Products",
       href: "/products/pc",
-      icon: <Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={20} height={20} />
+      icon: <Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={20} height={20} className="bg-[#F9FAFB] rounded-md" />
     },
     {
       title: "iOS Products",
       href: "/products/ios",
-       icon: <Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={20} height={20} />
+       icon: <Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={20} height={20} className="bg-[#F9FAFB] rounded-md" />
     },
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={20} height={20} />
+      icon: <Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={20} height={20} className="bg-[#F9FAFB] rounded-md" />
     },
   ];
 
@@ -253,7 +253,7 @@ export const MobileNavDrawer = ({
             </AnimatePresence>
           </div>
 
-          <NavItem icon={FileText} label="Components" href="/components" />
+          <NavItem iconNode={<Image src="https://iili.io/KN1BEuI.png" alt="Components" width={20} height={20} />} label="Components" href="/components" />
           <NavItem icon={Bell} label="Notifications" badge={8} href="/notifications" />
 
           <div className="py-3">
