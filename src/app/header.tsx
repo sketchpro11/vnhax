@@ -1,4 +1,5 @@
 
+
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
@@ -22,6 +23,7 @@ import { Card, CardTitle, CardDescription, CardHeader, CardContent } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { motion, AnimatePresence } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { MobileNavDrawer } from "@/components/ui/MobileNavDrawer";
 
 
 
@@ -184,34 +186,41 @@ export default function HomeHeader({
           setIsProductsOpen(false);
         }}
       >
-        <div className="flex items-center gap-4">
-          <a href="/" className="flex items-center pl-2">
-            <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-              <span className="text-2xl font-headline font-bold">VNHAX</span>
-            </div>
-          </a>
-        </div>
-        
         {isMobile ? (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => {
-                setIsSearchOpen(!isSearchOpen);
-                setIsProductsOpen(false);
-                setIsLegalOpen(false);
-              }}
-              className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-              aria-label="Toggle search"
-            >
-              <Search className="w-5 h-5 text-foreground" />
-            </button>
-            <SkyToggle
-              isDark={localTheme === "dark"}
-              onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
-            />
-          </div>
+            <>
+            <MobileNavDrawer />
+            <a href="/" className="flex items-center pl-2">
+                <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
+                <span className="text-2xl font-headline font-bold">VNHAX</span>
+                </div>
+            </a>
+            <div className="flex items-center gap-2">
+                <button
+                onClick={() => {
+                    setIsSearchOpen(!isSearchOpen);
+                    setIsProductsOpen(false);
+                    setIsLegalOpen(false);
+                }}
+                className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                aria-label="Toggle search"
+                >
+                <Search className="w-5 h-5 text-foreground" />
+                </button>
+                <SkyToggle
+                isDark={localTheme === "dark"}
+                onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
+                />
+            </div>
+            </>
         ) : (
           <>
+            <div className="flex items-center gap-4">
+            <a href="/" className="flex items-center pl-2">
+                <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
+                <span className="text-2xl font-headline font-bold">VNHAX</span>
+                </div>
+            </a>
+            </div>
             <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
               {navItems.map((item) => {
                  if (item.dropdownType === 'products') {
@@ -430,3 +439,4 @@ export default function HomeHeader({
     </header>
   );
 }
+

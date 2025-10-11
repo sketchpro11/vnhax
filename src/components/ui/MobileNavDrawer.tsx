@@ -96,7 +96,7 @@ export const MobileNavDrawer = () => {
         <Button
           variant="outline"
           size="icon"
-          className="fixed top-4 left-4 z-50 bg-primary hover:bg-primary/90 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 md:hidden"
+          className="md:hidden z-50 bg-blue-600 hover:bg-blue-700 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
         >
           <Menu className="h-5 w-5" />
         </Button>
