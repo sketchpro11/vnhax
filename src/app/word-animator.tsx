@@ -48,7 +48,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             display: "block",
             left: 0,
             right: 0,
-            backgroundImage: "linear-gradient(to right, #0974f1, #9fccfa)",
+            backgroundImage: "linear-gradient(to top, #9fccfa, #0974f1)",
           }}
           className="w-full bg-clip-text text-transparent"
         >
