@@ -1,4 +1,3 @@
-
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
@@ -22,6 +21,7 @@ import { Card, CardTitle, CardDescription, CardHeader, CardContent } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { motion, AnimatePresence } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AppSidebar } from "@/components/app-sidebar";
 
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -219,123 +219,9 @@ export default function HomeHeader({
               <Drawer.Portal>
                 <Drawer.Overlay className="fixed inset-0 bg-black/40 z-50" />
                 <Drawer.Content
-                  className="left-2 top-2 bottom-2 fixed z-50 outline-none w-72 flex"
-                  style={
-                    {
-                      "--initial-transform": "calc(100% + 8px)",
-                    } as React.CSSProperties
-                  }
+                  className="bg-black/80 backdrop-blur-sm fixed mt-24 top-0 left-0 bottom-0 z-50 w-80"
                 >
-                  <div className="dark:bg-black bg-white border border-neutral-200 dark:border-neutral-800 p-2 h-full w-full grow flex flex-col rounded-[16px]">
-                    <div className="w-full flex justify-between items-center mb-4 p-2">
-                      <a href="/" className="flex items-center">
-                        <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                          <span className="text-xl font-headline font-bold">
-                            VNHAX
-                          </span>
-                        </div>
-                      </a>
-                      <button
-                        className="rounded-md w-fit p-2 text-muted-foreground hover:text-foreground"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        <X size={20} />
-                      </button>
-                    </div>
-                     <div className="relative mb-4 px-2">
-                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <input
-                          placeholder="Search..."
-                          className="h-10 w-full rounded-md border border-border bg-transparent pl-9 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
-                          type="search"
-                        />
-                      </div>
-                    <nav className="flex flex-col gap-1 p-2">
-                    <Accordion type="single" collapsible value={openAccordion} onValueChange={setOpenAccordion}>
-                    {navItems.map((item) => (
-                      item.isDropdown ? (
-                         <AccordionItem value={item.dropdownType!} key={item.href} className="border-b-0">
-                          <AccordionTrigger className={cn("cursor-pointer gap-3 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-medium text-foreground no-underline hover:no-underline",
-                          (pathname.startsWith(item.href) || openAccordion === item.dropdownType) && "dark:text-blue-500 text-blue-500 dark:bg-neutral-900 bg-neutral-200")}>
-                            <div className="flex items-center gap-3">
-                              {item.icon}
-                              <span>{item.label}</span>
-                            </div>
-                          </AccordionTrigger>
-                          <AccordionContent className="overflow-hidden">
-                            <AnimatePresence>
-                            {openAccordion === item.dropdownType && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
-                                exit={{ opacity: 0, height: 0 }}
-                                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                                className="pl-4 border-l border-border ml-5"
-                              >
-                                {item.dropdownType === 'products' && (
-                                  <div className="pt-2 flex flex-col gap-2">
-                                    {productCards.map(card => (
-                                      <Link key={card.href} href={card.href} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800">
-                                        {card.icon}
-                                        <div>
-                                          <p className="font-semibold text-sm">{card.title}</p>
-                                          <p className="text-xs text-muted-foreground">{card.description}</p>
-                                        </div>
-                                      </Link>
-                                    ))}
-                                    <Separator className="my-2"/>
-                                    {productLinks.map(link => (
-                                       <Link key={link.href} href={link.href} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800 text-sm">
-                                         {link.icon}
-                                         <span>{link.title}</span>
-                                       </Link>
-                                    ))}
-                                  </div>
-                                )}
-                                {item.dropdownType === 'legal' && (
-                                  <div className="pt-2 flex flex-col gap-2">
-                                     {legalLargeCards.map((card, index) => (
-                                       <Link key={index} href="#" className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800">
-                                         {card.icon}
-                                         <div>
-                                          <p className="font-semibold text-sm">{card.title}</p>
-                                          <p className="text-xs text-muted-foreground">{card.description}</p>
-                                        </div>
-                                       </Link>
-                                     ))}
-                                     <Separator className="my-2"/>
-                                     {[...legalRightCards, ...legalBottomCards].map((card, index) => (
-                                       <Link key={index} href="#" className="flex items-center gap-3 p-2 rounded-md hover:bg-accent dark:hover:bg-neutral-800 text-sm">
-                                         {card.icon}
-                                          <span>{card.title}</span>
-                                       </Link>
-                                     ))}
-                                  </div>
-                                )}
-                              </motion.div>
-                            )}
-                            </AnimatePresence>
-                          </AccordionContent>
-                         </AccordionItem>
-                      ) : (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpenAccordion(null)}
-                        className={cn(
-                          "cursor-pointer gap-3 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-medium text-foreground",
-                          pathname.startsWith(item.href) &&
-                            "dark:text-blue-500 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
-                        )}
-                      >
-                         {item.icon}
-                        <span>{item.label}</span>
-                      </Link>
-                      )
-                    ))}
-                    </Accordion>
-                    </nav>
-                  </div>
+                  <AppSidebar />
                 </Drawer.Content>
               </Drawer.Portal>
             </Drawer.Root>
