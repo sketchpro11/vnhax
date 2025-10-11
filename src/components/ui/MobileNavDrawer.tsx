@@ -181,7 +181,7 @@ export const MobileNavDrawer = ({
               </div>
               <div>
                 <p className="text-xs text-drawer-item-muted font-medium">Hello 👋</p>
-                <p className="text-xl font-bold text-drawer-item bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                <p className="text-xl font-bold text-drawer-item">
                   VNHAX
                 </p>
               </div>
