@@ -13,7 +13,6 @@ import { Switch } from "@/components/ui/switch";
 import {
   Menu,
   Grid3x3,
-  GraduationCap,
   Lock,
   BookOpen,
   ChevronUp,
@@ -24,7 +23,6 @@ import {
   UserPlus,
   Moon,
   Sun,
-  Layers,
   Briefcase,
   Code,
   ShieldAlert,
@@ -49,26 +47,26 @@ const productCards = [
     {
       title: "PC Products",
       href: "/products/pc",
-      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={20} height={20} /></div>
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2SyJ.png" alt="PC Products" width={20} height={20} /></div>
     },
     {
       title: "iOS Products",
       href: "/products/ios",
-       icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={20} height={20} /></div>
+       icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2k3F.png" alt="iOS Products" width={20} height={20} /></div>
     },
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={20} height={20} /></div>
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa28va.png" alt="Android Products" width={20} height={20} /></div>
     },
   ];
 
   const productLinks = [
-    { title: "Errors", href: "/errors", icon: <ShieldAlert size={18} /> },
-    { title: "Changelog", href: "/changelog", icon: <ScrollText size={18} /> },
-    { title: "Apply Reseller", href: "/reseller", icon: <Users size={18} /> },
-    { title: "Apply Streaming", href: "/streaming", icon: <Handshake size={18} />},
-    { title: "Apply Social Media", href: "/social-media", icon: <Radio size={18} />},
+    { title: "Errors", href: "/errors", icon: <Image src="https://iili.io/KNa2O41.png" alt="Errors" width={18} height={18} /> },
+    { title: "Changelog", href: "/changelog", icon: <Image src="https://iili.io/KNa2NEP.png" alt="Changelog" width={18} height={18} /> },
+    { title: "Apply Reseller", href: "/reseller", icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={18} height={18} /> },
+    { title: "Apply Streaming", href: "/streaming", icon: <Image src="https://iili.io/KNa2Mpj.png" alt="Apply Streaming" width={18} height={18} />},
+    { title: "Apply Social Media", href: "/social-media", icon: <Image src="https://iili.io/KNa2XhQ.png" alt="Apply Social Media" width={18} height={18} />},
   ];
 
   const legalLinks = [
@@ -106,15 +104,17 @@ export const MobileNavDrawer = ({
     onClick,
     isAccordion,
     isOpen,
-    href
+    href,
+    iconNode
   }: {
-    icon: any;
+    icon?: any;
     label: string;
     badge?: number;
     onClick?: () => void;
     isAccordion?: boolean;
     isOpen?: boolean;
     href?: string;
+    iconNode?: React.ReactNode;
   }) => {
     const content = (
       <div
@@ -123,7 +123,8 @@ export const MobileNavDrawer = ({
           "hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item active:scale-[0.98]"
         )}
       >
-        <Icon className="w-5 h-5 flex-shrink-0" />
+        {Icon && <Icon className="w-5 h-5 flex-shrink-0" />}
+        {iconNode && <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">{iconNode}</div>}
         <span className="flex-1 text-left font-medium">{label}</span>
         {badge !== undefined && (
           <span className="px-2.5 py-0.5 bg-gradient-to-r from-badge-orange to-badge-yellow text-white text-xs font-bold rounded-full shadow-sm">
@@ -162,7 +163,7 @@ export const MobileNavDrawer = ({
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl rounded-r-2xl"
+        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl rounded-r-2xl md:rounded-r-none"
       >
         <SheetHeader className="p-5 pb-0">
             <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
@@ -194,7 +195,7 @@ export const MobileNavDrawer = ({
         <div className="flex-1 overflow-y-auto px-3 space-y-1 scrollbar-thin">
            <div>
             <NavItem 
-              icon={Layers} 
+              iconNode={<Image src="https://iili.io/KNa2wCB.png" alt="Products" width={20} height={20} />}
               label="Products" 
               isAccordion 
               isOpen={openAccordion === 'products'}
@@ -217,8 +218,8 @@ export const MobileNavDrawer = ({
             </AnimatePresence>
           </div>
 
-          <NavItem icon={GraduationCap} label="Courses" badge={3} href="/courses"/>
-          <NavItem icon={Code} label="Free Tools" href="/free-tools" />
+          <NavItem iconNode={<Image src="https://iili.io/KNa2WTx.png" alt="Courses" width={20} height={20} />} label="Courses" badge={3} href="/courses"/>
+          <NavItem iconNode={<Image src="https://iili.io/KNa2hQV.png" alt="Free Tools" width={20} height={20} />} label="Free Tools" href="/free-tools" />
 
           <div className="py-2">
             <div className="h-px bg-gradient-to-r from-transparent via-drawer-divider to-transparent mx-2" />

@@ -5,7 +5,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert, Search, Menu } from "lucide-react";
+import { X, Building, Newspaper, Briefcase, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert, Search, Menu } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -58,19 +58,19 @@ export default function HomeHeader() {
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} /></div>,
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2SyJ.png" alt="PC Products" width={24} height={24} /></div>,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} /></div>,
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2k3F.png" alt="iOS Products" width={24} height={24} /></div>,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa28va.png" alt="Android Products" width={24} height={24} /></div>,
       href: "/products/android",
     },
   ];
@@ -79,33 +79,33 @@ export default function HomeHeader() {
     {
       title: "Errors",
       href: "/errors",
-      icon: <ShieldAlert size={20} />,
+      icon: <Image src="https://iili.io/KNa2O41.png" alt="Errors" width={20} height={20} />,
     },
     {
       title: "Changelog",
       href: "/changelog",
-      icon: <ScrollText size={20} />,
+      icon: <Image src="https://iili.io/KNa2NEP.png" alt="Changelog" width={20} height={20} />,
     },
     {
       title: "Apply Reseller",
       href: "/reseller",
-      icon: <Users size={20} />,
+      icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={20} height={20} />,
     },
     {
       title: "Apply Streaming",
       href: "/streaming",
-      icon: <Handshake size={20} />,
+      icon: <Image src="https://iili.io/KNa2Mpj.png" alt="Apply Streaming" width={20} height={20} />,
     },
     {
       title: "Apply Social Media",
       href: "/social-media",
-      icon: <Radio size={20} />,
+      icon: <Image src="https://iili.io/KNa2XhQ.png" alt="Apply Social Media" width={20} height={20} />,
     },
   ];
 
   const legalLargeCards = [
     {
-      icon: <Users className="w-8 h-8 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KNa2gTv.png" alt="About Us" width={32} height={32} />,
       title: "About Us",
       description: "Learn more about our story and team",
     },
@@ -159,10 +159,10 @@ export default function HomeHeader() {
       label: "Products",
       isDropdown: true,
       dropdownType: 'products',
-      icon: <Layers size={20} />
+      icon: <Image src="https://iili.io/KNa2wCB.png" alt="Products" width={20} height={20} />
     },
-    { href: "/courses", label: "Courses", icon: <GraduationCap size={20} /> },
-    { href: "/free-tools", label: "Free Tools", icon: <Code size={20} /> },
+    { href: "/courses", label: "Courses", icon: <Image src="https://iili.io/KNa2WTx.png" alt="Courses" width={20} height={20} /> },
+    { href: "/free-tools", label: "Free Tools", icon: <Image src="https://iili.io/KNa2hQV.png" alt="Free Tools" width={20} height={20} /> },
     { 
       href: "/legal", 
       label: "Legal",
@@ -443,4 +443,3 @@ export default function HomeHeader() {
     </header>
   );
 }
-
