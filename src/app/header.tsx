@@ -25,6 +25,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MobileNavDrawer } from "@/components/ui/MobileNavDrawer";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "next-themes";
 
 
 
@@ -42,15 +43,7 @@ export function XIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-interface HomeHeaderProps {
-  localTheme: "light" | "dark";
-  setLocalTheme: (theme: "light" | "dark") => void;
-}
-
-export default function HomeHeader({
-  localTheme,
-  setLocalTheme,
-}: HomeHeaderProps) {
+export default function HomeHeader() {
   const isMobile = useMediaQuery("(max-width: 992px)");
   const pathname = usePathname();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -58,6 +51,8 @@ export default function HomeHeader({
   const [isLegalOpen, setIsLegalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  const { theme, setTheme } = useTheme();
+
 
   const productCards = [
     {
@@ -207,8 +202,8 @@ export default function HomeHeader({
                 <Search className="w-5 h-5 text-foreground" />
                 </button>
                 <SkyToggle
-                isDark={localTheme === "dark"}
-                onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
+                  theme={theme}
+                  setTheme={setTheme}
                 />
                 <MobileNavDrawer open={isMobileNavOpen} onOpenChange={setIsMobileNavOpen}>
                   <Button
@@ -303,8 +298,8 @@ export default function HomeHeader({
                  <Search className="w-5 h-5 text-foreground" />
                </button>
              <SkyToggle
-               isDark={localTheme === "dark"}
-               onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
+               theme={theme}
+               setTheme={setTheme}
              />
              <a
                href="/login"

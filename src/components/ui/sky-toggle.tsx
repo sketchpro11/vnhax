@@ -1,16 +1,18 @@
+
 "use client";
 import React from 'react';
 
 type SkyToggleProps = {
-  isDark: boolean;
-  onChange: () => void;
+  theme: string | undefined;
+  setTheme: (theme: string) => void;
 };
 
-const SkyToggle = ({ isDark, onChange }: SkyToggleProps) => {
+const SkyToggle = ({ theme, setTheme }: SkyToggleProps) => {
+  const isDark = theme === 'dark';
   return (
     <div className="theme-switch">
       <label className="theme-switch">
-        <input type="checkbox" className="theme-switch__checkbox" checked={isDark} onChange={onChange} />
+        <input type="checkbox" className="theme-switch__checkbox" checked={isDark} onChange={() => setTheme(isDark ? 'light' : 'dark')} />
         <div className="theme-switch__container">
           <div className="theme-switch__clouds" />
           <div className="theme-switch__stars-container">

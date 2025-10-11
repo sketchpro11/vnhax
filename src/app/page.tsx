@@ -113,8 +113,6 @@ const productCards = [
 
 
 export default function Home() {
-  const [localTheme, setLocalTheme] = useState<'light' | 'dark'>('light');
-
   const [blocks, setBlocks] = useState<JSX.Element[]>([]);
 
   const activeDivs = useMemo(
@@ -165,8 +163,8 @@ export default function Home() {
   }, [activeDivs]);
   const words = ['Better ', 'Perfect', 'Modern ', 'Unique '];
   return (
-    <div className={localTheme === 'dark' ? 'dark' : 'light'}>
-      <HomeHeader localTheme={localTheme} setLocalTheme={setLocalTheme} />
+    <div>
+      <HomeHeader />
       <section className=" h-screen  overflow-hidden  relative pb-20 dark:bg-black bg-white  ">
         <div className="absolute inset-0 -z-0 h-screen w-full  dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div className="absolute inset-0 top-0 left-0  h-screen w-full items-center px-5 py-24  bg-gradient-to-t dark:from-[#050505] from-white from-0% to-transparent to-60%"></div>
