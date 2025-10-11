@@ -5,7 +5,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
 import SkyToggle from "@/components/ui/sky-toggle";
 import { cn } from "@/lib/utils";
-import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert, Search } from "lucide-react";
+import { AlignJustify, X, Building, Newspaper, Briefcase, GraduationCap, Globe, Layers, UserPlus, LineChart, Plug, DollarSign, Shield, Code, Users, Handshake, Leaf, ShieldCheck, RefreshCcw, FileText, ArrowRight, Phone, FileWarning, Map, HelpCircle, ChevronDown, Star, Laptop, Smartphone, Tablet, Radio, ScrollText, ShieldAlert, Search, Menu } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -24,6 +24,7 @@ import { Separator } from "@/components/ui/separator";
 import { motion, AnimatePresence } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MobileNavDrawer } from "@/components/ui/MobileNavDrawer";
+import { Button } from "@/components/ui/button";
 
 
 
@@ -52,7 +53,7 @@ export default function HomeHeader({
 }: HomeHeaderProps) {
   const isMobile = useMediaQuery("(max-width: 992px)");
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -188,7 +189,6 @@ export default function HomeHeader({
       >
         {isMobile ? (
             <>
-            <MobileNavDrawer />
             <a href="/" className="flex items-center pl-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
                 <span className="text-2xl font-headline font-bold">VNHAX</span>
@@ -210,6 +210,15 @@ export default function HomeHeader({
                 isDark={localTheme === "dark"}
                 onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
                 />
+                <MobileNavDrawer open={isMobileNavOpen} onOpenChange={setIsMobileNavOpen}>
+                  <Button
+                    variant="default"
+                    size="icon"
+                    className="md:hidden z-50 bg-blue-600 hover:bg-blue-700 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
+                  >
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </MobileNavDrawer>
             </div>
             </>
         ) : (

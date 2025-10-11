@@ -27,8 +27,15 @@ import {
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 
-export const MobileNavDrawer = () => {
-  const [open, setOpen] = useState(false);
+export const MobileNavDrawer = ({
+  open,
+  onOpenChange,
+  children,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  children: React.ReactNode;
+}) => {
   const [legalExpanded, setLegalExpanded] = useState(true);
   const { theme, setTheme } = useTheme();
 
@@ -91,16 +98,8 @@ export const MobileNavDrawer = () => {
   );
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <Button
-          variant="outline"
-          size="icon"
-          className="md:hidden z-50 bg-blue-600 hover:bg-blue-700 border-0 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
-        >
-          <Menu className="h-5 w-5" />
-        </Button>
-      </SheetTrigger>
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
         side="left"
         className="w-[300px] p-0 bg-drawer-bg border-drawer-divider flex flex-col shadow-2xl"
@@ -126,7 +125,7 @@ export const MobileNavDrawer = () => {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setOpen(false)}
+              onClick={() => onOpenChange(false)}
               className="h-9 w-9 rounded-full hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item transition-all duration-200"
             >
               <X className="h-5 w-5" />
