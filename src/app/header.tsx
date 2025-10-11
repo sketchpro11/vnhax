@@ -104,12 +104,12 @@ export default function HomeHeader() {
 
   const legalLargeCards = [
     {
-      icon: <Image src="https://iili.io/KNa2gTv.png" alt="About Us" width={32} height={32} />,
+      icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={32} height={32} />,
       title: "About Us",
       description: "Learn more about our story and team",
     },
     {
-      icon: <Phone className="w-8 h-8 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={32} height={32} />,
       title: "Contact Us",
       description: "Get in touch with our team for support.",
     },
@@ -117,17 +117,17 @@ export default function HomeHeader() {
 
   const legalRightCards = [
     {
-      icon: <Map className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={24} height={24} />,
       title: "Sitemap",
       description: "Explore our site for SEO and crawling.",
     },
     {
-      icon: <Leaf className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={24} height={24} />,
       title: "Blog",
       description: "Insights, tutorials, and announcements.",
     },
     {
-      icon: <HelpCircle className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={24} height={24} />,
       title: "FAQ",
       description: "Find answers to your questions.",
     },
@@ -135,17 +135,17 @@ export default function HomeHeader() {
 
   const legalBottomCards = [
     {
-      icon: <FileText className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={24} height={24} />,
       title: "Terms of Service",
       description: "Understand how we operate.",
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={24} height={24} />,
       title: "Privacy Policy",
       description: "How we protect your data.",
     },
     {
-      icon: <FileWarning className="w-6 h-6 text-muted-foreground" />,
+      icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={24} height={24} />,
       title: "Disclaimer",
       description: "Important legal information.",
     },
@@ -442,3 +442,5 @@ export default function HomeHeader() {
     </header>
   );
 }
+
+    

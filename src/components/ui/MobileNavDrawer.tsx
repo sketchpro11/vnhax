@@ -71,14 +71,14 @@ const productCards = [
   ];
 
   const legalLinks = [
-      { title: "About Us", href: "/legal/about", icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={18} height={18} /> },
-      { title: "Contact Us", href: "/legal/contact", icon: <Phone size={18} /> },
-      { title: "Sitemap", href: "/legal/sitemap", icon: <Map size={18} /> },
-      { title: "Blog", href: "/legal/blog", icon: <Leaf size={18} /> },
-      { title: "FAQ", href: "/legal/faq", icon: <HelpCircle size={18} /> },
-      { title: "Terms of Service", href: "/legal/tos", icon: <FileText size={18} /> },
-      { title: "Privacy Policy", href: "/legal/privacy", icon: <ShieldCheck size={18} /> },
-      { title: "Disclaimer", href: "/legal/disclaimer", icon: <FileWarning size={18} /> },
+      { title: "About Us", href: "/legal/about", icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={18} height={18} /> },
+      { title: "Contact Us", href: "/legal/contact", icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={18} height={18} /> },
+      { title: "Sitemap", href: "/legal/sitemap", icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={18} height={18} /> },
+      { title: "Blog", href: "/legal/blog", icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={18} height={18} /> },
+      { title: "FAQ", href: "/legal/faq", icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={18} height={18} /> },
+      { title: "Terms of Service", href: "/legal/tos", icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={18} height={18} /> },
+      { title: "Privacy Policy", href: "/legal/privacy", icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={18} height={18} /> },
+      { title: "Disclaimer", href: "/legal/disclaimer", icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={18} height={18} /> },
   ]
 
 
@@ -310,3 +310,5 @@ export const MobileNavDrawer = ({
     </Sheet>
   );
 };
+
+    
