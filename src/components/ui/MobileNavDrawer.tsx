@@ -49,21 +49,18 @@ import Image from 'next/image';
 const productCards = [
     {
       title: "PC Products",
-      description: "PC Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={20} height={20} /></div>,
       href: "/products/pc",
+      icon: <Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={20} height={20} />
     },
     {
       title: "iOS Products",
-      description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={20} height={20} /></div>,
       href: "/products/ios",
+       icon: <Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={20} height={20} />
     },
     {
       title: "Android Products",
-      description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={20} height={20} /></div>,
       href: "/products/android",
+      icon: <Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={20} height={20} />
     },
   ];
 
@@ -152,6 +149,15 @@ export const MobileNavDrawer = ({
     return <button onClick={onClick} className="w-full">{content}</button>;
   };
 
+  const SubMenuItem = ({ title, href, icon }: { title: string; href: string; icon: React.ReactNode }) => (
+    <Link href={href}>
+      <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item">
+        <div className="w-5 h-5 flex items-center justify-center">{icon}</div>
+        <p className="text-sm font-medium">{title}</p>
+      </div>
+    </Link>
+  );
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>{children}</SheetTrigger>
@@ -204,29 +210,10 @@ export const MobileNavDrawer = ({
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
                 className="pl-4 overflow-hidden"
               >
-                  <div className="pt-2 space-y-2">
-                    {productCards.map(card => (
-                        <Link href={card.href} key={card.title}>
-                            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-drawer-hover">
-                                {card.icon}
-                                <div>
-                                    <p className="text-sm font-medium text-drawer-item">{card.title}</p>
-                                    <p className="text-xs text-drawer-item-muted">{card.description}</p>
-                                </div>
-                            </div>
-                        </Link>
-                    ))}
+                  <div className="pt-2 space-y-0.5">
+                    {productCards.map(item => <SubMenuItem key={item.href} {...item} />)}
                     <div className="h-px bg-gradient-to-r from-transparent via-drawer-divider to-transparent my-2" />
-                    <div className="grid grid-cols-2 gap-1">
-                        {productLinks.map(link => (
-                            <Link href={link.href} key={link.title}>
-                                <div className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item text-sm">
-                                    {link.icon}
-                                    <span>{link.title}</span>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
+                    {productLinks.map(item => <SubMenuItem key={item.href} {...item} />)}
                   </div>
               </motion.div>
             )}
@@ -257,14 +244,9 @@ export const MobileNavDrawer = ({
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
                 className="pl-4 overflow-hidden"
               >
-                  <div className="pt-2 grid grid-cols-2 gap-1">
+                  <div className="pt-2 space-y-0.5">
                       {legalLinks.map(link => (
-                          <Link href={link.href} key={link.title}>
-                              <div className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-drawer-hover text-drawer-item-muted hover:text-drawer-item text-sm">
-                                  {link.icon}
-                                  <span>{link.title}</span>
-                              </div>
-                          </Link>
+                          <SubMenuItem key={link.href} {...link} />
                       ))}
                   </div>
               </motion.div>
@@ -329,5 +311,3 @@ export const MobileNavDrawer = ({
     </Sheet>
   );
 };
-
-    
