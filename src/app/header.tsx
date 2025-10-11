@@ -1,3 +1,4 @@
+
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
@@ -21,7 +22,7 @@ import { Card, CardTitle, CardDescription, CardHeader, CardContent } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { motion, AnimatePresence } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { AppSidebar } from "@/components/app-sidebar";
+
 
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -208,23 +209,6 @@ export default function HomeHeader({
               isDark={localTheme === "dark"}
               onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
             />
-            <Drawer.Root
-              direction="left"
-              open={isOpen}
-              onOpenChange={setIsOpen}
-            >
-              <Drawer.Trigger className="px-3 text-white h-10 grid place-content-center bg-blue-600 hover:bg-blue-700 w-fit rounded-lg">
-                <AlignJustify />
-              </Drawer.Trigger>
-              <Drawer.Portal>
-                <Drawer.Overlay className="fixed inset-0 bg-black/40 z-50" />
-                <Drawer.Content
-                  className="bg-black/80 backdrop-blur-sm fixed mt-24 top-0 left-0 bottom-0 z-50 w-80"
-                >
-                  <AppSidebar />
-                </Drawer.Content>
-              </Drawer.Portal>
-            </Drawer.Root>
           </div>
         ) : (
           <>
@@ -364,16 +348,15 @@ export default function HomeHeader({
           </div>
         )}
         
-        {isSearchOpen && !isMobile && (
+        {isSearchOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: isMobile ? 10 : -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: isMobile ? 10 : -20 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-full left-0 right-0 w-full pt-2"
-            onMouseLeave={() => setIsSearchOpen(false)}
+            className={cn("absolute left-0 right-0 w-full pt-2", isMobile ? "top-full" : "top-full")}
           >
-            <div className="max-w-screen-xl mx-auto p-4 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
+            <div className={cn("mx-auto p-4 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200", isMobile ? "max-w-[calc(100%-2rem)]" : "max-w-screen-xl")}>
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <input
@@ -447,5 +430,3 @@ export default function HomeHeader({
     </header>
   );
 }
-
-    
