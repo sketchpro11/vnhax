@@ -49,17 +49,17 @@ const productCards = [
     {
       title: "PC Products",
       href: "/products/pc",
-      icon: <Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={20} height={20} />
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={20} height={20} /></div>
     },
     {
       title: "iOS Products",
       href: "/products/ios",
-       icon: <Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={20} height={20} />
+       icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={20} height={20} /></div>
     },
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={20} height={20} />
+      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={20} height={20} /></div>
     },
   ];
 
@@ -162,7 +162,7 @@ export const MobileNavDrawer = ({
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[300px] p-0 bg-drawer-bg border-drawer-divider flex flex-col shadow-2xl rounded-r-2xl"
+        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl rounded-r-2xl"
       >
         <SheetHeader className="p-5 pb-0">
             <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
@@ -308,3 +308,5 @@ export const MobileNavDrawer = ({
     </Sheet>
   );
 };
+
+    
