@@ -31,7 +31,7 @@ const people = [
     id: 5,
     name: "Chris Rogers",
     designation: "Game Developer",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+    image: "https://iili.io/KNW3y6g.jpg",
   },
   {
     id: 6,
