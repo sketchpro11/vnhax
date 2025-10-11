@@ -254,7 +254,7 @@ export const MobileNavDrawer = ({
           </div>
 
           <NavItem iconNode={<Image src="https://iili.io/KN1BEuI.png" alt="Components" width={20} height={20} />} label="Components" href="/components" />
-          <NavItem icon={Bell} label="Notifications" badge={8} href="/notifications" />
+          
 
           <div className="py-3">
             <div className="h-px bg-gradient-to-r from-transparent via-drawer-divider to-transparent mx-2" />
