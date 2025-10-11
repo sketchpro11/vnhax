@@ -181,13 +181,36 @@ export default function HomeHeader({
         }}
       >
         <div className="flex items-center gap-4">
-          {isMobile && (
+          <a href="/" className="flex items-center pl-2">
+            <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
+              <span className="text-2xl font-headline font-bold">VNHAX</span>
+            </div>
+          </a>
+        </div>
+        
+        {isMobile ? (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                setIsSearchOpen(!isSearchOpen);
+                setIsProductsOpen(false);
+                setIsLegalOpen(false);
+              }}
+              className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              aria-label="Toggle search"
+            >
+              <Search className="w-5 h-5 text-foreground" />
+            </button>
+            <SkyToggle
+              isDark={localTheme === "dark"}
+              onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
+            />
             <Drawer.Root
               direction="left"
               open={isOpen}
               onOpenChange={setIsOpen}
             >
-              <Drawer.Trigger className="px-3 text-white h-10 grid place-content-center bg-gradient-to-b from-blue-500 from-100% to-blue-700  w-fit rounded-lg">
+              <Drawer.Trigger className="px-3 text-white h-10 grid place-content-center bg-primary hover:bg-primary/90 w-fit rounded-lg">
                 <AlignJustify />
               </Drawer.Trigger>
               <Drawer.Portal>
@@ -233,109 +256,104 @@ export default function HomeHeader({
                 </Drawer.Content>
               </Drawer.Portal>
             </Drawer.Root>
-          )}
-          <a href="/" className="flex items-center pl-2">
-            <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-              <span className="text-2xl font-headline font-bold">VNHAX</span>
-            </div>
-          </a>
-        </div>
-
-        {!isMobile && (
-           <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
-           {navItems.map((item) => {
-              if (item.dropdownType === 'products') {
-                return (
-                  <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); setIsSearchOpen(false); }}>
-                    <button
-                      className={cn(
-                        "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
-                        (pathname.startsWith(item.href) || isProductsOpen) &&
-                          "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                      )}
-                    >
-                      <span>{item.label}</span>
-                       <motion.div
-                         animate={{ rotate: isProductsOpen ? 180 : 0 }}
-                         transition={{ duration: 0.2 }}
+          </div>
+        ) : (
+          <>
+            <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
+              {navItems.map((item) => {
+                 if (item.dropdownType === 'products') {
+                   return (
+                     <div key={item.href} className="relative" onMouseEnter={() => { setIsProductsOpen(true); setIsLegalOpen(false); }}>
+                       <button
+                         className={cn(
+                           "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                           (pathname.startsWith(item.href) || isProductsOpen) &&
+                             "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                         )}
                        >
-                         <ChevronDown className="w-4 h-4" />
-                       </motion.div>
-                    </button>
-                  </div>
-                );
-              }
-             if (item.dropdownType === 'legal') {
-               return (
-                 <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); setIsSearchOpen(false); }}>
-                   <button
-                     className={cn(
-                       "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
-                       (pathname.startsWith(item.href) || isLegalOpen) &&
-                         "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                     )}
-                   >
-                     <span>{item.label}</span>
-                      <motion.div
-                        animate={{ rotate: isLegalOpen ? 180 : 0 }}
-                        transition={{ duration: 0.2 }}
+                         <span>{item.label}</span>
+                          <motion.div
+                            animate={{ rotate: isProductsOpen ? 180 : 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <ChevronDown className="w-4 h-4" />
+                          </motion.div>
+                       </button>
+                     </div>
+                   );
+                 }
+                if (item.dropdownType === 'legal') {
+                  return (
+                    <div key={item.href} className="relative" onMouseEnter={() => { setIsLegalOpen(true); setIsProductsOpen(false); }}>
+                      <button
+                        className={cn(
+                          "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
+                          (pathname.startsWith(item.href) || isLegalOpen) &&
+                            "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                        )}
                       >
-                        <ChevronDown className="w-4 h-4" />
-                      </motion.div>
-                   </button>
-                 </div>
-               );
-             }
-             return (
-               <Link
-                 key={item.href}
-                 href={item.href}
-                 onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); setIsSearchOpen(false); }}
-                 className={cn(
-                   "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
-                   pathname.startsWith(item.href) &&
-                     "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
-                 )}
+                        <span>{item.label}</span>
+                         <motion.div
+                           animate={{ rotate: isLegalOpen ? 180 : 0 }}
+                           transition={{ duration: 0.2 }}
+                         >
+                           <ChevronDown className="w-4 h-4" />
+                         </motion.div>
+                      </button>
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onMouseEnter={() => { setIsProductsOpen(false); setIsLegalOpen(false); setIsSearchOpen(false); }}
+                    className={cn(
+                      "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
+                      pathname.startsWith(item.href) &&
+                        "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+            <nav className="flex items-center gap-2">
+              <button
+                 onClick={() => {
+                   setIsSearchOpen(!isSearchOpen);
+                   setIsProductsOpen(false);
+                   setIsLegalOpen(false);
+                 }}
+                 className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                 aria-label="Toggle search"
                >
-                 <span>{item.label}</span>
-               </Link>
-             );
-           })}
-         </nav>
+                 <Search className="w-5 h-5 text-foreground" />
+               </button>
+             <SkyToggle
+               isDark={localTheme === "dark"}
+               onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
+             />
+             <a
+               href="/login"
+               className="text-black dark:text-white h-10 items-center flex justify-center px-3 rounded-md"
+             >
+               Login
+             </a>
+             <Link href="/signup">
+               <ShimmerButton
+                 background="#334cec"
+                 className="h-10 items-center flex justify-center px-3 rounded-md"
+               >
+                 <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
+                   Signup
+                 </span>
+               </ShimmerButton>
+             </Link>
+           </nav>
+          </>
         )}
-        <nav className="flex items-center gap-2">
-           <button
-              onClick={() => {
-                setIsSearchOpen(!isSearchOpen);
-                setIsProductsOpen(false);
-                setIsLegalOpen(false);
-              }}
-              className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-              aria-label="Toggle search"
-            >
-              <Search className="w-5 h-5 text-foreground" />
-            </button>
-          <SkyToggle
-            isDark={localTheme === "dark"}
-            onChange={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}
-          />
-          <a
-            href="/login"
-            className="text-black dark:text-white h-10 items-center flex justify-center px-3 rounded-md"
-          >
-            Login
-          </a>
-          <Link href="/signup">
-            <ShimmerButton
-              background="#334cec"
-              className="h-10 items-center flex justify-center px-3 rounded-md"
-            >
-              <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
-                Signup
-              </span>
-            </ShimmerButton>
-          </Link>
-        </nav>
 
         {isProductsOpen && !isMobile && (
           <div 
