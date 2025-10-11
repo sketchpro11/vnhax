@@ -158,17 +158,19 @@ export default function HomeHeader({
       href: "/products",
       label: "Products",
       isDropdown: true,
-      dropdownType: 'products'
+      dropdownType: 'products',
+      icon: <Layers size={20} />
     },
-    { href: "/courses", label: "Courses" },
-    { href: "/free-tools", label: "Free Tools" },
+    { href: "/courses", label: "Courses", icon: <GraduationCap size={20} /> },
+    { href: "/free-tools", label: "Free Tools", icon: <Code size={20} /> },
     { 
       href: "/legal", 
       label: "Legal",
       isDropdown: true,
-      dropdownType: 'legal'
+      dropdownType: 'legal',
+      icon: <Briefcase size={20} />
     },
-    { href: "/components", label: "Components" },
+    { href: "/components", label: "Components", icon: <Building size={20} /> },
   ];
 
   return (
@@ -224,34 +226,45 @@ export default function HomeHeader({
                   }
                 >
                   <div className="dark:bg-black bg-white border border-neutral-200 dark:border-neutral-800 p-2 h-full w-full grow flex flex-col rounded-[16px]">
-                    <div className="w-full flex justify-between mb-2">
-                      <a href="/" className="flex items-center pl-2">
+                    <div className="w-full flex justify-between items-center mb-4 p-2">
+                      <a href="/" className="flex items-center">
                         <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                          <span className="text-2xl font-headline font-bold">
+                          <span className="text-xl font-headline font-bold">
                             VNHAX
                           </span>
                         </div>
                       </a>
                       <button
-                        className="rounded-md w-fit bg-neutral-950 px-3 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-600"
+                        className="rounded-md w-fit p-2 text-muted-foreground hover:text-foreground"
                         onClick={() => setIsOpen(false)}
                       >
-                        <X />
+                        <X size={20} />
                       </button>
                     </div>
+                     <div className="relative mb-4 px-2">
+                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <input
+                          placeholder="Search..."
+                          className="h-10 w-full rounded-md border border-border bg-transparent pl-9 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+                          type="search"
+                        />
+                      </div>
+                    <nav className="flex flex-col gap-1 p-2">
                     {navItems.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
                         className={cn(
-                          "cursor-pointer gap-1 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-headline",
+                          "cursor-pointer gap-3 select-none p-2 dark:hover:text-blue-500 hover:text-blue-500 rounded-md transition-colors duration-200 flex items-center justify-start font-medium text-foreground",
                           pathname.startsWith(item.href) &&
-                            "dark:text-blue-500 dark:border dark:border-blue-950 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
+                            "dark:text-blue-500 text-blue-500 dark:bg-neutral-900 bg-neutral-200",
                         )}
                       >
+                         {item.icon}
                         <span>{item.label}</span>
                       </Link>
                     ))}
+                    </nav>
                   </div>
                 </Drawer.Content>
               </Drawer.Portal>
