@@ -3,6 +3,8 @@ import { useState } from "react";
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -104,6 +106,9 @@ export const MobileNavDrawer = ({
         side="left"
         className="w-[300px] p-0 bg-drawer-bg border-drawer-divider flex flex-col shadow-2xl"
       >
+        <SheetHeader className="sr-only">
+          <SheetTitle>Mobile Navigation Menu</SheetTitle>
+        </SheetHeader>
         {/* Header with User Profile */}
         <div className="p-5 pb-4">
           <div className="flex items-center justify-between mb-5">
