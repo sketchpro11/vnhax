@@ -19,13 +19,13 @@ const people = [
     id: 3,
     name: "Fatima Al-Fassi",
     designation: "Esports Coach",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXJhYmljJTIwd29tYW58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+    image: "https://iili.io/KNWnuHu.jpg",
   },
   {
     id: 4,
     name: "Rohan Sharma",
     designation: "Streamer",
-    image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
+    image: "https://iili.io/KNWKQLP.jpg",
   },
   {
     id: 5,
