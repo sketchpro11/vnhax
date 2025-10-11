@@ -241,7 +241,7 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="mt-8 mb-4 flex justify-center items-center gap-3 py-2 px-4 border border-primary/20 bg-primary/5 rounded-full">
+          <div className="mt-8 mb-4 flex justify-center items-center gap-3 py-2 px-4 border border-primary/20 bg-primary/5 rounded-full w-full max-w-sm">
             <AnimatedTooltipPreview />
             <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
           </div>
