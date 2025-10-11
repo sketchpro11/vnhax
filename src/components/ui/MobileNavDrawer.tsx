@@ -47,17 +47,17 @@ const productCards = [
     {
       title: "PC Products",
       href: "/products/pc",
-      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2SyJ.png" alt="PC Products" width={20} height={20} /></div>
+      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={20} height={20} /></div>
     },
     {
       title: "iOS Products",
       href: "/products/ios",
-       icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa2k3F.png" alt="iOS Products" width={20} height={20} /></div>
+       icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={20} height={20} /></div>
     },
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <div className="p-1.5 bg-black rounded-lg w-fit h-fit"><Image src="https://iili.io/KNa28va.png" alt="Android Products" width={20} height={20} /></div>
+      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={20} height={20} /></div>
     },
   ];
 
@@ -70,7 +70,7 @@ const productCards = [
   ];
 
   const legalLinks = [
-      { title: "About Us", href: "/legal/about", icon: <Users size={18} /> },
+      { title: "About Us", href: "/legal/about", icon: <Image src="https://iili.io/KNa2gTv.png" alt="Apply Reseller" width={18} height={18} /> },
       { title: "Contact Us", href: "/legal/contact", icon: <Phone size={18} /> },
       { title: "Sitemap", href: "/legal/sitemap", icon: <Map size={18} /> },
       { title: "Blog", href: "/legal/blog", icon: <Leaf size={18} /> },
@@ -163,7 +163,7 @@ export const MobileNavDrawer = ({
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl rounded-r-2xl md:rounded-r-none"
+        className="w-[300px] p-0 bg-drawer-bg border-r-0 border-drawer-divider flex flex-col shadow-2xl md:rounded-r-none rounded-tr-2xl rounded-br-2xl"
       >
         <SheetHeader className="p-5 pb-0">
             <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
