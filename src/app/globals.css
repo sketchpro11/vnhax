@@ -38,6 +38,13 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --drawer-bg: 0 0% 100%;
+    --drawer-item: 220 13% 18%;
+    --drawer-item-muted: 220 9% 46%;
+    --drawer-divider: 220 13% 91%;
+    --drawer-hover: 210 40% 96%;
+    --badge-yellow: 43 96% 56%;
+    --badge-orange: 38 92% 50%;
   }
   .dark {
     --background: 240 10% 3.9%;
@@ -72,6 +79,13 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --drawer-bg: 220 13% 18%;
+    --drawer-item: 0 0% 100%;
+    --drawer-item-muted: 220 9% 70%;
+    --drawer-divider: 220 13% 28%;
+    --drawer-hover: 220 13% 23%;
+    --badge-yellow: 43 96% 56%;
+    --badge-orange: 38 92% 50%;
   }
 }
 

@@ -65,6 +65,17 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        drawer: {
+          bg: "hsl(var(--drawer-bg))",
+          item: "hsl(var(--drawer-item))",
+          "item-muted": "hsl(var(--drawer-item-muted))",
+          divider: "hsl(var(--drawer-divider))",
+          hover: "hsl(var(--drawer-hover))",
+        },
+        badge: {
+          yellow: "hsl(var(--badge-yellow))",
+          orange: "hsl(var(--badge-orange))",
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -104,5 +115,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar')({ nocompatible: true })],
 } satisfies Config;
