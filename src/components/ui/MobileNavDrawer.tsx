@@ -228,7 +228,7 @@ export const MobileNavDrawer = ({
           
            <div>
             <NavItem 
-              icon={Briefcase} 
+              iconNode={<Image src="https://iili.io/KN1KMZu.png" alt="Legal" width={20} height={20} />}
               label="Legal" 
               isAccordion 
               isOpen={openAccordion === 'legal'}
@@ -310,5 +310,3 @@ export const MobileNavDrawer = ({
     </Sheet>
   );
 };
-
-    
