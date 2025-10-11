@@ -48,17 +48,17 @@ const productCards = [
     {
       title: "PC Products",
       href: "/products/pc",
-      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={20} height={20} /></div>
+      icon: <Image src="https://iili.io/KNlmswl.png" alt="PC Products" width={20} height={20} />
     },
     {
       title: "iOS Products",
       href: "/products/ios",
-       icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={20} height={20} /></div>
+       icon: <Image src="https://iili.io/KNlDkRR.png" alt="iOS Products" width={20} height={20} />
     },
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <div className="p-1.5 bg-[#F9FAFB] rounded-lg w-fit h-fit"><Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={20} height={20} /></div>
+      icon: <Image src="https://iili.io/KNlbWml.png" alt="Android Products" width={20} height={20} />
     },
   ];
 
