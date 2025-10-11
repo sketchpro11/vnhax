@@ -7,7 +7,7 @@ const people = [
     id: 1,
     name: "Ahmed Khan",
     designation: "Pro Gamer",
-    image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    image: "https://images.unsplash.com/photo-1639747280804-dd2d6b3d883e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHBha2lzdGFuaSUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const people = [
     id: 3,
     name: "Fatima Al-Fassi",
     designation: "Esports Coach",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXJhYmljJTIwd29tYW58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ const people = [
     id: 6,
     name: "Aisha Baig",
     designation: "PUBG Mobile Pro",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    image: "https://images.unsplash.com/photo-1604018318622-306c579930e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBha2lzdGFuaSUyMHdvbWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
   },
 ];
 
