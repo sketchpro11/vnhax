@@ -1,4 +1,3 @@
-
 "use client";
 import { useState } from "react";
 import {
@@ -175,7 +174,7 @@ export const MobileNavDrawer = ({
             <div className="flex items-center gap-3">
               <div className="relative">
                 <Avatar className="w-14 h-14 border-2 border-primary/20 shadow-md">
-                  <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=vnhax" />
+                  <AvatarImage src="https://iili.io/KN7eSlj.jpg" />
                   <AvatarFallback className="bg-primary/10 text-primary font-bold">VN</AvatarFallback>
                 </Avatar>
                 <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-drawer-bg" />
@@ -211,9 +210,7 @@ export const MobileNavDrawer = ({
                 className="pl-4 overflow-hidden"
               >
                   <div className="pt-2 space-y-0.5">
-                    {productCards.map(item => <SubMenuItem key={item.href} {...item} />)}
-                    <div className="h-px bg-gradient-to-r from-transparent via-drawer-divider to-transparent my-2" />
-                    {productLinks.map(item => <SubMenuItem key={item.href} {...item} />)}
+                    {[...productCards, ...productLinks].map(item => <SubMenuItem key={item.href} {...item} />)}
                   </div>
               </motion.div>
             )}
