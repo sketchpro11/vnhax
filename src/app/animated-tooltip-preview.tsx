@@ -37,7 +37,7 @@ const people = [
     id: 6,
     name: "Aisha Baig",
     designation: "PUBG Mobile Pro",
-    image: "https://images.unsplash.com/photo-1604018318622-306c579930e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBha2lzdGFuaSUyMHdvbWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+    image: "https://iili.io/KNWHLXe.jpg",
   },
 ];
 
