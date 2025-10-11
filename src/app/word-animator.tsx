@@ -48,8 +48,9 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             display: "block",
             left: 0,
             right: 0,
+            backgroundImage: 'linear-gradient(to top, hsl(221, 83%, 53%), hsl(221, 83%, 53%), hsl(221, 83%, 53% / 0.7))'
           }}
-          className="bg-gradient-to-t w-full from-primary via-primary to-primary/70 bg-clip-text text-transparent"
+          className="bg-clip-text text-transparent w-full"
         >
           {words[currentIndex]}
         </motion.span>
