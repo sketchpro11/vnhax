@@ -184,9 +184,11 @@ export default function HomeHeader() {
         {isMobile ? (
             <>
             <a href="/" className="flex items-center pl-2">
+              <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                <span className="text-2xl font-headline font-bold">VNHAX</span>
+                  <span className="text-2xl font-headline font-bold">VNHAX</span>
                 </div>
+              </div>
             </a>
             <div className="flex items-center gap-2">
                 <button
@@ -218,10 +220,12 @@ export default function HomeHeader() {
         ) : (
           <>
             <div className="flex items-center gap-4">
-            <a href="/" className="flex items-center pl-2">
+            <a href="/" className="flex items-center">
+              <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                <span className="text-2xl font-headline font-bold">VNHAX</span>
+                  <span className="text-2xl font-headline font-bold">VNHAX</span>
                 </div>
+              </div>
             </a>
             </div>
             <nav className="absolute left-1/2 -translate-x-1/2 flex gap-2 items-center font-medium">
@@ -443,4 +447,5 @@ export default function HomeHeader() {
   );
 }
 
+    
     
