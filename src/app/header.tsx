@@ -25,6 +25,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { MobileNavDrawer } from "@/components/ui/MobileNavDrawer";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
+import { ShimmeringText } from "@/components/ui/shimmering-text";
 
 
 
@@ -186,7 +187,7 @@ export default function HomeHeader() {
             <a href="/" className="flex items-center pl-2">
               <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                  <span className="text-2xl font-headline font-bold">VNHAX</span>
+                  <ShimmeringText text="VNHAX" className="text-2xl font-headline font-bold" />
                 </div>
               </div>
             </a>
@@ -223,7 +224,7 @@ export default function HomeHeader() {
             <a href="/" className="flex items-center">
               <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                  <span className="text-2xl font-headline font-bold">VNHAX</span>
+                  <ShimmeringText text="VNHAX" className="text-2xl font-headline font-bold" />
                 </div>
               </div>
             </a>
