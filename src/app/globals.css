@@ -317,7 +317,7 @@
     rgba(255, 255, 255, 0.4) 50%,
     transparent 100%
   );
-  animation: shimmer-button 1.5s infinite;
+  animation: shimmer-button 3s infinite;
 }
 
 .auto-shimmer-button {
@@ -339,7 +339,7 @@
     rgba(255, 255, 255, 0.4) 50%,
     transparent 100%
   );
-  animation: shimmer-button 1.5s infinite;
+  animation: shimmer-button 3s infinite;
 }
 
 
