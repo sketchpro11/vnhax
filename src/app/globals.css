@@ -342,6 +342,16 @@
   animation: shimmer-button 3s infinite;
 }
 
+.dark .auto-shimmer-button::before,
+.dark .hover-shimmer-button:hover::before {
+  background-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    transparent 100%
+  );
+}
+
 
 @keyframes shimmer-button {
   from {
@@ -353,3 +363,5 @@
 }
 
     
+
+  
