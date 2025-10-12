@@ -42,18 +42,6 @@ export function LogoCloudAnimated({
   return (
     <section className="overflow-hidden py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
-        >
-          <h2 className="text-foreground mb-4 text-2xl font-bold lg:text-3xl">
-            {title}
-          </h2>
-          <p className="text-foreground/70 text-lg">{description}</p>
-        </motion.div>
-
         {/* Infinite scrolling logos */}
         <div
           className="relative overflow-hidden"
