@@ -187,7 +187,7 @@ export default function HomeHeader() {
             <a href="/" className="flex items-center pl-2">
               <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                  <ShimmeringText text="VNHAX" className="text-2xl font-headline font-bold" />
+                  <span className="text-2xl font-headline font-bold">VNHAX</span>
                 </div>
               </div>
             </a>
@@ -224,7 +224,7 @@ export default function HomeHeader() {
             <a href="/" className="flex items-center">
               <div className="hover-shimmer-button rounded-md p-2">
                 <div className="text-zinc-950 dark:text-white flex gap-2 items-center">
-                  <ShimmeringText text="VNHAX" className="text-2xl font-headline font-bold" />
+                  <span className="text-2xl font-headline font-bold">VNHAX</span>
                 </div>
               </div>
             </a>
@@ -447,8 +447,3 @@ export default function HomeHeader() {
     </header>
   );
 }
-
-    
-    
-
-    
