@@ -12,6 +12,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
+import { LogoCloudAnimated } from '@/components/ui/logo-cloud';
 
 
 const productCards = [
@@ -273,6 +274,7 @@ export default function Home() {
               </span>
             </ParticleButton>
           </div>
+          <LogoCloudAnimated />
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
           {blocks}
