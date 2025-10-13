@@ -135,9 +135,11 @@ export default function Home() {
   useEffect(() => {
     const updateBlocks = () => {
       if (typeof window === 'undefined') return;
-      const { innerWidth, innerHeight } = window;
+      const { innerHeight } = document.documentElement;
+      const { innerWidth } = window;
       const blockSize = innerWidth * 0.06; // Using 6vw for the block size
-      const amountOfBlocks = Math.ceil(innerHeight / blockSize);
+      // Use document.documentElement.scrollHeight to get the height of the entire page
+      const amountOfBlocks = Math.ceil(document.documentElement.scrollHeight / blockSize);
 
       const newBlocks = Array.from({ length: 17 }, (_, columnIndex) => (
         <div key={columnIndex} className="w-[6vw] h-full">
@@ -157,21 +159,26 @@ export default function Home() {
       setBlocks(newBlocks);
     };
 
-    updateBlocks();
+    // A small delay to allow the page to render fully before calculating height
+    const timer = setTimeout(updateBlocks, 100);
     window.addEventListener('resize', updateBlocks);
 
-    return () => window.removeEventListener('resize', updateBlocks);
+    return () => {
+        clearTimeout(timer);
+        window.removeEventListener('resize', updateBlocks);
+    }
   }, [activeDivs]);
   const words = ['Better ', 'Perfect', 'Modern ', 'Unique '];
 
   return (
-    <div>
+    <div className="relative dark:bg-black bg-white">
       <HomeHeader />
-      <section className=" h-screen  overflow-hidden  relative pb-20 dark:bg-black bg-white  ">
-        <div className="absolute inset-0 -z-0 h-screen w-full  dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute inset-0 top-0 left-0  h-screen w-full items-center px-5 py-24  bg-gradient-to-t dark:from-[#050505] from-white from-0% to-transparent to-60%"></div>
+      
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="absolute inset-0 top-0 left-0 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
 
-        <div className="pointer-events-none absolute inset-0  flex w-screen  justify-end [mask-image:radial-gradient(transparent_5%,white)]">
+        <div className="pointer-events-none absolute inset-0 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
           <svg
             width="1512"
             height="1714"
@@ -220,73 +227,75 @@ export default function Home() {
             </defs>
           </svg>
         </div>
-        <article className="h-full w-full flex flex-col items-center relative z-[2] px-4 pt-36 sm:pt-48">
-          <NewItemsLoading />
-          <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
-            <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
-              Don't Just Visit, Use Vnhax.
-            </span>{' '}
-            <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-              Vnhax{' '}
-              <WordAnimator
-                words={words}
-                duration={5}
-                className=" italic w-fit pr-3 dark:bg-gray-800 bg-gray-200 dark:border-neutral-800 border-neutral-200"
-              />{' '}
-              Ones.
-            </span>
-          </h1>
-          <p className="mx-auto w-full sm:w-[85%] lg:w-[800px] text-center text-base sm:text-lg mt-6 text-black/80 dark:text-white/80">
-            Vnhax provides powerful tools and drivers for PUBG Mobile —
-            improving performance, boosting gameplay, and ensuring a safe,
-            secure experience for every gamer.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
-            <ParticleButton
-              className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4 hover-shimmer-button"
-            >
-              <Image
-                src="https://iili.io/KwWNaLX.png"
-                alt="Download"
-                width={24}
-                height={24}
-              />
-              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
-                Download
-              </span>
-            </ParticleButton>
-            <ParticleButton
-              className="w-full rounded-full !bg-primary !py-4 hover-shimmer-button"
-            >
-               <Image
-                src="https://iili.io/KjDgb1V.png"
-                alt="Discord"
-                width={24}
-                height={24}
-              />
-              <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
-                Join Discord
-              </span>
-            </ParticleButton>
-          </div>
-          <div className="mt-8 mb-4 flex h-14 justify-between items-center gap-3 px-4 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
-            <AnimatedTooltipPreview />
-            <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
-          </div>
-        </article>
-        <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
+        
+        <div className="flex h-full overflow-hidden top-0 left-0 inset-0 z-0 absolute">
           {blocks}
         </div>
-      </section>
 
-      <PricingSection />
+        <section className="h-screen relative pb-20 pt-36 sm:pt-48 flex flex-col items-center">
+            <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
+            <NewItemsLoading />
+            <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
+                <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
+                Don't Just Visit, Use Vnhax.
+                </span>{' '}
+                <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
+                Vnhax{' '}
+                <WordAnimator
+                    words={words}
+                    duration={5}
+                    className=" italic w-fit pr-3 dark:bg-gray-800 bg-gray-200 dark:border-neutral-800 border-neutral-200"
+                />{' '}
+                Ones.
+                </span>
+            </h1>
+            <p className="mx-auto w-full sm:w-[85%] lg:w-[800px] text-center text-base sm:text-lg mt-6 text-black/80 dark:text-white/80">
+                Vnhax provides powerful tools and drivers for PUBG Mobile —
+                improving performance, boosting gameplay, and ensuring a safe,
+                secure experience for every gamer.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
+                <ParticleButton
+                className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4 hover-shimmer-button"
+                >
+                <Image
+                    src="https://iili.io/KwWNaLX.png"
+                    alt="Download"
+                    width={24}
+                    height={24}
+                />
+                <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
+                    Download
+                </span>
+                </ParticleButton>
+                <ParticleButton
+                className="w-full rounded-full !bg-primary !py-4 hover-shimmer-button"
+                >
+                <Image
+                    src="https://iili.io/KjDgb1V.png"
+                    alt="Discord"
+                    width={24}
+                    height={24}
+                />
+                <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
+                    Join Discord
+                </span>
+                </ParticleButton>
+            </div>
+            <div className="mt-8 mb-4 flex h-14 justify-between items-center gap-3 px-4 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
+                <AnimatedTooltipPreview />
+                <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
+            </div>
+            </article>
+        </section>
+
+        <PricingSection />
+      </div>
+
 
       <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
         <MinimalistDock />
       </div>
     </div>
   );
-
-    
-
-    
+}
