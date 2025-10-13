@@ -241,10 +241,6 @@ export default function Home() {
             improving performance, boosting gameplay, and ensuring a safe,
             secure experience for every gamer.
           </p>
-          <div className="mt-8 mb-4 flex h-14 justify-between items-center gap-3 px-4 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
-            <AnimatedTooltipPreview />
-            <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
-          </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-sm sm:max-w-xl">
             <ParticleButton
               className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4 hover-shimmer-button"
@@ -273,6 +269,10 @@ export default function Home() {
               </span>
             </ParticleButton>
           </div>
+          <div className="mt-8 mb-4 flex h-14 justify-between items-center gap-3 px-4 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
+            <AnimatedTooltipPreview />
+            <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
+          </div>
         </article>
         <div className="flex h-screen overflow-hidden top-0 left-0  inset-0  z-0 absolute">
           {blocks}
@@ -284,5 +284,7 @@ export default function Home() {
       </div>
     </div>
   );
+
+    
 
     
