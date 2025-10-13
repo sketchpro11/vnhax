@@ -186,7 +186,7 @@ export default function PricingSection() {
           animationNum={0}
           timelineRef={pricingRef}
           customVariants={revealVariants}
-          className="text-gray-300"
+          className="text-gray-600 dark:text-gray-300"
         >
           Trusted by millions, We help teams all around the world, Explore which
           option is right for you.
@@ -213,7 +213,7 @@ export default function PricingSection() {
         }}
       />
 
-      <div className="grid md:grid-cols-3 max-w-5xl gap-4 py-6 mx-auto relative z-10">
+      <div className="grid md:grid-cols-3 max-w-5xl gap-4 py-6 mx-auto relative z-10 px-4">
         {plans.map((plan, index) => (
           <TimelineContent
             key={plan.name}
@@ -282,3 +282,5 @@ export default function PricingSection() {
     </div>
   );
 }
+
+    
