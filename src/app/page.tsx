@@ -1,4 +1,3 @@
-
 'use client';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
@@ -12,6 +11,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
+import PricingSection from '@/components/ui/pricing';
 
 
 const productCards = [
@@ -278,6 +278,8 @@ export default function Home() {
           {blocks}
         </div>
       </section>
+
+      <PricingSection />
 
       <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
         <MinimalistDock />
