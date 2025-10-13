@@ -1,4 +1,4 @@
-import { type AnimationOptions, motion } from "motion/react";
+import { type AnimationOptions, motion } from "framer-motion";
 import {
   forwardRef,
   useCallback,
