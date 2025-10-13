@@ -202,7 +202,7 @@ export default function PricingSection() {
       </article>
 
       <div
-        className="absolute top-0 left-[10%] right-[10%] w-[80%] h-full z-0"
+        className="absolute top-0 left-[10%] right-[10%] w-[80%] h-full z-0 rounded-full"
         style={{
           backgroundImage: `
         radial-gradient(circle at center, #206ce8 0%, transparent 70%)
