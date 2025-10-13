@@ -1,7 +1,9 @@
 "use client";
 import { cn } from "@/lib/utils";
 import createGlobe from "cobe";
+import { useTheme } from "next-themes";
 import React, { useEffect, useRef } from "react";
+
 interface EarthProps {
   className?: string;
   theta?: number;
@@ -10,10 +12,9 @@ interface EarthProps {
   diffuse?: number;
   mapSamples?: number;
   mapBrightness?: number;
-  baseColor?: [number, number, number];
   markerColor?: [number, number, number];
-  glowColor?: [number, number, number];
 }
+
 const Earth: React.FC<EarthProps> = ({
   className,
   theta = 0.25,
@@ -22,11 +23,10 @@ const Earth: React.FC<EarthProps> = ({
   diffuse = 1.2,
   mapSamples = 40000,
   mapBrightness = 6,
-  baseColor = [0.08, 0.08, 0.08],
   markerColor = [1, 0, 0],
-  glowColor = [0, 0, 0],
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     let width = 0;
@@ -36,21 +36,22 @@ const Earth: React.FC<EarthProps> = ({
     onResize();
     let phi = 0;
 
-    onResize();
+    const isDark = theme === "dark";
+
     const globe = createGlobe(canvasRef.current!, {
       devicePixelRatio: 2,
       width: width * 2,
       height: width * 2,
       phi: 0,
       theta: theta,
-      dark: dark,
+      dark: isDark ? 1 : 0,
       scale: scale,
       diffuse: diffuse,
       mapSamples: mapSamples,
       mapBrightness: mapBrightness,
-      baseColor: baseColor,
+      baseColor: isDark ? [0.08, 0.08, 0.08] : [1, 1, 1],
       markerColor: markerColor,
-      glowColor: glowColor,
+      glowColor: isDark ? [0, 0, 0] : [0.9, 0.9, 0.9],
       opacity: 1,
       offset: [0, 0],
       markers: [
@@ -67,7 +68,7 @@ const Earth: React.FC<EarthProps> = ({
     return () => {
       globe.destroy();
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div
