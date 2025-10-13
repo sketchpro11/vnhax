@@ -1,3 +1,4 @@
+
 "use client";
 import Earth from "@/components/ui/globe";
 import Marquee from "@/components/ui/marquee";
@@ -12,6 +13,7 @@ interface Testimonial {
   rating: number;
   image: string;
   logo: string;
+  productName: string;
 }
 
 const testimonials: Testimonial[] = [
@@ -19,6 +21,7 @@ const testimonials: Testimonial[] = [
     id: 1,
     name: "Mark Ramirez",
     logo: `https://i.ibb.co/6gT34zN/Logo-1.png`,
+    productName: "Vnhax VIP",
     title: "Owner of Lotus Spa",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
@@ -29,6 +32,7 @@ const testimonials: Testimonial[] = [
     id: 2,
     name: "Thomas Gala",
     logo: `https://i.ibb.co/L6L10w6/Logo-3.png`,
+    productName: "Vn iOS",
     title: "Founder, Earthish Wellness",
     content:
       "As a fellow creative professional, I have high standards when it comes to design. Kelola not only met but exceeded those standards. Kelola also optimized it for a seamless user experience.",
@@ -39,6 +43,7 @@ const testimonials: Testimonial[] = [
     id: 3,
     name: "Sarah Johnson",
     logo: `https://i.ibb.co/bX27X4j/Logo-2.png`,
+    productName: "Red Eye",
     title: "CEO, Harmony Health",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
@@ -49,6 +54,7 @@ const testimonials: Testimonial[] = [
     id: 4,
     name: "Steven Sunny",
     logo: `https://i.ibb.co/L6L10w6/Logo-3.png`,
+    productName: "Anubis",
     title: "CEO, Charles Health",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
@@ -90,12 +96,8 @@ function ClientFeedback() {
                   key={testimonial.id}
                   className={`bg-neutral-950 border border-gray-900 sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
-                  <div className="flex mb-2">
-                    <img
-                      src={testimonial.logo}
-                      alt={testimonial.logo}
-                      className="w-28"
-                    />
+                  <div className="flex mb-2 h-8 items-center">
+                    <p className="text-xl font-bold text-white">{testimonial.productName}</p>
                   </div>
                   <p
                     className={`sm:text-sm text-xs mb-4 text-gray-300 flex gap-1 py-2`}
@@ -104,14 +106,8 @@ function ClientFeedback() {
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
-                      <img
-                        src={testimonial.image || "/placeholder.svg"}
-                        alt={testimonial.name}
-                        width={40}
-                        height={40}
-                        className="object-cover"
-                      />
+                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-neutral-800 text-white font-bold">
+                      {testimonial.name.charAt(0)}
                     </div>
                     <div>
                       <p className={`font-medium text-white`}>
@@ -133,12 +129,8 @@ function ClientFeedback() {
                   key={testimonial.id}
                   className={`bg-neutral-950 border border-gray-900 sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
-                  <div className="flex mb-2">
-                    <img
-                      src={testimonial.logo}
-                      alt={testimonial.logo}
-                      className="w-28"
-                    />
+                  <div className="flex mb-2 h-8 items-center">
+                    <p className="text-xl font-bold text-white">{testimonial.productName}</p>
                   </div>
                   <p
                     className={`sm:text-sm text-xs mb-4 text-gray-300 flex gap-1 py-2`}
@@ -147,14 +139,8 @@ function ClientFeedback() {
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
-                      <img
-                        src={testimonial.image || "/placeholder.svg"}
-                        alt={testimonial.name}
-                        width={40}
-                        height={40}
-                        className="object-cover"
-                      />
+                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-neutral-800 text-white font-bold">
+                       {testimonial.name.charAt(0)}
                     </div>
                     <div>
                       <p className={`font-medium text-white`}>
