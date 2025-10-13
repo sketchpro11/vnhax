@@ -1,3 +1,4 @@
+
 "use client";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
@@ -205,7 +206,7 @@ export default function PricingSection() {
         className="absolute top-0 left-[10%] right-[10%] w-[80%] h-full z-0 rounded-full"
         style={{
           backgroundImage: `
-        radial-gradient(circle at center, #206ce8 0%, transparent 70%)
+        radial-gradient(ellipse at center, #206ce8 0%, transparent 40%)
       `,
           opacity: 0.6,
           mixBlendMode: "multiply",
