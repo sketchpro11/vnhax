@@ -163,7 +163,7 @@ export default function PricingSection() {
             />
       </TimelineContent>
       <article className="text-center mb-6 pt-32 max-w-3xl mx-auto space-y-2 relative z-10">
-        <h2 className="text-4xl font-medium text-white">
+        <h2 className="text-4xl font-medium text-black dark:text-white">
           <VerticalCutReveal
             splitBy="words"
             staggerDuration={0.15}
