@@ -12,7 +12,6 @@ interface Testimonial {
   content: string;
   rating: number;
   image: string;
-  logo: string;
   productName: string;
 }
 
@@ -20,7 +19,6 @@ const testimonials: Testimonial[] = [
   {
     id: 1,
     name: "Mark Ramirez",
-    logo: `https://i.ibb.co/6gT34zN/Logo-1.png`,
     productName: "Vnhax VIP",
     title: "Owner of Lotus Spa",
     content:
@@ -31,7 +29,6 @@ const testimonials: Testimonial[] = [
   {
     id: 2,
     name: "Thomas Gala",
-    logo: `https://i.ibb.co/L6L10w6/Logo-3.png`,
     productName: "Vn iOS",
     title: "Founder, Earthish Wellness",
     content:
@@ -42,7 +39,6 @@ const testimonials: Testimonial[] = [
   {
     id: 3,
     name: "Sarah Johnson",
-    logo: `https://i.ibb.co/bX27X4j/Logo-2.png`,
     productName: "Red Eye",
     title: "CEO, Harmony Health",
     content:
@@ -53,7 +49,6 @@ const testimonials: Testimonial[] = [
   {
     id: 4,
     name: "Steven Sunny",
-    logo: `https://i.ibb.co/L6L10w6/Logo-3.png`,
     productName: "Anubis",
     title: "CEO, Charles Health",
     content:
@@ -66,19 +61,19 @@ const testimonials: Testimonial[] = [
 function ClientFeedback() {
   return (
     <>
-      <section className="relative  h-full min-h-screen   py-14 bg-black text-white">
-        <div className="absolute bottom-0 left-0 z-[2] right-0 top-0  [mask-image:radial-gradient(ellipse_40%_50%_at_50%_0%,#000_60%,transparent_110%)]"></div>
+      <section className="relative h-full min-h-screen py-14 bg-background text-foreground">
+        <div className="absolute bottom-0 left-0 z-[2] right-0 top-0 [mask-image:radial-gradient(ellipse_40%_50%_at_50%_0%,#000_60%,transparent_110%)]"></div>
 
         <article
           className={"max-w-screen-md mx-auto text-center space-y-2 pb-7"}
         >
-          <h1 className={"sm:text-4xl text-2xl  font-medium"}>
+          <h1 className={"sm:text-4xl text-2xl font-medium"}>
             Don’t just listen to us, <br />
-            <span className="bg-gradient-to-tl from-slate-800  to-zinc-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
               1000+ people already have
             </span>
           </h1>
-          <p className={"mx-auto sm:text-base text-sm text-gray-500"}>
+          <p className={"mx-auto sm:text-base text-sm text-muted-foreground"}>
             Let's hear how holidayout client's feels about our service
           </p>
         </article>
@@ -94,26 +89,26 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-neutral-950 border border-gray-900 sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-2 h-8 items-center">
-                    <p className="text-xl font-bold text-white">{testimonial.productName}</p>
+                    <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
                   </div>
                   <p
-                    className={`sm:text-sm text-xs mb-4 text-gray-300 flex gap-1 py-2`}
+                    className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}
                   >
-                    <Quote className="fill-gray-300 sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
+                    <Quote className="fill-muted-foreground sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-neutral-800 text-white font-bold">
+                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-muted text-foreground font-bold">
                       {testimonial.name.charAt(0)}
                     </div>
                     <div>
-                      <p className={`font-medium text-white`}>
+                      <p className={`font-medium text-foreground`}>
                         {testimonial.name}
                       </p>
-                      <p className={`text-xs text-gray-400`}>
+                      <p className={`text-xs text-muted-foreground`}>
                         {testimonial.title}
                       </p>
                     </div>
@@ -127,26 +122,26 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-neutral-950 border border-gray-900 sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-2 h-8 items-center">
-                    <p className="text-xl font-bold text-white">{testimonial.productName}</p>
+                    <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
                   </div>
                   <p
-                    className={`sm:text-sm text-xs mb-4 text-gray-300 flex gap-1 py-2`}
+                    className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}
                   >
-                    <Quote className="fill-gray-300 sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
+                    <Quote className="fill-muted-foreground sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-neutral-800 text-white font-bold">
+                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-muted text-foreground font-bold">
                        {testimonial.name.charAt(0)}
                     </div>
                     <div>
-                      <p className={`font-medium text-white`}>
+                      <p className={`font-medium text-foreground`}>
                         {testimonial.name}
                       </p>
-                      <p className={`text-xs text-gray-400`}>
+                      <p className={`text-xs text-muted-foreground`}>
                         {testimonial.title}
                       </p>
                     </div>
