@@ -12,6 +12,7 @@ import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, Fi
 import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import PricingSection from '@/components/ui/pricing';
+import ClientFeedback from '@/components/sections/client-feedback';
 
 
 const productCards = [
@@ -290,6 +291,7 @@ export default function Home() {
         </section>
 
         <PricingSection />
+        <ClientFeedback />
       </div>
 
 
