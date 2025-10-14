@@ -24,6 +24,7 @@ const footerLinks: FooterSection[] = [
 			{ title: 'Courses', href: '/courses' },
 			{ title: 'Free Tools', href: '/free-tools' },
 			{ title: 'Components', href: '/components' },
+			{ title: 'Sitemap', href: '/sitemap' },
 		],
 	},
 	{
@@ -33,6 +34,7 @@ const footerLinks: FooterSection[] = [
 			{ title: 'Streaming', href: '/streaming' },
 			{ title: 'Social Media', href: '/social-media' },
 			{ title: 'Blog', href: '/blog' },
+			{ title: 'FAQ', href: '/faq' },
 		],
 	},
 	{
@@ -43,8 +45,6 @@ const footerLinks: FooterSection[] = [
 			{ title: 'Terms of Service', href: '/terms' },
 			{ title: 'Privacy Policy', href: '/privacy' },
 			{ title: 'Disclaimer', href: '/disclaimer' },
-			{ title: 'Sitemap', href: '/sitemap' },
-			{ title: 'FAQ', href: '/faq' },
 		],
 	},
 	{
