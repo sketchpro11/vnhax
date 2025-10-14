@@ -1,7 +1,7 @@
 'use client';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import HomeHeader from './header';
 import NewItemsLoading from './new-items-loading';
 import WordAnimator from './word-animator';
@@ -14,6 +14,7 @@ import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import PricingSection from '@/components/ui/pricing';
 import ClientFeedback from '@/components/sections/client-feedback';
 import { Footer } from '@/components/ui/footer-section';
+import { motion, useInView } from 'framer-motion';
 
 
 const productCards = [
@@ -117,6 +118,9 @@ const productCards = [
 
 export default function Home() {
   const [blocks, setBlocks] = useState<JSX.Element[]>([]);
+  const footerRef = useRef(null);
+  const isInView = useInView(footerRef, { once: false, amount: 0.2 });
+
 
   const activeDivs = useMemo(
     () => ({
@@ -293,13 +297,22 @@ export default function Home() {
 
         <PricingSection />
         <ClientFeedback />
-        <Footer />
+        <div ref={footerRef}>
+          <Footer />
+        </div>
       </div>
 
 
-      <div className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center">
+      <motion.div
+        className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center"
+        animate={{
+            y: isInView ? 100 : 0,
+            opacity: isInView ? 0 : 1,
+        }}
+        transition={{ duration: 0.3, ease: 'easeInOut' }}
+      >
         <MinimalistDock />
-      </div>
+      </motion.div>
     </div>
   );
 }
