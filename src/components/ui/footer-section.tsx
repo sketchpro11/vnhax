@@ -2,7 +2,8 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Youtube, Hash } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube, Hash, BotMessageSquare } from 'lucide-react';
+import Link from 'next/link';
 
 interface FooterLink {
 	title: string;
@@ -17,30 +18,33 @@ interface FooterSection {
 
 const footerLinks: FooterSection[] = [
 	{
-		label: 'Product',
+		label: 'Pages',
 		links: [
-			{ title: 'Features', href: '#features' },
-			{ title: 'Pricing', href: '#pricing' },
-			{ title: 'Testimonials', href: '#testimonials' },
-			{ title: 'Integration', href: '/' },
+			{ title: 'Products', href: '/products' },
+			{ title: 'Courses', href: '/courses' },
+			{ title: 'Free Tools', href: '/free-tools' },
+			{ title: 'Components', href: '/components' },
 		],
 	},
 	{
-		label: 'Company',
+		label: 'Community',
 		links: [
-			{ title: 'FAQs', href: '/faqs' },
-			{ title: 'About Us', href: '/about' },
-			{ title: 'Privacy Policy', href: '/privacy' },
-			{ title: 'Terms of Services', href: '/terms' },
-		],
-	},
-	{
-		label: 'Resources',
-		links: [
+			{ title: 'Reseller', href: '/reseller' },
+			{ title: 'Streaming', href: '/streaming' },
+			{ title: 'Social Media', href: '/social-media' },
 			{ title: 'Blog', href: '/blog' },
-			{ title: 'Changelog', href: '/changelog' },
-			{ title: 'Brand', href: '/brand' },
-			{ title: 'Help', href: '/help' },
+		],
+	},
+	{
+		label: 'Legal',
+		links: [
+			{ title: 'About Us', href: '/about' },
+			{ title: 'Contact', href: '/contact' },
+			{ title: 'Terms of Service', href: '/terms' },
+			{ title: 'Privacy Policy', href: '/privacy' },
+			{ title: 'Disclaimer', href: '/disclaimer' },
+			{ title: 'Sitemap', href: '/sitemap' },
+			{ title: 'FAQ', href: '/faq' },
 		],
 	},
 	{
@@ -49,7 +53,7 @@ const footerLinks: FooterSection[] = [
 			{ title: 'Facebook', href: '#', icon: Facebook },
 			{ title: 'Instagram', href: '#', icon: Instagram },
 			{ title: 'Youtube', href: '#', icon: Youtube },
-			{ title: 'LinkedIn', href: '#', icon: Linkedin },
+			{ title: 'Discord', href: '#', icon: BotMessageSquare },
 		],
 	},
 ];
@@ -61,9 +65,9 @@ export function Footer() {
 
 			<div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
 				<AnimatedContainer className="space-y-4">
-					<Hash className="size-8" />
+					<Link href="/" className="text-2xl font-headline font-bold">VNHAX</Link>
 					<p className="text-muted-foreground mt-8 text-sm md:mt-0">
-						© 2025 Asme. All rights reserved.
+						© 2025 VNHAX. All rights reserved.
 					</p>
 				</AnimatedContainer>
 
