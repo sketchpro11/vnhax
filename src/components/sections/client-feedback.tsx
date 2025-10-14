@@ -75,7 +75,7 @@ function ClientFeedback() {
             Let's hear how holidayout client's feels about our service
           </p>
         </article>
-        <div className="absolute top-0 flex justify-center w-full pt-64">
+        <div className="absolute top-0 flex justify-center w-full pt-48">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
