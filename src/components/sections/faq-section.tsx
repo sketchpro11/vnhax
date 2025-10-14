@@ -184,7 +184,7 @@ export default function FaqSection() {
                     </p>
                 </div>
                 
-                <div className="grid md:grid-cols-2 gap-4">
+                <Accordion type="single" collapsible className="grid md:grid-cols-2 gap-4">
                     {visibleFaqs.map((faq, i) => (
                         <motion.div
                             key={`faq-${i}`}
@@ -194,22 +194,18 @@ export default function FaqSection() {
                             variants={cardVariants}
                         >
                             <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
-                                <CardContent className="p-0">
-                                    <Accordion type="single" collapsible>
-                                        <AccordionItem value={`item-${i}`} className="border-b-0">
-                                            <AccordionTrigger className="p-6 text-left font-medium text-base">
-                                                {faq.question}
-                                            </AccordionTrigger>
-                                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
-                                                {faq.answer}
-                                            </AccordionContent>
-                                        </AccordionItem>
-                                    </Accordion>
-                                </CardContent>
+                                <AccordionItem value={`item-${i}`} className="border-b-0">
+                                    <AccordionTrigger className="p-6 text-left font-medium text-base">
+                                        {faq.question}
+                                    </AccordionTrigger>
+                                    <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
+                                        {faq.answer}
+                                    </AccordionContent>
+                                </AccordionItem>
                             </Card>
                         </motion.div>
                     ))}
-                </div>
+                </Accordion>
                 {visibleFaqs.length < faqData.length && <div ref={loadMoreRef} />}
             </div>
         </section>
