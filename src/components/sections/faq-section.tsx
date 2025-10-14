@@ -113,7 +113,7 @@ export default function FaqSection() {
                 key={index}
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: (index % BATCH_SIZE) * 0.1, ease: "power3.out" }}
+                transition={{ duration: 0.8, delay: (index % BATCH_SIZE) * 0.1, ease: "easeOut" }}
              >
                 <Card
                   className="faq-card text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
