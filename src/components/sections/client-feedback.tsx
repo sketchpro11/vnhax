@@ -64,7 +64,7 @@ function ClientFeedback() {
   return (
     <>
       <section className="relative h-full min-h-screen text-foreground">
-        <article className={"max-w-screen-md mx-auto text-center space-y-2"}>
+        <article className={"max-w-screen-md mx-auto text-center space-y-2 pt-24"}>
           <h1 className={"sm:text-4xl text-2xl font-medium"}>
             Don’t just listen to us, <br />
             <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
@@ -75,13 +75,13 @@ function ClientFeedback() {
             Let's hear how holidayout client's feels about our service
           </p>
         </article>
-        <div className="absolute top-0 flex justify-center w-full pt-48">
+        <div className="absolute top-[30rem] flex justify-center w-full">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
           <Earth className="max-w-[350px] sm:max-w-[500px] z-[0]" />
         </div>
-        <div className="relative z-[2] mt-96">
+        <div className="relative z-[2] mt-12">
           <Marquee pauseOnHover className="[--duration:20s]">
             {testimonials?.map((testimonial, index) => (
               <div
