@@ -1,8 +1,9 @@
+
 'use client';
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { BotMessageSquare, MessageSquare, Phone } from 'lucide-react';
+import { BotMessageSquare, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -98,8 +99,12 @@ export function Footer() {
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-between">
 				<p className="text-muted-foreground text-sm">
-					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Umar Hashmi</a>
+					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">Umar Hashmi</a>
 				</p>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                    <ShieldCheck className="w-5 h-5 text-green-500" />
+                    <span className="text-sm">Secure Checkout</span>
+                </div>
 			</div>
 		</footer>
 	);
