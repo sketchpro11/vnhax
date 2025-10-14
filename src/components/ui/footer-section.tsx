@@ -99,16 +99,15 @@ export function Footer() {
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
 				<p className="text-muted-foreground text-sm order-2 md:order-1">
-					Developed by{' '}
-					<a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
-						<span className="text-primary">Umar Hashmi</span>
-					</a>
+					© 2025 VNHAX. All rights reserved.
 				</p>
                 <div className="flex items-center gap-2 order-1 md:order-2">
-                    <Image src="https://iili.io/Ke1EzIp.png" alt="Payment Method" width={24} height={16} />
-                    <Image src="https://iili.io/Ke1Enkv.png" alt="Payment Method" width={24} height={16} />
-                    <Image src="https://iili.io/Ke1ECYJ.png" alt="Payment Method" width={24} height={16} />
-                    <Image src="https://iili.io/Ke1EB2a.png" alt="Payment Method" width={24} height={16} />
+                    <p className="text-muted-foreground text-sm">
+                        Developed by{' '}
+                        <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            <span className="text-primary">Umar Hashmi</span>
+                        </a>
+                    </p>
                 </div>
 			</div>
 		</footer>
