@@ -4,7 +4,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,109 +44,106 @@ const allFaqs = [
     { question: "Can I access Vnhax without downloading anything?", answer: "Yes, you can use Vnhax directly through the website without downloading extra files or apps." }
 ];
 
-// Group FAQs into chunks of 8
-const faqChunks: { question: string; answer: string }[][] = [];
-for (let i = 0; i < allFaqs.length; i += 8) {
-  faqChunks.push(allFaqs.slice(i, i + 8));
-}
+const FaqSection = () => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+    
+    // Group FAQs into chunks of 8
+    const faqChunks: { question: string; answer: string }[][] = [];
+    for (let i = 0; i < allFaqs.length; i += 8) {
+        faqChunks.push(allFaqs.slice(i, i + 8));
+    }
 
-export default function FaqSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    if (!containerRef.current || cardsRef.current.length === 0) return;
-
-    const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-    const STACK_CARD_COUNT = cards.length;
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: `+=${STACK_CARD_COUNT * 1000}`,
-        pin: true,
-        scrub: true,
-      },
-    });
-
-    cards.forEach((card, index) => {
-        const initialZ = -index * 40;
-        const initialScale = 1 - index * 0.05;
-        const initialOpacity = 1 - index * 0.15;
+    useEffect(() => {
+        if (!containerRef.current || cardsRef.current.length === 0) return;
         
-        gsap.set(card, { 
-            y: -index * 10,
-            z: initialZ, 
-            scale: initialScale,
-            opacity: initialOpacity,
+        const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
+        const STICK_DISTANCE = 40;
+        
+        gsap.set(containerRef.current, { height: (cards.length + 1) * STICK_DISTANCE + 'vh' });
+
+        cards.forEach((card, index) => {
+            const scale = 1 - (cards.length - 1 - index) * 0.05;
+            const y = -index * STICK_DISTANCE;
+
+            gsap.set(card, {
+                transformOrigin: '50% 50%',
+                scale: scale,
+                y: y,
+                opacity: 1,
+            });
+        });
+
+        const timeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top top',
+                end: '+=4000',
+                scrub: 1.5,
+                pin: true,
+                anticipatePin: 1,
+            },
         });
         
-        timeline.to(card, {
-            y: 0,
-            z: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power2.inOut",
-        }, index * 0.2)
-        .to(card, {
-            y: -40,
-            scale: 1.05,
-            opacity: 0,
-            duration: 0.6,
-            ease: "power1.in",
-        }, (index * 0.2) + 0.6)
-        .set(card, {
-            y: -index * 10,
-            z: initialZ,
-            scale: initialScale,
-            opacity: initialOpacity,
+        cards.slice().reverse().forEach((card, index) => {
+            const y = (cards.length - 1 - index) * STICK_DISTANCE;
+            
+            timeline.to(card, {
+                scale: 1,
+                y: 0,
+                ease: 'power1.inOut'
+            }, index * 0.2);
+
+            if (index < cards.length -1) {
+                timeline.to(card, {
+                    scale: 1.1,
+                    opacity: 0,
+                    ease: 'power1.in'
+                }, (index * 0.2) + 0.15)
+            }
         });
-    });
 
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
 
-  }, []);
+        return () => {
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        };
+    }, []);
 
-  return (
-    <section ref={containerRef} className="py-16 md:py-20 bg-background overflow-hidden relative" style={{ minHeight: '100vh' }}>
-        <div className="max-w-4xl mx-auto px-4 text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
-                Frequently Asked Questions
-            </h2>
-            <p className="text-muted-foreground md:text-lg">
-                Find answers to common questions about Vnhax, our tools, and services.
-            </p>
-        </div>
-        
-        <div 
-          className="relative w-full max-w-2xl mx-auto h-[500px]"
-          style={{ perspective: "1000px" }}
-        >
-          {faqChunks.map((chunk, chunkIndex) => (
-            <div
-              key={chunkIndex}
-              ref={el => cardsRef.current[chunkIndex] = el}
-              className="absolute w-full h-full"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <Card className="rounded-2xl shadow-md bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full overflow-y-auto">
-                    {chunk.map((faq, faqIndex) => (
-                        <div key={faqIndex}>
-                            <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
-                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
+    return (
+        <section className="bg-background relative">
+            <div className="max-w-4xl mx-auto px-4 text-center py-16 md:py-20">
+                <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
+                    Frequently Asked Questions
+                </h2>
+                <p className="text-muted-foreground md:text-lg">
+                    Find answers to common questions about Vnhax, our tools, and services.
+                </p>
+            </div>
+            
+            <div ref={containerRef} className="w-full relative" style={{ perspective: "1000px" }}>
+                <div className="sticky top-1/2 -translate-y-1/2 w-full h-[500px]">
+                    {faqChunks.map((chunk, chunkIndex) => (
+                        <div
+                            key={chunkIndex}
+                            ref={el => cardsRef.current[chunkIndex] = el}
+                            className="absolute w-full h-full max-w-2xl left-1/2 -translate-x-1/2"
+                        >
+                            <Card className="rounded-2xl shadow-md bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full overflow-y-auto scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent">
+                                    {chunk.map((faq, faqIndex) => (
+                                        <div key={faqIndex}>
+                                            <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
+                                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </Card>
                         </div>
                     ))}
-                  </div>
-              </Card>
+                </div>
             </div>
-          ))}
-        </div>
-    </section>
-  );
-}
- 
+        </section>
+    );
+};
+
+export default FaqSection;
