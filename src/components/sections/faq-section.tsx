@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,51 +47,25 @@ const allFaqs = [
 ];
 
 const BATCH_SIZE = 8;
-const TOTAL_BATCHES = Math.ceil(allFaqs.length / BATCH_SIZE);
-
-const variants = {
-  enter: (direction: number) => ({
-    y: direction > 0 ? "100%" : "-100%",
-    opacity: 0,
-    scale: 0.95,
-    zIndex: 0,
-  }),
-  center: {
-    y: 0,
-    opacity: 1,
-    scale: 1,
-    zIndex: 1,
-  },
-  exit: (direction: number) => ({
-    y: direction < 0 ? "100%" : "-100%",
-    opacity: 0,
-    scale: 0.95,
-    zIndex: 0,
-  }),
-};
 
 export default function FaqSection() {
-  const [[batch, direction], setBatch] = useState([0, 0]);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isAnimating = useRef(false);
-
-  const visibleFaqs = allFaqs.slice(
-    batch * BATCH_SIZE,
-    (batch + 1) * BATCH_SIZE
+  const [visibleFaqs, setVisibleFaqs] = useState(
+    allFaqs.slice(0, BATCH_SIZE)
   );
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const paginate = useCallback((newDirection: number) => {
-    if (isAnimating.current) return;
-    
-    setBatch(prev => {
-        const newBatch = prev[0] + newDirection;
-        if (newBatch >= 0 && newBatch < TOTAL_BATCHES) {
-            isAnimating.current = true;
-            return [newBatch, newDirection];
-        }
+  const loadMoreFaqs = useCallback(() => {
+    setVisibleFaqs((prev) => {
+      const currentLength = prev.length;
+      if (currentLength >= allFaqs.length) {
         return prev;
+      }
+      const nextBatch = allFaqs.slice(
+        currentLength,
+        currentLength + BATCH_SIZE
+      );
+      return [...prev, ...nextBatch];
     });
-
   }, []);
 
   useEffect(() => {
@@ -99,22 +74,27 @@ export default function FaqSection() {
 
     const trigger = ScrollTrigger.create({
       trigger: main,
-      start: "top top",
-      end: `+=${(TOTAL_BATCHES) * window.innerHeight * 0.5}`,
-      pin: true,
-      scrub: false,
-      markers: false, 
+      start: "top 80%", 
+      onEnter: () => {
+         // Animate cards on first view
+         gsap.utils.toArray<HTMLElement>(".faq-card").forEach((card, i) => {
+            gsap.fromTo(card, 
+              { opacity: 0, y: 50 }, 
+              { opacity: 1, y: 0, duration: 0.8, delay: i * 0.1, ease: "power3.out" }
+            );
+         });
+      },
       onUpdate: (self) => {
-        if (isAnimating.current) return;
-        const scrollDirection = self.direction;
-        paginate(scrollDirection);
+        if (self.progress > 0.8 && visibleFaqs.length < allFaqs.length) {
+          loadMoreFaqs();
+        }
       },
     });
 
     return () => {
       trigger.kill();
     };
-  }, [paginate]);
+  }, [loadMoreFaqs, visibleFaqs.length]);
 
 
   return (
@@ -127,34 +107,23 @@ export default function FaqSection() {
           Find answers to common questions about Vnhax, our tools, and services.
         </p>
 
-        <div className="relative h-[650px] md:h-[550px]">
-          <AnimatePresence 
-            initial={false} 
-            custom={direction} 
-            onExitComplete={() => { isAnimating.current = false; }}
-          >
-            <motion.div
-              key={batch}
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                y: { type: "spring", stiffness: 300, damping: 30 },
-                opacity: { duration: 0.4 },
-              }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 absolute inset-0"
-            >
-              {visibleFaqs.map((faq, index) => (
-                <Card 
-                  key={batch * BATCH_SIZE + index}
-                  className="text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {visibleFaqs.map((faq, index) => (
+             <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: (index % BATCH_SIZE) * 0.1, ease: "power3.out" }}
+             >
+                <Card
+                  className="faq-card text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
                 >
                   <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value={`item-${index}`} className="border-b-0">
                       <AccordionTrigger className="p-4 text-base font-semibold text-left hover:no-underline">
-                        {faq.question}
+                         <VerticalCutReveal splitBy="words" staggerDuration={0.05}>
+                            {faq.question}
+                         </VerticalCutReveal>
                       </AccordionTrigger>
                       <AccordionContent className="px-4 pb-4">
                         <p className="text-sm text-muted-foreground">{faq.answer}</p>
@@ -162,9 +131,8 @@ export default function FaqSection() {
                     </AccordionItem>
                   </Accordion>
                 </Card>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+             </motion.div>
+          ))}
         </div>
       </div>
     </section>

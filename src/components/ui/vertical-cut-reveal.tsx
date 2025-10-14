@@ -1,3 +1,4 @@
+
 import { type AnimationOptions, motion } from "framer-motion";
 import {
   forwardRef,
@@ -120,7 +121,7 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
         }
         return Math.abs(staggerFrom - index) * staggerDuration;
       },
-      [elements.length, staggerFrom, staggerDuration],
+      [elements, splitBy, staggerFrom, staggerDuration],
     );
 
     const startAnimation = useCallback(() => {
@@ -139,7 +140,7 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
       if (autoStart) {
         startAnimation();
       }
-    }, [autoStart]);
+    }, [autoStart, startAnimation]);
 
     const variants = {
       hidden: { y: reverse ? "-100%" : "100%" },
@@ -174,7 +175,7 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
         ).map((wordObj, wordIndex, array) => {
           const previousCharsCount = array
             .slice(0, wordIndex)
-            .reduce((sum, word) => sum + word.characters.length, 0);
+            .reduce((sum, word) => sum + word.characters.length + (word.needsSpace ? 1 : 0) , 0);
 
           return (
             <span
@@ -207,7 +208,7 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
                   </motion.span>
                 </span>
               ))}
-              {wordObj.needsSpace && <span> </span>}
+              {wordObj.needsSpace && <motion.span initial={{ width: 0}} animate={{ width: '0.25em'}} transition={{duration: 0.1}}> </motion.span>}
             </span>
           );
         })}
