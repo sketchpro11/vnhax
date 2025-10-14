@@ -1,3 +1,4 @@
+
 "use client";
 import Earth from "@/components/ui/globe";
 import Marquee from "@/components/ui/marquee";
@@ -63,7 +64,7 @@ function ClientFeedback() {
   return (
     <>
       <section className="relative h-full min-h-screen text-foreground">
-        <article className={"max-w-screen-md mx-auto text-center space-y-2 pt-24"}>
+        <article className={"max-w-screen-md mx-auto text-center space-y-2 pt-16"}>
           <h1 className={"sm:text-4xl text-2xl font-medium"}>
             Don’t just listen to us, <br />
             <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
