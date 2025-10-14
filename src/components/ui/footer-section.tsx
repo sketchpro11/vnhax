@@ -99,7 +99,10 @@ export function Footer() {
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-between">
 				<p className="text-muted-foreground text-sm">
-					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Umar Hashmi</a>
+					Developed by{' '}
+					<a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
+						<span className="text-primary">Umar Hashmi</span>
+					</a>
 				</p>
 
                 <div className="flex items-center gap-2">
