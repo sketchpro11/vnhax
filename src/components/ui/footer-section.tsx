@@ -76,7 +76,7 @@ export function Footer() {
 				<div className="grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2">
 					{footerLinks.map((section, index) => (
 						<AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
-							<div className="mb-10 md:mb-0">
+							<div className="md:mb-0">
 								<h3 className="text-sm font-medium">{section.label}</h3>
 								<ul className="text-muted-foreground mt-4 space-y-2 text-sm">
 									{section.links.map((link) => (
@@ -132,6 +132,3 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
 		</motion.div>
 	);
 };
-
-
-
