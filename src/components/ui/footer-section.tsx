@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
@@ -103,6 +104,9 @@ export function Footer() {
 						<span className="text-primary">Umar Hashmi</span>
 					</a>
 				</p>
+                <div className="flex items-center gap-2">
+                    <Image src="https://freeimage.host/i/Ke1EzIp" alt="Payment Method" width={48} height={30} />
+                </div>
 			</div>
 		</footer>
 	);
