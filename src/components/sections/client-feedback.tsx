@@ -210,7 +210,7 @@ function ClientFeedback() {
         <article className={"max-w-screen-md mx-auto text-center space-y-2"}>
           <h1 className={"sm:text-4xl text-2xl font-medium text-black dark:text-white"}>
             Don’t just listen to us, <br />
-            <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 dark:from-slate-200 dark:to-zinc-500 bg-clip-text text-transparent">
               1000+ people already have
             </span>
           </h1>
@@ -306,3 +306,5 @@ function ClientFeedback() {
 }
 
 export default ClientFeedback;
+
+    
