@@ -84,68 +84,70 @@ function ClientFeedback() {
                 Let's hear how holidayout client's feels about our service
               </p>
             </article>
-          <Marquee pauseOnHover className="[--duration:20s]">
-            {testimonials?.map((testimonial, index) => (
-              <div
-                key={`t1-${testimonial.id}`}
-                className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-5 p-3 rounded-xl transition-all duration-300`}
-              >
-                <div className="flex mb-1 h-7 items-center">
-                  <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
-                </div>
-                <p
-                  className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
+          <div className="relative z-[2] mt-12">
+            <Marquee pauseOnHover className="[--duration:20s]">
+              {testimonials?.map((testimonial, index) => (
+                <div
+                  key={`t1-${testimonial.id}`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-5 p-3 rounded-xl transition-all duration-300`}
                 >
-                  <Quote className="fill-muted-foreground sm:w-4 sm:h-4 w-3 h-3 shrink-0 rotate-180" />
-                  {testimonial.content}
-                </p>
-                <div className="flex items-center">
-                  <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
-                    {testimonial.name.charAt(0)}
+                  <div className="flex mb-1 h-7 items-center">
+                    <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
                   </div>
-                  <div>
-                    <p className={`font-medium text-foreground text-sm`}>
-                      {testimonial.name}
-                    </p>
-                    <p className={`text-xs text-muted-foreground`}>
-                      {testimonial.title}
-                    </p>
+                  <p
+                    className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
+                  >
+                    <Quote className="fill-muted-foreground sm:w-4 sm:h-4 w-3 h-3 shrink-0 rotate-180" />
+                    {testimonial.content}
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
+                      {testimonial.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className={`font-medium text-foreground text-sm`}>
+                        {testimonial.name}
+                      </p>
+                      <p className={`text-xs text-muted-foreground`}>
+                        {testimonial.title}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </Marquee>
-          <Marquee pauseOnHover reverse className="[--duration:20s]">
-            {testimonials?.map((testimonial, index) => (
-              <div
-                key={`t2-${testimonial.id}`}
-                className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-5 p-3 rounded-xl transition-all duration-300`}
-              >
-                <div className="flex mb-1 h-7 items-center">
-                  <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
-                </div>
-                <p
-                  className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
+              ))}
+            </Marquee>
+            <Marquee pauseOnHover reverse className="[--duration:20s]">
+              {testimonials?.map((testimonial, index) => (
+                <div
+                  key={`t2-${testimonial.id}`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-5 p-3 rounded-xl transition-all duration-300`}
                 >
-                  <Quote className="fill-muted-foreground sm:w-4 sm:h-4 w-3 h-3 shrink-0 rotate-180" />
-                  {testimonial.content}
-                </p>
-                <div className="flex items-center">
-                  <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
-                     {testimonial.name.charAt(0)}
+                  <div className="flex mb-1 h-7 items-center">
+                    <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
                   </div>
-                  <div>
-                    <p className={`font-medium text-foreground text-sm`}>
-                      {testimonial.name}
-                    </p>
-                    <p className={`text-xs text-muted-foreground`}>
-                      {testimonial.title}
-                    </p>
+                  <p
+                    className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
+                  >
+                    <Quote className="fill-muted-foreground sm:w-4 sm:h-4 w-3 h-3 shrink-0 rotate-180" />
+                    {testimonial.content}
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
+                       {testimonial.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className={`font-medium text-foreground text-sm`}>
+                        {testimonial.name}
+                      </p>
+                      <p className={`text-xs text-muted-foreground`}>
+                        {testimonial.title}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </Marquee>
+              ))}
+            </Marquee>
+          </div>
         </div>
       </section>
     </>
