@@ -7,7 +7,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { motion } from 'framer-motion';
+import { Card, CardContent } from "@/components/ui/card";
+import { motion, useInView } from 'framer-motion';
+import { useRef } from "react";
 
 const faqData = [
     {
@@ -129,90 +131,85 @@ const faqData = [
     {
         question: "Will Vnhax keep improving?",
         answer: "Yes, the team keeps updating Vnhax to make gaming better and faster for everyone."
-    },
+    }
 ];
 
-const FaqSection = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 10,
-      },
-    },
-  };
-
-  return (
-    <section className="py-16 md:py-20">
-      <div className="max-w-5xl mx-auto px-4">
+const FaqItem = ({ question, answer, i }: { question: string; answer: string; i: number; }) => {
+    return (
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-          className="text-center mb-12"
+            initial={{ opacity: 0, y: 50, filter: 'blur(5px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.5, delay: i * 0.1, ease: 'easeOut' }}
         >
-          <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-headline font-bold text-foreground">
-            Frequently Asked Questions
-          </motion.h2>
-          <motion.p variants={itemVariants} className="text-muted-foreground md:text-lg mt-4 max-w-2xl mx-auto">
-            Find answers to common questions about Vnhax. If you can't find what you're looking for, feel free to contact us.
-          </motion.p>
+            <Card>
+                <CardContent className="p-0">
+                    <Accordion type="single" collapsible>
+                        <AccordionItem value={`item-${i}`}>
+                            <AccordionTrigger className="p-6 text-left font-medium text-base">
+                                {question}
+                            </AccordionTrigger>
+                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
+                                {answer}
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                </CardContent>
+            </Card>
         </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariants}
-          className="grid md:grid-cols-2 gap-x-8 gap-y-4"
-        >
-          <Accordion type="single" collapsible className="w-full">
-            {faqData.slice(0, Math.ceil(faqData.length / 2)).map((faq, index) => (
-              <motion.div key={index} variants={itemVariants}>
-                <AccordionItem value={`item-${index}`} className="border-b border-border/50">
-                  <AccordionTrigger className="text-left font-medium hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-          <Accordion type="single" collapsible className="w-full">
-            {faqData.slice(Math.ceil(faqData.length / 2)).map((faq, index) => (
-              <motion.div key={index + 15} variants={itemVariants}>
-                <AccordionItem value={`item-${index + 15}`} className="border-b border-border/50">
-                  <AccordionTrigger className="text-left font-medium hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-        </motion.div>
-      </div>
-    </section>
-  );
+    );
 };
 
-export default FaqSection;
+export default function FaqSection() {
+    const containerRef = useRef(null);
+    const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+    
+    const initialFAQs = faqData.slice(0, 8);
+    
+    return (
+        <section className="py-16 md:py-20" ref={containerRef}>
+            <div className="max-w-4xl mx-auto px-4">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl md:text-5xl font-headline font-bold text-foreground">
+                        Frequently Asked Questions
+                    </h2>
+                    <p className="text-muted-foreground md:text-lg mt-4 max-w-2xl mx-auto">
+                        Find answers to the most common questions about our services and platform.
+                    </p>
+                </div>
+                
+                <div className="relative">
+                    {/* Background layer of initial 8 FAQs */}
+                    <div className="grid md:grid-cols-2 gap-4">
+                        {initialFAQs.map((faq, i) => (
+                             <Card key={`bg-${i}`}>
+                                <CardContent className="p-0">
+                                    <Accordion type="single" collapsible>
+                                        <AccordionItem value={`item-bg-${i}`}>
+                                            <AccordionTrigger className="p-6 text-left font-medium text-base">
+                                                {faq.question}
+                                            </AccordionTrigger>
+                                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
+                                                {faq.answer}
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    </Accordion>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+
+                    {/* Animated foreground layer */}
+                    {isInView && (
+                        <div className="absolute inset-0 grid md:grid-cols-2 gap-4">
+                            {faqData.map((faq, i) => (
+                                <FaqItem key={`faq-${i}`} question={faq.question} answer={faq.answer} i={i} />
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+    
