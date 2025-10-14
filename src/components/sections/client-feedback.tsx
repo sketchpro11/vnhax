@@ -19,45 +19,188 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Mark Ramirez",
-    productName: "Vnhax VIP",
+    name: "Ayaan Malik",
+    productName: "Vnhax",
     title: "Pro Gamer",
-    content:
-      "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
+    content: "Vnhax improved my gaming setup fast — smooth, stable, and easy to use.",
     rating: 5,
-    image: `https://i.ibb.co/PN4DnMh/image1.png`,
+    image: "https://i.ibb.co/PN4DnMh/image1.png",
   },
   {
     id: 2,
-    name: "Thomas Gala",
+    name: "Emily Johnson",
     productName: "Vn iOS",
-    title: "PUBG Player",
-    content:
-      "As a fellow creative professional, I have high standards when it comes to design. Kelola not only met but exceeded those standards. Kelola also optimized it for a seamless user experience.",
-    rating: 4,
-    image: `https://i.ibb.co/q0d6L6c/image2.png`,
+    title: "iOS Gamer",
+    content: "Vn iOS runs perfectly with no lag. I love the clean interface.",
+    rating: 5,
+    image: "https://i.ibb.co/YhBv5gF/image3.png",
   },
   {
     id: 3,
-    name: "Sarah Johnson",
+    name: "Omar Al-Salem",
     productName: "Red Eye",
     title: "Esports Athlete",
-    content:
-      "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
+    content: "Red Eye gave my games a big performance boost. Feels amazing now.",
     rating: 5,
-    image: `https://i.ibb.co/YhBv5gF/image3.png`,
+    image: "https://i.ibb.co/q0d6L6c/image2.png",
   },
   {
     id: 4,
-    name: "Steven Sunny",
+    name: "Rohan Mehta",
     productName: "Anubis",
-    title: "PUBG Streamer",
-    content:
-      "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
+    title: "Regular Gamer",
+    content: "Anubis tools are simple but powerful. Great for regular gamers.",
     rating: 5,
-    image: `https://i.ibb.co/F8q17vP/image4.png`,
+    image: "https://i.ibb.co/F8q17vP/image4.png",
+  },
+  {
+    id: 5,
+    name: "Mehmet Kaya",
+    productName: "Kernal Android",
+    title: "Android User",
+    content: "Kernal Android made my phone faster in minutes. Excellent work.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=5",
+  },
+  {
+    id: 6,
+    name: "Sana Tariq",
+    productName: "Vnhax",
+    title: "Gamer",
+    content: "Vnhax performance optimizer really changed my gaming experience.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=6",
+  },
+  {
+    id: 7,
+    name: "David Miller",
+    productName: "Tornado iOS",
+    title: "iOS Player",
+    content: "Tornado iOS works like magic. Smooth performance every time.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=7",
+  },
+    {
+    id: 8,
+    name: "Fatima Zahra",
+    productName: "Zoho iOS",
+    title: "Gamer",
+    content: "Zoho iOS app looks modern and runs super fast on my device.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=8",
+  },
+  {
+    id: 9,
+    name: "Ali Raza",
+    productName: "Anubis",
+    title: "PUBG Player",
+    content: "Anubis is reliable and easy for quick game performance tuning.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=9",
+  },
+  {
+    id: 10,
+    name: "Luca Romano",
+    productName: "Red Eye",
+    title: "Streamer",
+    content: "Red Eye helped reduce lag instantly. Highly recommend it.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=10",
+  },
+    {
+    id: 11,
+    name: "Neha Singh",
+    productName: "Kernal Android",
+    title: "Android Gamer",
+    content: "Kernal Android setup was quick. My games load much faster now.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=11",
+  },
+  {
+    id: 12,
+    name: "Yusuf Al-Hadi",
+    productName: "Vnhax",
+    title: "Gamer",
+    content: "Vnhax dashboard is clean and easy for every gamer to handle.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=12",
+  },
+  {
+    id: 13,
+    name: "Sophia Brown",
+    productName: "Vn iOS",
+    title: "iOS User",
+    content: "Vn iOS tools are smart and safe. I trust them completely.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=13",
+  },
+  {
+    id: 14,
+    name: "Arjun Patel",
+    productName: "Zoho iOS",
+    title: "Daily Gamer",
+    content: "Zoho iOS is stable and user-friendly — perfect for daily gaming.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=14",
+  },
+  {
+    id: 15,
+    name: "Nadia Karim",
+    productName: "Tornado iOS",
+    title: "Gamer",
+    content: "Tornado iOS is very smooth and improves system response time.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=15",
+  },
+  {
+    id: 16,
+    name: "Mark Evans",
+    productName: "Red Eye",
+    title: "Optimizer",
+    content: "Red Eye performs better than most paid optimizers I’ve used.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=16",
+  },
+  {
+    id: 17,
+    name: "Hassan Javed",
+    productName: "Vnhax",
+    title: "Gamer",
+    content: "Vnhax gives great control and reliable game optimization.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=17",
+  },
+  {
+    id: 18,
+    name: "Elif Demir",
+    productName: "Kernal Android",
+    title: "Android Gamer",
+    content: "Kernal Android really helps in smoother gaming and fast loading.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=18",
+  },
+  {
+    id: 19,
+    name: "Priya Sharma",
+    productName: "Anubis",
+    title: "Gamer",
+    content: "Anubis interface is simple and makes gameplay smoother.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=19",
+  },
+  {
+    id: 20,
+    name: "Adam Lewis",
+    productName: "Vnhax",
+    title: "Serious Gamer",
+    content: "Vnhax and Vn iOS both deliver great results for serious gamers.",
+    rating: 5,
+    image: "https://i.pravatar.cc/150?img=20",
   },
 ];
+
+const firstMarquee = testimonials.slice(0, 10);
+const secondMarquee = testimonials.slice(10, 20);
 
 function ClientFeedback() {
   const { theme } = useTheme();
@@ -82,8 +225,8 @@ function ClientFeedback() {
           <Earth className="max-w-[500px] z-[0]" />
         </div>
         <div className="relative z-[2] sm:pt-28 pt-24">
-          <Marquee pauseOnHover className="[--duration:20s]">
-            {testimonials?.map((testimonial, index) => (
+          <Marquee pauseOnHover className="[--duration:40s]">
+            {firstMarquee.map((testimonial) => (
               <div
                 key={`t1-${testimonial.id}`}
                 className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
@@ -119,8 +262,8 @@ function ClientFeedback() {
               </div>
             ))}
           </Marquee>
-          <Marquee pauseOnHover reverse className="[--duration:20s]">
-            {testimonials?.map((testimonial, index) => (
+          <Marquee pauseOnHover reverse className="[--duration:40s]">
+            {secondMarquee.map((testimonial) => (
                <div
                   key={`t2-${testimonial.id}`}
                   className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
