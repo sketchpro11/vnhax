@@ -1,9 +1,9 @@
-
 "use client";
 import Earth from "@/components/ui/globe";
 import Marquee from "@/components/ui/marquee";
 import { Quote } from "lucide-react";
 import AnimatedDots from "../ui/animated-dots";
+import { useTheme } from "next-themes";
 
 interface Testimonial {
   id: number;
@@ -59,6 +59,7 @@ const testimonials: Testimonial[] = [
 ];
 
 function ClientFeedback() {
+  const { theme } = useTheme();
   return (
     <>
       <section className="relative h-full min-h-screen py-14 bg-background text-foreground">
@@ -81,7 +82,7 @@ function ClientFeedback() {
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
-          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-20 sm:pt-0" />
+          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-28 sm:pt-0" />
         </div>
         <div className="relative z-[2] pt-60 sm:pt-28">
           <Marquee pauseOnHover className="[--duration:20s]">
@@ -89,23 +90,23 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[16rem] sm:p-6 p-4 rounded-xl transition-all duration-300`}
                 >
-                  <div className="flex mb-2 h-8 items-center">
-                    <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
+                  <div className="flex mb-1 h-7 items-center">
+                    <p className="sm:text-xl text-lg font-bold text-foreground">{testimonial.productName}</p>
                   </div>
                   <p
-                    className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}
+                    className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
                   >
                     <Quote className="fill-muted-foreground sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-muted text-foreground font-bold">
+                    <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
                       {testimonial.name.charAt(0)}
                     </div>
                     <div>
-                      <p className={`font-medium text-foreground`}>
+                      <p className={`font-medium text-foreground text-sm`}>
                         {testimonial.name}
                       </p>
                       <p className={`text-xs text-muted-foreground`}>
@@ -122,23 +123,23 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[16rem] sm:p-6 p-4 rounded-xl transition-all duration-300`}
                 >
-                  <div className="flex mb-2 h-8 items-center">
-                    <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
+                  <div className="flex mb-1 h-7 items-center">
+                    <p className="sm:text-xl text-lg font-bold text-foreground">{testimonial.productName}</p>
                   </div>
                   <p
-                    className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}
+                    className={`sm:text-sm text-xs mb-3 text-muted-foreground flex gap-1 py-1`}
                   >
                     <Quote className="fill-muted-foreground sm:w-5 sm:h-5 w-4 h-4 shrink-0 rotate-180" />
                     {testimonial.content}
                   </p>
                   <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full overflow-hidden mr-3 flex items-center justify-center bg-muted text-foreground font-bold">
+                    <div className="w-8 h-8 rounded-full overflow-hidden mr-2 flex items-center justify-center bg-muted text-foreground font-bold text-sm">
                        {testimonial.name.charAt(0)}
                     </div>
                     <div>
-                      <p className={`font-medium text-foreground`}>
+                      <p className={`font-medium text-foreground text-sm`}>
                         {testimonial.name}
                       </p>
                       <p className={`text-xs text-muted-foreground`}>
