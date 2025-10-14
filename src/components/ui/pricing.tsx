@@ -211,60 +211,74 @@ export default function PricingSection() {
             timelineRef={pricingRef}
             customVariants={revealVariants}
           >
-            <Card
-              className={`relative text-white border-neutral-800 ${
-                plan.popular
-                  ? "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 z-20"
-                  : "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 z-10"
-              }`}
-            >
-              <CardHeader className="text-left p-4 sm:p-6">
-                <div className="flex justify-between">
-                  <h3 className="text-xl sm:text-2xl mb-2">{plan.name}</h3>
-                </div>
-                <div className="flex items-baseline">
-                  <span className="text-2xl sm:text-3xl font-semibold ">
-                    $
-                    {isYearly ? plan.yearlyPrice : plan.price}
-                  </span>
-                  <span className="text-gray-300 ml-1">
-                    /{isYearly ? "year" : "month"}
-                  </span>
-                </div>
-                <p className="text-xs text-gray-300 mb-4">{plan.description}</p>
-              </CardHeader>
+            <div className="group relative w-full rounded-lg bg-transparent p-[1px] overflow-hidden">
+                <motion.div
+                    className="absolute inset-0 rounded-lg bg-[length:200%_200%] bg-gradient-to-r from-blue-500 via-blue-300 to-blue-500"
+                    animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                    }}
+                    transition={{
+                    duration: 4,
+                    ease: "linear",
+                    repeat: Infinity,
+                    }}
+                />
+                <div className={cn("relative rounded-lg z-10", plan.popular ? "bg-neutral-900" : "bg-neutral-900" )}>
+                    <Card
+                    className={cn("relative text-white border-0 bg-transparent sm:w-auto w-full",
+                        plan.popular ? "z-20" : "z-10"
+                    )}
+                    >
+                    <CardHeader className="text-left p-4 sm:p-6">
+                        <div className="flex justify-between">
+                        <h3 className="text-xl sm:text-2xl mb-2">{plan.name}</h3>
+                        </div>
+                        <div className="flex items-baseline">
+                        <span className="text-2xl sm:text-3xl font-semibold ">
+                            $
+                            {isYearly ? plan.yearlyPrice : plan.price}
+                        </span>
+                        <span className="text-gray-300 ml-1">
+                            /{isYearly ? "year" : "month"}
+                        </span>
+                        </div>
+                        <p className="text-xs text-gray-300 mb-4">{plan.description}</p>
+                    </CardHeader>
 
-              <CardContent className="pt-0 p-4 sm:p-6">
-                <button
-                  className={`w-full mb-6 p-2 sm:p-3 text-sm sm:text-base rounded-xl ${
-                    plan.popular
-                      ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg shadow-primary/30 border border-primary text-white"
-                      : plan.buttonVariant === "outline"
-                        ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
-                        : ""
-                  }`}
-                >
-                  {plan.buttonText}
-                </button>
+                    <CardContent className="pt-0 p-4 sm:p-6">
+                        <button
+                        className={`w-full mb-6 p-2 sm:p-3 text-sm sm:text-base rounded-xl ${
+                            plan.popular
+                            ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg shadow-primary/30 border border-primary text-white"
+                            : plan.buttonVariant === "outline"
+                                ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
+                                : ""
+                        }`}
+                        >
+                        {plan.buttonText}
+                        </button>
 
-                <div className="space-y-3 pt-4 border-t border-neutral-700">
-                  <h4 className="font-medium text-sm mb-3">
-                    {plan.includes[0]}
-                  </h4>
-                  <ul className="space-y-2">
-                    {plan.includes.slice(1).map((feature, featureIndex) => (
-                      <li
-                        key={featureIndex}
-                        className="flex items-center gap-2"
-                      >
-                        <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
-                        <span className="text-xs">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                        <div className="space-y-3 pt-4 border-t border-neutral-700">
+                        <h4 className="font-medium text-sm mb-3">
+                            {plan.includes[0]}
+                        </h4>
+                        <ul className="space-y-2">
+                            {plan.includes.slice(1).map((feature, featureIndex) => (
+                            <li
+                                key={featureIndex}
+                                className="flex items-center gap-2"
+                            >
+                                <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
+                                <span className="text-xs">{feature}</span>
+                            </li>
+                            ))}
+                        </ul>
+                        </div>
+                    </CardContent>
+                    </Card>>
                 </div>
-              </CardContent>
-            </Card>
+            </div>
+
           </TimelineContent>
         ))}
       </div>
