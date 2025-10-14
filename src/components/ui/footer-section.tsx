@@ -69,7 +69,7 @@ export function Footer() {
 				<AnimatedContainer className="space-y-4 xl:col-span-1">
 					<Link href="/" className="text-2xl font-headline font-bold">VNHAX</Link>
                     <p className="text-muted-foreground text-sm">
-                        © 2025 VNHAX. All rights reserved.
+                        Vnhax provides powerful tools and drivers for PUBG Mobile — improving performance, boosting gameplay, and ensuring a safe, secure experience for every gamer.
                     </p>
 				</AnimatedContainer>
 
@@ -98,8 +98,8 @@ export function Footer() {
 			</div>
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
-				<p className="text-muted-foreground text-sm order-2 md:order-1">
-					© 2025 VNHAX. All rights reserved.
+				<p className="text-muted-foreground text-sm order-2 md:order-1 text-center md:text-left">
+					Vnhax provides powerful tools and drivers for PUBG Mobile — improving performance, boosting gameplay, and ensuring a safe, secure experience for every gamer.
 				</p>
                 <div className="flex items-center gap-2 order-1 md:order-2">
                     <p className="text-muted-foreground text-sm">
