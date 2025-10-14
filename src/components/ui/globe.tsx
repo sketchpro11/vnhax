@@ -73,7 +73,7 @@ const Earth: React.FC<EarthProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center justify-center z-[10] w-full max-w-[280px] sm:max-w-[500px] mx-auto",
+        "flex items-center justify-center z-[10] w-full max-w-[350px] sm:max-w-[500px] mx-auto",
         className,
       )}
     >
