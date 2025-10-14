@@ -61,18 +61,15 @@ const footerLinks: FooterSection[] = [
 
 export function Footer() {
 	return (
-		<footer className="md:rounded-t-3xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-2xl border-t bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-12 lg:py-16">
+		<footer className="md:rounded-t-3xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-2xl border-t bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 pt-12 lg:pt-16 pb-8">
 			<div className="absolute top-0 left-0 right-0 h-20 w-full rounded-t-3xl border-t border-x border-foreground/10" style={{borderBottom: 'none'}} />
 
 			<div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-				<AnimatedContainer className="space-y-4">
+				<AnimatedContainer className="space-y-4 xl:col-span-1">
 					<Link href="/" className="text-2xl font-headline font-bold">VNHAX</Link>
-					<p className="text-muted-foreground mt-8 text-sm md:mt-0">
-						© 2025 VNHAX. All rights reserved.
-					</p>
 				</AnimatedContainer>
 
-				<div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
+				<div className="grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2">
 					{footerLinks.map((section, index) => (
 						<AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
 							<div className="mb-10 md:mb-0">
@@ -95,6 +92,10 @@ export function Footer() {
 					))}
 				</div>
 			</div>
+            <div className="w-full border-t border-foreground/10 my-8" />
+            <p className="text-muted-foreground text-sm">
+                © 2025 VNHAX. All rights reserved.
+            </p>
 		</footer>
 	);
 };
