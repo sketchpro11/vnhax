@@ -7,6 +7,7 @@ import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 const plans = [
   {
@@ -147,21 +148,17 @@ export default function PricingSection() {
       className="min-h-screen mx-auto relative overflow-x-hidden"
       ref={pricingRef}
     >
-        <TimelineContent
-            animationNum={4}
-            timelineRef={pricingRef}
-            customVariants={revealVariants}
-            className="absolute top-0  h-96 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)] "
-        >
-            <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#ffffff2c_1px,transparent_1px),linear-gradient(to_bottom,#3a3a3a01_1px,transparent_1px)] bg-[size:70px_80px] "></div>
-            <SparklesComp
-            density={1800}
-            direction="bottom"
-            speed={1}
-            color="#FFFFFF"
-            className="absolute inset-x-0 bottom-0 h-full w-full [mask-image:radial-gradient(50%_50%,white,transparent_85%)]"
-            />
-      </TimelineContent>
+      <div className="absolute top-0 -z-10 h-96 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)]">
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:70px_80px]"></div>
+        <SparklesComp
+          density={1800}
+          direction="bottom"
+          speed={1}
+          color="#FFFFFF"
+          className="absolute inset-x-0 bottom-0 h-full w-full [mask-image:radial-gradient(50%_50%,white,transparent_85%)]"
+        />
+      </div>
+
       <article className="text-center mb-6 pt-32 max-w-3xl mx-auto space-y-2 relative z-10">
         <h2 className="text-4xl font-medium text-black dark:text-white">
           <VerticalCutReveal
@@ -211,74 +208,59 @@ export default function PricingSection() {
             timelineRef={pricingRef}
             customVariants={revealVariants}
           >
-            <div className="group relative w-full rounded-lg bg-transparent p-[1px] overflow-hidden">
-                <motion.div
-                    className="absolute inset-0 rounded-lg bg-[length:200%_200%] bg-gradient-to-r from-blue-500 via-blue-300 to-blue-500"
-                    animate={{
-                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                    }}
-                    transition={{
-                    duration: 4,
-                    ease: "linear",
-                    repeat: Infinity,
-                    }}
-                />
-                <div className={cn("relative rounded-lg z-10", plan.popular ? "bg-neutral-900" : "bg-neutral-900" )}>
-                    <Card
-                    className={cn("relative text-white border-0 bg-transparent sm:w-auto w-full",
-                        plan.popular ? "z-20" : "z-10"
-                    )}
-                    >
-                    <CardHeader className="text-left p-4 sm:p-6">
-                        <div className="flex justify-between">
-                        <h3 className="text-base sm:text-xl mb-2">{plan.name}</h3>
-                        </div>
-                        <div className="flex items-baseline">
-                        <span className="text-xl sm:text-2xl font-semibold ">
-                            $
-                            {isYearly ? plan.yearlyPrice : plan.price}
-                        </span>
-                        <span className="text-gray-300 ml-1">
-                            /{isYearly ? "year" : "month"}
-                        </span>
-                        </div>
-                        <p className="text-xs text-gray-300 mb-4">{plan.description}</p>
-                    </CardHeader>
-
-                    <CardContent className="pt-0 p-4 sm:p-6">
-                        <button
-                        className={`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl ${
-                            plan.popular
-                            ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg border border-primary text-white"
-                            : plan.buttonVariant === "outline"
-                                ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
-                                : ""
-                        }`}
-                        >
-                        {plan.buttonText}
-                        </button>
-
-                        <div className="space-y-3 pt-4 border-t border-neutral-700">
-                        <h4 className="font-medium text-xs mb-3">
-                            {plan.includes[0]}
-                        </h4>
-                        <ul className="space-y-2">
-                            {plan.includes.slice(1).map((feature, featureIndex) => (
-                            <li
-                                key={featureIndex}
-                                className="flex items-center gap-2"
-                            >
-                                <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
-                                <span className="text-xs">{feature}</span>
-                            </li>
-                            ))}
-                        </ul>
-                        </div>
-                    </CardContent>
-                    </Card>
+            <Card
+              className={cn("relative text-white border-0 sm:w-auto w-full rounded-xl",
+                  plan.popular ? "z-20 bg-neutral-900" : "z-10 bg-neutral-900"
+              )}
+              >
+              <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />
+              <CardHeader className="text-left p-4 sm:p-6">
+                <div className="flex justify-between">
+                  <h3 className="text-sm sm:text-lg mb-2">{plan.name}</h3>
                 </div>
-            </div>
+                <div className="flex items-baseline">
+                  <span className="text-lg sm:text-xl font-semibold ">
+                    $
+                    {isYearly ? plan.yearlyPrice : plan.price}
+                  </span>
+                  <span className="text-gray-300 ml-1">
+                    /{isYearly ? "year" : "month"}
+                  </span>
+                </div>
+                <p className="text-xs text-gray-300 mb-4">{plan.description}</p>
+              </CardHeader>
 
+              <CardContent className="pt-0 p-4 sm:p-6">
+                <button
+                  className={`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl ${
+                      plan.popular
+                      ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg border border-primary text-white"
+                      : plan.buttonVariant === "outline"
+                          ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
+                          : ""
+                  }`}
+                >
+                  {plan.buttonText}
+                </button>
+
+                <div className="space-y-3 pt-4 border-t border-neutral-700">
+                  <h4 className="font-medium text-xs mb-3">
+                    {plan.includes[0]}
+                  </h4>
+                  <ul className="space-y-2">
+                    {plan.includes.slice(1).map((feature, featureIndex) => (
+                      <li
+                        key={featureIndex}
+                        className="flex items-center gap-2"
+                      >
+                        <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
+                        <span className="text-xs">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
           </TimelineContent>
         ))}
       </div>
