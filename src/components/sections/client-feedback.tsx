@@ -1,4 +1,3 @@
-
 "use client";
 import Earth from "@/components/ui/globe";
 import Marquee from "@/components/ui/marquee";
