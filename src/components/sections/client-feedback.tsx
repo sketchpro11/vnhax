@@ -24,7 +24,7 @@ const testimonials: Testimonial[] = [
     title: "Pro Gamer",
     content: "Vnhax improved my gaming setup fast — smooth, stable, and easy to use. The interface feels modern, and performance gains are visible from the first session.",
     rating: 5,
-    image: "https://i.ibb.co/PN4DnMh/image1.png",
+    image: "https://i.ibb.co/q0d6L6c/image2.png",
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const testimonials: Testimonial[] = [
     title: "iOS Gamer",
     content: "Vn iOS runs perfectly with no lag. I love the clean interface and how it makes every game open faster. It’s a must-have for mobile players.",
     rating: 5,
-    image: "https://i.ibb.co/YhBv5gF/image3.png",
+    image: "https://i.ibb.co/PN4DnMh/image1.png",
   },
   {
     id: 3,
@@ -42,7 +42,7 @@ const testimonials: Testimonial[] = [
     title: "Esports Athlete",
     content: "Red Eye gave my games a big performance boost. Feels amazing now with smoother controls and less frame drop during heavy play.",
     rating: 5,
-    image: "https://i.ibb.co/q0d6L6c/image2.png",
+    image: "https://i.pravatar.cc/150?img=12",
   },
   {
     id: 4,
