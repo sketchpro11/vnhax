@@ -64,27 +64,26 @@ function ClientFeedback() {
   return (
     <>
       <section className="relative h-full min-h-screen py-14 text-foreground">
-
-        <article
-          className={"max-w-screen-md mx-auto text-center space-y-2 pb-7"}
-        >
-          <h1 className={"sm:text-4xl text-2xl font-medium"}>
-            Don’t just listen to us, <br />
-            <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
-              1000+ people already have
-            </span>
-          </h1>
-          <p className={"mx-auto sm:text-base text-sm text-muted-foreground"}>
-            Let's hear how holidayout client's feels about our service
-          </p>
-        </article>
         <div className="absolute top-44 sm:top-32 flex justify-center w-full">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
           <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-28 sm:pt-0" />
         </div>
-        <div className="relative z-[2] pt-60 sm:pt-28">
+        <div className="relative z-[2] pt-10 sm:pt-28">
+           <article
+              className={"max-w-screen-md mx-auto text-center space-y-2 pb-7"}
+            >
+              <h1 className={"sm:text-4xl text-2xl font-medium"}>
+                Don’t just listen to us, <br />
+                <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
+                  1000+ people already have
+                </span>
+              </h1>
+              <p className={"mx-auto sm:text-base text-sm text-muted-foreground"}>
+                Let's hear how holidayout client's feels about our service
+              </p>
+            </article>
           <Marquee pauseOnHover className="[--duration:20s]">
             {testimonials?.map((testimonial, index) => (
               <div
