@@ -97,14 +97,14 @@ export function Footer() {
 				</div>
 			</div>
             <div className="w-full h-px bg-foreground/10 my-8" />
-			<div className="w-full flex flex-col md:flex-row items-center justify-between">
-				<p className="text-muted-foreground text-sm">
+			<div className="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
+				<p className="text-muted-foreground text-sm order-2 md:order-1">
 					Developed by{' '}
 					<a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">
 						<span className="text-primary">Umar Hashmi</span>
 					</a>
 				</p>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 order-1 md:order-2">
                     <Image src="https://iili.io/Ke1EzIp.png" alt="Payment Method" width={24} height={16} />
                     <Image src="https://iili.io/Ke1Enkv.png" alt="Payment Method" width={24} height={16} />
                     <Image src="https://iili.io/Ke1ECYJ.png" alt="Payment Method" width={24} height={16} />
