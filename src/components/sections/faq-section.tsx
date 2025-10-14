@@ -4,7 +4,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,73 +45,85 @@ const allFaqs = [
 ];
 
 const FaqSection = () => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-    
-    // Group FAQs into chunks of 8
     const faqChunks: { question: string; answer: string }[][] = [];
     for (let i = 0; i < allFaqs.length; i += 8) {
         faqChunks.push(allFaqs.slice(i, i + 8));
     }
 
+    const containerRef = useRef<HTMLDivElement>(null);
+
     useEffect(() => {
-        if (!containerRef.current || cardsRef.current.length === 0) return;
+        const mm = gsap.matchMedia();
         
-        const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-        const STICK_DISTANCE = 40;
-        
-        gsap.set(containerRef.current, { height: (cards.length + 1) * STICK_DISTANCE + 'vh' });
+        mm.add("(min-width: 768px)", () => {
+            const cards = gsap.utils.toArray<HTMLDivElement>(".faq-card");
+            if (cards.length === 0) return;
 
-        cards.forEach((card, index) => {
-            const scale = 1 - (cards.length - 1 - index) * 0.05;
-            const y = -index * STICK_DISTANCE;
-
-            gsap.set(card, {
-                transformOrigin: '50% 50%',
-                scale: scale,
-                y: y,
-                opacity: 1,
+            // Set initial state for all cards
+            gsap.set(cards, {
+                y: 60,
+                scale: 0.96,
+                opacity: 0.95,
+                rotateX: 6,
+                transformOrigin: "center center",
             });
-        });
-
-        const timeline = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: 'top top',
-                end: '+=4000',
-                scrub: 1.5,
-                pin: true,
-                anticipatePin: 1,
-            },
-        });
-        
-        cards.slice().reverse().forEach((card, index) => {
-            const y = (cards.length - 1 - index) * STICK_DISTANCE;
             
-            timeline.to(card, {
-                scale: 1,
-                y: 0,
-                ease: 'power1.inOut'
-            }, index * 0.2);
+            cards.forEach((card, i) => {
+                card.style.zIndex = `${500 - i}`;
+            });
 
-            if (index < cards.length -1) {
-                timeline.to(card, {
-                    scale: 1.1,
-                    opacity: 0,
-                    ease: 'power1.in'
-                }, (index * 0.2) + 0.15)
+            cards.forEach((card, i) => {
+                const prevCard = cards[i - 1];
+
+                ScrollTrigger.create({
+                    trigger: card,
+                    start: "top 50%",
+                    end: "bottom 50%",
+                    onEnter: () => {
+                        gsap.killTweensOf(card);
+                        card.style.zIndex = '1000';
+                        gsap.to(card, { y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
+                        if (prevCard) {
+                             gsap.to(prevCard, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
+                        }
+                    },
+                    onLeave: () => {
+                       gsap.to(card, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
+                       card.style.zIndex = '400';
+                    },
+                    onEnterBack: () => {
+                        gsap.killTweensOf(card);
+                        card.style.zIndex = '1000';
+                        gsap.to(card, { y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
+                        if (prevCard) {
+                             gsap.to(prevCard, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
+                        }
+                    },
+                    onLeaveBack: () => {
+                        gsap.to(card, { y: 60, scale: 0.96, rotateX: 6, opacity: 0.95, duration: 0.6, ease: "power2.inOut" });
+                        card.style.zIndex = `${500 - i}`;
+                    },
+                });
+            });
+
+            // Set initial state for the first card
+            if (cards.length > 0) {
+              const firstCard = cards[0] as HTMLDivElement;
+              firstCard.style.zIndex = '1000';
+              gsap.set(firstCard, { y: 0, scale: 1, rotateX: 0, opacity: 1 });
             }
         });
-
-
+        
         return () => {
+            mm.revert();
             ScrollTrigger.getAll().forEach(trigger => trigger.kill());
         };
-    }, []);
+    }, [faqChunks.length]);
+
 
     return (
-        <section className="bg-background relative">
-            <div className="max-w-4xl mx-auto px-4 text-center py-16 md:py-20">
+        <section className="bg-background relative py-16 md:py-20" ref={containerRef}>
+            <div className="max-w-4xl mx-auto px-4 text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
                     Frequently Asked Questions
                 </h2>
@@ -120,27 +132,24 @@ const FaqSection = () => {
                 </p>
             </div>
             
-            <div ref={containerRef} className="w-full relative" style={{ perspective: "1000px" }}>
-                <div className="sticky top-1/2 -translate-y-1/2 w-full h-[500px]">
-                    {faqChunks.map((chunk, chunkIndex) => (
-                        <div
-                            key={chunkIndex}
-                            ref={el => cardsRef.current[chunkIndex] = el}
-                            className="absolute w-full h-full max-w-2xl left-1/2 -translate-x-1/2"
+            <div className="relative md:h-[300vh]" style={{ perspective: "1000px", transformStyle: "preserve-3d" }}>
+                 {faqChunks.map((chunk, chunkIndex) => (
+                    <div key={chunkIndex} className="faq-card-container md:h-screen md:sticky top-1/4 flex items-start justify-center">
+                         <Card
+                            className="faq-card w-full max-w-2xl rounded-2xl shadow-lg bg-card p-6 md:absolute"
+                            style={{ willChange: 'transform, opacity' }}
                         >
-                            <Card className="rounded-2xl shadow-md bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full overflow-y-auto scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent">
-                                    {chunk.map((faq, faqIndex) => (
-                                        <div key={faqIndex}>
-                                            <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
-                                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </Card>
-                        </div>
-                    ))}
-                </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
+                                {chunk.map((faq, faqIndex) => (
+                                    <div key={faqIndex}>
+                                        <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
+                                        <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </Card>
+                    </div>
+                ))}
             </div>
         </section>
     );
