@@ -64,13 +64,13 @@ function ClientFeedback() {
   return (
     <>
       <section className="relative h-full min-h-screen py-14 text-foreground">
-        <div className="absolute top-44 sm:top-32 flex justify-center w-full">
+        <div className="absolute top-0 flex justify-center w-full pt-44 sm:pt-36">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
-          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-28 sm:pt-0" />
+          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0]" />
         </div>
-        <div className="relative z-[2] pt-10 sm:pt-28">
+        <div className="relative z-[2]">
            <article
               className={"max-w-screen-md mx-auto text-center space-y-2 pb-7"}
             >
