@@ -63,8 +63,8 @@ function ClientFeedback() {
   const { theme } = useTheme();
   return (
     <>
-      <section className="relative h-full min-h-screen text-foreground">
-        <div className="absolute top-0 flex justify-center w-full pt-44 sm:pt-36">
+      <section className="relative h-full min-h-screen text-foreground pt-12">
+        <div className="absolute top-0 flex justify-center w-full pt-36">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
