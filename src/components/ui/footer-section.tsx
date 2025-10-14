@@ -102,9 +102,11 @@ export function Footer() {
 					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Umar Hashmi</a>
 				</p>
 
-                <div className="flex items-center gap-2 text-muted-foreground">
-                    <ShieldCheck className="w-5 h-5 text-green-500" />
-                    <span className="text-sm">Secure Checkout</span>
+                <div className="flex items-center gap-2">
+                    <Image src="https://freeimage.host/i/Ke1EzIp" alt="Payment Method" width={40} height={25} />
+                    <Image src="https://freeimage.host/i/Ke1Enkv" alt="Payment Method" width={40} height={25} />
+                    <Image src="https://freeimage.host/i/Ke1ECYJ" alt="Payment Method" width={40} height={25} />
+                    <Image src="https://freeimage.host/i/Ke1EB2a" alt="Payment Method" width={40} height={25} />
                 </div>
 			</div>
 		</footer>
@@ -130,5 +132,6 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
 		</motion.div>
 	);
 };
+
 
 
