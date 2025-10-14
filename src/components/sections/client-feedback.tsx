@@ -83,7 +83,7 @@ function ClientFeedback() {
           </div>
           <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-20 sm:pt-0" />
         </div>
-        <div className="relative z-[2] pt-24 sm:pt-28">
+        <div className="relative z-[2] pt-60 sm:pt-28">
           <Marquee pauseOnHover className="[--duration:20s]">
             {testimonials?.map((testimonial, index) => (
               <>
