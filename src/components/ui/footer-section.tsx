@@ -2,13 +2,14 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Youtube, Hash, BotMessageSquare, MessageSquare, Phone } from 'lucide-react';
+import { BotMessageSquare, MessageSquare, Phone } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface FooterLink {
 	title: string;
 	href: string;
-	icon?: React.ComponentType<{ className?: string }>;
+	icon?: React.ComponentType<{ className?: string }> | React.ReactNode;
 }
 
 interface FooterSection {
@@ -50,10 +51,10 @@ const footerLinks: FooterSection[] = [
 	{
 		label: 'Social Links',
 		links: [
-			{ title: 'Support Team', href: '#', icon: Phone },
-			{ title: 'Developer', href: '#', icon: MessageSquare },
-			{ title: 'Discord', href: '#', icon: BotMessageSquare },
-			{ title: 'Telegram', href: '#', icon: BotMessageSquare },
+			{ title: 'Support Team', href: '#', icon: <Image src="https://iili.io/Ke0mMIs.png" alt="Whatsapp" width={16} height={16} /> },
+			{ title: 'Developer', href: '#', icon: <Image src="https://iili.io/Ke0mWQf.png" alt="Developer" width={16} height={16} /> },
+			{ title: 'Discord', href: '#', icon: <Image src="https://iili.io/Ke0mVhG.png" alt="Discord" width={16} height={16} /> },
+			{ title: 'Telegram', href: '#', icon: <Image src="https://iili.io/Ke0mhB4.png" alt="Telegram" width={16} height={16} /> },
 		],
 	},
 ];
@@ -81,9 +82,9 @@ export function Footer() {
 										<li key={link.title}>
 											<a
 												href={link.href}
-												className="hover:text-foreground inline-flex items-center transition-all duration-300"
+												className="hover:text-foreground inline-flex items-center gap-1 transition-all duration-300"
 											>
-												{link.icon && <link.icon className="me-1 size-4" />}
+												{link.icon && <span className="size-4 flex items-center justify-center">{link.icon}</span>}
 												{link.title}
 											</a>
 										</li>
