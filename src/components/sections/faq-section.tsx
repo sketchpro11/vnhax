@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -134,41 +133,9 @@ const faqData = [
     }
 ];
 
-const FaqItem = ({ question, answer, i }: { question: string; answer: string; i: number; }) => {
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 50, filter: 'blur(5px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.5, delay: i * 0.1, ease: 'easeOut' }}
-            className="w-full h-full"
-        >
-            <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
-                <CardContent className="p-0">
-                    <Accordion type="single" collapsible>
-                        <AccordionItem value={`item-${i}`} className="border-b-0">
-                            <AccordionTrigger className="p-6 text-left font-medium text-base">
-                                {question}
-                            </AccordionTrigger>
-                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
-                                {answer}
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
-                </CardContent>
-            </Card>
-        </motion.div>
-    );
-};
-
-
 export default function FaqSection() {
-    const containerRef = useRef(null);
-    const isInView = useInView(containerRef, { once: true, amount: 0.2 });
-    
-    const initialFAQs = faqData.slice(0, 8);
-    
     return (
-        <section className="py-16 md:py-20" ref={containerRef}>
+        <section className="py-16 md:py-20">
             <div className="max-w-4xl mx-auto px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl md:text-5xl font-headline font-bold text-foreground">
@@ -179,33 +146,23 @@ export default function FaqSection() {
                     </p>
                 </div>
                 
-                <div className="relative">
-                    <div className="grid md:grid-cols-2 gap-4">
-                        {initialFAQs.map((faq, i) => (
-                             <Card key={`bg-${i}`} className="bg-card">
-                                <CardContent className="p-0">
-                                    <Accordion type="single" collapsible>
-                                        <AccordionItem value={`item-bg-${i}`} className="border-b-0">
-                                            <AccordionTrigger className="p-6 text-left font-medium text-base">
-                                                {faq.question}
-                                            </AccordionTrigger>
-                                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
-                                                {faq.answer}
-                                            </AccordionContent>
-                                        </AccordionItem>
-                                    </Accordion>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
-
-                    {isInView && (
-                        <div className="absolute inset-0 grid md:grid-cols-2 gap-4">
-                            {faqData.map((faq, i) => (
-                                <FaqItem key={`faq-${i}`} question={faq.question} answer={faq.answer} i={i} />
-                            ))}
-                        </div>
-                    )}
+                <div className="grid md:grid-cols-2 gap-4">
+                    {faqData.map((faq, i) => (
+                        <Card key={`faq-${i}`} className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
+                            <CardContent className="p-0">
+                                <Accordion type="single" collapsible>
+                                    <AccordionItem value={`item-${i}`} className="border-b-0">
+                                        <AccordionTrigger className="p-6 text-left font-medium text-base">
+                                            {faq.question}
+                                        </AccordionTrigger>
+                                        <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
+                                            {faq.answer}
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                </Accordion>
+                            </CardContent>
+                        </Card>
+                    ))}
                 </div>
             </div>
         </section>
