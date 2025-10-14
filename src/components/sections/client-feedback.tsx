@@ -21,7 +21,7 @@ const testimonials: Testimonial[] = [
     id: 1,
     name: "Mark Ramirez",
     productName: "Vnhax VIP",
-    title: "Owner of Lotus Spa",
+    title: "Pro Gamer",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
     rating: 5,
@@ -31,7 +31,7 @@ const testimonials: Testimonial[] = [
     id: 2,
     name: "Thomas Gala",
     productName: "Vn iOS",
-    title: "Founder, Earthish Wellness",
+    title: "PUBG Player",
     content:
       "As a fellow creative professional, I have high standards when it comes to design. Kelola not only met but exceeded those standards. Kelola also optimized it for a seamless user experience.",
     rating: 4,
@@ -41,7 +41,7 @@ const testimonials: Testimonial[] = [
     id: 3,
     name: "Sarah Johnson",
     productName: "Red Eye",
-    title: "CEO, Harmony Health",
+    title: "Esports Athlete",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
     rating: 5,
@@ -51,7 +51,7 @@ const testimonials: Testimonial[] = [
     id: 4,
     name: "Steven Sunny",
     productName: "Anubis",
-    title: "CEO, Charles Health",
+    title: "PUBG Streamer",
     content:
       "Their team took our wellness brand and elevated it to new heights with their thoughtful designs and strategic branding, they've helped us create a cohesive and compelling brand identity.",
     rating: 5,
@@ -154,5 +154,3 @@ function ClientFeedback() {
 }
 
 export default ClientFeedback;
-
-    
