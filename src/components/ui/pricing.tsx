@@ -231,10 +231,10 @@ export default function PricingSection() {
                     >
                     <CardHeader className="text-left p-4 sm:p-6">
                         <div className="flex justify-between">
-                        <h3 className="text-xl sm:text-2xl mb-2">{plan.name}</h3>
+                        <h3 className="text-base sm:text-xl mb-2">{plan.name}</h3>
                         </div>
                         <div className="flex items-baseline">
-                        <span className="text-2xl sm:text-3xl font-semibold ">
+                        <span className="text-xl sm:text-2xl font-semibold ">
                             $
                             {isYearly ? plan.yearlyPrice : plan.price}
                         </span>
@@ -247,9 +247,9 @@ export default function PricingSection() {
 
                     <CardContent className="pt-0 p-4 sm:p-6">
                         <button
-                        className={`w-full mb-6 p-2 sm:p-3 text-sm sm:text-base rounded-xl ${
+                        className={`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl ${
                             plan.popular
-                            ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg shadow-primary/30 border border-primary text-white"
+                            ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg border border-primary text-white"
                             : plan.buttonVariant === "outline"
                                 ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
                                 : ""
@@ -259,7 +259,7 @@ export default function PricingSection() {
                         </button>
 
                         <div className="space-y-3 pt-4 border-t border-neutral-700">
-                        <h4 className="font-medium text-sm mb-3">
+                        <h4 className="font-medium text-xs mb-3">
                             {plan.includes[0]}
                         </h4>
                         <ul className="space-y-2">
@@ -275,7 +275,7 @@ export default function PricingSection() {
                         </ul>
                         </div>
                     </CardContent>
-                    </Card>>
+                    </Card>
                 </div>
             </div>
 
