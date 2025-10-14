@@ -16,6 +16,7 @@ import PricingSection from '@/components/ui/pricing';
 import ClientFeedback from '@/components/sections/client-feedback';
 import { Footer } from '@/components/ui/footer-section';
 import { motion, useInView } from 'framer-motion';
+import { NewsletterSection } from '@/components/ui/newsletter-section';
 
 
 const productCards = [
@@ -298,6 +299,7 @@ export default function Home() {
 
         <PricingSection />
         <ClientFeedback />
+        <NewsletterSection />
         <div ref={footerRef}>
           <Footer />
         </div>
