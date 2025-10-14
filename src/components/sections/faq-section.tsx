@@ -1,13 +1,8 @@
+
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const allFaqs = [
     { question: "What is Vnhax?", answer: "Vnhax is a gaming website that helps players improve their game performance with safe tools, guides, and easy tips." },
@@ -45,73 +40,8 @@ const allFaqs = [
 ];
 
 export default function FaqSection() {
-  const component = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLDivElement>(".faq-card");
-      
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: component.current,
-          pin: true,
-          scrub: 1,
-          start: "top top",
-          end: `+=${cards.length * 300}`,
-          onUpdate: self => {
-            const progress = self.progress;
-            const newIndex = Math.floor(progress * cards.length);
-            setActiveIndex(Math.min(newIndex, cards.length - 1));
-          }
-        }
-      });
-      
-      cards.forEach((card, index) => {
-        const duration = 1 / cards.length;
-        const start = index * duration;
-        const end = start + duration;
-
-        // Animate card to the front
-        timeline.fromTo(card, 
-          { 
-            y: 100, 
-            scale: 0.8,
-            opacity: 0
-          },
-          { 
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: duration * 0.4,
-            ease: 'power2.inOut',
-          }, 
-          start
-        );
-
-        // Animate card out
-        if (index < cards.length - 1) {
-          timeline.to(card, 
-            {
-              y: -100,
-              scale: 0.9,
-              opacity: 0,
-              duration: duration * 0.4,
-              ease: 'power2.inOut'
-            }, 
-            end - (duration * 0.4)
-          );
-        }
-      });
-
-    }, component);
-
-    return () => ctx.revert();
-  }, []);
-
-
   return (
-    <section ref={component} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
+    <section className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
             Frequently Asked Questions
@@ -121,37 +51,22 @@ export default function FaqSection() {
             </p>
         </div>
 
-        <div className="relative h-[450px] max-w-2xl mx-auto mt-12">
-            {allFaqs.map((faq, index) => {
-                const isActive = index === activeIndex;
-                return(
-                    <div
-                        key={faq.question}
-                        className="faq-card absolute top-0 left-0 w-full h-full"
-                        style={{
-                            zIndex: isActive ? 1 : 0,
-                            opacity: isActive ? 1 : 0,
-                        }}
-                    >
-                        <Card className={cn(
-                          "text-left h-full rounded-2xl shadow-md hover:shadow-lg bg-card flex flex-col transition-all duration-300",
-                          isActive && "hover:scale-105"
-                        )}>
-                            <Accordion type="single" collapsible className="w-full h-full flex flex-col justify-center">
-                                <AccordionItem value={`item-${index}`} className="border-b-0 p-6">
-                                <AccordionTrigger className="text-base font-semibold text-left hover:no-underline text-foreground">
-                                    {faq.question}
-                                </AccordionTrigger>
-                                <AccordionContent className="pt-2">
-                                    <p className="text-sm text-muted-foreground">{faq.answer}</p>
-                                </AccordionContent>
-                                </AccordionItem>
-                            </Accordion>
-                        </Card>
-                    </div>
-                )
-            })}
-      </div>
+        <div className="max-w-3xl mx-auto px-4">
+            <Card className="rounded-2xl shadow-md bg-card">
+                <Accordion type="single" collapsible className="w-full">
+                    {allFaqs.map((faq, index) => (
+                        <AccordionItem value={`item-${index}`} key={index} className="px-6">
+                            <AccordionTrigger className="text-base font-semibold text-left hover:no-underline text-foreground">
+                                {faq.question}
+                            </AccordionTrigger>
+                            <AccordionContent>
+                                <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </Card>
+        </div>
     </section>
   );
 }
