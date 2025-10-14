@@ -63,8 +63,8 @@ function ClientFeedback() {
   const { theme } = useTheme();
   return (
     <>
-      <section className="relative h-full min-h-screen text-foreground pt-12">
-        <div className="absolute top-0 flex justify-center w-full pt-36">
+      <section className="relative h-full min-h-screen text-foreground">
+        <div className="absolute top-0 flex justify-center w-full pt-12">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
@@ -84,7 +84,7 @@ function ClientFeedback() {
                 Let's hear how holidayout client's feels about our service
               </p>
             </article>
-          <div className="relative z-[2] mt-24">
+          <div className="relative z-[2] mt-32">
             <Marquee pauseOnHover className="[--duration:20s]">
               {testimonials?.map((testimonial, index) => (
                 <div
