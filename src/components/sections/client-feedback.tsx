@@ -229,7 +229,7 @@ function ClientFeedback() {
             {firstMarquee.map((testimonial) => (
               <div
                 key={`t1-${testimonial.id}`}
-                className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
               >
                 <div className="flex mb-2">
                     <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
@@ -266,7 +266,7 @@ function ClientFeedback() {
             {secondMarquee.map((testimonial) => (
                <div
                   key={`t2-${testimonial.id}`}
-                  className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
                 >
                   <div className="flex mb-2">
                      <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
