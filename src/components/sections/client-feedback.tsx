@@ -81,7 +81,7 @@ function ClientFeedback() {
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
-          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] " />
+          <Earth className="max-w-[350px] sm:max-w-[500px] z-[0] pt-20 sm:pt-0" />
         </div>
         <div className="relative z-[2] pt-24 sm:pt-28">
           <Marquee pauseOnHover className="[--duration:20s]">
@@ -89,7 +89,7 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-full sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-2 h-8 items-center">
                     <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
@@ -122,7 +122,7 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-full sm:p-6 p-3 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-[18rem] sm:p-6 p-3 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-2 h-8 items-center">
                     <p className="text-xl font-bold text-foreground">{testimonial.productName}</p>
