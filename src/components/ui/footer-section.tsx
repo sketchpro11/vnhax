@@ -105,7 +105,10 @@ export function Footer() {
 					</a>
 				</p>
                 <div className="flex items-center gap-2">
-                    <Image src="https://freeimage.host/i/Ke1EzIp" alt="Payment Method" width={48} height={30} />
+                    <Image src="https://iili.io/Ke1EzIp.png" alt="Payment Method" width={48} height={30} />
+                    <Image src="https://iili.io/Ke1Enkv.png" alt="Payment Method" width={48} height={30} />
+                    <Image src="https://iili.io/Ke1ECYJ.png" alt="Payment Method" width={48} height={30} />
+                    <Image src="https://iili.io/Ke1EB2a.png" alt="Payment Method" width={48} height={30} />
                 </div>
 			</div>
 		</footer>
