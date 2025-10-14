@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -46,94 +45,110 @@ const allFaqs = [
     { question: "Can I access Vnhax without downloading anything?", answer: "Yes, you can use Vnhax directly through the website without downloading extra files or apps." }
 ];
 
-const BATCH_SIZE = 8;
-
 export default function FaqSection() {
-  const [visibleFaqs, setVisibleFaqs] = useState(
-    allFaqs.slice(0, BATCH_SIZE)
-  );
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const loadMoreFaqs = useCallback(() => {
-    setVisibleFaqs((prev) => {
-      const currentLength = prev.length;
-      if (currentLength >= allFaqs.length) {
-        return prev;
-      }
-      const nextBatch = allFaqs.slice(
-        currentLength,
-        currentLength + BATCH_SIZE
-      );
-      return [...prev, ...nextBatch];
-    });
-  }, []);
+  const component = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const main = containerRef.current;
-    if (!main) return;
-
-    const trigger = ScrollTrigger.create({
-      trigger: main,
-      start: "top 80%", 
-      onEnter: () => {
-         // Animate cards on first view
-         gsap.utils.toArray<HTMLElement>(".faq-card").forEach((card, i) => {
-            gsap.fromTo(card, 
-              { opacity: 0, y: 50 }, 
-              { opacity: 1, y: 0, duration: 0.8, delay: i * 0.1, ease: "power3.out" }
-            );
-         });
-      },
-      onUpdate: (self) => {
-        if (self.progress > 0.8 && visibleFaqs.length < allFaqs.length) {
-          loadMoreFaqs();
+    let ctx = gsap.context(() => {
+      let panels = gsap.utils.toArray<HTMLDivElement>(".faq-card-container");
+      
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: component.current,
+          pin: true,
+          scrub: 1,
+          snap: {
+            snapTo: 1 / (panels.length - 1),
+            duration: { min: 0.2, max: 1 }, 
+            ease: "power1.inOut"
+          },
+          end: () => "+=" + (slider.current?.offsetWidth || 0) * (panels.length -1)
         }
-      },
-    });
+      });
 
-    return () => {
-      trigger.kill();
-    };
-  }, [loadMoreFaqs, visibleFaqs.length]);
+      panels.forEach((panel, i) => {
+        if (i > 0) {
+            tl.to(panel, {
+                y: () => -(panel.offsetHeight * i),
+            }, "<");
+        }
+      });
+
+      tl.to({}, { duration: 0.1 }); 
+
+      ScrollTrigger.create({
+          trigger: component.current,
+          start: "top top",
+          end: () => "+=" + (slider.current?.offsetWidth || 0) * (panels.length -1),
+          onUpdate: self => {
+              const progress = self.progress;
+              const newIndex = Math.round(progress * (panels.length - 1));
+              if(newIndex !== activeIndex){
+                  setActiveIndex(newIndex);
+              }
+          }
+      })
+
+
+    }, component);
+    return () => ctx.revert();
+  }, [activeIndex]);
 
 
   return (
-    <section ref={containerRef} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
-          Frequently Asked Questions
-        </h2>
-        <p className="text-muted-foreground md:text-lg mb-12">
-          Find answers to common questions about Vnhax, our tools, and services.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {visibleFaqs.map((faq, index) => (
-             <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: (index % BATCH_SIZE) * 0.1, ease: "easeOut" }}
-             >
-                <Card
-                  className="faq-card text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
-                >
-                  <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value={`item-${index}`} className="border-b-0">
-                      <AccordionTrigger className="p-4 text-base font-semibold text-left hover:no-underline">
-                         <VerticalCutReveal splitBy="words" staggerDuration={0.05}>
-                            {faq.question}
-                         </VerticalCutReveal>
-                      </AccordionTrigger>
-                      <AccordionContent className="px-4 pb-4">
-                        <p className="text-sm text-muted-foreground">{faq.answer}</p>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                </Card>
-             </motion.div>
-          ))}
+    <section ref={component} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
+            Frequently Asked Questions
+            </h2>
+            <p className="text-muted-foreground md:text-lg mb-12">
+            Find answers to common questions about Vnhax, our tools, and services.
+            </p>
         </div>
+
+        <div ref={slider} className="relative h-[400px] max-w-2xl mx-auto">
+            {allFaqs.map((faq, index) => {
+                 const isActive = index === activeIndex;
+                 const scale = 1 - (allFaqs.length - 1 - index) * 0.05;
+                 const translateY = (allFaqs.length - 1 - index) * -20;
+                 const zIndex = index;
+
+                return(
+                    <motion.div
+                        key={faq.question}
+                        className="faq-card-container absolute top-0 left-0 w-full h-full"
+                        style={{
+                            transformOrigin: 'bottom center',
+                            zIndex,
+                        }}
+                        initial={{ scale: 1, y: 0, opacity: 1 }}
+                        animate={{
+                            scale: isActive ? 1 : scale,
+                            y: isActive ? 0 : translateY,
+                            opacity: isActive ? 1 : Math.max(1 - ( (allFaqs.length - index) * 0.2), 0)
+                        }}
+                        transition={{
+                            duration: 0.5,
+                            ease: [0.4, 0.0, 0.2, 1]
+                        }}
+                    >
+                        <Card className="text-left h-full rounded-2xl shadow-md bg-card flex flex-col">
+                            <Accordion type="single" collapsible className="w-full h-full flex flex-col justify-center">
+                                <AccordionItem value={`item-${index}`} className="border-b-0 p-6">
+                                <AccordionTrigger className="text-base font-semibold text-left hover:no-underline text-foreground">
+                                    {faq.question}
+                                </AccordionTrigger>
+                                <AccordionContent className="pt-2">
+                                    <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                                </AccordionContent>
+                                </AccordionItem>
+                            </Accordion>
+                        </Card>
+                    </motion.div>
+                )
+            })}
       </div>
     </section>
   );
