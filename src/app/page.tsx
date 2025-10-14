@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import PricingSection from '@/components/ui/pricing';
 import ClientFeedback from '@/components/sections/client-feedback';
+import { Footer } from '@/components/ui/footer-section';
 
 
 const productCards = [
@@ -292,6 +293,7 @@ export default function Home() {
 
         <PricingSection />
         <ClientFeedback />
+        <Footer />
       </div>
 
 
