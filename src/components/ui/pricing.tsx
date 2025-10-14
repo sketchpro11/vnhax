@@ -229,12 +229,12 @@ export default function PricingSection() {
                   : "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 z-10"
               }`}
             >
-              <CardHeader className="text-left ">
+              <CardHeader className="text-left p-4 sm:p-6">
                 <div className="flex justify-between">
-                  <h3 className="text-3xl mb-2">{plan.name}</h3>
+                  <h3 className="text-2xl sm:text-3xl mb-2">{plan.name}</h3>
                 </div>
                 <div className="flex items-baseline">
-                  <span className="text-4xl font-semibold ">
+                  <span className="text-3xl sm:text-4xl font-semibold ">
                     $
                     {isYearly ? plan.yearlyPrice : plan.price}
                   </span>
@@ -242,12 +242,12 @@ export default function PricingSection() {
                     /{isYearly ? "year" : "month"}
                   </span>
                 </div>
-                <p className="text-sm text-gray-300 mb-4">{plan.description}</p>
+                <p className="text-xs sm:text-sm text-gray-300 mb-4">{plan.description}</p>
               </CardHeader>
 
-              <CardContent className="pt-0">
+              <CardContent className="pt-0 p-4 sm:p-6">
                 <button
-                  className={`w-full mb-6 p-4 text-xl rounded-xl ${
+                  className={`w-full mb-6 p-3 sm:p-4 text-base sm:text-xl rounded-xl ${
                     plan.popular
                       ? "bg-gradient-to-t from-blue-500 to-blue-600  shadow-lg shadow-blue-800 border border-blue-500 text-white"
                       : plan.buttonVariant === "outline"
@@ -259,7 +259,7 @@ export default function PricingSection() {
                 </button>
 
                 <div className="space-y-3 pt-4 border-t border-neutral-700">
-                  <h4 className="font-medium text-base mb-3">
+                  <h4 className="font-medium text-sm sm:text-base mb-3">
                     {plan.includes[0]}
                   </h4>
                   <ul className="space-y-2">
@@ -269,7 +269,7 @@ export default function PricingSection() {
                         className="flex items-center gap-2"
                       >
                         <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
-                        <span className="text-sm text-gray-300">{feature}</span>
+                        <span className="text-xs sm:text-sm text-gray-300">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -282,5 +282,3 @@ export default function PricingSection() {
     </div>
   );
 }
-
-    
