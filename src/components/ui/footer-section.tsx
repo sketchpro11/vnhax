@@ -99,8 +99,15 @@ export function Footer() {
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-between">
 				<p className="text-muted-foreground text-sm">
-					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">Umar Hashmi</a>
+					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Umar Hashmi</a>
 				</p>
+
+                <div className="flex items-center gap-4">
+                    <Image src="https://i.ibb.co/QfCby0v/visa.png" alt="Visa" width={40} height={25} />
+                    <Image src="https://i.ibb.co/yR2yGvT/mastercard.png" alt="Mastercard" width={40} height={25} />
+                    <Image src="https://i.ibb.co/pP2zYv6/bitcoin.png" alt="Bitcoin" width={40} height={25} />
+                </div>
+
                 <div className="flex items-center gap-2 text-muted-foreground">
                     <ShieldCheck className="w-5 h-5 text-green-500" />
                     <span className="text-sm">Secure Checkout</span>
@@ -129,3 +136,4 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
 		</motion.div>
 	);
 };
+
