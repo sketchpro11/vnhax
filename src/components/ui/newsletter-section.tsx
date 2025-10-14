@@ -8,9 +8,6 @@ import { motion } from "framer-motion";
 export function NewsletterSection() {
     return (
         <section className="relative py-20 md:py-28 overflow-hidden bg-background">
-             <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-             <div className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_farthest-side,hsl(var(--primary)/0.1),#0000_120%)]" />
-
             <div className="relative z-20 max-w-2xl mx-auto px-4 text-center">
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }}
