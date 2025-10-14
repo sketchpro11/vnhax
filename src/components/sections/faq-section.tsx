@@ -144,61 +144,62 @@ const BATCH_SIZE = 8;
 gsap.registerPlugin(ScrollTrigger);
 
 export default function FaqSection() {
-  const [visibleFaqs, setVisibleFaqs] = useState(allFaqs.slice(0, BATCH_SIZE));
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const containerRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef(false);
 
-  useEffect(() => {
-    const loadMoreFaqs = () => {
-      if (loadingRef.current || visibleFaqs.length >= allFaqs.length) {
-        return;
-      }
-      
-      loadingRef.current = true;
-      
-      const nextBatchIndex = visibleFaqs.length;
-      const nextBatch = allFaqs.slice(nextBatchIndex, nextBatchIndex + BATCH_SIZE);
+  const visibleFaqs = allFaqs.slice(0, visibleCount);
 
-      if (nextBatch.length > 0) {
-        // Prepend new batch to achieve the "load on top" effect
-        setVisibleFaqs(prevFaqs => [...nextBatch, ...prevFaqs]);
-      }
-      
-      // Allow loading again after a short delay
-      setTimeout(() => {
-        loadingRef.current = false;
-      }, 1000); 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const loadMoreFaqs = () => {
+        if (loadingRef.current || visibleCount >= allFaqs.length) {
+            return;
+        }
+        loadingRef.current = true;
+
+        setVisibleCount(prevCount => {
+            const nextCount = Math.min(prevCount + BATCH_SIZE, allFaqs.length);
+            
+            // This timeout is a workaround to wait for React to render the new items
+            setTimeout(() => {
+                const newItems = containerRef.current?.querySelectorAll('.faq-card.new-item');
+                if (newItems && newItems.length > 0) {
+                    gsap.fromTo(newItems, 
+                        { y: 50, opacity: 0 },
+                        { 
+                            y: 0, 
+                            opacity: 1, 
+                            duration: 0.8, 
+                            stagger: 0.1, 
+                            ease: 'power3.out',
+                            onComplete: () => {
+                                newItems.forEach(item => item.classList.remove('new-item'));
+                                loadingRef.current = false;
+                            }
+                        }
+                    );
+                } else {
+                    loadingRef.current = false;
+                }
+            }, 100);
+
+            return nextCount;
+        });
     };
 
     const st = ScrollTrigger.create({
       trigger: containerRef.current,
-      start: "bottom bottom", // When the bottom of the container hits the bottom of the viewport
+      start: "bottom bottom-=100", // Trigger when the bottom is 100px from viewport bottom
       onEnter: loadMoreFaqs,
     });
 
     return () => {
       st.kill();
     };
-  }, [visibleFaqs.length]);
+  }, [visibleCount]);
 
-  useEffect(() => {
-    // Animate new cards when they are added
-    gsap.fromTo(
-      ".faq-card-new",
-      { y: 50, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        onComplete: () => {
-          // Remove the 'new' class after animation to prevent re-animating
-          document.querySelectorAll('.faq-card-new').forEach(el => el.classList.remove('faq-card-new'));
-        }
-      }
-    );
-  }, [visibleFaqs]);
 
   return (
     <section className="py-16 md:py-20 bg-white dark:bg-black">
@@ -210,26 +211,27 @@ export default function FaqSection() {
           Find answers to common questions about Vnhax, our tools, and services.
         </p>
         <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {visibleFaqs.map((faq, index) => (
+          {allFaqs.map((faq, index) => (
             <div 
-                key={faq.question} 
-                className={cn(
-                    "faq-card transform transition-transform duration-300",
-                    index < BATCH_SIZE ? 'faq-card-new' : ''
-                )}>
-              <Card className="text-left h-full rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <CardHeader>
-                  <Accordion type="single" collapsible>
-                    <AccordionItem value={faq.question} className="border-b-0">
+              key={faq.question}
+              className={cn(
+                "faq-card transform transition-transform duration-300",
+                index >= visibleCount - BATCH_SIZE && index < visibleCount ? 'new-item' : '',
+                index >= visibleCount ? 'invisible' : '' // Keep in DOM but hide for layout
+              )}
+              style={{visibility: index >= visibleCount ? 'hidden' : 'visible'}}
+            >
+              <Card className="text-left h-full rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card">
+                 <Accordion type="single" collapsible>
+                    <AccordionItem value={faq.question} className="border-b-0 p-4">
                       <AccordionTrigger className="p-0 hover:no-underline">
                         <CardTitle className="text-base font-semibold">{faq.question}</CardTitle>
                       </AccordionTrigger>
-                      <AccordionContent className="pt-2">
+                      <AccordionContent className="pt-4 pb-0">
                         <CardDescription className="text-sm">{faq.answer}</CardDescription>
                       </AccordionContent>
                     </AccordionItem>
                   </Accordion>
-                </CardHeader>
               </Card>
             </div>
           ))}
