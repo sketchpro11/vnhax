@@ -99,7 +99,7 @@ export function Footer() {
             <div className="w-full h-px bg-foreground/10 my-8" />
 			<div className="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
 				<p className="text-muted-foreground text-sm order-2 md:order-1 text-center md:text-left">
-					Vnhax provides powerful tools and drivers for PUBG Mobile and other popular titles, delivering top-tier game optimization for PC, iOS, and Android. Our safe gaming tools are designed to reduce lag, increase FPS, and boost gameplay performance, ensuring a secure and enhanced experience for every gamer.
+					© 2025 VNHAX. All rights reserved.
 				</p>
                 <div className="flex items-center gap-2 order-1 md:order-2">
                     <p className="text-muted-foreground text-sm">
