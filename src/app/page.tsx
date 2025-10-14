@@ -12,11 +12,13 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
-import PricingSection from '@/components/ui/pricing';
-import ClientFeedback from '@/components/sections/client-feedback';
-import { Footer } from '@/components/ui/footer-section';
 import { motion, useInView } from 'framer-motion';
-import { NewsletterSection } from '@/components/ui/newsletter-section';
+import dynamic from 'next/dynamic';
+
+const PricingSection = dynamic(() => import('@/components/ui/pricing'));
+const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'));
+const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection));
+const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer));
 
 
 const productCards = [
@@ -240,7 +242,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative pt-36 sm:pt-48 flex flex-col items-center">
+        <section className="relative pt-24 sm:pt-32 flex flex-col items-center">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">

@@ -5,6 +5,7 @@ import Marquee from "@/components/ui/marquee";
 import { Quote } from "lucide-react";
 import AnimatedDots from "../ui/animated-dots";
 import { useTheme } from "next-themes";
+import Image from "next/image";
 
 interface Testimonial {
   id: number;
@@ -24,7 +25,7 @@ const testimonials: Testimonial[] = [
     title: "Pro Gamer",
     content: "Vnhax improved my gaming setup fast — smooth, stable, and easy to use. The interface feels modern, and performance gains are visible from the first session.",
     rating: 5,
-    image: "https://i.ibb.co/q0d6L6c/image2.png",
+    image: "https://iili.io/KNW5b72.jpg",
   },
   {
     id: 2,
@@ -33,7 +34,7 @@ const testimonials: Testimonial[] = [
     title: "iOS Gamer",
     content: "Vn iOS runs perfectly with no lag. I love the clean interface and how it makes every game open faster. It’s a must-have for mobile players.",
     rating: 5,
-    image: "https://i.ibb.co/PN4DnMh/image1.png",
+    image: "https://iili.io/KNWT4PR.jpg",
   },
   {
     id: 3,
@@ -42,7 +43,7 @@ const testimonials: Testimonial[] = [
     title: "Esports Athlete",
     content: "Red Eye gave my games a big performance boost. Feels amazing now with smoother controls and less frame drop during heavy play.",
     rating: 5,
-    image: "https://i.ibb.co/F8q17vP/image4.png",
+    image: "https://iili.io/KNWnuHu.jpg",
   },
   {
     id: 4,
@@ -60,7 +61,7 @@ const testimonials: Testimonial[] = [
     title: "Android User",
     content: "Kernal Android made my phone faster in minutes. Excellent work — it’s light, effective, and helps every game run without delay.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW3y6g.jpg",
+    image: "https://iili.io/KNW3y6g.jpg",
   },
   {
     id: 6,
@@ -69,7 +70,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax performance optimizer really changed my gaming experience. The updates are quick, and the interface is very beginner-friendly.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWHLXe.jpg",
+    image: "https://iili.io/KNWHLXe.jpg",
   },
   {
     id: 7,
@@ -78,7 +79,7 @@ const testimonials: Testimonial[] = [
     title: "iOS Player",
     content: "Tornado iOS works like magic. Smooth performance every time and noticeable frame stability in competitive games.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWKQLP.jpg",
+    image: "https://iili.io/KNWKQLP.jpg",
   },
     {
     id: 8,
@@ -87,7 +88,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Zoho iOS app looks modern and runs super fast on my device. The design is clean, and I noticed instant performance improvements.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWnuHu.jpg",
+    image: "https://iili.io/KNWnuHu.jpg",
   },
   {
     id: 9,
@@ -96,7 +97,7 @@ const testimonials: Testimonial[] = [
     title: "PUBG Player",
     content: "Anubis is reliable and easy for quick game performance tuning. It gives solid optimization results without touching system files.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW5b72.jpg",
+    image: "https://iili.io/KNW5b72.jpg",
   },
   {
     id: 10,
@@ -105,7 +106,7 @@ const testimonials: Testimonial[] = [
     title: "Streamer",
     content: "Red Eye helped reduce lag instantly. Highly recommend it for players who want a cleaner and faster gaming experience.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWKQLP.jpg",
+    image: "https://iili.io/KNWKQLP.jpg",
   },
     {
     id: 11,
@@ -114,7 +115,7 @@ const testimonials: Testimonial[] = [
     title: "Android Gamer",
     content: "Kernal Android setup was quick. My games load much faster now, and the app runs smoothly in the background. Very helpful.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWT4PR.jpg",
+    image: "https://iili.io/KNWT4PR.jpg",
   },
   {
     id: 12,
@@ -123,7 +124,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax dashboard is clean and easy for every gamer to handle. I like how fast it detects performance issues and fixes them automatically.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW5b72.jpg",
+    image: "https://iili.io/KNW5b72.jpg",
   },
   {
     id: 13,
@@ -132,7 +133,7 @@ const testimonials: Testimonial[] = [
     title: "iOS User",
     content: "Vn iOS tools are smart and safe. I trust them completely because they improve game speed without affecting phone security.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWT4PR.jpg",
+    image: "https://iili.io/KNWT4PR.jpg",
   },
   {
     id: 14,
@@ -141,7 +142,7 @@ const testimonials: Testimonial[] = [
     title: "Daily Gamer",
     content: "Zoho iOS is stable and user-friendly — perfect for daily gaming. It keeps my device performance consistent all day long.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWKQLP.jpg",
+    image: "https://iili.io/KNWKQLP.jpg",
   },
   {
     id: 15,
@@ -150,7 +151,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Tornado iOS is very smooth and improves system response time. It’s lightweight, fast, and perfect for online matches.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWnuHu.jpg",
+    image: "https://iili.io/KNWnuHu.jpg",
   },
   {
     id: 16,
@@ -159,7 +160,7 @@ const testimonials: Testimonial[] = [
     title: "Optimizer",
     content: "Red Eye performs better than most paid optimizers I’ve used. It’s reliable, simple, and delivers results instantly after setup.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW3y6g.jpg",
+    image: "https://iili.io/KNW3y6g.jpg",
   },
   {
     id: 17,
@@ -168,7 +169,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax gives great control and reliable game optimization. The advanced options make it easy to fine-tune settings for every game.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW5b72.jpg",
+    image: "https://iili.io/KNW5b72.jpg",
   },
   {
     id: 18,
@@ -177,7 +178,7 @@ const testimonials: Testimonial[] = [
     title: "Android Gamer",
     content: "Kernal Android really helps in smoother gaming and fast loading. It’s stable, safe, and perfect for players who love long sessions.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWHLXe.jpg",
+    image: "https://iili.io/KNWHLXe.jpg",
   },
   {
     id: 19,
@@ -186,7 +187,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Anubis interface is simple and makes gameplay smoother. I’ve seen a clear boost in both loading speed and overall stability.",
     rating: 5,
-    image: "https://freeimage.host/i/KNWT4PR.jpg",
+    image: "https://iili.io/KNWT4PR.jpg",
   },
   {
     id: 20,
@@ -195,7 +196,7 @@ const testimonials: Testimonial[] = [
     title: "Serious Gamer",
     content: "Vnhax and Vn iOS both deliver great results for serious gamers. I appreciate how secure, fast, and consistent their updates are.",
     rating: 5,
-    image: "https://freeimage.host/i/KNW3y6g.jpg",
+    image: "https://iili.io/KNW3y6g.jpg",
   },
 ];
 
@@ -242,7 +243,7 @@ function ClientFeedback() {
                 </p>
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
-                    <img
+                    <Image
                       src={testimonial.image || "/placeholder.svg"}
                       alt={testimonial.name}
                       width={40}
@@ -279,7 +280,7 @@ function ClientFeedback() {
                   </p>
                   <div className="flex items-center">
                     <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
-                      <img
+                      <Image
                         src={testimonial.image || "/placeholder.svg"}
                         alt={testimonial.name}
                         width={40}
@@ -306,5 +307,3 @@ function ClientFeedback() {
 }
 
 export default ClientFeedback;
-
-    
