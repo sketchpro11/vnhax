@@ -1,10 +1,15 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMediaQuery } from "@/hooks/use-media-query";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const allFaqs = [
     { question: "What is Vnhax?", answer: "Vnhax is a gaming website that helps players improve their game performance with safe tools, guides, and easy tips." },
@@ -64,7 +69,7 @@ const variants = {
 export default function FaqSection() {
   const [[batch, direction], setBatch] = useState([0, 0]);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isScrolling = useRef(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   const visibleFaqs = allFaqs.slice(
     batch * BATCH_SIZE,
@@ -72,47 +77,62 @@ export default function FaqSection() {
   );
 
   const paginate = (newDirection: number) => {
-    if (isScrolling.current) return;
-    
-    const newBatch = batch + newDirection;
-    if (newBatch >= 0 && newBatch < TOTAL_BATCHES) {
-        setBatch([newBatch, newDirection]);
+    let newBatch = batch + newDirection;
+    if (newBatch < 0) {
+        newBatch = 0; 
     }
+    if (newBatch >= TOTAL_BATCHES) {
+        newBatch = TOTAL_BATCHES -1;
+    }
+    setBatch([newBatch, newDirection]);
   };
-
+  
   useEffect(() => {
-    const handleWheel = (event: WheelEvent) => {
-        if (isScrolling.current) return;
-        
-        const isAtTop = containerRef.current?.scrollTop === 0;
-        const isAtBottom = containerRef.current && (containerRef.current.scrollHeight - containerRef.current.scrollTop <= containerRef.current.clientHeight + 1);
+    if (isMobile) return; // Disable scroll-hijacking on mobile
 
-        if (event.deltaY > 0 && isAtBottom) { // Scrolling down
-            paginate(1);
-        } else if (event.deltaY < 0 && isAtTop) { // Scrolling up
-            paginate(-1);
-        }
+    const trigger = ScrollTrigger.create({
+      trigger: containerRef.current,
+      start: "top top",
+      end: `+=${(TOTAL_BATCHES) * window.innerHeight}`,
+      pin: true,
+      scrub: false,
+      markers: false, // Set to true for debugging
+      onUpdate: self => {
+        const scrollDirection = self.direction;
+        // This onUpdate is just for monitoring; the main logic is in onWheel
+      },
+    });
+
+    let isWheeling = false;
+    const wheelHandler = (event: WheelEvent) => {
+      if (isWheeling) return;
+      isWheeling = true;
+      
+      if (event.deltaY > 0) {
+        // Scrolling down
+        paginate(1);
+      } else {
+        // Scrolling up
+        paginate(-1);
+      }
+
+      setTimeout(() => {
+        isWheeling = false;
+      }, 800); // Debounce to prevent rapid batch changes
     };
-    
+
     const currentRef = containerRef.current;
-    currentRef?.addEventListener('wheel', handleWheel);
+    currentRef?.addEventListener('wheel', wheelHandler);
 
     return () => {
-        currentRef?.removeEventListener('wheel', handleWheel);
+      trigger.kill();
+      currentRef?.removeEventListener('wheel', wheelHandler);
     };
-  }, [batch]);
 
-
-  useEffect(() => {
-    isScrolling.current = true;
-    const timer = setTimeout(() => {
-      isScrolling.current = false;
-    }, 800); // Animation duration
-    return () => clearTimeout(timer);
-  }, [batch]);
+  }, [isMobile, batch]); // Rerun effect if isMobile changes
 
   return (
-    <section className="py-16 md:py-20 bg-white dark:bg-black">
+    <section ref={containerRef} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
           Frequently Asked Questions
@@ -121,7 +141,7 @@ export default function FaqSection() {
           Find answers to common questions about Vnhax, our tools, and services.
         </p>
 
-        <div ref={containerRef} className="relative h-[650px] md:h-[550px] overflow-hidden">
+        <div className="relative h-[650px] md:h-[550px]">
           <AnimatePresence initial={false} custom={direction} mode="wait">
             <motion.div
               key={batch}
@@ -137,7 +157,10 @@ export default function FaqSection() {
               className="grid grid-cols-1 md:grid-cols-2 gap-4 absolute inset-0"
             >
               {visibleFaqs.map((faq, index) => (
-                <Card key={index} className="text-left h-full rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300 bg-card">
+                <Card 
+                  key={index} 
+                  className="text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
+                >
                   <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value={`item-${index}`} className="border-b-0">
                       <AccordionTrigger className="p-4 text-base font-semibold text-left hover:no-underline">
@@ -153,6 +176,12 @@ export default function FaqSection() {
             </motion.div>
           </AnimatePresence>
         </div>
+         {isMobile && (
+            <div className="flex justify-center gap-4 mt-8">
+                <button onClick={() => paginate(-1)} disabled={batch === 0} className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50">Previous</button>
+                <button onClick={() => paginate(1)} disabled={batch === TOTAL_BATCHES - 1} className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50">Next</button>
+            </div>
+        )}
       </div>
     </section>
   );
