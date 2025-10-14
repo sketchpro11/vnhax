@@ -1,13 +1,9 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
 
 const allFaqs = [
     { question: "What is Vnhax?", answer: "Vnhax is a gaming website that helps players improve their game performance with safe tools, guides, and easy tips." },
@@ -45,112 +41,64 @@ const allFaqs = [
 ];
 
 const FaqSection = () => {
-    const faqChunks: { question: string; answer: string }[][] = [];
-    for (let i = 0; i < allFaqs.length; i += 8) {
-        faqChunks.push(allFaqs.slice(i, i + 8));
-    }
 
-    const containerRef = useRef<HTMLDivElement>(null);
+    const containerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.1,
+            },
+        },
+    };
 
-    useEffect(() => {
-        const mm = gsap.matchMedia();
-        
-        mm.add("(min-width: 768px)", () => {
-            const cards = gsap.utils.toArray<HTMLDivElement>(".faq-card");
-            if (cards.length === 0) return;
-
-            // Set initial state for all cards
-            gsap.set(cards, {
-                y: 60,
-                scale: 0.96,
-                opacity: 0.95,
-                rotateX: 6,
-                transformOrigin: "center center",
-            });
-            
-            cards.forEach((card, i) => {
-                card.style.zIndex = `${500 - i}`;
-            });
-
-            cards.forEach((card, i) => {
-                const prevCard = cards[i - 1];
-
-                ScrollTrigger.create({
-                    trigger: card,
-                    start: "top 50%",
-                    end: "bottom 50%",
-                    onEnter: () => {
-                        gsap.killTweensOf(card);
-                        card.style.zIndex = '1000';
-                        gsap.to(card, { y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
-                        if (prevCard) {
-                             gsap.to(prevCard, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
-                        }
-                    },
-                    onLeave: () => {
-                       gsap.to(card, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
-                       card.style.zIndex = '400';
-                    },
-                    onEnterBack: () => {
-                        gsap.killTweensOf(card);
-                        card.style.zIndex = '1000';
-                        gsap.to(card, { y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 0.6, ease: "power3.out" });
-                        if (prevCard) {
-                             gsap.to(prevCard, { y: -40, scale: 0.96, rotateX: 4, opacity: 0.88, duration: 0.6, ease: "power2.inOut" });
-                        }
-                    },
-                    onLeaveBack: () => {
-                        gsap.to(card, { y: 60, scale: 0.96, rotateX: 6, opacity: 0.95, duration: 0.6, ease: "power2.inOut" });
-                        card.style.zIndex = `${500 - i}`;
-                    },
-                });
-            });
-
-            // Set initial state for the first card
-            if (cards.length > 0) {
-              const firstCard = cards[0] as HTMLDivElement;
-              firstCard.style.zIndex = '1000';
-              gsap.set(firstCard, { y: 0, scale: 1, rotateX: 0, opacity: 1 });
-            }
-        });
-        
-        return () => {
-            mm.revert();
-            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-        };
-    }, [faqChunks.length]);
-
+    const cardVariants = {
+        hidden: { opacity: 0, y: 30, filter: "blur(5px)" },
+        visible: {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            transition: {
+                duration: 0.6,
+                ease: [0.4, 0.0, 0.2, 1],
+            },
+        },
+    };
 
     return (
-        <section className="bg-background relative py-16 md:py-20" ref={containerRef}>
+        <section className="bg-background relative py-16 md:py-24">
             <div className="max-w-4xl mx-auto px-4 text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
-                    Frequently Asked Questions
+                    <VerticalCutReveal splitBy="words" staggerDuration={0.05} containerClassName="justify-center">
+                        Frequently Asked Questions
+                    </VerticalCutReveal>
                 </h2>
-                <p className="text-muted-foreground md:text-lg">
+                <motion.p 
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    className="text-muted-foreground md:text-lg"
+                >
                     Find answers to common questions about Vnhax, our tools, and services.
-                </p>
+                </motion.p>
             </div>
             
-            <div className="relative md:h-[300vh]" style={{ perspective: "1000px", transformStyle: "preserve-3d" }}>
-                 {faqChunks.map((chunk, chunkIndex) => (
-                    <div key={chunkIndex} className="faq-card-container md:h-screen md:sticky top-1/4 flex items-start justify-center">
-                         <Card
-                            className="faq-card w-full max-w-2xl rounded-2xl shadow-lg bg-card p-6 md:absolute"
-                            style={{ willChange: 'transform, opacity' }}
-                        >
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
-                                {chunk.map((faq, faqIndex) => (
-                                    <div key={faqIndex}>
-                                        <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
-                                        <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
-                                    </div>
-                                ))}
-                            </div>
+            <motion.div
+                className="max-w-4xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+            >
+                {allFaqs.map((faq, index) => (
+                    <motion.div key={index} variants={cardVariants}>
+                        <Card className="bg-card p-6 rounded-xl h-full shadow-sm hover:shadow-md transition-shadow duration-300">
+                            <h3 className="text-base font-semibold mb-2 text-foreground text-left">{faq.question}</h3>
+                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
                         </Card>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
+            </motion.div>
         </section>
     );
 };
