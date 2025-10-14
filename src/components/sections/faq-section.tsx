@@ -142,7 +142,6 @@ const faqData = [
     }
 ];
 
-
 const ITEMS_PER_LOAD = 8;
 
 export default function FaqSection() {
@@ -212,4 +211,3 @@ export default function FaqSection() {
         </section>
     );
 }
-
