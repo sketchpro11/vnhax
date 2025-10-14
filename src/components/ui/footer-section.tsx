@@ -2,7 +2,7 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Youtube, Hash, BotMessageSquare } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube, Hash, BotMessageSquare, MessageSquare, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 interface FooterLink {
@@ -20,21 +20,21 @@ const footerLinks: FooterSection[] = [
 	{
 		label: 'Pages',
 		links: [
-			{ title: 'Products', href: '/products' },
 			{ title: 'Courses', href: '/courses' },
+			{ title: 'Sitemap', href: '/sitemap' },
+			{ title: 'Products', href: '/products' },
 			{ title: 'Free Tools', href: '/free-tools' },
 			{ title: 'Components', href: '/components' },
-			{ title: 'Sitemap', href: '/sitemap' },
 		],
 	},
 	{
 		label: 'Community',
 		links: [
+			{ title: 'FAQ', href: '/faq' },
+			{ title: 'Blog', href: '/blog' },
 			{ title: 'Reseller', href: '/reseller' },
 			{ title: 'Streaming', href: '/streaming' },
 			{ title: 'Social Media', href: '/social-media' },
-			{ title: 'Blog', href: '/blog' },
-			{ title: 'FAQ', href: '/faq' },
 		],
 	},
 	{
@@ -42,18 +42,18 @@ const footerLinks: FooterSection[] = [
 		links: [
 			{ title: 'About Us', href: '/about' },
 			{ title: 'Contact', href: '/contact' },
-			{ title: 'Terms of Service', href: '/terms' },
-			{ title: 'Privacy Policy', href: '/privacy' },
 			{ title: 'Disclaimer', href: '/disclaimer' },
+			{ title: 'Privacy Policy', href: '/privacy' },
+			{ title: 'Terms of Service', href: '/terms' },
 		],
 	},
 	{
 		label: 'Social Links',
 		links: [
-			{ title: 'Facebook', href: '#', icon: Facebook },
-			{ title: 'Instagram', href: '#', icon: Instagram },
-			{ title: 'Youtube', href: '#', icon: Youtube },
+			{ title: 'Support Team', href: '#', icon: Phone },
+			{ title: 'Developer', href: '#', icon: MessageSquare },
 			{ title: 'Discord', href: '#', icon: BotMessageSquare },
+			{ title: 'Telegram', href: '#', icon: BotMessageSquare },
 		],
 	},
 ];
