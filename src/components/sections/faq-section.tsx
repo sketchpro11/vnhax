@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from "react";
 
@@ -142,6 +142,7 @@ const faqData = [
     }
 ];
 
+
 const ITEMS_PER_LOAD = 8;
 
 export default function FaqSection() {
@@ -184,30 +185,31 @@ export default function FaqSection() {
                     </p>
                 </div>
                 
-                <Accordion type="single" collapsible className="grid md:grid-cols-2 gap-4">
+                <Accordion type="single" collapsible className="w-full grid md:grid-cols-2 gap-4">
                     {visibleFaqs.map((faq, i) => (
-                        <motion.div
-                            key={`faq-${i}`}
-                            custom={i}
-                            initial="hidden"
-                            animate="visible"
-                            variants={cardVariants}
-                        >
-                            <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
-                                <AccordionItem value={`item-${i}`} className="border-b-0">
-                                    <AccordionTrigger className="p-6 text-left font-medium text-base">
+                        <AccordionItem value={`item-${i}`} key={`faq-${i}`} className="border-b-0">
+                             <motion.div
+                                custom={i}
+                                initial="hidden"
+                                animate="visible"
+                                variants={cardVariants}
+                             >
+                                <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
+                                    <AccordionTrigger className="p-6 text-left font-medium text-base hover:no-underline">
                                         {faq.question}
                                     </AccordionTrigger>
                                     <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
                                         {faq.answer}
                                     </AccordionContent>
-                                </AccordionItem>
-                            </Card>
-                        </motion.div>
+                                </Card>
+                            </motion.div>
+                        </AccordionItem>
                     ))}
                 </Accordion>
+
                 {visibleFaqs.length < faqData.length && <div ref={loadMoreRef} />}
             </div>
         </section>
     );
 }
+
