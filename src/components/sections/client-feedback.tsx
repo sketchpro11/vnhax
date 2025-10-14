@@ -51,7 +51,7 @@ const testimonials: Testimonial[] = [
     title: "Regular Gamer",
     content: "Anubis tools are simple but powerful. Great for regular gamers who want quick performance improvement without complex settings.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=12",
+    image: "https://iili.io/KNWKQLP.jpg",
   },
   {
     id: 5,
