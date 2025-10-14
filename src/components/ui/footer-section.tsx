@@ -67,9 +67,6 @@ export function Footer() {
 			<div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
 				<AnimatedContainer className="space-y-4 xl:col-span-1">
 					<Link href="/" className="text-2xl font-headline font-bold">VNHAX</Link>
-					<p className="text-muted-foreground mt-8 text-sm md:mt-0">
-						© 2025 VNHAX. All rights reserved.
-					</p>
 				</AnimatedContainer>
 
 				<div className="grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2">
@@ -95,7 +92,15 @@ export function Footer() {
 					))}
 				</div>
 			</div>
-            <div className="w-full h-px bg-foreground/10 mt-8" />
+            <div className="w-full h-px bg-foreground/10 my-8" />
+			<div className="w-full flex flex-col md:flex-row items-center justify-between">
+				<p className="text-muted-foreground text-sm">
+					Developed by <a href="https://umarhashmi.dev" target="_blank" rel="noopener noreferrer" className="hover:text-foreground underline">Umar Hashmi</a>
+				</p>
+				<p className="text-muted-foreground mt-4 md:mt-0 text-sm">
+					© 2025 VNHAX. All rights reserved.
+				</p>
+			</div>
 		</footer>
 	);
 };
