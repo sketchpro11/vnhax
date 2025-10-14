@@ -62,8 +62,7 @@ function ClientFeedback() {
   const { theme } = useTheme();
   return (
     <>
-      <section className="relative h-full min-h-screen py-14 bg-background text-foreground">
-        <div className="absolute bottom-0 left-0 z-[2] right-0 top-0 dark:[mask-image:radial-gradient(ellipse_40%_50%_at_50%_0%,#000_60%,transparent_110%)] [mask-image:radial-gradient(ellipse_40%_50%_at_50%_0%,#fff_60%,transparent_110%)]"></div>
+      <section className="relative h-full min-h-screen py-14 text-foreground">
 
         <article
           className={"max-w-screen-md mx-auto text-center space-y-2 pb-7"}
@@ -90,7 +89,7 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-[16rem] sm:p-6 p-4 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-full sm:p-6 p-4 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-1 h-7 items-center">
                     <p className="sm:text-xl text-lg font-bold text-foreground">{testimonial.productName}</p>
@@ -123,7 +122,7 @@ function ClientFeedback() {
               <>
                 <div
                   key={testimonial.id}
-                  className={`bg-card border border-border sm:w-[22rem] w-[16rem] sm:p-6 p-4 rounded-xl transition-all duration-300`}
+                  className={`bg-card border border-border sm:w-[22rem] w-full sm:p-6 p-4 rounded-xl transition-all duration-300`}
                 >
                   <div className="flex mb-1 h-7 items-center">
                     <p className="sm:text-xl text-lg font-bold text-foreground">{testimonial.productName}</p>
