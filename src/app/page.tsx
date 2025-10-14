@@ -17,6 +17,7 @@ import dynamic from 'next/dynamic';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'));
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'));
+const FaqSection = dynamic(() => import('@/components/sections/faq-section'));
 const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection));
 const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer));
 
@@ -301,6 +302,7 @@ export default function Home() {
 
         <PricingSection />
         <ClientFeedback />
+        <FaqSection />
         <NewsletterSection />
         <div ref={footerRef}>
           <Footer />
