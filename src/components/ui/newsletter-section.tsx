@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 export function NewsletterSection() {
     return (
-        <section className="relative py-20 md:py-28 overflow-hidden">
+        <section className="relative py-16 md:py-20 overflow-hidden bg-transparent">
             <div className="relative z-20 max-w-2xl mx-auto px-4 text-center">
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }}

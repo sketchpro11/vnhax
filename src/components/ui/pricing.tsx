@@ -145,7 +145,7 @@ export default function PricingSection() {
 
   return (
     <div
-      className="min-h-screen mx-auto relative overflow-x-hidden"
+      className="mx-auto relative overflow-x-hidden py-16"
       ref={pricingRef}
     >
       <div className="absolute top-0 -z-10 h-96 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)]">
@@ -159,7 +159,7 @@ export default function PricingSection() {
         />
       </div>
 
-      <article className="text-center mb-6 pt-32 max-w-3xl mx-auto space-y-2 relative z-10">
+      <article className="text-center mb-6 pt-16 max-w-3xl mx-auto space-y-2 relative z-10">
         <h2 className="text-4xl font-medium text-black dark:text-white">
           <VerticalCutReveal
             splitBy="words"
@@ -210,7 +210,7 @@ export default function PricingSection() {
           >
             <Card
               className={cn("relative sm:w-auto w-full rounded-xl",
-                  plan.popular ? "z-20 dark:bg-neutral-900" : "z-10 dark:bg-neutral-900"
+                  plan.popular ? "z-20 dark:bg-neutral-900 bg-card" : "z-10 dark:bg-neutral-900 bg-card"
               )}
               >
               <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />

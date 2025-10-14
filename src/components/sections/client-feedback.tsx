@@ -206,8 +206,8 @@ function ClientFeedback() {
   const { theme } = useTheme();
   return (
     <>
-      <section className="relative h-full min-h-screen text-foreground">
-        <article className={"max-w-screen-md mx-auto text-center space-y-2 pt-16"}>
+      <section className="relative h-full text-foreground py-16">
+        <article className={"max-w-screen-md mx-auto text-center space-y-2"}>
           <h1 className={"sm:text-4xl text-2xl font-medium"}>
             Don’t just listen to us, <br />
             <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 bg-clip-text text-transparent">
@@ -218,13 +218,13 @@ function ClientFeedback() {
             Let's hear how holidayout client's feels about our service
           </p>
         </article>
-        <div className="absolute top-44 flex justify-center w-full">
+        <div className="absolute top-28 flex justify-center w-full">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />
           </div>
           <Earth className="max-w-[500px] z-[0]" />
         </div>
-        <div className="relative z-[2] sm:pt-28 pt-24">
+        <div className="relative z-[2] pt-24">
           <Marquee pauseOnHover className="[--duration:40s]">
             {firstMarquee.map((testimonial) => (
               <div
@@ -306,5 +306,3 @@ function ClientFeedback() {
 }
 
 export default ClientFeedback;
-
-    
