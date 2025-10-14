@@ -77,18 +77,20 @@ export default function FaqSection() {
   );
 
   const paginate = (newDirection: number) => {
-    let newBatch = batch + newDirection;
-    if (newBatch < 0) {
-        newBatch = 0; 
-    }
-    if (newBatch >= TOTAL_BATCHES) {
-        newBatch = TOTAL_BATCHES -1;
-    }
-    setBatch([newBatch, newDirection]);
+    setBatch(prev => {
+        const newBatch = prev[0] + newDirection;
+        if (newBatch >= 0 && newBatch < TOTAL_BATCHES) {
+            return [newBatch, newDirection];
+        }
+        return prev;
+    });
   };
   
   useEffect(() => {
-    if (isMobile) return; // Disable scroll-hijacking on mobile
+    if (isMobile) return;
+
+    let isWheeling = false;
+    let wheelTimeout: NodeJS.Timeout;
 
     const trigger = ScrollTrigger.create({
       trigger: containerRef.current,
@@ -96,40 +98,32 @@ export default function FaqSection() {
       end: `+=${(TOTAL_BATCHES) * window.innerHeight}`,
       pin: true,
       scrub: false,
-      markers: false, // Set to true for debugging
-      onUpdate: self => {
+      markers: false,
+      onUpdate: (self) => {
+        if (isWheeling) return;
+
         const scrollDirection = self.direction;
-        // This onUpdate is just for monitoring; the main logic is in onWheel
+        isWheeling = true;
+        
+        if (scrollDirection === 1) { // Scrolling down
+            paginate(1);
+        } else if (scrollDirection === -1) { // Scrolling up
+            paginate(-1);
+        }
+        
+        // Debounce
+        wheelTimeout = setTimeout(() => {
+            isWheeling = false;
+        }, 800);
       },
     });
 
-    let isWheeling = false;
-    const wheelHandler = (event: WheelEvent) => {
-      if (isWheeling) return;
-      isWheeling = true;
-      
-      if (event.deltaY > 0) {
-        // Scrolling down
-        paginate(1);
-      } else {
-        // Scrolling up
-        paginate(-1);
-      }
-
-      setTimeout(() => {
-        isWheeling = false;
-      }, 800); // Debounce to prevent rapid batch changes
-    };
-
-    const currentRef = containerRef.current;
-    currentRef?.addEventListener('wheel', wheelHandler);
-
     return () => {
+      clearTimeout(wheelTimeout);
       trigger.kill();
-      currentRef?.removeEventListener('wheel', wheelHandler);
     };
 
-  }, [isMobile, batch]); // Rerun effect if isMobile changes
+  }, [isMobile]);
 
   return (
     <section ref={containerRef} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
@@ -158,7 +152,7 @@ export default function FaqSection() {
             >
               {visibleFaqs.map((faq, index) => (
                 <Card 
-                  key={index} 
+                  key={batch * BATCH_SIZE + index}
                   className="text-left h-fit rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card"
                 >
                   <Accordion type="single" collapsible className="w-full">
