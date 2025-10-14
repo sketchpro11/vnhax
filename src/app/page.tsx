@@ -1,3 +1,4 @@
+
 'use client';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
@@ -304,7 +305,7 @@ export default function Home() {
 
 
       <motion.div
-        className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center"
+        className="fixed bottom-10 inset-x-0 w-full h-fit flex items-center justify-center z-50"
         animate={{
             y: isInView ? 100 : 0,
             opacity: isInView ? 0 : 1,
