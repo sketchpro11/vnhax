@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Card } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
+import { Card } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,54 +46,68 @@ const allFaqs = [
 
 export default function FaqSection() {
   const component = useRef<HTMLDivElement>(null);
-  const slider = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      let panels = gsap.utils.toArray<HTMLDivElement>(".faq-card-container");
+      const cards = gsap.utils.toArray<HTMLDivElement>(".faq-card");
       
-      const tl = gsap.timeline({
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: component.current,
           pin: true,
           scrub: 1,
-          snap: {
-            snapTo: 1 / (panels.length - 1),
-            duration: { min: 0.2, max: 1 }, 
-            ease: "power1.inOut"
-          },
-          end: () => "+=" + (slider.current?.offsetWidth || 0) * (panels.length -1)
-        }
-      });
-
-      panels.forEach((panel, i) => {
-        if (i > 0) {
-            tl.to(panel, {
-                y: () => -(panel.offsetHeight * i),
-            }, "<");
-        }
-      });
-
-      tl.to({}, { duration: 0.1 }); 
-
-      ScrollTrigger.create({
-          trigger: component.current,
           start: "top top",
-          end: () => "+=" + (slider.current?.offsetWidth || 0) * (panels.length -1),
+          end: `+=${cards.length * 300}`,
           onUpdate: self => {
-              const progress = self.progress;
-              const newIndex = Math.round(progress * (panels.length - 1));
-              if(newIndex !== activeIndex){
-                  setActiveIndex(newIndex);
-              }
+            const progress = self.progress;
+            const newIndex = Math.floor(progress * cards.length);
+            setActiveIndex(Math.min(newIndex, cards.length - 1));
           }
-      })
+        }
+      });
+      
+      cards.forEach((card, index) => {
+        const duration = 1 / cards.length;
+        const start = index * duration;
+        const end = start + duration;
 
+        // Animate card to the front
+        timeline.fromTo(card, 
+          { 
+            y: 100, 
+            scale: 0.8,
+            opacity: 0
+          },
+          { 
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: duration * 0.4,
+            ease: 'power2.inOut',
+          }, 
+          start
+        );
+
+        // Animate card out
+        if (index < cards.length - 1) {
+          timeline.to(card, 
+            {
+              y: -100,
+              scale: 0.9,
+              opacity: 0,
+              duration: duration * 0.4,
+              ease: 'power2.inOut'
+            }, 
+            end - (duration * 0.4)
+          );
+        }
+      });
 
     }, component);
+
     return () => ctx.revert();
-  }, [activeIndex]);
+  }, []);
 
 
   return (
@@ -108,33 +121,22 @@ export default function FaqSection() {
             </p>
         </div>
 
-        <div ref={slider} className="relative h-[400px] max-w-2xl mx-auto">
+        <div className="relative h-[450px] max-w-2xl mx-auto mt-12">
             {allFaqs.map((faq, index) => {
-                 const isActive = index === activeIndex;
-                 const scale = 1 - (allFaqs.length - 1 - index) * 0.05;
-                 const translateY = (allFaqs.length - 1 - index) * -20;
-                 const zIndex = index;
-
+                const isActive = index === activeIndex;
                 return(
-                    <motion.div
+                    <div
                         key={faq.question}
-                        className="faq-card-container absolute top-0 left-0 w-full h-full"
+                        className="faq-card absolute top-0 left-0 w-full h-full"
                         style={{
-                            transformOrigin: 'bottom center',
-                            zIndex,
-                        }}
-                        initial={{ scale: 1, y: 0, opacity: 1 }}
-                        animate={{
-                            scale: isActive ? 1 : scale,
-                            y: isActive ? 0 : translateY,
-                            opacity: isActive ? 1 : Math.max(1 - ( (allFaqs.length - index) * 0.2), 0)
-                        }}
-                        transition={{
-                            duration: 0.5,
-                            ease: [0.4, 0.0, 0.2, 1]
+                            zIndex: isActive ? 1 : 0,
+                            opacity: isActive ? 1 : 0,
                         }}
                     >
-                        <Card className="text-left h-full rounded-2xl shadow-md bg-card flex flex-col">
+                        <Card className={cn(
+                          "text-left h-full rounded-2xl shadow-md hover:shadow-lg bg-card flex flex-col transition-all duration-300",
+                          isActive && "hover:scale-105"
+                        )}>
                             <Accordion type="single" collapsible className="w-full h-full flex flex-col justify-center">
                                 <AccordionItem value={`item-${index}`} className="border-b-0 p-6">
                                 <AccordionTrigger className="text-base font-semibold text-left hover:no-underline text-foreground">
@@ -146,7 +148,7 @@ export default function FaqSection() {
                                 </AccordionItem>
                             </Accordion>
                         </Card>
-                    </motion.div>
+                    </div>
                 )
             })}
       </div>
