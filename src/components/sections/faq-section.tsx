@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -130,6 +131,14 @@ const faqData = [
     {
         question: "Will Vnhax keep improving?",
         answer: "Yes, the team keeps updating Vnhax to make gaming better and faster for everyone."
+    },
+    {
+        question: "Does Vnhax offer game-specific guides?",
+        answer: "Yes, Vnhax provides guides for different games so you can apply the best settings for each title."
+    },
+    {
+        question: "Can I access Vnhax without downloading anything?",
+        answer: "Yes, you can use Vnhax directly through the website without downloading extra files or apps."
     }
 ];
 
