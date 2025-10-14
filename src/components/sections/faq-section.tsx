@@ -7,7 +7,6 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useMediaQuery } from "@/hooks/use-media-query";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,79 +50,72 @@ const TOTAL_BATCHES = Math.ceil(allFaqs.length / BATCH_SIZE);
 
 const variants = {
   enter: (direction: number) => ({
-    y: direction > 0 ? 50 : -50,
+    y: direction > 0 ? "100%" : "-100%",
     opacity: 0,
+    scale: 0.95,
+    zIndex: 0,
   }),
   center: {
-    zIndex: 1,
     y: 0,
     opacity: 1,
+    scale: 1,
+    zIndex: 1,
   },
   exit: (direction: number) => ({
-    zIndex: 0,
-    y: direction < 0 ? 50 : -50,
+    y: direction < 0 ? "100%" : "-100%",
     opacity: 0,
+    scale: 0.95,
+    zIndex: 0,
   }),
 };
 
 export default function FaqSection() {
   const [[batch, direction], setBatch] = useState([0, 0]);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useMediaQuery("(max-width: 767px)");
+  const isAnimating = useRef(false);
 
   const visibleFaqs = allFaqs.slice(
     batch * BATCH_SIZE,
     (batch + 1) * BATCH_SIZE
   );
 
-  const paginate = (newDirection: number) => {
+  const paginate = useCallback((newDirection: number) => {
+    if (isAnimating.current) return;
+    
     setBatch(prev => {
         const newBatch = prev[0] + newDirection;
         if (newBatch >= 0 && newBatch < TOTAL_BATCHES) {
+            isAnimating.current = true;
             return [newBatch, newDirection];
         }
         return prev;
     });
-  };
-  
-  useEffect(() => {
-    if (isMobile) return;
 
-    let isWheeling = false;
-    let wheelTimeout: NodeJS.Timeout;
+  }, []);
+
+  useEffect(() => {
+    const main = containerRef.current;
+    if (!main) return;
 
     const trigger = ScrollTrigger.create({
-      trigger: containerRef.current,
+      trigger: main,
       start: "top top",
-      end: `+=${(TOTAL_BATCHES) * window.innerHeight}`,
+      end: `+=${(TOTAL_BATCHES) * window.innerHeight * 0.5}`,
       pin: true,
       scrub: false,
-      markers: false,
+      markers: false, 
       onUpdate: (self) => {
-        if (isWheeling) return;
-
+        if (isAnimating.current) return;
         const scrollDirection = self.direction;
-        isWheeling = true;
-        
-        if (scrollDirection === 1) { // Scrolling down
-            paginate(1);
-        } else if (scrollDirection === -1) { // Scrolling up
-            paginate(-1);
-        }
-        
-        // Debounce
-        wheelTimeout = setTimeout(() => {
-            isWheeling = false;
-        }, 800);
+        paginate(scrollDirection);
       },
     });
 
     return () => {
-      clearTimeout(wheelTimeout);
       trigger.kill();
     };
+  }, [paginate]);
 
-  }, [isMobile]);
 
   return (
     <section ref={containerRef} className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
@@ -136,7 +128,11 @@ export default function FaqSection() {
         </p>
 
         <div className="relative h-[650px] md:h-[550px]">
-          <AnimatePresence initial={false} custom={direction} mode="wait">
+          <AnimatePresence 
+            initial={false} 
+            custom={direction} 
+            onExitComplete={() => { isAnimating.current = false; }}
+          >
             <motion.div
               key={batch}
               custom={direction}
@@ -170,12 +166,6 @@ export default function FaqSection() {
             </motion.div>
           </AnimatePresence>
         </div>
-         {isMobile && (
-            <div className="flex justify-center gap-4 mt-8">
-                <button onClick={() => paginate(-1)} disabled={batch === 0} className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50">Previous</button>
-                <button onClick={() => paginate(1)} disabled={batch === TOTAL_BATCHES - 1} className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50">Next</button>
-            </div>
-        )}
       </div>
     </section>
   );
