@@ -140,11 +140,12 @@ const FaqItem = ({ question, answer, i }: { question: string; answer: string; i:
             initial={{ opacity: 0, y: 50, filter: 'blur(5px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.5, delay: i * 0.1, ease: 'easeOut' }}
+            className="w-full h-full"
         >
-            <Card>
+            <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
                 <CardContent className="p-0">
                     <Accordion type="single" collapsible>
-                        <AccordionItem value={`item-${i}`}>
+                        <AccordionItem value={`item-${i}`} className="border-b-0">
                             <AccordionTrigger className="p-6 text-left font-medium text-base">
                                 {question}
                             </AccordionTrigger>
@@ -158,6 +159,7 @@ const FaqItem = ({ question, answer, i }: { question: string; answer: string; i:
         </motion.div>
     );
 };
+
 
 export default function FaqSection() {
     const containerRef = useRef(null);
@@ -178,13 +180,12 @@ export default function FaqSection() {
                 </div>
                 
                 <div className="relative">
-                    {/* Background layer of initial 8 FAQs */}
                     <div className="grid md:grid-cols-2 gap-4">
                         {initialFAQs.map((faq, i) => (
-                             <Card key={`bg-${i}`}>
+                             <Card key={`bg-${i}`} className="bg-card">
                                 <CardContent className="p-0">
                                     <Accordion type="single" collapsible>
-                                        <AccordionItem value={`item-bg-${i}`}>
+                                        <AccordionItem value={`item-bg-${i}`} className="border-b-0">
                                             <AccordionTrigger className="p-6 text-left font-medium text-base">
                                                 {faq.question}
                                             </AccordionTrigger>
@@ -198,7 +199,6 @@ export default function FaqSection() {
                         ))}
                     </div>
 
-                    {/* Animated foreground layer */}
                     {isInView && (
                         <div className="absolute inset-0 grid md:grid-cols-2 gap-4">
                             {faqData.map((faq, i) => (
@@ -211,5 +211,3 @@ export default function FaqSection() {
         </section>
     );
 }
-
-    
