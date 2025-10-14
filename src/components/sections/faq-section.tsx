@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion"
 import { Card, CardContent } from "@/components/ui/card";
 import { motion, useInView } from 'framer-motion';
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const faqData = [
     {
@@ -133,7 +133,36 @@ const faqData = [
     }
 ];
 
+const ITEMS_PER_LOAD = 8;
+
 export default function FaqSection() {
+    const [visibleFaqs, setVisibleFaqs] = useState(faqData.slice(0, ITEMS_PER_LOAD));
+    const [page, setPage] = useState(1);
+    const loadMoreRef = useRef(null);
+    const inView = useInView(loadMoreRef, { once: true, margin: "200px" });
+
+    useEffect(() => {
+        if (inView && visibleFaqs.length < faqData.length) {
+            const nextPage = page + 1;
+            const nextFaqs = faqData.slice(0, nextPage * ITEMS_PER_LOAD);
+            setVisibleFaqs(nextFaqs);
+            setPage(nextPage);
+        }
+    }, [inView, page, visibleFaqs.length]);
+
+    const cardVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: (i: number) => ({
+            opacity: 1,
+            y: 0,
+            transition: {
+                delay: (i % ITEMS_PER_LOAD) * 0.1,
+                duration: 0.5,
+                ease: "easeInOut",
+            },
+        }),
+    };
+
     return (
         <section className="py-16 md:py-20">
             <div className="max-w-4xl mx-auto px-4">
@@ -147,23 +176,32 @@ export default function FaqSection() {
                 </div>
                 
                 <div className="grid md:grid-cols-2 gap-4">
-                    {faqData.map((faq, i) => (
-                        <Card key={`faq-${i}`} className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
-                            <CardContent className="p-0">
-                                <Accordion type="single" collapsible>
-                                    <AccordionItem value={`item-${i}`} className="border-b-0">
-                                        <AccordionTrigger className="p-6 text-left font-medium text-base">
-                                            {faq.question}
-                                        </AccordionTrigger>
-                                        <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
-                                            {faq.answer}
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                </Accordion>
-                            </CardContent>
-                        </Card>
+                    {visibleFaqs.map((faq, i) => (
+                        <motion.div
+                            key={`faq-${i}`}
+                            custom={i}
+                            initial="hidden"
+                            animate="visible"
+                            variants={cardVariants}
+                        >
+                            <Card className="w-full h-full bg-card hover:bg-accent transition-all duration-300 group hover:shadow-lg">
+                                <CardContent className="p-0">
+                                    <Accordion type="single" collapsible>
+                                        <AccordionItem value={`item-${i}`} className="border-b-0">
+                                            <AccordionTrigger className="p-6 text-left font-medium text-base">
+                                                {faq.question}
+                                            </AccordionTrigger>
+                                            <AccordionContent className="px-6 pb-6 pt-0 text-muted-foreground">
+                                                {faq.answer}
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    </Accordion>
+                                </CardContent>
+                            </Card>
+                        </motion.div>
                     ))}
                 </div>
+                {visibleFaqs.length < faqData.length && <div ref={loadMoreRef} />}
             </div>
         </section>
     );
