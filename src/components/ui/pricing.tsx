@@ -80,12 +80,12 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
 
   return (
     <div className="flex justify-center">
-      <div className="relative z-10 mx-auto flex w-fit rounded-full bg-neutral-900 border border-gray-700 p-1">
+      <div className="relative z-10 mx-auto flex w-fit rounded-full bg-neutral-100 dark:bg-neutral-900 border border-border p-1">
         <button
           onClick={() => handleSwitch("0")}
           className={cn(
             "relative z-10 w-fit h-10  rounded-full sm:px-6 px-3 sm:py-2 py-1 font-medium transition-colors",
-            selected === "0" ? "text-white" : "text-gray-200",
+            selected === "0" ? "text-white" : "text-foreground",
           )}
         >
           {selected === "0" && (
@@ -102,7 +102,7 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
           onClick={() => handleSwitch("1")}
           className={cn(
             "relative z-10 w-fit h-10 flex-shrink-0 rounded-full sm:px-6 px-3 sm:py-2 py-1 font-medium transition-colors",
-            selected === "1" ? "text-white" : "text-gray-200",
+            selected === "1" ? "text-white" : "text-foreground",
           )}
         >
           {selected === "1" && (
@@ -209,8 +209,8 @@ export default function PricingSection() {
             customVariants={revealVariants}
           >
             <Card
-              className={cn("relative text-white border-0 sm:w-auto w-full rounded-xl",
-                  plan.popular ? "z-20 bg-neutral-900" : "z-10 bg-neutral-900"
+              className={cn("relative sm:w-auto w-full rounded-xl",
+                  plan.popular ? "z-20 dark:bg-neutral-900" : "z-10 dark:bg-neutral-900"
               )}
               >
               <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />
@@ -223,27 +223,27 @@ export default function PricingSection() {
                     $
                     {isYearly ? plan.yearlyPrice : plan.price}
                   </span>
-                  <span className="text-gray-300 ml-1">
+                  <span className="text-muted-foreground ml-1">
                     /{isYearly ? "year" : "month"}
                   </span>
                 </div>
-                <p className="text-xs text-gray-300 mb-4">{plan.description}</p>
+                <p className="text-xs text-muted-foreground mb-4">{plan.description}</p>
               </CardHeader>
 
               <CardContent className="pt-0 p-4 sm:p-6">
                 <button
-                  className={`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl ${
+                  className={cn(`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl`,
                       plan.popular
                       ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg border border-primary text-white"
                       : plan.buttonVariant === "outline"
-                          ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
+                          ? "bg-gradient-to-t from-neutral-200 to-neutral-50 dark:from-neutral-950 dark:to-neutral-600  shadow-lg dark:shadow-neutral-900 border dark:border-neutral-800 text-foreground"
                           : ""
-                  }`}
+                  )}
                 >
                   {plan.buttonText}
                 </button>
 
-                <div className="space-y-3 pt-4 border-t border-neutral-700">
+                <div className="space-y-3 pt-4 border-t dark:border-neutral-700">
                   <h4 className="font-medium text-xs mb-3">
                     {plan.includes[0]}
                   </h4>
@@ -253,7 +253,7 @@ export default function PricingSection() {
                         key={featureIndex}
                         className="flex items-center gap-2"
                       >
-                        <span className="h-2.5 w-2.5 bg-neutral-500 rounded-full grid place-content-center"></span>
+                        <span className="h-2.5 w-2.5 bg-muted-foreground/50 rounded-full grid place-content-center"></span>
                         <span className="text-xs">{feature}</span>
                       </li>
                     ))}
