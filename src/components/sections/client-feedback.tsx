@@ -60,7 +60,7 @@ const testimonials: Testimonial[] = [
     title: "Android User",
     content: "Kernal Android made my phone faster in minutes. Excellent work — it’s light, effective, and helps every game run without delay.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=5",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 6,
@@ -69,7 +69,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax performance optimizer really changed my gaming experience. The updates are quick, and the interface is very beginner-friendly.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=6",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 7,
@@ -78,7 +78,7 @@ const testimonials: Testimonial[] = [
     title: "iOS Player",
     content: "Tornado iOS works like magic. Smooth performance every time and noticeable frame stability in competitive games.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=7",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
     {
     id: 8,
@@ -87,7 +87,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Zoho iOS app looks modern and runs super fast on my device. The design is clean, and I noticed instant performance improvements.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=8",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 9,
@@ -96,7 +96,7 @@ const testimonials: Testimonial[] = [
     title: "PUBG Player",
     content: "Anubis is reliable and easy for quick game performance tuning. It gives solid optimization results without touching system files.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=9",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 10,
@@ -105,7 +105,7 @@ const testimonials: Testimonial[] = [
     title: "Streamer",
     content: "Red Eye helped reduce lag instantly. Highly recommend it for players who want a cleaner and faster gaming experience.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=10",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
     {
     id: 11,
@@ -114,7 +114,7 @@ const testimonials: Testimonial[] = [
     title: "Android Gamer",
     content: "Kernal Android setup was quick. My games load much faster now, and the app runs smoothly in the background. Very helpful.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=11",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 12,
@@ -123,7 +123,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax dashboard is clean and easy for every gamer to handle. I like how fast it detects performance issues and fixes them automatically.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=12",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 13,
@@ -132,7 +132,7 @@ const testimonials: Testimonial[] = [
     title: "iOS User",
     content: "Vn iOS tools are smart and safe. I trust them completely because they improve game speed without affecting phone security.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=13",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 14,
@@ -141,7 +141,7 @@ const testimonials: Testimonial[] = [
     title: "Daily Gamer",
     content: "Zoho iOS is stable and user-friendly — perfect for daily gaming. It keeps my device performance consistent all day long.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=14",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 15,
@@ -150,7 +150,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Tornado iOS is very smooth and improves system response time. It’s lightweight, fast, and perfect for online matches.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=15",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 16,
@@ -159,7 +159,7 @@ const testimonials: Testimonial[] = [
     title: "Optimizer",
     content: "Red Eye performs better than most paid optimizers I’ve used. It’s reliable, simple, and delivers results instantly after setup.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=16",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 17,
@@ -168,7 +168,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Vnhax gives great control and reliable game optimization. The advanced options make it easy to fine-tune settings for every game.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=17",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
   {
     id: 18,
@@ -177,7 +177,7 @@ const testimonials: Testimonial[] = [
     title: "Android Gamer",
     content: "Kernal Android really helps in smoother gaming and fast loading. It’s stable, safe, and perfect for players who love long sessions.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=18",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 19,
@@ -186,7 +186,7 @@ const testimonials: Testimonial[] = [
     title: "Gamer",
     content: "Anubis interface is simple and makes gameplay smoother. I’ve seen a clear boost in both loading speed and overall stability.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=19",
+    image: "https://i.ibb.co/b3x2yFp/image.png",
   },
   {
     id: 20,
@@ -195,7 +195,7 @@ const testimonials: Testimonial[] = [
     title: "Serious Gamer",
     content: "Vnhax and Vn iOS both deliver great results for serious gamers. I appreciate how secure, fast, and consistent their updates are.",
     rating: 5,
-    image: "https://i.pravatar.cc/150?img=20",
+    image: "https://i.ibb.co/yQdCQ5g/image.png",
   },
 ];
 
@@ -207,7 +207,7 @@ function ClientFeedback() {
   return (
     <>
       <section className="relative h-full text-foreground py-8">
-        <article className={"max-w-screen-md mx-auto text-center space-y-2"}>
+        <article className={"max-w-screen-md mx-auto text-center space-y-2 pb-8"}>
           <h1 className={"sm:text-4xl text-2xl font-medium text-black dark:text-white"}>
             Don’t just listen to us, <br />
             <span className="bg-gradient-to-tl from-slate-800 to-zinc-400 dark:from-slate-200 dark:to-zinc-500 bg-clip-text text-transparent">
