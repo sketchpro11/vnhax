@@ -140,66 +140,71 @@ const allFaqs = [
 ];
 
 const BATCH_SIZE = 8;
+const TOTAL_BATCHES = Math.ceil(allFaqs.length / BATCH_SIZE);
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function FaqSection() {
-  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [currentBatchIndex, setCurrentBatchIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const loadingRef = useRef(false);
+  const itemsRef = useRef<HTMLDivElement[]>([]);
 
-  const visibleFaqs = allFaqs.slice(0, visibleCount);
+  const visibleFaqs = allFaqs.slice(
+    currentBatchIndex * BATCH_SIZE,
+    (currentBatchIndex + 1) * BATCH_SIZE
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const loadMoreFaqs = () => {
-        if (loadingRef.current || visibleCount >= allFaqs.length) {
-            return;
-        }
-        loadingRef.current = true;
+    itemsRef.current = [];
 
-        setVisibleCount(prevCount => {
-            const nextCount = Math.min(prevCount + BATCH_SIZE, allFaqs.length);
-            
-            // This timeout is a workaround to wait for React to render the new items
-            setTimeout(() => {
-                const newItems = containerRef.current?.querySelectorAll('.faq-card.new-item');
-                if (newItems && newItems.length > 0) {
-                    gsap.fromTo(newItems, 
-                        { y: 50, opacity: 0 },
-                        { 
-                            y: 0, 
-                            opacity: 1, 
-                            duration: 0.8, 
-                            stagger: 0.1, 
-                            ease: 'power3.out',
-                            onComplete: () => {
-                                newItems.forEach(item => item.classList.remove('new-item'));
-                                loadingRef.current = false;
-                            }
-                        }
-                    );
-                } else {
-                    loadingRef.current = false;
-                }
-            }, 100);
-
-            return nextCount;
-        });
-    };
-
-    const st = ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: containerRef.current,
-      start: "bottom bottom-=100", // Trigger when the bottom is 100px from viewport bottom
-      onEnter: loadMoreFaqs,
+      start: "bottom bottom", // When the bottom of the container hits the bottom of the viewport
+      onEnter: () => {
+        // Increment batch index when scrolling down past the section
+        setCurrentBatchIndex(prevIndex => {
+          if (prevIndex < TOTAL_BATCHES - 1) {
+            return prevIndex + 1;
+          }
+          trigger.disable(); // Disable trigger after the last batch
+          return prevIndex;
+        });
+      },
+      onLeaveBack: () => {
+        // Decrement batch index when scrolling back up
+        setCurrentBatchIndex(prevIndex => {
+           if (prevIndex > 0) {
+             return prevIndex - 1;
+           }
+           return prevIndex;
+        });
+        // Re-enable the trigger if it was disabled
+        if (!trigger.enabled) {
+            trigger.enable();
+        }
+      }
     });
 
     return () => {
-      st.kill();
+      trigger.kill();
     };
-  }, [visibleCount]);
+  }, []);
 
+  useEffect(() => {
+    // Animate new items entering
+    gsap.fromTo(itemsRef.current, 
+        { y: 50, opacity: 0 },
+        { 
+            y: 0, 
+            opacity: 1, 
+            duration: 0.8, 
+            stagger: 0.1, 
+            ease: 'power3.out'
+        }
+    );
+  }, [currentBatchIndex]);
 
   return (
     <section className="py-16 md:py-20 bg-white dark:bg-black">
@@ -211,17 +216,15 @@ export default function FaqSection() {
           Find answers to common questions about Vnhax, our tools, and services.
         </p>
         <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {allFaqs.map((faq, index) => (
-            <div 
-              key={faq.question}
-              className={cn(
-                "faq-card transform transition-transform duration-300",
-                index >= visibleCount - BATCH_SIZE && index < visibleCount ? 'new-item' : '',
-                index >= visibleCount ? 'invisible' : '' // Keep in DOM but hide for layout
-              )}
-              style={{visibility: index >= visibleCount ? 'hidden' : 'visible'}}
+          {visibleFaqs.map((faq, index) => (
+            <div
+              key={`${currentBatchIndex}-${faq.question}`} // Use a key that changes with the batch
+              ref={(el) => {
+                if (el) itemsRef.current[index] = el;
+              }}
+              className="faq-card"
             >
-              <Card className="text-left h-full rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 bg-card">
+              <Card className="text-left h-full rounded-2xl shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300 bg-card">
                  <Accordion type="single" collapsible>
                     <AccordionItem value={faq.question} className="border-b-0 p-4">
                       <AccordionTrigger className="p-0 hover:no-underline">
@@ -240,3 +243,4 @@ export default function FaqSection() {
     </section>
   );
 }
+
