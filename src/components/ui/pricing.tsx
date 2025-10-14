@@ -90,7 +90,7 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
           {selected === "0" && (
             <motion.span
               layoutId={"switch"}
-              className="absolute top-0 left-0 h-10 w-full rounded-full border-4 shadow-sm shadow-blue-600 border-blue-600 bg-gradient-to-t from-blue-500 to-blue-600"
+              className="absolute top-0 left-0 h-10 w-full rounded-full border-4 shadow-sm border-primary bg-gradient-to-t from-primary/80 to-primary"
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             />
           )}
@@ -107,7 +107,7 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
           {selected === "1" && (
             <motion.span
               layoutId={"switch"}
-              className="absolute top-0 left-0 h-10 w-full  rounded-full border-4 shadow-sm shadow-blue-600 border-blue-600 bg-gradient-to-t from-blue-500 to-blue-600"
+              className="absolute top-0 left-0 h-10 w-full  rounded-full border-4 shadow-sm border-primary bg-gradient-to-t from-primary/80 to-primary"
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             />
           )}
@@ -214,16 +214,16 @@ export default function PricingSection() {
             <Card
               className={`relative text-white border-neutral-800 ${
                 plan.popular
-                  ? "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 shadow-[0px_-13px_300px_0px_#0900ff] z-20"
+                  ? "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 z-20"
                   : "bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 z-10"
               }`}
             >
               <CardHeader className="text-left p-4 sm:p-6">
                 <div className="flex justify-between">
-                  <h3 className="text-xl sm:text-3xl mb-2">{plan.name}</h3>
+                  <h3 className="text-xl sm:text-2xl mb-2">{plan.name}</h3>
                 </div>
                 <div className="flex items-baseline">
-                  <span className="text-2xl sm:text-4xl font-semibold ">
+                  <span className="text-2xl sm:text-3xl font-semibold ">
                     $
                     {isYearly ? plan.yearlyPrice : plan.price}
                   </span>
@@ -236,9 +236,9 @@ export default function PricingSection() {
 
               <CardContent className="pt-0 p-4 sm:p-6">
                 <button
-                  className={`w-full mb-6 p-2 sm:p-4 text-sm sm:text-xl rounded-xl ${
+                  className={`w-full mb-6 p-2 sm:p-3 text-sm sm:text-base rounded-xl ${
                     plan.popular
-                      ? "bg-gradient-to-t from-blue-500 to-blue-600  shadow-lg shadow-blue-800 border border-blue-500 text-white"
+                      ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg shadow-primary/30 border border-primary text-white"
                       : plan.buttonVariant === "outline"
                         ? "bg-gradient-to-t from-neutral-950 to-neutral-600  shadow-lg shadow-neutral-900 border border-neutral-800 text-white"
                         : ""
