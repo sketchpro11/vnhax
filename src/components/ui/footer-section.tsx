@@ -95,6 +95,7 @@ export function Footer() {
 					))}
 				</div>
 			</div>
+            <div className="w-full h-px bg-foreground/10 mt-8" />
 		</footer>
 	);
 };
