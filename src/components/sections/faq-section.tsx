@@ -1,8 +1,12 @@
-
 "use client";
 
-import { Card } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const allFaqs = [
     { question: "What is Vnhax?", answer: "Vnhax is a gaming website that helps players improve their game performance with safe tools, guides, and easy tips." },
@@ -40,32 +44,102 @@ const allFaqs = [
 ];
 
 export default function FaqSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!containerRef.current || cardsRef.current.length === 0) return;
+
+    const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
+    const STACK_CARD_COUNT = 8;
+    const TOTAL_CARDS = cards.length;
+
+    // Set initial positions for the stack
+    gsap.set(cards, {
+      transformOrigin: "center top",
+    });
+
+    const updateStack = (activeIndex: number) => {
+        cards.forEach((card, i) => {
+            const relativeIndex = (i - activeIndex + TOTAL_CARDS) % TOTAL_CARDS;
+            
+            if (relativeIndex < STACK_CARD_COUNT) {
+                 gsap.to(card, {
+                    y: relativeIndex * 20,
+                    scale: 1 - relativeIndex * 0.04,
+                    opacity: 1 - relativeIndex * 0.1,
+                    zIndex: TOTAL_CARDS - relativeIndex,
+                    display: 'block',
+                    duration: 0.5,
+                    ease: "power3.out"
+                });
+            } else {
+                gsap.to(card, {
+                    opacity: 0,
+                    display: 'none',
+                    duration: 0.5
+                });
+            }
+        });
+    };
+    
+    // Initialize the first view
+    updateStack(0);
+
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top",
+        end: `+=${TOTAL_CARDS * 250}`, // Adjust height for scroll duration
+        pin: true,
+        scrub: true,
+      },
+    });
+
+    cards.forEach((card, index) => {
+      // Add a transition for each card to move to the front
+      timeline.to({}, { // Dummy animation to mark a point in time
+        onUpdate: function() {
+          const progress = this.progress();
+          const currentCardIndex = Math.floor(progress * TOTAL_CARDS) % TOTAL_CARDS;
+          updateStack(currentCardIndex);
+        },
+      }, `card-${index}`);
+    });
+    
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+
+  }, []);
+
   return (
-    <section className="py-16 md:py-20 bg-white dark:bg-black overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+    <section ref={containerRef} className="py-16 md:py-20 bg-background overflow-hidden relative" style={{ minHeight: '100vh' }}>
+        <div className="max-w-4xl mx-auto px-4 text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
-            Frequently Asked Questions
+                Frequently Asked Questions
             </h2>
-            <p className="text-muted-foreground md:text-lg mb-12">
-            Find answers to common questions about Vnhax, our tools, and services.
+            <p className="text-muted-foreground md:text-lg">
+                Find answers to common questions about Vnhax, our tools, and services.
             </p>
         </div>
-
-        <div className="max-w-3xl mx-auto px-4">
-            <Card className="rounded-2xl shadow-md bg-card">
-                <Accordion type="single" collapsible className="w-full">
-                    {allFaqs.map((faq, index) => (
-                        <AccordionItem value={`item-${index}`} key={index} className="px-6">
-                            <AccordionTrigger className="text-base font-semibold text-left hover:no-underline text-foreground">
-                                {faq.question}
-                            </AccordionTrigger>
-                            <AccordionContent>
-                                <p className="text-sm text-muted-foreground">{faq.answer}</p>
-                            </AccordionContent>
-                        </AccordionItem>
-                    ))}
-                </Accordion>
-            </Card>
+        
+        <div 
+          className="relative w-full max-w-xl mx-auto h-[400px]"
+          style={{ perspective: "1000px" }}
+        >
+          {allFaqs.map((faq, index) => (
+            <div
+              key={index}
+              ref={el => cardsRef.current[index] = el}
+              className="absolute w-full h-full"
+            >
+              <Card className="rounded-2xl shadow-md hover:shadow-lg bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{faq.question}</h3>
+                  <p className="text-muted-foreground text-sm">{faq.answer}</p>
+              </Card>
+            </div>
+          ))}
         </div>
     </section>
   );
