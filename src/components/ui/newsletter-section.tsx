@@ -2,16 +2,14 @@
 import { Input } from "@/components/ui/input";
 import ShimmerButton from "./shimmer-button";
 import { Mail } from "lucide-react";
+import { DottedGlowBackground } from "./dotted-glow-background";
 
 export function NewsletterSection() {
     return (
         <section className="py-16 md:py-24">
             <div className="max-w-3xl mx-auto px-4">
                 <div className="relative rounded-2xl p-8 md:p-12 bg-card border border-border overflow-hidden text-center">
-                     <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.2)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.2)_1px,transparent_1px)] bg-[size:36px_36px] opacity-50"></div>
-                         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/10 opacity-50"></div>
-                      </div>
+                     <DottedGlowBackground gap={20} radius={1} glowColorLightVar="hsl(var(--primary))" glowColorDarkVar="hsl(var(--primary))" />
 
                     <div className="relative z-10">
                         <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
@@ -27,7 +25,7 @@ export function NewsletterSection() {
                              <Input
                                 type="email"
                                 placeholder="Enter your email address"
-                                className="h-14 pl-12 w-full text-base"
+                                className="h-14 pl-12 w-full text-base bg-background/50 backdrop-blur-sm"
                                 required
                              />
                            </div>
