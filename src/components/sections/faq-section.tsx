@@ -1,9 +1,10 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,6 +44,12 @@ const allFaqs = [
     { question: "Can I access Vnhax without downloading anything?", answer: "Yes, you can use Vnhax directly through the website without downloading extra files or apps." }
 ];
 
+// Group FAQs into chunks of 8
+const faqChunks: { question: string; answer: string }[][] = [];
+for (let i = 0; i < allFaqs.length; i += 8) {
+  faqChunks.push(allFaqs.slice(i, i + 8));
+}
+
 export default function FaqSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -51,62 +58,53 @@ export default function FaqSection() {
     if (!containerRef.current || cardsRef.current.length === 0) return;
 
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-    const STACK_CARD_COUNT = 8;
-    const TOTAL_CARDS = cards.length;
-
-    // Set initial positions for the stack
-    gsap.set(cards, {
-      transformOrigin: "center top",
-    });
-
-    const updateStack = (activeIndex: number) => {
-        cards.forEach((card, i) => {
-            const relativeIndex = (i - activeIndex + TOTAL_CARDS) % TOTAL_CARDS;
-            
-            if (relativeIndex < STACK_CARD_COUNT) {
-                 gsap.to(card, {
-                    y: relativeIndex * 20,
-                    scale: 1 - relativeIndex * 0.04,
-                    opacity: 1 - relativeIndex * 0.1,
-                    zIndex: TOTAL_CARDS - relativeIndex,
-                    display: 'block',
-                    duration: 0.5,
-                    ease: "power3.out"
-                });
-            } else {
-                gsap.to(card, {
-                    opacity: 0,
-                    display: 'none',
-                    duration: 0.5
-                });
-            }
-        });
-    };
-    
-    // Initialize the first view
-    updateStack(0);
+    const STACK_CARD_COUNT = cards.length;
 
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
-        end: `+=${TOTAL_CARDS * 250}`, // Adjust height for scroll duration
+        end: `+=${STACK_CARD_COUNT * 1000}`,
         pin: true,
         scrub: true,
       },
     });
 
     cards.forEach((card, index) => {
-      // Add a transition for each card to move to the front
-      timeline.to({}, { // Dummy animation to mark a point in time
-        onUpdate: function() {
-          const progress = this.progress();
-          const currentCardIndex = Math.floor(progress * TOTAL_CARDS) % TOTAL_CARDS;
-          updateStack(currentCardIndex);
-        },
-      }, `card-${index}`);
+        const initialZ = -index * 40;
+        const initialScale = 1 - index * 0.05;
+        const initialOpacity = 1 - index * 0.15;
+        
+        gsap.set(card, { 
+            y: -index * 10,
+            z: initialZ, 
+            scale: initialScale,
+            opacity: initialOpacity,
+        });
+        
+        timeline.to(card, {
+            y: 0,
+            z: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power2.inOut",
+        }, index * 0.2)
+        .to(card, {
+            y: -40,
+            scale: 1.05,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power1.in",
+        }, (index * 0.2) + 0.6)
+        .set(card, {
+            y: -index * 10,
+            z: initialZ,
+            scale: initialScale,
+            opacity: initialOpacity,
+        });
     });
-    
+
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
@@ -125,18 +123,25 @@ export default function FaqSection() {
         </div>
         
         <div 
-          className="relative w-full max-w-xl mx-auto h-[400px]"
+          className="relative w-full max-w-2xl mx-auto h-[500px]"
           style={{ perspective: "1000px" }}
         >
-          {allFaqs.map((faq, index) => (
+          {faqChunks.map((chunk, chunkIndex) => (
             <div
-              key={index}
-              ref={el => cardsRef.current[index] = el}
+              key={chunkIndex}
+              ref={el => cardsRef.current[chunkIndex] = el}
               className="absolute w-full h-full"
+              style={{ transformStyle: 'preserve-3d' }}
             >
-              <Card className="rounded-2xl shadow-md hover:shadow-lg bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
-                  <h3 className="text-lg font-semibold mb-2 text-foreground">{faq.question}</h3>
-                  <p className="text-muted-foreground text-sm">{faq.answer}</p>
+              <Card className="rounded-2xl shadow-md bg-card w-full h-full flex flex-col p-6 transition-transform duration-300">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full overflow-y-auto">
+                    {chunk.map((faq, faqIndex) => (
+                        <div key={faqIndex}>
+                            <h3 className="text-base font-semibold mb-1 text-foreground text-left">{faq.question}</h3>
+                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
+                        </div>
+                    ))}
+                  </div>
               </Card>
             </div>
           ))}
@@ -144,3 +149,4 @@ export default function FaqSection() {
     </section>
   );
 }
+ 
