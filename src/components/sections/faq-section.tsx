@@ -49,27 +49,27 @@ const FaqSection = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
         >
-            <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                <motion.div variants={itemVariants} className="md:sticky md:top-24">
+            <div className="max-w-3xl mx-auto px-4">
+                <motion.div variants={itemVariants} className="text-center">
                      <div className="mx-auto w-fit mb-4 bg-primary/10 p-3 rounded-xl border border-primary/20">
                         <HelpCircle className="w-6 h-6 text-primary" />
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4 text-center md:text-left">
-                       Have Questions?
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
+                       Frequently Asked Questions
                     </h2>
-                    <p className="text-muted-foreground md:text-lg text-center md:text-left">
+                    <p className="text-muted-foreground md:text-lg max-w-2xl mx-auto">
                        Find answers to common questions about Vnhax, our tools, and services. If you can't find your answer here, feel free to contact our support team.
                     </p>
                 </motion.div>
                 
-                <motion.div variants={itemVariants}>
-                     <Accordion type="single" collapsible className="w-full">
+                <motion.div variants={itemVariants} className="mt-12">
+                     <Accordion type="single" collapsible className="w-full space-y-3">
                         {allFaqs.map((faq, index) => (
-                        <AccordionItem key={index} value={`item-${index}`} className="border-b border-border/50">
-                            <AccordionTrigger className="text-left font-semibold text-base hover:no-underline text-foreground">
+                        <AccordionItem key={index} value={`item-${index}`} className="border-b-0 rounded-lg bg-card transition-all duration-300 hover:bg-accent/50 data-[state=open]:bg-accent/50">
+                            <AccordionTrigger className="text-left font-semibold text-base hover:no-underline px-6 py-4 text-foreground">
                                 {faq.question}
                             </AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground pt-2">
+                            <AccordionContent className="text-muted-foreground pt-0 px-6">
                                 {faq.answer}
                             </AccordionContent>
                         </AccordionItem>
