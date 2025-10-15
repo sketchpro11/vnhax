@@ -1,3 +1,4 @@
+
 'use client';
 import { Input } from "@/components/ui/input";
 import ShimmerButton from "./shimmer-button";
@@ -36,7 +37,7 @@ export function NewsletterSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             viewport={{ once: true }}
-                             className="p-8 py-4"
+                             className="p-8"
                         >
                             <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground text-center md:text-left mb-2">
                                 Stay In The Loop
