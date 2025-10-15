@@ -37,7 +37,7 @@ export function NewsletterSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             viewport={{ once: true }}
-                             className="p-8 md:p-12 lg:p-16"
+                             className="p-8"
                         >
                             <div className="mx-auto w-fit md:mx-0 mb-6 bg-primary/10 p-3 rounded-2xl border border-primary/20">
                                 <Mail className="w-8 h-8 text-primary" />
