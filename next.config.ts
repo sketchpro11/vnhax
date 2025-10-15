@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  experimental: {
+    allowedDevOrigins: [
+      "https://6000-firebase-vnhax2-1760442965669.cluster-nzwlpk54dvagsxetkvxzbvslyi.cloudworkstations.dev",
+    ],
+  },
   images: {
     remotePatterns: [
       {
