@@ -8,7 +8,7 @@ import Image from "next/image";
 
 export function NewsletterSection() {
     return (
-        <section className="relative py-16 md:py-24 overflow-hidden">
+        <section className="relative py-16 md:py-12 overflow-hidden">
             <div
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full bg-primary/5 [mask-image:radial-gradient(400px_at_center,white,transparent)]"
@@ -39,14 +39,14 @@ export function NewsletterSection() {
                             viewport={{ once: true }}
                              className="p-8 py-4"
                         >
-                            <div className="mx-auto w-fit md:mx-0 mb-6 bg-primary/10 p-3 rounded-2xl border border-primary/20">
+                            <div className="mx-auto w-fit md:mx-0 mb-4 bg-primary/10 p-3 rounded-2xl border border-primary/20">
                                 <Mail className="w-8 h-8 text-primary" />
                             </div>
 
-                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4 text-center md:text-left">
+                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-2 text-center md:text-left">
                                 Stay In The Loop
                             </h2>
-                            <p className="text-muted-foreground md:text-lg mb-8 text-center md:text-left">
+                            <p className="text-muted-foreground md:text-lg mb-6 text-center md:text-left">
                                 Subscribe to our newsletter to receive the latest updates, news, and special offers directly in your inbox.
                             </p>
 
@@ -71,7 +71,7 @@ export function NewsletterSection() {
                                   </span>
                                </ShimmerButton>
                             </form>
-                            <p className="text-xs text-muted-foreground mt-4 text-center md:text-left">We respect your privacy. No spam.</p>
+                            <p className="text-xs text-muted-foreground mt-3 text-center md:text-left">We respect your privacy. No spam.</p>
                         </motion.div>
                     </div>
                 </div>
