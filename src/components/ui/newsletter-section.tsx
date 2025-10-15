@@ -14,7 +14,7 @@ export function NewsletterSection() {
                 className="absolute inset-0 w-full h-full bg-primary/5 [mask-image:radial-gradient(400px_at_center,white,transparent)]"
             />
             
-            <div className="relative z-10 max-w-5xl mx-auto px-4">
+            <div className="relative z-10 max-w-3xl mx-auto px-4">
                 <div className="bg-card/80 backdrop-blur-sm border border-border rounded-3xl relative">
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                         <motion.div
@@ -29,7 +29,7 @@ export function NewsletterSection() {
                                 alt="Newsletter character"
                                 width={450}
                                 height={450}
-                                className="absolute bottom-0 left-0"
+                                className="absolute -bottom-8 -left-20"
                             />
                         </motion.div>
                         <motion.div 
@@ -39,10 +39,10 @@ export function NewsletterSection() {
                             viewport={{ once: true }}
                              className="p-8"
                         >
-                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground text-center md:text-left mb-2">
+                            <h2 className="text-2xl font-headline font-bold text-foreground text-center md:text-left mb-2">
                                 Stay In The Loop
                             </h2>
-                            <p className="text-muted-foreground md:text-lg mb-4 text-center md:text-left">
+                            <p className="text-muted-foreground mb-4 text-center md:text-left">
                                 Subscribe to our newsletter to receive the latest updates.
                             </p>
 
