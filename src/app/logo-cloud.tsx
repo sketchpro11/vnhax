@@ -19,7 +19,7 @@ export default function LogoCloud() {
         Built with cutting-edge technologies for your security and performance.
       </p>
       <div className="relative flex w-full overflow-hidden">
-        <Marquee pauseOnHover className="[--duration:60s] [--gap:4rem]">
+        <Marquee pauseOnHover className="[--duration:60s] [--gap:2rem] md:[--gap:4rem]">
           {logos.map((logo, index) => (
             <div key={index} className="w-28 h-16 flex flex-col items-center justify-center gap-2">
               <Image
