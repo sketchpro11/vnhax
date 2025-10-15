@@ -38,14 +38,10 @@ export function NewsletterSection() {
                             viewport={{ once: true }}
                              className="p-8 py-4"
                         >
-                            <div className="mx-auto w-fit md:mx-0 mb-4 bg-primary/10 p-3 rounded-2xl border border-primary/20">
-                                <Mail className="w-8 h-8 text-primary" />
-                            </div>
-
-                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground text-center md:text-left">
+                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground text-center md:text-left mb-2">
                                 Stay In The Loop
                             </h2>
-                            <p className="text-muted-foreground md:text-lg mt-2 mb-6 text-center md:text-left">
+                            <p className="text-muted-foreground md:text-lg mb-4 text-center md:text-left">
                                 Subscribe to our newsletter to receive the latest updates.
                             </p>
 
