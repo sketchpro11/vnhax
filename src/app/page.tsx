@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import LogoCloud from './logo-cloud';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'));
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'));
@@ -293,6 +294,9 @@ export default function Home() {
                 </span>
                 </ParticleButton>
             </div>
+            
+            <LogoCloud />
+
             <div className="mt-8 mb-4 flex flex-col sm:flex-row h-auto sm:h-14 justify-center sm:justify-between items-center gap-3 px-4 py-4 sm:py-0 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
                 <AnimatedTooltipPreview />
                 <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
