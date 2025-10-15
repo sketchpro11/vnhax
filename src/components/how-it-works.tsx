@@ -81,7 +81,7 @@ export default function HowItWorks() {
                                                 fill="currentColor"
                                             />
                                         </g>
-                                        <motion.path 
+                                         <motion.path 
                                             variants={fingerprintVariants}
                                             className="text-primary" 
                                             d="M3 72H209"
