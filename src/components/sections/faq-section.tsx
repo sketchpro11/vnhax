@@ -6,10 +6,22 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
+import { PenIcon } from "lucide-react";
+import {
+    Info,
+    CreditCard,
+    Tag,
+    Settings,
+    Sparkles,
+    Package,
+    ShieldCheck,
+    Users
+} from 'lucide-react';
 
 const faqData = [
     { 
         category: "General Information",
+        icon: Info,
         questions: [
             { question: "What is Vnhax and how does it work?", answer: "Vnhax is a suite of gaming optimization tools designed to enhance performance by tweaking system and network settings for lower latency and higher FPS, giving you a smoother gaming experience." },
             { question: "Is Vnhax compatible with PC, Android, and iOS devices?", answer: "Yes, we offer dedicated versions of Vnhax for PC, Android, and iOS to ensure optimal performance across all your devices." },
@@ -23,6 +35,7 @@ const faqData = [
     },
     {
         category: "Purchasing and Payment",
+        icon: CreditCard,
         questions: [
             { question: "How can I purchase Vnhax products?", answer: "You can purchase our products directly from our website. Simply choose your desired plan, proceed to checkout, and select your preferred payment method." },
             { question: "Does Vnhax accept international payments?", answer: "Yes, we accept payments from customers all over the world through our secure international payment gateway." },
@@ -36,6 +49,7 @@ const faqData = [
     },
     {
         category: "Plans and Pricing",
+        icon: Tag,
         questions: [
              { question: "What are the available Vnhax subscription plans?", answer: "We offer a variety of plans to fit every need, including one-day, weekly, monthly, and lifetime subscriptions. You can find details on our Pricing page." },
              { question: "Does Vnhax offer one-day, weekly, monthly, and lifetime options?", answer: "Yes, we provide flexible subscription durations, including daily, weekly, monthly, and lifetime plans to give you full control over your access." },
@@ -49,6 +63,7 @@ const faqData = [
     },
     {
         category: "Setup and Configuration",
+        icon: Settings,
         questions: [
             { question: "How do I install Vnhax on my device?", answer: "After purchase, you will receive a download link and a step-by-step installation guide. The process is simple and typically takes just a few minutes." },
             { question: "Does Vnhax require admin access or root?", answer: "Some of our advanced tools may require administrator (on PC) or root/jailbreak (on mobile) access for full functionality. We also offer no-root/no-admin versions." },
@@ -62,6 +77,7 @@ const faqData = [
     },
     {
         category: "Call Management and Features",
+        icon: Sparkles,
         questions: [
             { question: "What key features does Vnhax offer?", answer: "Vnhax offers features like FPS boost, lag reduction, network optimization, graphics enhancement, and an in-game overlay for performance monitoring." },
             { question: "Does Vnhax improve FPS and reduce lag?", answer: "Yes, our core features are specifically designed to optimize system resources and network traffic to increase FPS and reduce in-game lag." },
@@ -75,6 +91,7 @@ const faqData = [
     },
      {
         category: "Integrations and Compatibility",
+        icon: Package,
         questions: [
             { question: "Which platforms and games are supported by Vnhax?", answer: "We support Windows PCs, Android (root and no-root), and iOS (jailbroken and non-jailbroken). Our tools are optimized for popular games like PUBG Mobile, with broader support for many other titles." },
             { question: "Can I use Vnhax with other performance tools?", answer: "We recommend using Vnhax as your primary optimization tool to avoid conflicts. Running multiple performance tools simultaneously can sometimes lead to instability." },
@@ -88,6 +105,7 @@ const faqData = [
     },
      {
         category: "Security and Privacy",
+        icon: ShieldCheck,
         questions: [
             { question: "Does Vnhax collect personal information?", answer: "We collect minimal personal information required for account creation and payment processing. We do not monitor your in-game activity or personal files." },
             { question: "How does Vnhax protect user data?", answer: "We use industry-standard encryption and security protocols to protect all user data. Your privacy and security are our top priorities." },
@@ -101,6 +119,7 @@ const faqData = [
     },
      {
         category: "Customer Support and Resources",
+        icon: Users,
         questions: [
             { question: "How can I contact Vnhax support?", answer: "You can contact our support team via the 'Contact Us' page on our website, or for more immediate assistance, join our official Discord or Telegram channels." },
             { question: "What is the average response time?", answer: "Our team strives to respond to all inquiries within 24 hours. Response times may be faster on our community channels like Discord." },
@@ -113,9 +132,6 @@ const faqData = [
         ]
     }
 ];
-
-
-const categories = faqData.map(cat => cat.category);
 
 const SpeechBubbleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} width="64" height="64" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -139,14 +155,6 @@ const QuestionMarkIcon = (props: React.SVGProps<SVGSVGElement>) => (
         <path d="M27 49C39.1503 49 49 39.1503 49 27C49 14.8497 39.1503 5 27 5C14.8497 5 5 14.8497 5 27C5 39.1503 14.8497 49 27 49Z" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M22.2251 22.425C22.6517 20.3342 23.9113 18.5135 25.6896 17.4321C27.4679 16.3507 29.5962 16.1264 31.6035 16.8201C33.6108 17.5138 35.3283 19.068 36.331 21.1218C37.3337 23.1756 37.5255 25.5652 36.8681 27.8C36.2107 30.0348 34.7571 31.9365 32.8122 33.1118C30.8672 34.2871 28.5779 34.6465 26.3501 34.125" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M27 41H27.0225" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
-
-const PenIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 4H6C5.46957 4 4.96086 4.21071 4.58579 4.58579C4.21071 4.96086 4 5.46957 4 6V26C4 26.5304 4.21071 27.0391 4.58579 27.4142C4.96086 27.7893 5.46957 28 6 28H26C26.5304 28 27.0391 27.7893 27.4142 27.4142C27.7893 27.0391 28 26.5304 28 26V18" stroke="hsl(var(--foreground))" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M25 5L17 13" stroke="hsl(var(--foreground))" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M27 3L29 5L19 15L17 13L27 3Z" fill="hsl(var(--background))" stroke="hsl(var(--foreground))" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
 )
 
@@ -218,24 +226,31 @@ const FaqSection = () => {
                     
                     <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-16 relative z-10">
                         <motion.div variants={itemVariants} className="lg:col-span-4 mb-10 lg:mb-0">
-                            <h3 className="text-sm font-semibold text-primary mb-4">Categories</h3>
-                            <ul className="space-y-1">
-                                {categories.map(category => (
-                                    <li key={category}>
-                                        <button 
-                                            onClick={() => handleCategoryClick(category)}
+                            <h3 className="text-sm font-semibold text-primary mb-4 px-4">Categories</h3>
+                            <div className="space-y-2">
+                                {faqData.map((category) => {
+                                    const Icon = category.icon;
+                                    const isActive = activeCategory === category.category;
+                                    return (
+                                        <button
+                                            key={category.category}
+                                            onClick={() => handleCategoryClick(category.category)}
                                             className="w-full text-left"
                                         >
-                                            <div className="flex items-center">
-                                                <div className={`w-1 h-6 mr-3 rounded-full transition-all duration-300 ${activeCategory === category ? 'bg-primary' : 'bg-transparent'}`}></div>
-                                                <span className={`transition-colors duration-300 ${activeCategory === category ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground'}`}>
-                                                    {category}
-                                                </span>
-                                            </div>
+                                            <Card className={`p-4 transition-all duration-300 group ${isActive ? 'bg-primary/10 border-primary/20' : 'bg-card hover:bg-muted/50'}`}>
+                                                <div className="flex items-center gap-4">
+                                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'}`}>
+                                                        <Icon className="w-5 h-5" />
+                                                    </div>
+                                                    <span className={`font-semibold transition-colors duration-300 ${isActive ? 'text-primary' : 'text-foreground'}`}>
+                                                        {category.category}
+                                                    </span>
+                                                </div>
+                                            </Card>
                                         </button>
-                                    </li>
-                                ))}
-                            </ul>
+                                    );
+                                })}
+                            </div>
                         </motion.div>
                         
                         <motion.div variants={itemVariants} className="lg:col-span-8">
