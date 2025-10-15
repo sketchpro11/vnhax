@@ -9,10 +9,6 @@ import Image from "next/image";
 export function NewsletterSection() {
     return (
         <section className="relative py-12 overflow-hidden">
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full bg-primary/5 [mask-image:radial-gradient(400px_at_center,white,transparent)]"
-            />
             
             <div className="relative z-10 max-w-3xl mx-auto px-4">
                 <div className="bg-card/80 backdrop-blur-sm border border-border rounded-3xl relative">
