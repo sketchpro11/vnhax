@@ -16,11 +16,11 @@ import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 
-const PricingSection = dynamic(() => import('@/components/ui/pricing'));
-const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'));
-const FaqSection = dynamic(() => import('@/components/sections/faq-section'));
-const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection));
-const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer));
+const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
+const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
+const FaqSection = dynamic(() => import('@/components/sections/faq-section'), { loading: () => null });
+const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
+const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
 
 
 const productCards = [
@@ -323,4 +323,5 @@ export default function Home() {
       </motion.div>
     </div>
   );
-}
+
+    
