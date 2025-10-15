@@ -2,8 +2,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Card } from "@/components/ui/card";
-import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { HelpCircle } from "lucide-react";
 
 const allFaqs = [
     { question: "What is Vnhax?", answer: "Vnhax is a gaming website that helps players improve their game performance with safe tools, guides, and easy tips." },
@@ -18,64 +18,66 @@ const allFaqs = [
 
 const FaqSection = () => {
 
-    const containerVariants = {
-        hidden: {},
+    const sectionVariants = {
+        hidden: { opacity: 0 },
         visible: {
+            opacity: 1,
             transition: {
-                staggerChildren: 0.1,
+                duration: 0.5,
+                staggerChildren: 0.2,
             },
         },
     };
 
-    const cardVariants = {
-        hidden: { opacity: 0, y: 30, filter: "blur(5px)" },
+    const itemVariants = {
+        hidden: { opacity: 0, y: 20 },
         visible: {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
             transition: {
-                duration: 0.6,
-                ease: [0.4, 0.0, 0.2, 1],
+                duration: 0.5,
+                ease: "easeOut"
             },
         },
     };
 
     return (
-        <section className="bg-background relative py-16 md:py-24">
-            <div className="max-w-4xl mx-auto px-4 text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4">
-                    <VerticalCutReveal splitBy="words" staggerDuration={0.05} containerClassName="justify-center">
-                        Frequently Asked Questions
-                    </VerticalCutReveal>
-                </h2>
-                <motion.p 
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-muted-foreground md:text-lg"
-                >
-                    Find answers to common questions about Vnhax, our tools, and services.
-                </motion.p>
+        <motion.section 
+            className="bg-background relative py-16 md:py-24"
+            variants={sectionVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+        >
+            <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <motion.div variants={itemVariants} className="md:sticky md:top-24">
+                     <div className="mx-auto w-fit mb-4 bg-primary/10 p-3 rounded-xl border border-primary/20">
+                        <HelpCircle className="w-6 h-6 text-primary" />
+                    </div>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-4 text-center md:text-left">
+                       Have Questions?
+                    </h2>
+                    <p className="text-muted-foreground md:text-lg text-center md:text-left">
+                       Find answers to common questions about Vnhax, our tools, and services. If you can't find your answer here, feel free to contact our support team.
+                    </p>
+                </motion.div>
+                
+                <motion.div variants={itemVariants}>
+                     <Accordion type="single" collapsible className="w-full">
+                        {allFaqs.map((faq, index) => (
+                        <AccordionItem key={index} value={`item-${index}`} className="border-b border-border/50">
+                            <AccordionTrigger className="text-left font-semibold text-base hover:no-underline text-foreground">
+                                {faq.question}
+                            </AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground pt-2">
+                                {faq.answer}
+                            </AccordionContent>
+                        </AccordionItem>
+                        ))}
+                    </Accordion>
+                </motion.div>
             </div>
-            
-            <motion.div
-                className="max-w-4xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-            >
-                {allFaqs.map((faq, index) => (
-                    <motion.div key={index} variants={cardVariants}>
-                        <Card className="bg-card p-6 rounded-xl h-full shadow-sm hover:shadow-md transition-shadow duration-300">
-                            <h3 className="text-base font-semibold mb-2 text-foreground text-left">{faq.question}</h3>
-                            <p className="text-muted-foreground text-sm text-left">{faq.answer}</p>
-                        </Card>
-                    </motion.div>
-                ))}
-            </motion.div>
-        </section>
+        </motion.section>
     );
 };
 
