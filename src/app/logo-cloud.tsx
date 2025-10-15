@@ -4,12 +4,12 @@ import Image from 'next/image';
 import Marquee from '@/components/ui/marquee';
 
 const logos = [
-  { src: 'https://iili.io/KeLxAhl.png', alt: 'Supabase' },
-  { src: 'https://iili.io/KeLxuI4.png', alt: 'Python' },
   { src: 'https://iili.io/KeLxIpf.png', alt: 'React' },
   { src: 'https://iili.io/KeLxo2n.png', alt: 'Firebase' },
   { src: 'https://iili.io/KeLxRQ2.png', alt: 'TypeScript' },
   { src: 'https://iili.io/KeLx7BS.png', alt: 'Tailwind CSS' },
+  { src: 'https://iili.io/KeLxuI4.png', alt: 'Python' },
+  { src: 'https://iili.io/KeLxAhl.png', alt: 'Supabase' },
 ];
 
 export default function LogoCloud() {
@@ -21,11 +21,11 @@ export default function LogoCloud() {
       <div className="relative flex w-full overflow-hidden">
         <Marquee pauseOnHover className="[--duration:60s] [--gap:4rem]">
           {logos.map((logo, index) => (
-            <div key={index} className="w-24 h-12 flex flex-col items-center justify-center gap-2">
+            <div key={index} className="w-28 h-16 flex flex-col items-center justify-center gap-2">
               <Image
                 src={logo.src}
                 alt={logo.alt}
-                width={80}
+                width={32}
                 height={32}
                 className="object-contain filter grayscale hover:filter-none transition-all duration-300"
               />
