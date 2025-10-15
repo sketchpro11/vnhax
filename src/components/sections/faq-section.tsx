@@ -6,17 +6,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { PenIcon } from "lucide-react";
-import {
-    Info,
-    CreditCard,
-    Tag,
-    Settings,
-    Sparkles,
-    Package,
-    ShieldCheck,
-    Users
-} from 'lucide-react';
+import { PenIcon, Info, CreditCard, Tag, Settings, Sparkles, Package, ShieldCheck, Users } from "lucide-react";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 
 const faqData = [
     { 
@@ -111,7 +104,7 @@ const faqData = [
             { question: "How does Vnhax protect user data?", answer: "We use industry-standard encryption and security protocols to protect all user data. Your privacy and security are our top priorities." },
             { question: "Is Vnhax legal to use worldwide?", answer: "Vnhax operates as a performance optimization tool. Its usage is legal in most countries. However, you should always check your local regulations and the game's terms of service." },
             { question: "Does it require my game login details?", answer: "No. Vnhax will never ask for your game account login credentials. Our tools work without needing access to your game account." },
-            { question: "How can I report a security issue?", answer: "If you discover a security vulnerability, please report it to our support team immediately through our contact page. We take all security reports seriously." },
+            { question: "How can I report a security issue?", answer: "If you discover a security vulnerability, please report it to our support team through our contact page. We take all security reports seriously." },
             { question: "Is payment information encrypted?", answer: "Yes, all payment transactions are handled by our PCI-compliant payment partners and are fully encrypted from end to end." },
             { question: "Does Vnhax follow data privacy laws (GDPR etc.)?", answer: "Yes, we are committed to complying with international data privacy laws, including GDPR. Please see our Privacy Policy for more details." },
             { question: "Can I delete my account and data?", answer: "Yes, you can request to have your account and all associated personal data deleted by contacting our customer support team." },
@@ -136,6 +129,7 @@ const faqData = [
 const FaqSection = () => {
     const [activeCategory, setActiveCategory] = useState("General Information");
     const [openQuestion, setOpenQuestion] = useState<string | null>(null);
+    const isMobile = useMediaQuery("(max-width: 1024px)");
     
     const displayedQuestions = faqData.find(cat => cat.category === activeCategory)?.questions || [];
 
@@ -167,6 +161,52 @@ const FaqSection = () => {
         },
     };
 
+    const CategoriesNav = () => (
+        <div className="space-y-2">
+            {faqData.map((category) => {
+                const Icon = category.icon;
+                const isActive = activeCategory === category.category;
+                return (
+                    <button
+                        key={category.category}
+                        onClick={() => handleCategoryClick(category.category)}
+                        className="w-full text-left"
+                    >
+                        <Card className={`p-4 transition-all duration-300 group ${isActive ? 'bg-primary/10 border-primary/20' : 'bg-card hover:bg-muted/50'}`}>
+                            <div className="flex items-center gap-4">
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'}`}>
+                                    <Icon className="w-5 h-5" />
+                                </div>
+                                <span className={`font-semibold transition-colors duration-300 ${isActive ? 'text-primary' : 'text-foreground'}`}>
+                                    {category.category}
+                                </span>
+                            </div>
+                        </Card>
+                    </button>
+                );
+            })}
+        </div>
+    );
+
+    const MobileCategorySelect = () => (
+      <Select value={activeCategory} onValueChange={handleCategoryClick}>
+        <SelectTrigger className="w-full h-12 mb-8 text-base">
+            <SelectValue placeholder="Select a category" />
+        </SelectTrigger>
+        <SelectContent>
+            {faqData.map((category) => (
+                <SelectItem key={category.category} value={category.category}>
+                    <div className="flex items-center gap-3">
+                        <category.icon className="w-4 h-4" />
+                        <span>{category.category}</span>
+                    </div>
+                </SelectItem>
+            ))}
+        </SelectContent>
+      </Select>
+    );
+
+
     return (
         <motion.section 
             className="relative py-16 md:py-24"
@@ -191,35 +231,18 @@ const FaqSection = () => {
                     </motion.div>
                     
                     <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-16 relative z-10">
-                        <motion.div variants={itemVariants} className="lg:col-span-4 mb-10 lg:mb-0">
-                            <h3 className="text-sm font-semibold text-primary mb-4 px-4">Categories</h3>
-                            <div className="space-y-2">
-                                {faqData.map((category) => {
-                                    const Icon = category.icon;
-                                    const isActive = activeCategory === category.category;
-                                    return (
-                                        <button
-                                            key={category.category}
-                                            onClick={() => handleCategoryClick(category.category)}
-                                            className="w-full text-left"
-                                        >
-                                            <Card className={`p-4 transition-all duration-300 group ${isActive ? 'bg-primary/10 border-primary/20' : 'bg-card hover:bg-muted/50'}`}>
-                                                <div className="flex items-center gap-4">
-                                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'}`}>
-                                                        <Icon className="w-5 h-5" />
-                                                    </div>
-                                                    <span className={`font-semibold transition-colors duration-300 ${isActive ? 'text-primary' : 'text-foreground'}`}>
-                                                        {category.category}
-                                                    </span>
-                                                </div>
-                                            </Card>
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </motion.div>
+                        {isMobile ? (
+                            <motion.div variants={itemVariants} className="lg:col-span-4 mb-10 lg:mb-0">
+                                <MobileCategorySelect />
+                            </motion.div>
+                        ) : (
+                            <motion.div variants={itemVariants} className="lg:col-span-4 mb-10 lg:mb-0">
+                                <h3 className="text-sm font-semibold text-primary mb-4 px-4">Categories</h3>
+                                <CategoriesNav />
+                            </motion.div>
+                        )}
                         
-                        <motion.div variants={itemVariants} className="lg:col-span-8">
+                        <motion.div variants={itemVariants} className={`lg:col-span-8 ${isMobile ? 'col-span-full' : ''}`}>
                             <Accordion 
                                 type="single" 
                                 collapsible 
@@ -273,3 +296,5 @@ const FaqSection = () => {
 };
 
 export default FaqSection;
+
+    
