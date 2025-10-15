@@ -133,41 +133,15 @@ const faqData = [
     }
 ];
 
-const SpeechBubbleIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} width="64" height="64" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M62.0019 16.3335H16.3334V54.8335H34.6667V73.1668L62.0019 54.8335V16.3335Z" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M49.4166 35.5833H49.4323" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M41.9999 35.5833H42.0156" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M34.5833 35.5833H34.599" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
-
-const InfoIcon = (props: React.SVGProps<SVGSVGElement>) => (
-     <svg {...props} width="50" height="50" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M30 55C43.8071 55 55 43.8071 55 30C55 16.1929 43.8071 5 30 5C16.1929 5 5 16.1929 5 30C5 43.8071 16.1929 55 30 55Z" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M30 40V27.5" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M30 20H30.025" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
-
-const QuestionMarkIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} width="40" height="40" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M27 49C39.1503 49 49 39.1503 49 27C49 14.8497 39.1503 5 27 5C14.8497 5 5 14.8497 5 27C5 39.1503 14.8497 49 27 49Z" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M22.2251 22.425C22.6517 20.3342 23.9113 18.5135 25.6896 17.4321C27.4679 16.3507 29.5962 16.1264 31.6035 16.8201C33.6108 17.5138 35.3283 19.068 36.331 21.1218C37.3337 23.1756 37.5255 25.5652 36.8681 27.8C36.2107 30.0348 34.7571 31.9365 32.8122 33.1118C30.8672 34.2871 28.5779 34.6465 26.3501 34.125" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M27 41H27.0225" stroke="hsl(var(--foreground))" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
-
 const FaqSection = () => {
     const [activeCategory, setActiveCategory] = useState("General Information");
-    const [openQuestion, setOpenQuestion] = useState(faqData[0].questions[0].question);
+    const [openQuestion, setOpenQuestion] = useState<string | null>(null);
     
     const displayedQuestions = faqData.find(cat => cat.category === activeCategory)?.questions || [];
 
     const handleCategoryClick = (category: string) => {
         setActiveCategory(category);
-        const firstQuestion = faqData.find(cat => cat.category === category)?.questions[0]?.question;
-        setOpenQuestion(firstQuestion || "");
+        setOpenQuestion(null);
     };
 
     const sectionVariants = {
@@ -203,14 +177,6 @@ const FaqSection = () => {
         >
             <div className="max-w-7xl mx-auto px-4">
                 <Card className="p-8 sm:p-12 lg:p-16 rounded-2xl border-none shadow-none bg-transparent">
-
-                    <div className="absolute top-8 left-16 opacity-50 dark:opacity-30 hidden lg:block">
-                        <SpeechBubbleIcon className="transform -rotate-12" />
-                    </div>
-                    <div className="absolute top-12 right-12 opacity-50 dark:opacity-30 hidden lg:flex items-center gap-2">
-                        <QuestionMarkIcon />
-                        <InfoIcon />
-                    </div>
 
                     <motion.div variants={itemVariants} className="text-center mb-12 relative z-10">
                         <div className="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-2">
@@ -258,7 +224,7 @@ const FaqSection = () => {
                                 type="single" 
                                 collapsible 
                                 className="w-full space-y-4"
-                                value={openQuestion}
+                                value={openQuestion || ""}
                                 onValueChange={setOpenQuestion}
                             >
                                 {displayedQuestions.map((faq, index) => (
@@ -307,5 +273,3 @@ const FaqSection = () => {
 };
 
 export default FaqSection;
-
-    
