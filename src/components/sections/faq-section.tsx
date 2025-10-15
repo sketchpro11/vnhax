@@ -1,11 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { PenIcon, Info, CreditCard, Tag, Settings, Sparkles, Package, ShieldCheck, Users } from "lucide-react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -126,12 +126,35 @@ const faqData = [
     }
 ];
 
+const ITEMS_PER_PAGE = 8;
+
 const FaqSection = () => {
     const [activeCategory, setActiveCategory] = useState("General Information");
     const [openQuestion, setOpenQuestion] = useState<string | null>(null);
     const isMobile = useMediaQuery("(max-width: 1024px)");
+
+    const allQuestions = faqData.find(cat => cat.category === activeCategory)?.questions || [];
+    const [visibleQuestions, setVisibleQuestions] = useState(allQuestions.slice(0, ITEMS_PER_PAGE));
+    const triggerRef = useRef(null);
+    const isInView = useInView(triggerRef, { once: false, amount: 0.5 });
     
-    const displayedQuestions = faqData.find(cat => cat.category === activeCategory)?.questions || [];
+    useEffect(() => {
+        const questionsForCategory = faqData.find(cat => cat.category === activeCategory)?.questions || [];
+        setVisibleQuestions(questionsForCategory.slice(0, ITEMS_PER_PAGE));
+    }, [activeCategory]);
+    
+    useEffect(() => {
+        if (isInView && visibleQuestions.length < allQuestions.length) {
+            const nextItems = allQuestions.slice(
+                visibleQuestions.length,
+                visibleQuestions.length + ITEMS_PER_PAGE
+            );
+            setTimeout(() => {
+                 setVisibleQuestions(prev => [...prev, ...nextItems]);
+            }, 300)
+        }
+    }, [isInView, visibleQuestions.length, allQuestions]);
+
 
     const handleCategoryClick = (category: string) => {
         setActiveCategory(category);
@@ -160,6 +183,12 @@ const FaqSection = () => {
             },
         },
     };
+    
+    const faqItemVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    };
+
 
     const CategoriesNav = () => (
         <div className="space-y-2">
@@ -250,26 +279,34 @@ const FaqSection = () => {
                                 value={openQuestion || ""}
                                 onValueChange={setOpenQuestion}
                             >
-                                {displayedQuestions.map((faq, index) => (
-                                    <AccordionItem 
-                                        key={index} 
-                                        value={faq.question}
-                                        className={`border transition-all duration-300 rounded-xl overflow-hidden ${openQuestion === faq.question ? 'border-primary/50 bg-primary/5' : 'border-border bg-card'}`}
+                                {visibleQuestions.map((faq, index) => (
+                                    <motion.div
+                                        key={`${activeCategory}-${faq.question}`}
+                                        variants={faqItemVariants}
+                                        initial="hidden"
+                                        animate="visible"
+                                        layout
+                                        ref={index === visibleQuestions.length - 1 ? triggerRef : null}
                                     >
-                                        <AccordionTrigger className="text-left font-semibold text-base hover:no-underline px-6 py-4 text-foreground group">
-                                            <span className="flex-1 pr-4">{faq.question}</span>
-                                            <div className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${openQuestion === faq.question ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                                                {openQuestion === faq.question ? (
-                                                    <svg width="16" height="16" viewBox="0 0 16 2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                                                ) : (
-                                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M1 8H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                                                )}
-                                            </div>
-                                        </AccordionTrigger>
-                                        <AccordionContent className="text-muted-foreground pt-0 px-6 pb-4">
-                                            {faq.answer}
-                                        </AccordionContent>
-                                    </AccordionItem>
+                                        <AccordionItem 
+                                            value={faq.question}
+                                            className={`border transition-all duration-300 rounded-xl overflow-hidden ${openQuestion === faq.question ? 'border-primary/50 bg-primary/5' : 'border-border bg-card'}`}
+                                        >
+                                            <AccordionTrigger className="text-left font-semibold text-base hover:no-underline px-6 py-4 text-foreground group">
+                                                <span className="flex-1 pr-4">{faq.question}</span>
+                                                <div className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${openQuestion === faq.question ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                                    {openQuestion === faq.question ? (
+                                                        <svg width="16" height="16" viewBox="0 0 16 2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                                    ) : (
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M1 8H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                                    )}
+                                                </div>
+                                            </AccordionTrigger>
+                                            <AccordionContent className="text-muted-foreground pt-0 px-6 pb-4">
+                                                {faq.answer}
+                                            </AccordionContent>
+                                        </AccordionItem>
+                                    </motion.div>
                                 ))}
                             </Accordion>
 
@@ -296,5 +333,3 @@ const FaqSection = () => {
 };
 
 export default FaqSection;
-
-    
