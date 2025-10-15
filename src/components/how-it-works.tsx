@@ -74,21 +74,13 @@ export default function HowItWorks() {
                             <CardContent className="pt-6">
                                 <div className="relative mx-auto flex aspect-square size-32 items-center justify-center">
                                     <svg className="absolute inset-0 size-full text-muted" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="50" cy="50" r="48" className="stroke-border" strokeWidth="1"/>
-                                        <circle cx="50" cy="50" r="52" className="stroke-border" strokeWidth="1" pathLength="1" style={{opacity: 0.1}}/>
-                                        <circle cx="50" cy="50" r="56" className="stroke-border" strokeWidth="1" pathLength="1" style={{opacity: 0.05}}/>
+                                        <circle cx="50" cy="50" r="48" className="stroke-current" strokeWidth="1"/>
                                     </svg>
                                      <motion.svg 
                                         className="absolute inset-0 size-full text-primary" 
                                         viewBox="0 0 100 100" 
                                         fill="none" 
                                         xmlns="http://www.w3.org/2000/svg"
-                                        initial="hidden"
-                                        variants={{
-                                            hidden: { opacity: 0 },
-                                            visible: { opacity: 1 }
-                                        }}
-                                        transition={{ duration: 0.1 }}
                                     >
                                         <motion.circle 
                                             cx="50" 
@@ -110,16 +102,10 @@ export default function HowItWorks() {
                                             <motion.path variants={fingerprintVariants} d="M87.9375 140.177C80.9723 132.858 75.6314 125.392 71.915 117.78C68.1987 110.167 66.3381 101.164 66.3334 90.7708C66.3334 80.0278 70.2292 70.9658 78.0209 63.585C85.8125 56.2042 95.198 52.5161 106.177 52.5208C117.156 52.5208 126.601 56.2112 134.51 63.5921C142.42 70.9729 146.375 80.0325 146.375 90.7708C146.375 91.8333 146.052 92.6904 145.405 93.3421C144.758 93.9937 143.901 94.3172 142.833 94.3125C141.889 94.3125 141.063 93.989 140.354 93.3421C139.646 92.6951 139.292 91.8381 139.292 90.7708C139.292 81.9167 136.014 74.5099 129.46 68.5504C122.906 62.591 115.145 59.6089 106.177 59.6042C97.2049 59.6042 89.503 62.5862 83.0713 68.5504C76.6396 74.5146 73.4214 81.9214 73.4167 90.7708C73.4167 100.333 75.0695 108.451 78.375 115.123C81.6806 121.796 86.5209 128.494 92.8959 135.219C93.6042 135.927 93.9584 136.753 93.9584 137.698C93.9584 138.642 93.6042 139.469 92.8959 140.177C92.1875 140.885 91.3612 141.24 90.4167 141.24C89.4723 141.24 88.6459 140.885 87.9375 140.177Z" stroke="currentColor" strokeWidth="2" />
                                             <motion.path variants={fingerprintVariants} d="M141.417 128.135C130.91 128.135 121.789 124.594 114.054 117.51C106.319 110.427 102.454 101.514 102.458 90.7708C102.458 89.8264 102.784 89 103.436 88.2917C104.088 87.5833 104.942 87.2292 106 87.2292C107.063 87.2292 107.92 87.5833 108.571 88.2917C109.223 89 109.546 89.8264 109.542 90.7708C109.542 99.625 112.729 106.885 119.104 112.552C125.479 118.219 132.917 121.052 141.417 121.052C142.125 121.052 143.129 120.993 144.427 120.875C145.726 120.757 147.083 120.58 148.5 120.344C149.563 120.108 150.479 120.256 151.248 120.79C152.018 121.324 152.519 122.119 152.75 123.177C152.986 124.122 152.809 124.948 152.219 125.656C151.629 126.365 150.861 126.837 149.917 127.073C147.792 127.663 145.934 127.989 144.342 128.05C142.751 128.112 141.776 128.14 141.417 128.135Z" stroke="currentColor" strokeWidth="2" />
                                         </motion.g>
-                                        <defs>
-                                            <linearGradient id="paint0_linear_0_1" x1="106.385" y1="1.34375" x2="106" y2="72" gradientUnits="userSpaceOnUse">
-                                                <stop stopColor="white" stopOpacity="0" />
-                                                <stop className="text-primary-600 dark:text-primary-500" offset="1" stopColor="currentColor" />
-                                            </linearGradient>
-                                        </defs>
                                     </svg>
                                 </div>
                                 <div className="relative z-10 mt-6 space-y-2 text-center">
-                                    <h2 className="group-hover:text-secondary-950 text-lg font-medium transition dark:text-white">Secure by default</h2>
+                                    <h2 className="text-lg font-medium transition dark:text-white">Secure by default</h2>
                                     <p className="text-foreground">Provident fugit and vero voluptate. magnam magni doloribus dolores voluptates a sapiente nisi.</p>
                                 </div>
                             </CardContent>
@@ -255,3 +241,5 @@ export default function HowItWorks() {
     </section>
   )
 }
+
+  
