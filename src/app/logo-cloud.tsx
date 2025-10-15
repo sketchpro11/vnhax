@@ -16,7 +16,7 @@ export default function LogoCloud() {
   return (
     <div className="relative w-full max-w-5xl mx-auto py-12">
       <p className="text-sm text-center text-muted-foreground mb-4">
-        Trusted by the world's best teams
+        Built with cutting-edge technologies for your security and performance.
       </p>
       <div className="relative flex w-full overflow-hidden">
         <Marquee pauseOnHover className="[--duration:60s] [--gap:4rem]">
