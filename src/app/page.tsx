@@ -15,6 +15,7 @@ import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
+import HowItWorks from '@/components/how-it-works';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -300,7 +301,8 @@ export default function Home() {
             </div>
             </article>
         </section>
-
+        
+        <HowItWorks />
         <PricingSection />
         <ClientFeedback />
         <FaqSection />
