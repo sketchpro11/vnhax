@@ -1,4 +1,3 @@
-
 'use client';
 import { Input } from "@/components/ui/input";
 import ShimmerButton from "./shimmer-button";
@@ -8,7 +7,7 @@ import Image from "next/image";
 
 export function NewsletterSection() {
     return (
-        <section className="relative py-16 md:py-12 overflow-hidden">
+        <section className="relative py-12 overflow-hidden">
             <div
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full bg-primary/5 [mask-image:radial-gradient(400px_at_center,white,transparent)]"
@@ -43,11 +42,11 @@ export function NewsletterSection() {
                                 <Mail className="w-8 h-8 text-primary" />
                             </div>
 
-                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-2 text-center md:text-left">
+                            <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground text-center md:text-left">
                                 Stay In The Loop
                             </h2>
-                            <p className="text-muted-foreground md:text-lg mb-6 text-center md:text-left">
-                                Subscribe to our newsletter to receive the latest updates, news, and special offers directly in your inbox.
+                            <p className="text-muted-foreground md:text-lg mt-2 mb-6 text-center md:text-left">
+                                Subscribe to our newsletter to receive the latest updates.
                             </p>
 
                             <form className="w-full flex flex-col sm:flex-row items-center gap-3 bg-background/50 p-2 rounded-2xl border border-border/80">
