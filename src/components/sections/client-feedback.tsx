@@ -6,6 +6,7 @@ import { Quote } from "lucide-react";
 import AnimatedDots from "../ui/animated-dots";
 import { useTheme } from "next-themes";
 import Image from "next/image";
+import { AnimatedTooltipPreview } from "@/app/animated-tooltip-preview";
 
 interface Testimonial {
   id: number;
@@ -219,6 +220,12 @@ function ClientFeedback() {
             Let's hear how holidayout client's feels about our service
           </p>
         </article>
+
+        <div className="mt-8 mb-4 flex flex-col sm:flex-row h-auto sm:h-14 justify-center sm:justify-between items-center gap-3 px-4 py-4 sm:py-0 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl mx-auto">
+            <AnimatedTooltipPreview />
+            <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
+        </div>
+
         <div className="absolute top-40 flex justify-center w-full">
           <div className="absolute h-fit w-fit ">
             <AnimatedDots />

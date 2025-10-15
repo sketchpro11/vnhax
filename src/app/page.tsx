@@ -298,11 +298,6 @@ export default function Home() {
             <div className="mt-12">
                 <LogoCloud />
             </div>
-
-            <div className="mt-8 mb-4 flex flex-col sm:flex-row h-auto sm:h-14 justify-center sm:justify-between items-center gap-3 px-4 py-4 sm:py-0 border border-primary/20 bg-primary/5 rounded-full w-full max-w-xl">
-                <AnimatedTooltipPreview />
-                <p className="text-sm font-medium text-foreground">Trusted by <span className="font-bold">100K+</span> users.</p>
-            </div>
             </article>
         </section>
 
