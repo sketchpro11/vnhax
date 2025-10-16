@@ -20,55 +20,109 @@ const GLODIE_AVATAR = 'https://avatars.githubusercontent.com/u/99137927?v=4'
 
 export default function FeaturesSection() {
     return (
-        <>
+        <div className="relative dark:bg-black bg-white">
             <HomeHeader />
-            <section>
-                <div className="py-24 pt-48">
-                    <div className="mx-auto w-full max-w-5xl px-6">
-                        <div>
-                            <h2 className="text-foreground max-w-2xl text-balance text-4xl font-semibold">About Vnhax: Pioneering Gaming Performance</h2>
-                        </div>
-                        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                            <Card
-                                variant="soft"
-                                className="overflow-hidden p-6">
-                                <Target className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Unmatched Game Performance</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Our tools optimize your system's resources to deliver maximum FPS and a lag-free gaming experience.</p>
+            <div className="relative">
+                <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div className="absolute inset-0 top-0 left-0 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
+                <div className="pointer-events-none absolute inset-0 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
+                    <svg
+                        width="1512"
+                        height="1714"
+                        viewBox="0 0 1512 1714"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="pointer-events-none absolute left-0 top-0 h-auto w-full lg:w-1/2 "
+                    >
+                        <g clipPath="url(#clip0_143_13)">
+                            <g filter="url(#filter0_f_143_13)">
+                                <path
+                                    d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
+                                    fill="white"
+                                    fillOpacity="0.15"
+                                ></path>
+                            </g>
+                        </g>
+                        <defs>
+                            <filter
+                                id="filter0_f_143_13"
+                                x="-595.645"
+                                y="38"
+                                width="1902.26"
+                                height="1213.13"
+                                filterUnits="userSpaceOnUse"
+                                colorInterpolationFilters="sRGB"
+                            >
+                                <feFlood
+                                    floodOpacity="0"
+                                    result="BackgroundImageFix"
+                                ></feFlood>
+                                <feBlend
+                                    mode="normal"
+                                    in="SourceGraphic"
+                                    in2="BackgroundImageFix"
+                                    result="shape"
+                                ></feBlend>
+                                <feGaussianBlur
+                                    stdDeviation="64"
+                                    result="effect1_foregroundBlur_143_13"
+                                ></feGaussianBlur>
+                            </filter>
+                            <clipPath id="clip0_143_13">
+                                <rect width="1512" height="1714" fill="white"></rect>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </div>
 
-                                <MeetingIllustration />
-                            </Card>
+                <section>
+                    <div className="py-24 pt-48">
+                        <div className="mx-auto w-full max-w-5xl px-6">
+                            <div>
+                                <h2 className="text-foreground max-w-2xl text-balance text-4xl font-semibold">About Vnhax: Pioneering Gaming Performance</h2>
+                            </div>
+                            <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                                <Card
+                                    variant="soft"
+                                    className="overflow-hidden p-6">
+                                    <Target className="text-primary size-5" />
+                                    <h3 className="text-foreground mt-5 text-lg font-semibold">Unmatched Game Performance</h3>
+                                    <p className="text-muted-foreground mt-3 text-balance">Our tools optimize your system's resources to deliver maximum FPS and a lag-free gaming experience.</p>
 
-                            <Card
-                                variant="soft"
-                                className="group overflow-hidden px-6 pt-6">
-                                <Settings className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Easy Setup</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Get started in minutes. Our intuitive setup process makes it simple to install and configure our tools.</p>
+                                    <MeetingIllustration />
+                                </Card>
 
-                                <CodeReviewIllustration />
-                            </Card>
-                            <Card
-                                variant="soft"
-                                className="group overflow-hidden px-6 pt-6">
-                                <Sparkles className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Assistance and Support</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Our dedicated support team is available to assist you with any questions or issues you may have.</p>
+                                <Card
+                                    variant="soft"
+                                    className="group overflow-hidden px-6 pt-6">
+                                    <Settings className="text-primary size-5" />
+                                    <h3 className="text-foreground mt-5 text-lg font-semibold">Easy Setup</h3>
+                                    <p className="text-muted-foreground mt-3 text-balance">Get started in minutes. Our intuitive setup process makes it simple to install and configure our tools.</p>
 
-                                <div className="mask-b-from-50 -mx-2 -mt-2 px-2 pt-2">
-                                    <AIAssistantIllustration />
-                                </div>
-                            </Card>
+                                    <CodeReviewIllustration />
+                                </Card>
+                                <Card
+                                    variant="soft"
+                                    className="group overflow-hidden px-6 pt-6">
+                                    <Sparkles className="text-primary size-5" />
+                                    <h3 className="text-foreground mt-5 text-lg font-semibold">Assistance and Support</h3>
+                                    <p className="text-muted-foreground mt-3 text-balance">Our dedicated support team is available to assist you with any questions or issues you may have.</p>
+
+                                    <div className="mask-b-from-50 -mx-2 -mt-2 px-2 pt-2">
+                                        <AIAssistantIllustration />
+                                    </div>
+                                </Card>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-            <FeaturesSectionWithHoverEffects />
-            <ClientFeedback />
-            <FaqSection />
-            <NewsletterSection />
-            <Footer />
-        </>
+                </section>
+                <FeaturesSectionWithHoverEffects />
+                <ClientFeedback />
+                <FaqSection />
+                <NewsletterSection />
+                <Footer />
+            </div>
+        </div>
     )
 }
 
