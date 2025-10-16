@@ -45,8 +45,8 @@ export default function FeaturesSection() {
                                 variant="soft"
                                 className="group overflow-hidden px-6 pt-6">
                                 <Sparkles className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Powerful, Simple Tools</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Access a suite of easy-to-use drivers and optimizers for PC, iOS, and Android to enhance your gameplay instantly.</p>
+                                <h3 className="text-foreground mt-5 text-lg font-semibold">Assistance and Support</h3>
+                                <p className="text-muted-foreground mt-3 text-balance">Our dedicated support team is available to assist you with any questions or issues you may have.</p>
 
                                 <div className="mask-b-from-50 -mx-2 -mt-2 px-2 pt-2">
                                     <AIAssistantIllustration />
