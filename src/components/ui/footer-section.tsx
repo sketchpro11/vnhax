@@ -77,7 +77,7 @@ export function Footer() {
 					{footerLinks.map((section, index) => (
 						<AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
 							<div className="md:mb-0">
-								<h3 className="text-sm font-medium">{section.label}</h3>
+								<h3 className="text-sm font-headline font-medium">{section.label}</h3>
 								<ul className="text-muted-foreground mt-4 space-y-2 text-sm">
 									{section.links.map((link) => (
 										<li key={link.title}>

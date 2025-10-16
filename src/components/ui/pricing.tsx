@@ -160,7 +160,7 @@ export default function PricingSection() {
       </div>
 
       <article className="text-center mb-6 pt-16 max-w-3xl mx-auto space-y-2 relative z-10">
-        <h2 className="text-4xl font-medium text-black dark:text-white">
+        <h2 className="text-4xl font-headline font-medium text-black dark:text-white">
           <VerticalCutReveal
             splitBy="words"
             staggerDuration={0.15}
@@ -216,7 +216,7 @@ export default function PricingSection() {
               <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />
               <CardHeader className="text-left p-4 sm:p-6">
                 <div className="flex justify-between">
-                  <h3 className="text-sm sm:text-lg mb-2">{plan.name}</h3>
+                  <h3 className="text-sm sm:text-lg font-headline mb-2">{plan.name}</h3>
                 </div>
                 <div className="flex items-baseline">
                   <span className="text-lg sm:text-xl font-semibold ">
