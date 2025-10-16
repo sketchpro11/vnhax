@@ -46,6 +46,14 @@ export default function HowItWorks() {
   return (
     <section className="bg-gray-50 py-16 md:py-32 dark:bg-transparent">
         <div className="mx-auto max-w-5xl px-6">
+            <div className="text-center mb-12">
+                <h2 className="text-4xl font-headline font-medium text-black dark:text-white">
+                    A better workflow
+                </h2>
+                <p className="text-gray-600 dark:text-gray-300 mt-2">
+                    Vnhax provides the best tools to improve your gaming experience.
+                </p>
+            </div>
             <div className="relative">
                 <div className="relative z-10 grid grid-cols-6 gap-3">
                     <motion.div
@@ -341,4 +349,5 @@ export default function HowItWorks() {
     </section>
   )
 }
+
 
