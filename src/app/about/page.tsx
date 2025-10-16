@@ -1,3 +1,4 @@
+
 'use client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -25,8 +26,8 @@ export default function FeaturesSection() {
                                 variant="soft"
                                 className="overflow-hidden p-6">
                                 <Target className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">AI Code Generation</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Our advanced AI models transform natural language into production-ready code.</p>
+                                <h3 className="text-foreground mt-5 text-lg font-semibold">Unmatched Game Performance</h3>
+                                <p className="text-muted-foreground mt-3 text-balance">Our tools optimize your system's resources to deliver maximum FPS and a lag-free gaming experience.</p>
 
                                 <MeetingIllustration />
                             </Card>
@@ -35,8 +36,8 @@ export default function FeaturesSection() {
                                 variant="soft"
                                 className="group overflow-hidden px-6 pt-6">
                                 <CalendarCheck className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Intelligent Code Review</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Our AI analyzes your code for bugs, security issues, and optimization opportunities.</p>
+                                <h3 className="text-foreground mt-5 text-lg font-semibold">Safe & Secure</h3>
+                                <p className="text-muted-foreground mt-3 text-balance">Game with peace of mind. Our tools are designed to be undetectable and won't risk your account's safety.</p>
 
                                 <CodeReviewIllustration />
                             </Card>
@@ -44,8 +45,8 @@ export default function FeaturesSection() {
                                 variant="soft"
                                 className="group overflow-hidden px-6 pt-6">
                                 <Sparkles className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Contextual AI Assistant</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">A personalized AI companion that understands your codebase and helps solve complex...</p>
+                                <h3 className="text-foreground mt-5 text-lg font-semibold">Powerful, Simple Tools</h3>
+                                <p className="text-muted-foreground mt-3 text-balance">Access a suite of easy-to-use drivers and optimizers for PC, iOS, and Android to enhance your gameplay instantly.</p>
 
                                 <div className="mask-b-from-50 -mx-2 -mt-2 px-2 pt-2">
                                     <AIAssistantIllustration />
