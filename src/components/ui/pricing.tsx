@@ -148,7 +148,7 @@ export default function PricingSection() {
       className="mx-auto relative py-16"
       ref={pricingRef}
     >
-      <div className="absolute top-0 -z-10 h-96 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)]">
+      <div className="absolute top-0 -z-10 h-96 w-screen [mask-image:radial-gradient(50%_50%,white,transparent)]">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:70px_80px]"></div>
         <SparklesComp
           density={1800}

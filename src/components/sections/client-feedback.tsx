@@ -235,7 +235,7 @@ function ClientFeedback() {
                 className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
               >
                 <div className="flex mb-2">
-                    <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
+                    <p className="sm:text-lg text-base font-bold font-headline text-foreground">{testimonial.productName}</p>
                 </div>
                 <p
                   className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}
@@ -272,7 +272,7 @@ function ClientFeedback() {
                   className={`bg-card border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
                 >
                   <div className="flex mb-2">
-                     <p className="sm:text-lg text-base font-bold text-foreground">{testimonial.productName}</p>
+                     <p className="sm:text-lg text-base font-bold font-headline text-foreground">{testimonial.productName}</p>
                   </div>
                   <p
                     className={`sm:text-sm text-xs mb-4 text-muted-foreground flex gap-1 py-2`}

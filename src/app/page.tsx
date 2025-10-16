@@ -187,7 +187,7 @@ export default function Home() {
     <div className="relative dark:bg-black bg-white">
       <HomeHeader />
       
-      <div className="relative overflow-hidden">
+      <div className="relative">
         <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div className="absolute inset-0 top-0 left-0 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
 
@@ -327,4 +327,5 @@ export default function Home() {
   );
 
     
+
 
