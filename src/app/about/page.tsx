@@ -2,7 +2,7 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowUp, CalendarCheck, Globe, Play, Plus, Signature, Sparkles, Target } from 'lucide-react'
+import { ArrowUp, Settings, Globe, Play, Plus, Signature, Sparkles, Target } from 'lucide-react'
 import HomeHeader from '../header'
 import { Footer } from '@/components/ui/footer-section'
 
@@ -35,9 +35,9 @@ export default function FeaturesSection() {
                             <Card
                                 variant="soft"
                                 className="group overflow-hidden px-6 pt-6">
-                                <CalendarCheck className="text-primary size-5" />
-                                <h3 className="text-foreground mt-5 text-lg font-semibold">Safe & Secure</h3>
-                                <p className="text-muted-foreground mt-3 text-balance">Game with peace of mind. Our tools are designed to be undetectable and won't risk your account's safety.</p>
+                                <Settings className="text-primary size-5" />
+                                <h3 className="text-foreground mt-5 text-lg font-semibold">Easy Setup</h3>
+                                <p className="text-muted-foreground mt-3 text-balance">Get started in minutes. Our intuitive setup process makes it simple to install and configure our tools.</p>
 
                                 <CodeReviewIllustration />
                             </Card>
