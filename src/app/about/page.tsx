@@ -76,12 +76,12 @@ export default function FeaturesSection() {
                 </div>
 
                 <section>
-                    <div className="py-24 pt-48">
-                        <div className="mx-auto w-full max-w-5xl px-6">
+                    <div className="py-24 pt-36 sm:pt-48">
+                        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
                             <div>
-                                <h2 className="text-foreground max-w-2xl text-balance text-4xl font-semibold">About Vnhax: Pioneering Gaming Performance</h2>
+                                <h2 className="text-foreground max-w-3xl text-balance text-4xl sm:text-5xl font-semibold">About Vnhax: Pioneering Gaming Performance</h2>
                             </div>
-                            <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                                 <Card
                                     variant="soft"
                                     className="overflow-hidden p-6">
