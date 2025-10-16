@@ -98,7 +98,7 @@ export default function SignupPage() {
         {/* Right Panel */}
         <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Create an Account</h1>
+            <h1 className="text-2xl font-headline text-gray-900 dark:text-white mb-2">Create an Account</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Already have an account?{' '}
               <Link href="/login" className="text-blue-600 hover:text-blue-700 font-medium">
@@ -291,3 +291,5 @@ export default function SignupPage() {
     </div>
   )
 }
+
+    

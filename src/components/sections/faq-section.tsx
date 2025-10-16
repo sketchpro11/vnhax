@@ -206,7 +206,7 @@ const FaqSection = () => {
                                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'}`}>
                                     <Icon className="w-5 h-5" />
                                 </div>
-                                <span className={`font-semibold transition-colors duration-300 ${isActive ? 'text-primary' : 'text-foreground'}`}>
+                                <span className={`font-headline transition-colors duration-300 ${isActive ? 'text-primary' : 'text-foreground'}`}>
                                     {category.category}
                                 </span>
                             </div>
@@ -266,7 +266,7 @@ const FaqSection = () => {
                             </motion.div>
                         ) : (
                             <motion.div variants={itemVariants} className="lg:col-span-4 mb-10 lg:mb-0">
-                                <h3 className="text-sm font-semibold text-primary mb-4 px-4">Categories</h3>
+                                <h3 className="text-sm font-headline text-primary mb-4 px-4">Categories</h3>
                                 <CategoriesNav />
                             </motion.div>
                         )}
@@ -292,7 +292,7 @@ const FaqSection = () => {
                                             value={faq.question}
                                             className={`border transition-all duration-300 rounded-xl overflow-hidden ${openQuestion === faq.question ? 'border-primary/50 bg-primary/5' : 'border-border bg-card'}`}
                                         >
-                                            <AccordionTrigger className="text-left font-semibold text-base hover:no-underline px-6 py-4 text-foreground group">
+                                            <AccordionTrigger className="text-left font-headline text-base hover:no-underline px-6 py-4 text-foreground group">
                                                 <span className="flex-1 pr-4">{faq.question}</span>
                                                 <div className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${openQuestion === faq.question ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
                                                     {openQuestion === faq.question ? (
@@ -317,7 +317,7 @@ const FaqSection = () => {
                                             <PenIcon />
                                         </div>
                                         <div>
-                                            <h4 className="font-semibold text-foreground">Still have a question?</h4>
+                                            <h4 className="font-headline text-foreground">Still have a question?</h4>
                                             <p className="text-sm text-muted-foreground">If you didn't find your answer, feel free to reach out.</p>
                                         </div>
                                     </div>
@@ -333,3 +333,5 @@ const FaqSection = () => {
 };
 
 export default FaqSection;
+
+    

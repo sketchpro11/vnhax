@@ -97,7 +97,7 @@ export default function LoginPage() {
         {/* Right Panel */}
         <div className="flex-1 p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-foreground mb-2">Welcome Back</h1>
+            <h1 className="text-2xl font-headline text-foreground mb-2">Welcome Back</h1>
             <p className="text-muted-foreground">
               Don't have an account?{' '}
               <Link href="/signup" className="text-primary hover:text-primary/80 font-medium">
@@ -249,3 +249,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+    
