@@ -47,7 +47,7 @@ export default function HowItWorks() {
         <div className="mx-auto max-w-5xl px-6">
             <div className="text-center mb-12">
                 <h2 className="text-4xl font-headline font-medium text-black dark:text-white">
-                    A better workflow
+                    How It Works
                 </h2>
                 <p className="text-gray-600 dark:text-gray-300 mt-2">
                     Vnhax provides the best tools to improve your gaming experience.
