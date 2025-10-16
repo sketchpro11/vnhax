@@ -72,7 +72,7 @@ const MeetingIllustration = () => {
             </div>
             <div className="mb-0.5 text-sm font-semibold">AI Strategy Meeting</div>
             <div className="mb-4 flex gap-2 text-sm">
-                <span className="text-muted-foreground">2:30 - 3:45 PM</span>
+                <span className="text-muted-foreground">2pm - 4:00 am</span>
             </div>
             <div className="mb-2 flex -space-x-1.5">
                 <div className="flex -space-x-1.5">
