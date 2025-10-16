@@ -2,9 +2,10 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowUp, Settings, Globe, Play, Plus, Signature, Sparkles, Target } from 'lucide-react'
+import { ArrowUp, Settings, Globe, Play, Plus, Signature, Sparkles, Target, HelpCircle } from 'lucide-react'
 import HomeHeader from '../header'
 import { Footer } from '@/components/ui/footer-section'
+import { FeaturesSectionWithHoverEffects } from '@/components/blocks/feature-section-with-hover-effects'
 
 const MESCHAC_AVATAR = 'https://avatars.githubusercontent.com/u/47919550?v=4'
 const BERNARD_AVATAR = 'https://avatars.githubusercontent.com/u/31113941?v=4'
@@ -56,6 +57,7 @@ export default function FeaturesSection() {
                     </div>
                 </div>
             </section>
+            <FeaturesSectionWithHoverEffects />
             <Footer />
         </>
     )
