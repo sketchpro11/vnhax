@@ -9,53 +9,62 @@ import {
   HelpCircle,
   GitMerge,
   Terminal,
+  Code,
+  Palette,
+  Users,
+  Megaphone,
+  Search,
+  FileText,
+  Bot,
 } from "lucide-react";
 
 export function FeaturesSectionWithHoverEffects() {
   const features = [
     {
-      title: "Built for developers",
+      title: "Development",
       description:
-        "Built for engineers, developers, dreamers, thinkers and doers.",
-      icon: <Terminal />,
+        "At Vnhax, we offer comprehensive web development services to create your web-based product.",
+      icon: <Code />,
     },
     {
-      title: "Ease of use",
+      title: "Web Design",
       description:
-        "It's as easy as using an Apple, and as expensive as buying one.",
-      icon: <Zap />,
+        "At Vnhax, we offer comprehensive web Designing services to create your online appearance.",
+      icon: <Palette />,
     },
     {
-      title: "Pricing like no other",
+      title: "SMM Service",
       description:
-        "Our prices are best in the market. No cap, no lock, no credit card required.",
-      icon: <DollarSign />,
+        "At Vnhax, we offer comprehensive SMM services to manage your social appearance.",
+      icon: <Users />,
     },
     {
-      title: "100% Uptime guarantee",
-      description: "We just cannot be taken down by anyone.",
-      icon: <Cloud />,
-    },
-    {
-      title: "Multi-tenant Architecture",
-      description: "You can simply share passwords instead of buying new seats",
-      icon: <GitMerge />,
-    },
-    {
-      title: "24/7 Customer Support",
+      title: "Ads & Marketing Tools",
       description:
-        "We are available a 100% of the time. Atleast our AI Agents are.",
-      icon: <HelpCircle />,
+        "At Vnhax, we offer Ads & Marketing Tools & services to create your achive your social goals.",
+      icon: <Megaphone />,
     },
     {
-      title: "Money back guarantee",
+      title: "Website SEO",
       description:
-        "If you donot like EveryAI, we will convince you to like us.",
-      icon: <Settings />,
+        "At Vnhax, we provide SEO services to boost your SEO score with optimized metadata for social ranking.",
+      icon: <Search />,
+    },
+    {
+      title: "Research Content",
+      description:
+        "At Vnhax, we offer content research tools to enhance your content strategy for university and researches.",
+      icon: <FileText />,
+    },
+    {
+      title: "AI Automation",
+      description:
+        "We build custom AI agents and automation tools to streamline your business processes.",
+      icon: <Bot />,
     },
     {
       title: "And everything else",
-      description: "I just ran out of copy ideas. Accept my sincere apologies",
+      description: "We are passionate about creating amazing digital experiences. Contact us with your ideas.",
       icon: <Heart />,
     },
   ];
