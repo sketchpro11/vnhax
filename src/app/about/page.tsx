@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic'
 
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
 const FaqSection = dynamic(() => import('@/components/sections/faq-section'), { loading: () => null });
+const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
 
 
 const MESCHAC_AVATAR = 'https://avatars.githubusercontent.com/u/47919550?v=4'
@@ -65,6 +66,7 @@ export default function FeaturesSection() {
             <FeaturesSectionWithHoverEffects />
             <ClientFeedback />
             <FaqSection />
+            <NewsletterSection />
             <Footer />
         </>
     )
