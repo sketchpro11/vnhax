@@ -2,10 +2,15 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowUp, Settings, Globe, Play, Plus, Signature, Sparkles, Target, HelpCircle } from 'lucide-react'
+import { ArrowUp, Settings, HelpCircle, Target, Play, Plus, Signature, Sparkles, Globe } from 'lucide-react'
 import HomeHeader from '../header'
 import { Footer } from '@/components/ui/footer-section'
 import { FeaturesSectionWithHoverEffects } from '@/components/blocks/feature-section-with-hover-effects'
+import dynamic from 'next/dynamic'
+
+const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
+const FaqSection = dynamic(() => import('@/components/sections/faq-section'), { loading: () => null });
+
 
 const MESCHAC_AVATAR = 'https://avatars.githubusercontent.com/u/47919550?v=4'
 const BERNARD_AVATAR = 'https://avatars.githubusercontent.com/u/31113941?v=4'
@@ -58,6 +63,8 @@ export default function FeaturesSection() {
                 </div>
             </section>
             <FeaturesSectionWithHoverEffects />
+            <ClientFeedback />
+            <FaqSection />
             <Footer />
         </>
     )
