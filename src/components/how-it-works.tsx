@@ -80,9 +80,9 @@ export default function HowItWorks() {
                                             variants={svgVariants}
                                         />
                                     </motion.svg>
-                                    <span className="mx-auto block w-fit text-5xl font-semibold">100%</span>
+                                    <span className="mx-auto block w-fit text-5xl font-semibold font-headline">100%</span>
                                 </div>
-                                <h2 className="mt-6 text-center text-3xl font-headline font-semibold">Customizable</h2>
+                                <h2 className="mt-6 text-center text-3xl font-semibold font-headline">Customizable</h2>
                             </CardContent>
                         </Card>
                     </motion.div>
@@ -341,5 +341,3 @@ export default function HowItWorks() {
     </section>
   )
 }
-
-    
