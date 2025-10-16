@@ -145,7 +145,7 @@ export default function PricingSection() {
 
   return (
     <div
-      className="mx-auto relative overflow-x-hidden py-16"
+      className="mx-auto relative py-16"
       ref={pricingRef}
     >
       <div className="absolute top-0 -z-10 h-96 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)]">
