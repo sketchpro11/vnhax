@@ -302,10 +302,10 @@ export default function Home() {
             </article>
         </section>
         
-        <HowItWorks />
         <PricingSection />
         <ClientFeedback />
         <FaqSection />
+        <HowItWorks />
         <NewsletterSection />
         <div ref={footerRef}>
           <Footer />
@@ -327,3 +327,4 @@ export default function Home() {
   );
 
     
+
