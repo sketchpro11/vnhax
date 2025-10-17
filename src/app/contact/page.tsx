@@ -82,10 +82,6 @@ export default function ContactPage() {
                         { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
                         { icon: Mail, label: 'General', value: 'contact@vnhax.com' },
                     ]}
-                    addresses={[
-                        { icon: MapPin, label: 'Office 1', value: '123 Gaming Lane, Suite 100' },
-                        { icon: MapPin, label: 'Office 2', value: '456 Gamer Ave, Building B' }
-                    ]}
                 >
                     <form className="space-y-4 w-full">
                         <div className="grid grid-cols-2 gap-4">
