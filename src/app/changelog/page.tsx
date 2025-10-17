@@ -281,38 +281,6 @@ export default function ChangelogPage() {
                 </p>
               </motion.div>
 
-              {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="bg-white dark:bg-gray-900/80 backdrop-blur-sm rounded-2xl border border-gray-200 dark:border-gray-800 p-6 max-w-4xl mx-auto"
-              >
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-                  <div>
-                    <div className="text-2xl font-bold text-blue-500 mb-1">{updates.length}</div>
-                    <div className="text-gray-500 dark:text-gray-400 text-sm">Total Updates</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-green-500 mb-1">
-                      {updates.filter(u => u.type === 'feature').length}
-                    </div>
-                    <div className="text-gray-500 dark:text-gray-400 text-sm">New Features</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-orange-500 mb-1">
-                      {updates.filter(u => u.type === 'improvement').length}
-                    </div>
-                    <div className="text-gray-500 dark:text-gray-400 text-sm">Improvements</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-purple-500 mb-1">
-                      {updates.filter(u => u.status === 'stable').length}
-                    </div>
-                    <div className="text-gray-500 dark:text-gray-400 text-sm">Stable Releases</div>
-                  </div>
-                </div>
-              </motion.div>
             </div>
           </section>
 
@@ -585,3 +553,5 @@ export default function ChangelogPage() {
     </>
   )
 }
+
+    
