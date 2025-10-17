@@ -108,11 +108,13 @@ export default function HomeHeader() {
       icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={32} height={32} />,
       title: "About Us",
       description: "Learn more about our story and team",
+      href: "/about",
     },
     {
       icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={32} height={32} />,
       title: "Contact Us",
       description: "Get in touch with our team for support.",
+      href: "/contact",
     },
   ]
 
@@ -396,21 +398,23 @@ export default function HomeHeader() {
             <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {legalLargeCards.map((card, index) => (
-                    <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card">
-                      <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
-                         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      </div>
-                      <CardHeader className="h-full flex flex-col justify-between relative z-10">
-                        {card.icon}
-                        <div>
-                            <CardTitle className="pt-2 font-headline">{card.title}</CardTitle>
-                            <CardDescription className="font-headline">{card.description}</CardDescription>
+                  {legalLargeCards.map((card) => (
+                    <Link href={card.href} key={card.title}>
+                        <Card className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card">
+                        <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
+                            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
-                      </CardHeader>
-                      <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
-                    </Card>
+                        <CardHeader className="h-full flex flex-col justify-between relative z-10">
+                            {card.icon}
+                            <div>
+                                <CardTitle className="pt-2 font-headline">{card.title}</CardTitle>
+                                <CardDescription className="font-headline">{card.description}</CardDescription>
+                            </div>
+                        </CardHeader>
+                        <ArrowRight className="absolute top-4 right-4 w-6 h-6 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 transform -rotate-45 group-hover:rotate-0 z-10" />
+                        </Card>
+                    </Link>
                   ))}
                   <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {legalBottomCards.map((card, index) => (
