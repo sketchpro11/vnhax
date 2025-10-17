@@ -1,17 +1,18 @@
 
 'use client';
 import HomeHeader from '../header';
-import FaqSection from '@/components/sections/faq-section';
-import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { ContactCard } from '@/components/ui/contact-card';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, ArrowRight } from 'lucide-react';
 import AnimatedBeamInput from '@/components/ui/animated-beam-input';
 import ShimmerButton from '@/components/ui/shimmer-button';
-import { ArrowRight } from 'lucide-react';
-import { Footer } from '@/components/ui/footer-section';
+import dynamic from 'next/dynamic';
+
+const FaqSection = dynamic(() => import('@/components/sections/faq-section'), { loading: () => null });
+const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
+const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
+
 
 export default function ContactPage() {
     return (
@@ -69,46 +70,47 @@ export default function ContactPage() {
             </div>
 
             <HomeHeader />
+            <main className="space-y-12">
+                 <div className="pt-36 sm:pt-40 px-4">
+                    <ContactCard
+                        className="max-w-6xl mx-auto"
+                        phones={[
+                            { icon: Phone, label: 'Support', value: '+92 335 5448505' },
+                            { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
+                            { icon: Phone, label: 'General', value: '+447532830145' },
+                        ]}
+                        emails={[
+                            { icon: Mail, label: 'Sales', value: 'sales@vnhax.site' },
+                            { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
+                            { icon: Mail, label: 'General', value: 'info@vnhax.com' },
+                        ]}
+                    >
+                        <form className="space-y-4 w-full">
+                            <div className="grid grid-cols-2 gap-4">
+                                <AnimatedBeamInput placeholder="First Name" />
+                                <AnimatedBeamInput placeholder="Last Name" />
+                            </div>
+                            <AnimatedBeamInput type="email" placeholder="Email Address" />
+                            <AnimatedBeamInput placeholder="Subject" />
+                            <Textarea placeholder="Your Message" rows={4} className="bg-white dark:bg-gray-900"/>
+                            <ShimmerButton
+                                type="submit"
+                                background="hsl(var(--primary))"
+                                className="h-12 w-full rounded-xl hover-shimmer-button flex-shrink-0"
+                                >
+                                <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white flex items-center gap-2">
+                                    <span>Send Message</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </span>
+                            </ShimmerButton>
+                        </form>
+                    </ContactCard>
+                </div>
 
-             <div className="py-24 pt-36 sm:pt-48 px-4">
-                <ContactCard
-                    className="max-w-6xl mx-auto"
-                    phones={[
-                        { icon: Phone, label: 'Support', value: '+92 335 5448505' },
-                        { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
-                        { icon: Phone, label: 'General', value: '+447532830145' },
-                    ]}
-                    emails={[
-                        { icon: Mail, label: 'Sales', value: 'sales@vnhax.site' },
-                        { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
-                        { icon: Mail, label: 'General', value: 'info@vnhax.com' },
-                    ]}
-                >
-                    <form className="space-y-4 w-full">
-                        <div className="grid grid-cols-2 gap-4">
-                            <AnimatedBeamInput placeholder="First Name" />
-                            <AnimatedBeamInput placeholder="Last Name" />
-                        </div>
-                        <AnimatedBeamInput type="email" placeholder="Email Address" />
-                        <AnimatedBeamInput placeholder="Subject" />
-                        <Textarea placeholder="Your Message" rows={4} className="bg-white dark:bg-gray-900"/>
-                        <ShimmerButton
-                            type="submit"
-                            background="hsl(var(--primary))"
-                            className="h-12 w-full rounded-xl hover-shimmer-button flex-shrink-0"
-                            >
-                            <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white flex items-center gap-2">
-                                <span>Send Message</span>
-                                <ArrowRight className="w-4 h-4" />
-                            </span>
-                        </ShimmerButton>
-                    </form>
-                </ContactCard>
-            </div>
-
-            <FaqSection />
-            <NewsletterSection />
-            <Footer />
+                <FaqSection />
+                <NewsletterSection />
+                <Footer />
+            </main>
         </div>
     );
 }
