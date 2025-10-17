@@ -4,7 +4,16 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Head from 'next/head'
 import HomeHeader from '../header'
-import { Footer } from '@/components/ui/footer-section'
+import dynamic from 'next/dynamic'
+import { ContactCard } from '@/components/ui/contact-card'
+import { Phone, Mail, ArrowRight } from 'lucide-react'
+import AnimatedBeamInput from '@/components/ui/animated-beam-input'
+import ShimmerButton from '@/components/ui/shimmer-button'
+import { Textarea } from '@/components/ui/textarea'
+
+const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
+const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
+
 
 const PremiumResellerApplication = () => {
   const [currentStep, setCurrentStep] = useState(1)
@@ -236,9 +245,9 @@ const PremiumResellerApplication = () => {
           </svg>
         </div>
 
-        <div className="relative z-10">
+        <main className="relative z-10 pt-28 sm:pt-32">
           {/* Header */}
-          <div className="text-center pt-28 sm:pt-32 pb-8 sm:pb-12 px-4">
+          <div className="text-center pb-8 sm:pb-12 px-4">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -938,8 +947,45 @@ const PremiumResellerApplication = () => {
                 </div>
               </div>
             </div>
+            
+            <div className="mt-16">
+              <ContactCard
+                className="max-w-6xl mx-auto"
+                phones={[
+                    { icon: Phone, label: 'Support', value: '+92 335 5448505' },
+                    { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
+                    { icon: Phone, label: 'General', value: '+447532830145' },
+                ]}
+                emails={[
+                    { icon: Mail, label: 'Sales', value: 'sales@vnhax.site' },
+                    { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
+                    { icon: Mail, label: 'General', value: 'info@vnhax.com' },
+                ]}
+              >
+                <form className="space-y-4 w-full">
+                    <div className="grid grid-cols-2 gap-4">
+                        <AnimatedBeamInput placeholder="First Name" />
+                        <AnimatedBeamInput placeholder="Last Name" />
+                    </div>
+                    <AnimatedBeamInput type="email" placeholder="Email Address" />
+                    <AnimatedBeamInput placeholder="Subject" />
+                    <Textarea placeholder="Your Message" rows={4} className="bg-white dark:bg-gray-900"/>
+                    <ShimmerButton
+                        type="submit"
+                        background="hsl(var(--primary))"
+                        className="h-12 w-full rounded-xl hover-shimmer-button flex-shrink-0"
+                        >
+                        <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white flex items-center gap-2">
+                            <span>Send Message</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </span>
+                    </ShimmerButton>
+                </form>
+              </ContactCard>
+            </div>
           </div>
-        </div>
+        </main>
+        <NewsletterSection />
         <Footer />
       </div>
     </>
@@ -947,3 +993,4 @@ const PremiumResellerApplication = () => {
 }
 
 export default PremiumResellerApplication
+
