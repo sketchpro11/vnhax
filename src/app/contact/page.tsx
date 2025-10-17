@@ -7,10 +7,11 @@ import { ContactCard } from '@/components/ui/contact-card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 import AnimatedBeamInput from '@/components/ui/animated-beam-input';
 import ShimmerButton from '@/components/ui/shimmer-button';
 import { ArrowRight } from 'lucide-react';
+import { Footer } from '@/components/ui/footer-section';
 
 export default function ContactPage() {
     return (
@@ -107,6 +108,7 @@ export default function ContactPage() {
 
             <FaqSection />
             <NewsletterSection />
+            <Footer />
         </div>
     );
 }
