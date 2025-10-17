@@ -245,7 +245,3 @@ const AIAssistantIllustration = () => {
 }
 
     
-
-    
-
-    
