@@ -1,173 +1,179 @@
 
 'use client';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import HomeHeader from '../header';
 import { Footer } from '@/components/ui/footer-section';
-import { Mail, Phone, MapPin, Twitter, Instagram, Facebook } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Code, Tv } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
+const SparkleIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M16 2L18.7321 13.2679L30 16L18.7321 18.7321L16 30L13.2679 18.7321L2 16L13.2679 13.2679L16 2Z" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
+    </svg>
+);
+
+const ZapIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M21.6667 3.33331L5 23.3333H20L18.3333 36.6666L35 16.6666H20L21.6667 3.33331Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+)
+
 export default function ContactPage() {
     return (
-        <div className="relative dark:bg-black bg-white">
-            <div className="absolute inset-0 -z-10 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-            <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
-            <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
-                <svg
-                    width="1512"
-                    height="1714"
-                    viewBox="0 0 1512 1714"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="pointer-events-none absolute left-0 top-0 h-auto w-full lg:w-1/2 "
-                >
-                    <g clipPath="url(#clip0_143_13)">
-                        <g filter="url(#filter0_f_143_13)">
-                            <path
-                                d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
-                                fill="white"
-                                fillOpacity="0.15"
-                            ></path>
-                        </g>
-                    </g>
-                    <defs>
-                        <filter
-                            id="filter0_f_143_13"
-                            x="-595.645"
-                            y="38"
-                            width="1902.26"
-                            height="1213.13"
-                            filterUnits="userSpaceOnUse"
-                            colorInterpolationFilters="sRGB"
-                        >
-                            <feFlood
-                                floodOpacity="0"
-                                result="BackgroundImageFix"
-                            ></feFlood>
-                            <feBlend
-                                mode="normal"
-                                in="SourceGraphic"
-                                in2="BackgroundImageFix"
-                                result="shape"
-                            ></feBlend>
-                            <feGaussianBlur
-                                stdDeviation="64"
-                                result="effect1_foregroundBlur_143_13"
-                            ></feGaussianBlur>
-                        </filter>
-                        <clipPath id="clip0_143_13">
-                            <rect width="1512" height="1714" fill="white"></rect>
-                        </clipPath>
-                    </defs>
-                </svg>
-            </div>
+        <div className="relative bg-gray-50 dark:bg-black">
             <HomeHeader />
-            <div className="relative">
-                <section className="py-24 pt-36 sm:py-32 sm:pt-48">
-                    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                            className="text-center"
+            <div className="relative pt-32 sm:pt-40 pb-16 md:pb-24">
+                <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                    {/* Hero Section */}
+                    <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/20 dark:to-blue-900/20 p-8 md:p-12 rounded-3xl relative overflow-hidden text-center mb-12"
+                    >
+                        <div className="absolute top-4 left-4 opacity-50">
+                           <SparkleIcon className="w-8 h-8 text-white/50" />
+                        </div>
+                        <div className="absolute bottom-4 right-4 opacity-50">
+                            <ZapIcon className="w-10 h-10 text-white/50" />
+                        </div>
+                        <div className="relative z-10">
+                            <div className="inline-block bg-white/80 dark:bg-black/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm text-muted-foreground mb-4">
+                                <a href="/" className="hover:text-primary">Home</a> / <span className="text-foreground">Contact</span>
+                            </div>
+                            <h1 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+                                Lets Work Together
+                            </h1>
+                        </div>
+                    </motion.div>
+
+                    {/* Main Content Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                        {/* Left Side */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="lg:col-span-2"
                         >
-                            <h2 className="text-foreground max-w-3xl mx-auto text-balance text-4xl sm:text-5xl font-semibold">Get in Touch</h2>
-                            <p className="mt-4 text-muted-foreground text-lg">We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>
-                        </motion.div>
-
-                        <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-                             <motion.div
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.7, delay: 0.2 }}
-                            >
-                                <Card className="bg-card/80 backdrop-blur-sm border-border rounded-2xl">
-                                    <CardHeader>
-                                        <CardTitle>Send us a Message</CardTitle>
-                                        <CardDescription>
-                                            Any question or remarks? Just write us a message!
-                                        </CardDescription>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <form className="space-y-6">
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                                <div className="space-y-2">
-                                                    <Label htmlFor="first-name">First Name</Label>
-                                                    <Input id="first-name" placeholder="John" />
-                                                </div>
-                                                <div className="space-y-2">
-                                                    <Label htmlFor="last-name">Last Name</Label>
-                                                    <Input id="last-name" placeholder="Doe" />
-                                                </div>
-                                            </div>
-                                            <div className="space-y-2">
-                                                <Label htmlFor="email">Email Address</Label>
-                                                <Input id="email" type="email" placeholder="you@example.com" />
-                                            </div>
-                                             <div className="space-y-2">
-                                                <Label htmlFor="subject">Subject</Label>
-                                                <Input id="subject" placeholder="Your message subject" />
-                                            </div>
-                                            <div className="space-y-2">
-                                                <Label htmlFor="message">Message</Label>
-                                                <Textarea id="message" placeholder="Type your message here." className="min-h-[120px]" />
-                                            </div>
-                                            <Button type="submit" className="w-full">Send Message</Button>
-                                        </form>
-                                    </CardContent>
-                                </Card>
-                            </motion.div>
-
-                            <motion.div 
-                                className="space-y-8"
-                                initial={{ opacity: 0, x: 50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.7, delay: 0.4 }}
-                            >
-                                <div className="space-y-4">
-                                     <h3 className="text-2xl font-semibold text-foreground">Contact Information</h3>
-                                     <div className="space-y-3">
-                                         <a href="mailto:support@vnhax.com" className="flex items-center gap-4 text-muted-foreground hover:text-primary transition-colors">
-                                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                                                <Mail className="w-5 h-5" />
-                                            </div>
-                                            <span>support@vnhax.com</span>
-                                         </a>
-                                          <a href="tel:+1234567890" className="flex items-center gap-4 text-muted-foreground hover:text-primary transition-colors">
-                                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                                                <Phone className="w-5 h-5" />
-                                            </div>
-                                            <span>+1 (234) 567-890</span>
-                                         </a>
-                                         <div className="flex items-center gap-4 text-muted-foreground">
-                                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                                                <MapPin className="w-5 h-5" />
-                                            </div>
-                                            <span>123 Gaming Lane, Tech City, 90210</span>
-                                         </div>
-                                     </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <h3 className="text-2xl font-semibold text-foreground">Follow Us</h3>
-                                     <div className="flex items-center gap-4">
-                                        <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-all"><Twitter className="w-5 h-5"/></a>
-                                        <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-all"><Facebook className="w-5 h-5"/></a>
-                                        <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-all"><Instagram className="w-5 h-5"/></a>
+                            <Card className="p-6 md:p-8 rounded-2xl shadow-sm border-gray-200/80 dark:border-gray-800/50 bg-white dark:bg-card">
+                                <div className="space-y-6">
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex-shrink-0 w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                                            <Phone className="w-6 h-6" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold text-foreground">Call us</h3>
+                                            <p className="text-muted-foreground">(645) 325 - 2543</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex-shrink-0 w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                                            <Mail className="w-6 h-6" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold text-foreground">Email</h3>
+                                            <p className="text-muted-foreground">Domin@web.com</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex-shrink-0 w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                                            <MapPin className="w-6 h-6" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold text-foreground">Location</h3>
+                                            <p className="text-muted-foreground">4093 Ascot Drive, Mansfield, IN 47374</p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div className="relative">
-                                    <Image src="https://i.ibb.co/dJxBbFks/brandasset.png" alt="Contact illustration" width={800} height={600} className="rounded-2xl" />
+                                <div className="mt-8 rounded-xl overflow-hidden">
+                                     <Image src="https://i.ibb.co/bJC2Ssg/Screenshot-2024-07-25-at-12-19-14-AM.png" alt="Map" width={600} height={400} layout="responsive" className="object-cover" />
                                 </div>
-                            </motion.div>
+                            </Card>
+                        </motion.div>
+
+                        {/* Right Side - Form */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.7, delay: 0.4 }}
+                            className="lg:col-span-3"
+                        >
+                            <Card className="p-6 md:p-8 rounded-2xl shadow-sm border-gray-200/80 dark:border-gray-800/50 bg-white dark:bg-card">
+                                <form className="space-y-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        <div className="space-y-1.5">
+                                            <label htmlFor="name" className="text-sm font-medium text-foreground">Name</label>
+                                            <Input id="name" placeholder="Arifbillah" className="bg-gray-100 dark:bg-black/50 border-transparent focus:ring-primary focus:bg-white dark:focus:bg-black" />
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <label htmlFor="email" className="text-sm font-medium text-foreground">Email</label>
+                                            <Input id="email" type="email" placeholder="Hey.arifbillah@gmail.com" className="bg-gray-100 dark:bg-black/50 border-transparent focus:ring-primary focus:bg-white dark:focus:bg-black" />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <label htmlFor="subject" className="text-sm font-medium text-foreground">Subject</label>
+                                        <Input id="subject" placeholder="+625 2161 6526" className="bg-gray-100 dark:bg-black/50 border-transparent focus:ring-primary focus:bg-white dark:focus:bg-black" />
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <label htmlFor="message" className="text-sm font-medium text-foreground">Leave us messages</label>
+                                        <Textarea id="message" placeholder="AI Gen" className="min-h-[140px] bg-gray-100 dark:bg-black/50 border-transparent focus:ring-primary focus:bg-white dark:focus:bg-black" />
+                                    </div>
+                                    <div>
+                                        <Button type="submit" className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity">
+                                            Send Messages
+                                        </Button>
+                                    </div>
+                                </form>
+                            </Card>
+                        </motion.div>
+                    </div>
+
+                     {/* Get in Touch Section */}
+                    <div className="mt-20 md:mt-28 text-center">
+                        <h2 className="text-3xl md:text-4xl font-bold text-foreground">Get In Touch</h2>
+                        <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+                            We're thrilled you're interested in learning more about our AI solutions. Whether you have questions.
+                        </p>
+                        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <Card className="p-8 rounded-2xl shadow-sm border-gray-200/80 dark:border-gray-800/50 bg-white dark:bg-card text-center">
+                                <div className="inline-block p-4 bg-primary/10 text-primary rounded-xl mb-4">
+                                    <Clock className="w-8 h-8" />
+                                </div>
+                                <h3 className="text-xl font-bold text-foreground">Sales</h3>
+                                <p className="mt-2 text-muted-foreground">
+                                    Our sales team is ready to discuss your needs and how our AI solutions can help.
+                                </p>
+                            </Card>
+                             <Card className="p-8 rounded-2xl shadow-sm border-gray-200/80 dark:border-gray-800/50 bg-white dark:bg-card text-center">
+                                <div className="inline-block p-4 bg-primary/10 text-primary rounded-xl mb-4">
+                                    <Code className="w-8 h-8" />
+                                </div>
+                                <h3 className="text-xl font-bold text-foreground">Development</h3>
+                                <p className="mt-2 text-muted-foreground">
+                                    Our sales team is ready to discuss your needs and how our AI solutions can help.
+                                </p>
+                            </Card>
+                             <Card className="p-8 rounded-2xl shadow-sm border-gray-200/80 dark:border-gray-800/50 bg-white dark:bg-card text-center">
+                                <div className="inline-block p-4 bg-primary/10 text-primary rounded-xl mb-4">
+                                    <Tv className="w-8 h-8" />
+                                </div>
+                                <h3 className="text-xl font-bold text-foreground">Media</h3>
+                                <p className="mt-2 text-muted-foreground">
+                                    Our sales team is ready to discuss your needs and how our AI solutions can help.
+                                </p>
+                            </Card>
                         </div>
                     </div>
-                </section>
+                </div>
                 <Footer />
             </div>
         </div>
     );
 }
+
+    
