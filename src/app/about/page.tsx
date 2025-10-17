@@ -243,3 +243,5 @@ const AIAssistantIllustration = () => {
         </Card>
     )
 }
+
+    
