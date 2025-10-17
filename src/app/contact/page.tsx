@@ -72,13 +72,17 @@ export default function ContactPage() {
              <div className="py-24 pt-36 sm:pt-48 px-4">
                 <ContactCard
                     className="max-w-6xl mx-auto"
-                    contactInfo={[
+                    phones={[
                         { icon: Phone, label: 'WhatsApp', value: '+1 (555) 111-2222' },
                         { icon: Phone, label: 'WhatsApp 2', value: '+1 (555) 333-4444' },
                         { icon: Phone, label: 'Landline', value: '+1 (555) 555-6666' },
+                    ]}
+                    emails={[
                         { icon: Mail, label: 'Sales', value: 'sales@vnhax.com' },
                         { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
                         { icon: Mail, label: 'General', value: 'contact@vnhax.com' },
+                    ]}
+                    addresses={[
                         { icon: MapPin, label: 'Office 1', value: '123 Gaming Lane, Suite 100' },
                         { icon: MapPin, label: 'Office 2', value: '456 Gamer Ave, Building B' }
                     ]}

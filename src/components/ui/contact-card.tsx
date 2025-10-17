@@ -15,14 +15,18 @@ type ContactCardProps = React.ComponentProps<'div'> & {
 	// Content props
 	title?: string;
 	description?: string;
-	contactInfo?: ContactInfoProps[];
+	phones?: ContactInfoProps[];
+    emails?: ContactInfoProps[];
+    addresses?: ContactInfoProps[];
 	formSectionClassName?: string;
 };
 
 export function ContactCard({
 	title = 'Contact With Us',
 	description = 'If you have any questions regarding our Services or need help, please fill out the form here. We do our best to respond within 1 business day.',
-	contactInfo,
+	phones,
+    emails,
+    addresses,
 	className,
 	formSectionClassName,
 	children,
@@ -45,10 +49,22 @@ export function ContactCard({
 					<p className="text-muted-foreground max-w-xl text-sm md:text-base lg:text-lg">
 						{description}
 					</p>
-					<div className="grid gap-4 pt-4 md:grid md:grid-cols-2 lg:grid-cols-3">
-						{contactInfo?.map((info, index) => (
-							<ContactInfo key={index} {...info} />
-						))}
+					<div className="grid gap-4 pt-4 md:grid-cols-3">
+                        <div className="space-y-2">
+                            {phones?.map((info, index) => (
+                                <ContactInfo key={index} {...info} />
+                            ))}
+                        </div>
+                         <div className="space-y-2">
+                            {emails?.map((info, index) => (
+                                <ContactInfo key={index} {...info} />
+                            ))}
+                        </div>
+                         <div className="space-y-2">
+                            {addresses?.map((info, index) => (
+                                <ContactInfo key={index} {...info} />
+                            ))}
+                        </div>
 					</div>
 				</div>
 			</div>
