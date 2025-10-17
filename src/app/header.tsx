@@ -123,16 +123,19 @@ export default function HomeHeader() {
       icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={24} height={24} />,
       title: "Sitemap",
       description: "Explore our site for SEO and crawling.",
+      href: "/sitemap",
     },
     {
       icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={24} height={24} />,
       title: "Blog",
       description: "Insights, tutorials, and announcements.",
+      href: "/blog",
     },
     {
       icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={24} height={24} />,
       title: "FAQ",
       description: "Find answers to your questions.",
+      href: "/faq",
     },
   ]
 
@@ -141,16 +144,19 @@ export default function HomeHeader() {
       icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={24} height={24} />,
       title: "Terms of Service",
       description: "Understand how we operate.",
+      href: "/terms",
     },
     {
       icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={24} height={24} />,
       title: "Privacy Policy",
       description: "How we protect your data.",
+      href: "/privacy",
     },
     {
       icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={24} height={24} />,
       title: "Disclaimer",
       description: "Important legal information.",
+      href: "/disclaimer",
     },
   ]
 
@@ -390,7 +396,7 @@ export default function HomeHeader() {
         )}
 
         {isLegalOpen && !isMobile && (
-          <div 
+          <div
             className="absolute top-full left-0 right-0 w-full pt-2"
             onMouseLeave={() => setIsLegalOpen(false)}
             onMouseEnter={() => setIsLegalOpen(true)}
@@ -418,29 +424,33 @@ export default function HomeHeader() {
                   ))}
                   <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {legalBottomCards.map((card, index) => (
-                      <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
-                        <CardHeader className="flex flex-row items-center justify-between w-full h-full">
-                          <div>
-                              <CardTitle className="text-base font-headline">{card.title}</CardTitle>
-                              <CardDescription className="font-headline">{card.description}</CardDescription>
-                          </div>
-                          {card.icon}
-                        </CardHeader>
-                      </Card>
+                      <Link href={card.href} key={card.title}>
+                        <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
+                          <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                            <div>
+                                <CardTitle className="text-base font-headline">{card.title}</CardTitle>
+                                <CardDescription className="font-headline">{card.description}</CardDescription>
+                            </div>
+                            {card.icon}
+                          </CardHeader>
+                        </Card>
+                      </Link>
                     ))}
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-2">
                   {legalRightCards.map((card, index) => (
-                    <Card key={index} className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
-                      <CardHeader className="flex flex-row items-center justify-between w-full h-full">
-                          <div>
-                              <CardTitle className="font-headline">{card.title}</CardTitle>
-                              <CardDescription className="font-headline">{card.description}</CardDescription>
-                          </div>
-                          {card.icon}
-                      </CardHeader>
-                    </Card>
+                    <Link href={card.href} key={card.title}>
+                      <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
+                        <CardHeader className="flex flex-row items-center justify-between w-full h-full">
+                            <div>
+                                <CardTitle className="font-headline">{card.title}</CardTitle>
+                                <CardDescription className="font-headline">{card.description}</CardDescription>
+                            </div>
+                            {card.icon}
+                        </CardHeader>
+                      </Card>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -451,5 +461,3 @@ export default function HomeHeader() {
     </header>
   );
 }
-
-    
