@@ -3,7 +3,11 @@ import HomeHeader from '../header';
 import { Footer } from '@/components/ui/footer-section';
 import FaqSection from '@/components/sections/faq-section';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
-import { ContactPage as NewContactPage } from '@/components/ui/contact-page';
+import { ContactCard } from '@/components/ui/contact-card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Phone, Mail, MapPin } from 'lucide-react';
 
 export default function ContactPage() {
     return (
@@ -60,7 +64,29 @@ export default function ContactPage() {
                     </svg>
                 </div>
             <HomeHeader />
-            <NewContactPage />
+
+             <div className="py-24 pt-36 sm:pt-48 px-4">
+                <ContactCard
+                    className="max-w-6xl mx-auto"
+                    contactInfo={[
+                        { icon: Phone, label: 'Phone', value: '+1 (555) 123-4567' },
+                        { icon: Mail, label: 'Email', value: 'contact@vnhax.com' },
+                        { icon: MapPin, label: 'Location', value: '123 Gaming Lane, Suite 100' }
+                    ]}
+                >
+                    <form className="space-y-4 w-full">
+                        <div className="grid grid-cols-2 gap-4">
+                            <Input placeholder="First Name" />
+                            <Input placeholder="Last Name" />
+                        </div>
+                        <Input type="email" placeholder="Email Address" />
+                        <Input placeholder="Subject" />
+                        <Textarea placeholder="Your Message" />
+                        <Button type="submit" className="w-full">Send Message</Button>
+                    </form>
+                </ContactCard>
+            </div>
+
             <FaqSection />
             <NewsletterSection />
             <Footer />
