@@ -7,12 +7,9 @@ import {
 	Mail,
 	MapPin,
 	Phone,
-	Github,
-	Twitter,
-	Linkedin,
-	Instagram,
 } from 'lucide-react';
 import { Button, ButtonProps } from '@/components/ui/button';
+import Image from 'next/image';
 
 const APP_EMAIL = 'mail@example.com';
 const APP_PHONE = '+92 300 1234567';
@@ -20,26 +17,10 @@ const APP_PHONE_2 = '+92 321 9876543';
 
 export function ContactPage() {
 	const socialLinks = [
-		{
-			icon: Github,
-			href: 'https://github.com/sshahaider',
-			label: 'GitHub',
-		},
-		{
-			icon: Twitter,
-			href: 'https://twitter.com/sshahaider',
-			label: 'Twitter',
-		},
-		{
-			icon: Linkedin,
-			href: 'https://linkedin.com/in/sshahaider',
-			label: 'LinkedIn',
-		},
-		{
-			icon: Instagram,
-			href: 'https://instagram.com/sshahaider',
-			label: 'Instagram',
-		},
+		{ title: 'Support Team', href: '#', icon: <Image src="https://iili.io/Ke0mMIs.png" alt="Whatsapp" width={16} height={16} /> },
+		{ title: 'Developer', href: '#', icon: <Image src="https://iili.io/Ke0mWQf.png" alt="Developer" width={16} height={16} /> },
+		{ title: 'Discord', href: '#', icon: <Image src="https://iili.io/Ke0mVhG.png" alt="Discord" width={16} height={16} /> },
+		{ title: 'Telegram', href: '#', icon: <Image src="https://iili.io/Ke0mhB4.png" alt="Telegram" width={16} height={16} /> },
 	];
 
 	return (
@@ -128,18 +109,18 @@ export function ContactPage() {
 						<h2 className="text-center text-3xl font-bold md:text-4xl">
 							Find us online
 						</h2>
-						<div className="flex flex-wrap items-center gap-4">
+						<div className="flex flex-wrap items-center justify-center gap-4">
 							{socialLinks.map((link) => (
 								<a
-									key={link.label}
+									key={link.title}
 									href={link.href}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="bg-muted/50 hover:bg-accent flex items-center gap-x-2 rounded-full border px-4 py-2"
 								>
-									<link.icon className="size-4" />
+									<span className="size-4 flex items-center justify-center">{link.icon}</span>
 									<span className="font-mono text-sm font-medium tracking-wide">
-										{link.label}
+										{link.title}
 									</span>
 								</a>
 							))}
