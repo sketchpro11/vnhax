@@ -5,7 +5,7 @@ import Head from 'next/head'
 import HomeHeader from '../header'
 import dynamic from 'next/dynamic'
 import { ContactCard } from '@/components/ui/contact-card'
-import { Phone, Mail, ArrowRight } from 'lucide-react'
+import { Phone, Mail, ArrowRight, Search } from 'lucide-react'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import ShimmerButton from '@/components/ui/shimmer-button'
 import { Textarea } from '@/components/ui/textarea'
@@ -29,6 +29,8 @@ const StreamingApplication = () => {
   })
 
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [countrySearch, setCountrySearch] = useState('')
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false)
 
   const devices = [
     'PC/Computer',
@@ -59,14 +61,32 @@ const StreamingApplication = () => {
   const countries = [
     'United States', 'United Kingdom', 'Canada', 'Australia', 'Germany',
     'France', 'Japan', 'Singapore', 'UAE', 'Pakistan', 'India',
-    'Brazil', 'China', 'South Africa', 'Mexico', 'Russia'
+    'Brazil', 'China', 'South Africa', 'Mexico', 'Russia',
+    'Spain', 'Italy', 'Netherlands', 'Sweden', 'Norway',
+    'Denmark', 'Finland', 'Poland', 'Turkey', 'Saudi Arabia',
+    'South Korea', 'Indonesia', 'Malaysia', 'Thailand', 'Vietnam',
+    'Philippines', 'Egypt', 'Nigeria', 'Kenya', 'Argentina',
+    'Chile', 'Colombia', 'Peru', 'Bangladesh', 'Sri Lanka'
   ]
+
+  const filteredCountries = countries.filter(country =>
+    country.toLowerCase().includes(countrySearch.toLowerCase())
+  )
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
     }))
+  }
+
+  const handleCountrySelect = (countryName: string) => {
+    setFormData(prev => ({
+      ...prev,
+      country: countryName
+    }))
+    setCountrySearch('')
+    setShowCountryDropdown(false)
   }
 
   const handlePlatformChange = (platform: string) => {
@@ -204,7 +224,7 @@ const StreamingApplication = () => {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-3 bg-black/5 dark:bg-white/10 backdrop-blur-sm rounded-2xl px-4 sm:px-6 py-2 sm:py-3 mb-6 sm:mb-8 border border-black/10 dark:border-white/20 mx-auto"
             >
-              <div className="w-2 h-2 bg-purple-500 rounded-full animate-ping"></div>
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-ping"></div>
               <span className="text-black dark:text-white font-semibold tracking-wide text-sm sm:text-base">
                 STREAMER APPLICATION
               </span>
@@ -216,7 +236,7 @@ const StreamingApplication = () => {
               transition={{ delay: 0.2 }}
               className="text-3xl sm:text-4xl md:text-5xl font-semibold text-black dark:text-white mb-4 sm:mb-6 px-4"
             >
-              Become a <span className="text-purple-500">Vnhax</span> Streamer
+              Become a <span className="text-blue-500">Vnhax</span> Streamer
             </motion.h1>
 
             <motion.p 
@@ -231,8 +251,8 @@ const StreamingApplication = () => {
           </div>
 
           {/* Main Container */}
-          <div className="max-w-4xl mx-auto px-3 sm:px-4 pb-12 sm:pb-16">
-            <div className="grid lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="max-w-6xl mx-auto px-3 sm:px-4 pb-12 sm:pb-16">
+            <div className="grid lg:grid-cols-4 gap-6 sm:gap-8">
               {/* Rules Section */}
               <div className="lg:col-span-1">
                 <div className="bg-white dark:bg-black/50 backdrop-blur-sm rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sticky top-24">
@@ -291,7 +311,7 @@ const StreamingApplication = () => {
               </div>
 
               {/* Application Form */}
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-3">
                 <div className="bg-white dark:bg-black/50 backdrop-blur-sm rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
                   {isSubmitted ? (
                     <motion.div
@@ -326,7 +346,7 @@ const StreamingApplication = () => {
                             agreeToRules: false
                           })
                         }}
-                        className="bg-purple-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-purple-600 transition-colors"
+                        className="bg-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-blue-600 transition-colors"
                       >
                         Submit Another Application
                       </button>
@@ -336,14 +356,20 @@ const StreamingApplication = () => {
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       onSubmit={handleSubmit}
-                      className="space-y-6"
+                      className="space-y-6 sm:space-y-8"
                     >
                       {/* Personal Information */}
-                      <div>
-                        <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Personal Information</h3>
-                        <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-6">
+                        <div>
+                          <h3 className="text-xl sm:text-2xl font-semibold text-black dark:text-white mb-2">Personal Information</h3>
+                          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mb-4">
+                            Basic details about yourself
+                          </p>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               Full Name *
                             </label>
                             <input
@@ -351,12 +377,12 @@ const StreamingApplication = () => {
                               required
                               value={formData.fullName}
                               onChange={(e) => handleInputChange('fullName', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="Enter your full name"
                             />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               WhatsApp Number *
                             </label>
                             <input
@@ -364,15 +390,15 @@ const StreamingApplication = () => {
                               required
                               value={formData.whatsappNumber}
                               onChange={(e) => handleInputChange('whatsappNumber', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="+1 (555) 000-0000"
                             />
                           </div>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-4 mt-4">
+                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               Discord Username *
                             </label>
                             <input
@@ -380,19 +406,19 @@ const StreamingApplication = () => {
                               required
                               value={formData.discordUsername}
                               onChange={(e) => handleInputChange('discordUsername', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="username#1234"
                             />
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               Device Used *
                             </label>
                             <select
                               required
                               value={formData.device}
                               onChange={(e) => handleInputChange('device', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                             >
                               <option value="">Select Device</option>
                               {devices.map(device => (
@@ -404,18 +430,24 @@ const StreamingApplication = () => {
                       </div>
 
                       {/* Technical Details */}
-                      <div>
-                        <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Technical Details</h3>
-                        <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-6">
+                        <div>
+                          <h3 className="text-xl sm:text-2xl font-semibold text-black dark:text-white mb-2">Technical Details</h3>
+                          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mb-4">
+                            Your streaming setup information
+                          </p>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               Internet Speed *
                             </label>
                             <select
                               required
                               value={formData.internetSpeed}
                               onChange={(e) => handleInputChange('internetSpeed', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                             >
                               <option value="">Select Internet Speed</option>
                               {internetSpeeds.map(speed => (
@@ -423,26 +455,49 @@ const StreamingApplication = () => {
                               ))}
                             </select>
                           </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          <div className="relative">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               Country *
                             </label>
-                            <select
-                              required
-                              value={formData.country}
-                              onChange={(e) => handleInputChange('country', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                            >
-                              <option value="">Select Country</option>
-                              {countries.map(country => (
-                                <option key={country} value={country}>{country}</option>
-                              ))}
-                            </select>
+                            <div className="relative">
+                              <input
+                                type="text"
+                                required
+                                value={countrySearch || formData.country}
+                                onChange={(e) => {
+                                  setCountrySearch(e.target.value)
+                                  setShowCountryDropdown(true)
+                                }}
+                                onFocus={() => setShowCountryDropdown(true)}
+                                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base pr-10"
+                                placeholder="Search or select country"
+                              />
+                              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                            </div>
+                            
+                            {showCountryDropdown && (
+                              <div className="absolute z-10 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                                {filteredCountries.map((country) => (
+                                  <div
+                                    key={country}
+                                    className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-sm text-gray-700 dark:text-gray-300"
+                                    onClick={() => handleCountrySelect(country)}
+                                  >
+                                    {country}
+                                  </div>
+                                ))}
+                                {filteredCountries.length === 0 && (
+                                  <div className="px-4 py-2 text-sm text-gray-500 dark:text-gray-400">
+                                    No countries found
+                                  </div>
+                                )}
+                              </div>
+                            )}
                           </div>
                         </div>
 
-                        <div className="mt-4">
-                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                             State/Province *
                           </label>
                           <input
@@ -450,31 +505,37 @@ const StreamingApplication = () => {
                             required
                             value={formData.state}
                             onChange={(e) => handleInputChange('state', e.target.value)}
-                            className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                             placeholder="Enter your state or province"
                           />
                         </div>
                       </div>
 
                       {/* Streaming Platform */}
-                      <div>
-                        <h3 className="text-lg font-semibold text-black dark:text-white mb-4">Streaming Platform</h3>
-                        <div className="mb-4">
-                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                      <div className="space-y-6">
+                        <div>
+                          <h3 className="text-xl sm:text-2xl font-semibold text-black dark:text-white mb-2">Streaming Platform</h3>
+                          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mb-4">
+                            Where will you be streaming?
+                          </p>
+                        </div>
+                        
+                        <div className="mb-4 sm:mb-6">
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3 sm:mb-4">
                             Preferred Streaming Platform *
                           </label>
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
                             {streamingPlatforms.map(platform => (
-                              <label key={platform} className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-500 cursor-pointer transition-all">
+                              <label key={platform} className="flex items-center space-x-2 sm:space-x-3 p-3 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 cursor-pointer transition-all">
                                 <input
                                   type="radio"
                                   name="streamingPlatform"
                                   value={platform}
                                   checked={formData.streamingPlatform === platform}
                                   onChange={(e) => handlePlatformChange(e.target.value)}
-                                  className="w-4 h-4 text-purple-500 focus:ring-purple-500"
+                                  className="w-4 h-4 text-blue-500 focus:ring-blue-500"
                                 />
-                                <span className="text-black dark:text-white text-sm flex-1">
+                                <span className="text-black dark:text-white text-xs sm:text-sm flex-1">
                                   {platform}
                                 </span>
                               </label>
@@ -484,7 +545,7 @@ const StreamingApplication = () => {
 
                         {formData.streamingPlatform && (
                           <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                               {formData.streamingPlatform} Profile Link *
                             </label>
                             <input
@@ -492,7 +553,7 @@ const StreamingApplication = () => {
                               required
                               value={formData.platformLink}
                               onChange={(e) => handleInputChange('platformLink', e.target.value)}
-                              className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder={getPlatformPlaceholder()}
                             />
                           </div>
@@ -500,18 +561,27 @@ const StreamingApplication = () => {
                       </div>
 
                       {/* Agreement */}
-                      <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4">
+                      <div className="bg-gray-50 dark:bg-white/5 rounded-xl sm:rounded-2xl p-4 sm:p-6">
                         <label className="flex items-start space-x-3 cursor-pointer">
                           <input
                             type="checkbox"
                             required
                             checked={formData.agreeToRules}
                             onChange={(e) => handleInputChange('agreeToRules', e.target.checked)}
-                            className="w-4 h-4 text-purple-500 focus:ring-purple-500 mt-1"
+                            className="w-4 h-4 text-blue-500 focus:ring-blue-500 mt-1 flex-shrink-0"
                           />
                           <span className="text-sm text-gray-700 dark:text-gray-300">
                             I have read and agree to follow all Vnhax Streaming Rules. I understand that 
                             violation of these rules may result in permanent ban from the Vnhax community.
+                            By submitting this application, I agree to the{' '}
+                            <a href="https://vnhax.site/terms" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+                              Terms of Service
+                            </a>{' '}
+                            and{' '}
+                            <a href="https://vnhax.site/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+                              Privacy Policy
+                            </a>{' '}
+                            of Vnhax.
                           </span>
                         </label>
                       </div>
@@ -519,7 +589,7 @@ const StreamingApplication = () => {
                       {/* Submit Button */}
                       <button
                         type="submit"
-                        className="w-full bg-purple-500 text-white py-4 rounded-xl font-semibold hover:bg-purple-600 transition-all shadow-lg text-lg"
+                        className="w-full bg-blue-500 text-white py-3 sm:py-4 rounded-xl font-semibold hover:bg-blue-600 transition-all shadow-lg text-base sm:text-lg"
                       >
                         Submit Streaming Application
                       </button>
@@ -575,5 +645,3 @@ const StreamingApplication = () => {
 }
 
 export default StreamingApplication
-
-    
