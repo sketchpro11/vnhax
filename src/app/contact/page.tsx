@@ -7,6 +7,7 @@ import { Footer } from '@/components/ui/footer-section';
 import { Mail, Phone, MapPin, LifeBuoy, ArrowUpRight, MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 import FaqSection from '@/components/sections/faq-section';
+import { NewsletterSection } from '@/components/ui/newsletter-section';
 
 export default function ContactPage() {
     return (
@@ -105,22 +106,7 @@ export default function ContactPage() {
 
                 <FaqSection />
                 
-                {/* Still have questions Section */}
-                <section className="py-16 sm:py-20">
-                     <div className="max-w-4xl mx-auto px-4">
-                        <Card className="bg-muted/30 dark:bg-card/50 p-8 rounded-2xl text-center">
-                             <div className="flex justify-center mb-4">
-                                 <Image src="https://i.pravatar.cc/80" alt="Avatar" width={64} height={64} className="rounded-full" />
-                             </div>
-                             <h3 className="text-2xl font-bold mb-2">Still have questions?</h3>
-                             <p className="text-muted-foreground mb-6">Can't find the answer you're looking for? Please chat to our friendly team.</p>
-                             <div className="flex justify-center gap-4">
-                                <Button variant="outline" size="lg">Documentation <ArrowUpRight className="w-4 h-4 ml-2" /></Button>
-                                <Button size="lg">Get in touch</Button>
-                             </div>
-                        </Card>
-                     </div>
-                </section>
+                <NewsletterSection />
             </div>
             <Footer />
         </div>
