@@ -2,8 +2,8 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import {
 	LucideIcon,
-	PlusIcon,
 } from 'lucide-react';
+import { BorderBeam } from './border-beam';
 
 type ContactInfoProps = React.ComponentProps<'div'> & {
 	icon: LucideIcon;
@@ -31,15 +31,12 @@ export function ContactCard({
 	return (
 		<div
 			className={cn(
-				'bg-card border relative grid h-full w-full shadow md:grid-cols-2 lg:grid-cols-3',
+				'bg-card border relative grid h-full w-full shadow-md rounded-2xl overflow-hidden md:grid-cols-2 lg:grid-cols-3',
 				className,
 			)}
 			{...props}
 		>
-			<PlusIcon className="absolute -top-3 -left-3 h-6 w-6" />
-			<PlusIcon className="absolute -top-3 -right-3 h-6 w-6" />
-			<PlusIcon className="absolute -bottom-3 -left-3 h-6 w-6" />
-			<PlusIcon className="absolute -right-3 -bottom-3 h-6 w-6" />
+            <BorderBeam />
 			<div className="flex flex-col justify-between lg:col-span-2">
 				<div className="relative h-full space-y-4 px-4 py-8 md:p-8">
 					<h1 className="text-3xl font-bold md:text-4xl lg:text-5xl">
@@ -48,7 +45,7 @@ export function ContactCard({
 					<p className="text-muted-foreground max-w-xl text-sm md:text-base lg:text-lg">
 						{description}
 					</p>
-					<div className="grid gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
+					<div className="grid gap-4 pt-4 md:grid md:grid-cols-2 lg:grid-cols-3">
 						{contactInfo?.map((info, index) => (
 							<ContactInfo key={index} {...info} />
 						))}
@@ -57,7 +54,7 @@ export function ContactCard({
 			</div>
 			<div
 				className={cn(
-					'bg-muted/40 flex h-full w-full items-center border-t p-5 md:col-span-1 md:border-t-0 md:border-l',
+					'bg-muted/20 flex h-full w-full items-center border-t p-6 md:col-span-1 md:border-t-0 md:border-l',
 					formSectionClassName,
 				)}
 			>
@@ -75,13 +72,13 @@ function ContactInfo({
 	...props
 }: ContactInfoProps) {
 	return (
-		<div className={cn('flex items-center gap-3 py-3', className)} {...props}>
-			<div className="bg-muted/40 rounded-lg p-3">
-				<Icon className="h-5 w-5" />
+		<div className={cn('flex items-center gap-4 py-2', className)} {...props}>
+			<div className="bg-muted/40 rounded-lg p-3 border">
+				<Icon className="h-5 w-5 text-primary" />
 			</div>
 			<div>
-				<p className="font-medium">{label}</p>
-				<p className="text-muted-foreground text-xs">{value}</p>
+				<p className="font-medium text-foreground">{label}</p>
+				<p className="text-muted-foreground text-sm">{value}</p>
 			</div>
 		</div>
 	);
