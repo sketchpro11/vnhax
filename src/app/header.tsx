@@ -176,7 +176,7 @@ export default function HomeHeader() {
   ];
 
   return (
-    <header className="w-full top-0 z-10 absolute lg:z-10 lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
+    <header className="w-full top-0 z-50 absolute lg:z-50 lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
       <div 
         className="flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border dark:border-neutral-800 border-neutral-200 rounded-xl"
         onMouseLeave={() => {
