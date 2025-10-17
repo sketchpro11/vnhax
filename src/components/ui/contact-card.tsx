@@ -15,9 +15,9 @@ type ContactCardProps = React.ComponentProps<'div'> & {
 	// Content props
 	title?: string;
 	description?: string;
-	phones?: ContactInfoProps[];
-    emails?: ContactInfoProps[];
-    addresses?: ContactInfoProps[];
+	phones?: Omit<ContactInfoProps, 'icon'>[];
+    emails?: Omit<ContactInfoProps, 'icon'>[];
+    addresses?: Omit<ContactInfoProps, 'icon'>[];
 	formSectionClassName?: string;
 };
 
@@ -49,22 +49,28 @@ export function ContactCard({
 					<p className="text-muted-foreground max-w-xl text-sm md:text-base lg:text-lg">
 						{description}
 					</p>
-					<div className="grid gap-4 pt-4 md:grid-cols-3">
-                        <div className="space-y-2">
-                            {phones?.map((info, index) => (
-                                <ContactInfo key={index} {...info} />
-                            ))}
-                        </div>
-                         <div className="space-y-2">
-                            {emails?.map((info, index) => (
-                                <ContactInfo key={index} {...info} />
-                            ))}
-                        </div>
-                         <div className="space-y-2">
-                            {addresses?.map((info, index) => (
-                                <ContactInfo key={index} {...info} />
-                            ))}
-                        </div>
+					<div className="grid gap-4 pt-4 md:grid-cols-2">
+                        {phones && phones.length > 0 && (
+                            <div className="space-y-2">
+                                {phones.map((info, index) => (
+                                    <ContactInfo key={`phone-${index}`} {...info} />
+                                ))}
+                            </div>
+                        )}
+                        {emails && emails.length > 0 && (
+                             <div className="space-y-2">
+                                {emails.map((info, index) => (
+                                    <ContactInfo key={`email-${index}`} {...info} />
+                                ))}
+                            </div>
+                        )}
+                        {addresses && addresses.length > 0 && (
+                            <div className="space-y-2">
+                                {addresses.map((info, index) => (
+                                    <ContactInfo key={`address-${index}`} {...info} />
+                                ))}
+                            </div>
+                        )}
 					</div>
 				</div>
 			</div>
