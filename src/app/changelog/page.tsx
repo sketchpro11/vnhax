@@ -1,7 +1,8 @@
+
 'use client'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
-import { Calendar, Download, Zap, Bug, Sparkles, Shield, ArrowUp, Package } from 'lucide-react'
+import { Calendar, Download, Zap, Bug, Sparkles, Shield, ArrowUp, Package, Code, Globe } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import HomeHeader from '../header'
 import { NewsletterSection } from '@/components/ui/newsletter-section'
