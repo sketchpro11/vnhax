@@ -6,7 +6,7 @@ import Head from 'next/head'
 import HomeHeader from '../header'
 import dynamic from 'next/dynamic'
 import { ContactCard } from '@/components/ui/contact-card'
-import { Phone, Mail, ArrowRight } from 'lucide-react'
+import { Phone, Mail, ArrowRight, Search } from 'lucide-react'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import ShimmerButton from '@/components/ui/shimmer-button'
 import { Textarea } from '@/components/ui/textarea'
@@ -14,6 +14,50 @@ import { Textarea } from '@/components/ui/textarea'
 const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
 const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
 
+// Country data with timezones
+const countriesWithTimezones = [
+  { name: 'United States', timezone: 'EST' },
+  { name: 'United Kingdom', timezone: 'GMT' },
+  { name: 'Canada', timezone: 'EST' },
+  { name: 'Australia', timezone: 'AEST' },
+  { name: 'Germany', timezone: 'CET' },
+  { name: 'France', timezone: 'CET' },
+  { name: 'Japan', timezone: 'JST' },
+  { name: 'Singapore', timezone: 'SGT' },
+  { name: 'UAE', timezone: 'GST' },
+  { name: 'Pakistan', timezone: 'PKT' },
+  { name: 'India', timezone: 'IST' },
+  { name: 'Brazil', timezone: 'BRT' },
+  { name: 'China', timezone: 'CST' },
+  { name: 'South Africa', timezone: 'SAST' },
+  { name: 'Mexico', timezone: 'CST' },
+  { name: 'Russia', timezone: 'MSK' },
+  { name: 'South Korea', timezone: 'KST' },
+  { name: 'Turkey', timezone: 'TRT' },
+  { name: 'Italy', timezone: 'CET' },
+  { name: 'Spain', timezone: 'CET' },
+  { name: 'Netherlands', timezone: 'CET' },
+  { name: 'Sweden', timezone: 'CET' },
+  { name: 'Norway', timezone: 'CET' },
+  { name: 'Denmark', timezone: 'CET' },
+  { name: 'Finland', timezone: 'EET' },
+  { name: 'Poland', timezone: 'CET' },
+  { name: 'Austria', timezone: 'CET' },
+  { name: 'Switzerland', timezone: 'CET' },
+  { name: 'Belgium', timezone: 'CET' },
+  { name: 'Portugal', timezone: 'WET' },
+  { name: 'Ireland', timezone: 'GMT' },
+  { name: 'New Zealand', timezone: 'NZST' },
+  { name: 'Argentina', timezone: 'ART' },
+  { name: 'Chile', timezone: 'CLT' },
+  { name: 'Egypt', timezone: 'EET' },
+  { name: 'Saudi Arabia', timezone: 'AST' },
+  { name: 'Malaysia', timezone: 'MYT' },
+  { name: 'Indonesia', timezone: 'WIB' },
+  { name: 'Thailand', timezone: 'ICT' },
+  { name: 'Vietnam', timezone: 'ICT' },
+  { name: 'Philippines', timezone: 'PHT' }
+];
 
 const PremiumResellerApplication = () => {
   const [currentStep, setCurrentStep] = useState(1)
@@ -45,6 +89,24 @@ const PremiumResellerApplication = () => {
   })
 
   const [stepHeights, setStepHeights] = useState<number[]>([])
+  const [countrySearch, setCountrySearch] = useState('')
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false)
+
+  // Filter countries based on search
+  const filteredCountries = countriesWithTimezones.filter(country =>
+    country.name.toLowerCase().includes(countrySearch.toLowerCase())
+  )
+
+  // Handle country selection
+  const handleCountrySelect = (countryName: string) => {
+    const selectedCountry = countriesWithTimezones.find(c => c.name === countryName)
+    if (selectedCountry) {
+      updateFormData('personal', 'country', countryName)
+      updateFormData('personal', 'timezone', selectedCountry.timezone)
+      setCountrySearch('')
+      setShowCountryDropdown(false)
+    }
+  }
 
   // Calculate heights for equal card sizing
   useEffect(() => {
@@ -77,37 +139,92 @@ const PremiumResellerApplication = () => {
 
   const packages = [
     {
-      id: 'starter',
-      name: 'Starter',
-      price: '$499',
-      duration: '/month',
-      features: ['Up to 100 keys/month', 'Basic Support', 'Standard Dashboard', 'Email Support'],
+      id: 'bronze',
+      name: 'Bronze',
+      price: '$50',
+      duration: 'Minimum Recharge',
+      features: [
+        'Day Key: $1.50',
+        'Week Key: $5.00', 
+        'Month Key: $10.00',
+        'Dedicated Manager',
+        'White Label',
+        'Custom Integration',
+        'SLA Guarantee',
+        'Premium Support',
+        '24/7 Chat',
+        'Standard Dashboard',
+        'Email Support'
+      ],
       recommended: false,
-      color: 'from-gray-500 to-gray-700'
+      color: 'from-amber-600 to-amber-800'
     },
     {
-      id: 'professional',
-      name: 'Professional', 
-      price: '$999',
-      duration: '/month',
-      features: ['Up to 500 keys/month', 'Priority Support', 'Advanced Analytics', 'API Access', '24/7 Chat'],
+      id: 'platinum',
+      name: 'Platinum',
+      price: '$70',
+      duration: 'Minimum Recharge',
+      features: [
+        'Day Key: $1.00',
+        'Week Key: $4.00',
+        'Month Key: $9.00',
+        'Dedicated Manager',
+        'White Label',
+        'Custom Integration',
+        'SLA Guarantee',
+        'Premium Support',
+        '24/7 Chat',
+        'Standard Dashboard',
+        'Email Support'
+      ],
+      recommended: false,
+      color: 'from-gray-400 to-gray-600'
+    },
+    {
+      id: 'silver',
+      name: 'Silver',
+      price: '$100',
+      duration: 'Minimum Recharge',
+      features: [
+        'Day Key: $0.70',
+        'Week Key: $3.00',
+        'Month Key: $8.00',
+        'Dedicated Manager',
+        'White Label',
+        'Custom Integration',
+        'SLA Guarantee',
+        'Premium Support',
+        '24/7 Chat',
+        'Standard Dashboard',
+        'Email Support'
+      ],
+      recommended: false,
+      color: 'from-gray-300 to-gray-500'
+    },
+    {
+      id: 'gold',
+      name: 'Gold (Best Value)',
+      price: '$150',
+      duration: 'Minimum Recharge',
+      features: [
+        'Day Key: $0.50',
+        'Week Key: $2.00',
+        'Month Key: $7.00',
+        '🎁 Bonus: +2 Day Keys',
+        '🎁 Bonus: +2 Week Keys',
+        '🎁 Bonus: +2 Month Keys',
+        'Dedicated Manager',
+        'White Label',
+        'Custom Integration',
+        'SLA Guarantee',
+        'Premium Support',
+        '24/7 Chat',
+        'Standard Dashboard',
+        'Email Support'
+      ],
       recommended: true,
-      color: 'from-blue-500 to-purple-600'
-    },
-    {
-      id: 'enterprise',
-      name: 'Enterprise',
-      price: '$1,999',
-      duration: '/month',
-      features: ['Unlimited Keys', 'Dedicated Manager', 'White Label', 'Custom Integration', 'SLA Guarantee', 'Premium Support'],
-      recommended: false,
-      color: 'from-amber-500 to-orange-600'
+      color: 'from-amber-500 to-yellow-500'
     }
-  ]
-
-  const countries = [
-    'United States', 'United Kingdom', 'Canada', 'Australia', 'Germany', 
-    'France', 'Japan', 'Singapore', 'UAE', 'Pakistan', 'India'
   ]
 
   const businessTypes = [
@@ -491,21 +608,44 @@ const PremiumResellerApplication = () => {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                              <div>
+                              <div className="relative">
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
                                   Country *
                                 </label>
-                                <select
-                                  required
-                                  value={formData.personal.country}
-                                  onChange={(e) => updateFormData('personal', 'country', e.target.value)}
-                                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
-                                >
-                                  <option value="">Select Country</option>
-                                  {countries.map(country => (
-                                    <option key={country} value={country}>{country}</option>
-                                  ))}
-                                </select>
+                                <div className="relative">
+                                  <input
+                                    type="text"
+                                    required
+                                    value={countrySearch || formData.personal.country}
+                                    onChange={(e) => {
+                                      setCountrySearch(e.target.value)
+                                      setShowCountryDropdown(true)
+                                    }}
+                                    onFocus={() => setShowCountryDropdown(true)}
+                                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base pr-10"
+                                    placeholder="Search or select country"
+                                  />
+                                  <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                </div>
+                                
+                                {showCountryDropdown && (
+                                  <div className="absolute z-10 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                                    {filteredCountries.map((country) => (
+                                      <div
+                                        key={country.name}
+                                        className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-sm text-gray-700 dark:text-gray-300"
+                                        onClick={() => handleCountrySelect(country.name)}
+                                      >
+                                        {country.name}
+                                      </div>
+                                    ))}
+                                    {filteredCountries.length === 0 && (
+                                      <div className="px-4 py-2 text-sm text-gray-500 dark:text-gray-400">
+                                        No countries found
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
                               </div>
                               <div>
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 sm:mb-3">
@@ -521,6 +661,10 @@ const PremiumResellerApplication = () => {
                                   <option value="PST">Pacific Time (PST)</option>
                                   <option value="GMT">Greenwich Mean Time (GMT)</option>
                                   <option value="CET">Central European Time (CET)</option>
+                                  <option value="AEST">Australian Eastern Time (AEST)</option>
+                                  <option value="JST">Japan Standard Time (JST)</option>
+                                  <option value="IST">Indian Standard Time (IST)</option>
+                                  <option value="PKT">Pakistan Standard Time (PKT)</option>
                                 </select>
                               </div>
                             </div>
@@ -728,7 +872,7 @@ const PremiumResellerApplication = () => {
                               </p>
                             </div>
 
-                            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+                            <div className="grid md:grid-cols-2 xl:grid-cols-2 gap-4 sm:gap-6">
                               {packages.map((pkg) => (
                                 <motion.div
                                   key={pkg.id}
@@ -742,8 +886,8 @@ const PremiumResellerApplication = () => {
                                 >
                                   {pkg.recommended && (
                                     <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                                      <div className="bg-blue-500 text-white px-2 sm:px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">
-                                        RECOMMENDED
+                                      <div className="bg-yellow-500 text-white px-2 sm:px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">
+                                        BEST VALUE
                                       </div>
                                     </div>
                                   )}
@@ -847,7 +991,7 @@ const PremiumResellerApplication = () => {
                                   <div>
                                     <div className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm">Location</div>
                                     <div className="text-black dark:text-white font-medium text-sm sm:text-base">
-                                      {formData.personal.country}
+                                      {formData.personal.country} ({formData.personal.timezone})
                                     </div>
                                   </div>
                                 </div>
@@ -994,3 +1138,4 @@ const PremiumResellerApplication = () => {
 
 export default PremiumResellerApplication
 
+    
