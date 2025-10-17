@@ -74,14 +74,14 @@ export default function ContactPage() {
                 <ContactCard
                     className="max-w-6xl mx-auto"
                     phones={[
-                        { icon: Phone, label: 'WhatsApp', value: '+1 (555) 111-2222' },
-                        { icon: Phone, label: 'WhatsApp 2', value: '+1 (555) 333-4444' },
-                        { icon: Phone, label: 'Landline', value: '+1 (555) 555-6666' },
+                        { icon: Phone, label: 'Support', value: '+92 335 5448505' },
+                        { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
+                        { icon: Phone, label: 'General', value: '+447532830145' },
                     ]}
                     emails={[
-                        { icon: Mail, label: 'Sales', value: 'sales@vnhax.com' },
+                        { icon: Mail, label: 'Sales', value: 'sales@vnhax.site' },
                         { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
-                        { icon: Mail, label: 'General', value: 'contact@vnhax.com' },
+                        { icon: Mail, label: 'General', value: 'info@vnhax.com' },
                     ]}
                 >
                     <form className="space-y-4 w-full">
