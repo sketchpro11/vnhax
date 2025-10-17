@@ -1,3 +1,4 @@
+
 'use client'
 import Head from 'next/head'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -316,7 +317,7 @@ export default function ChangelogPage() {
           </section>
 
           {/* Main Content */}
-          <section className="pb-16 px-4 sm:px-6">
+          <section className="pb-24 px-4 sm:px-6">
             <div className="max-w-6xl mx-auto">
               {/* Filters - Mobile Optimized */}
               <motion.div
