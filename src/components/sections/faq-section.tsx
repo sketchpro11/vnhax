@@ -238,7 +238,7 @@ const FaqSection = () => {
 
     return (
         <motion.section 
-            className="relative py-16 md:py-24"
+            className="relative py-12 md:py-16"
             variants={sectionVariants}
             initial="hidden"
             whileInView="visible"
