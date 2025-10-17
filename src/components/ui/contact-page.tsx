@@ -44,7 +44,7 @@ export function ContactPage() {
 
 	return (
 		<div className="min-h-screen w-full">
-			<div className="mx-auto h-full max-w-6xl lg:border-x">
+			<div className="mx-auto h-full max-w-6xl">
 				<div
 					aria-hidden
 					className="absolute inset-0 isolate -z-10 opacity-80 contain-strict"
