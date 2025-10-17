@@ -7,8 +7,8 @@ import { NewsletterSection } from '@/components/ui/newsletter-section'
 import { Footer } from '@/components/ui/footer-section'
 
 export default function PrivacyPolicy() {
-  const currentDate = "Friday, 21 February 2025"
-  const companyAddress = "I-9, Islamabad"
+  const currentDate = "Saturday, 18 October 2025"
+  const companyAddress = "Street: 4 The Beeches, Woodville, Glanmire, Ireland"
 
   return (
     <>
@@ -391,3 +391,5 @@ export default function PrivacyPolicy() {
     </>
   )
 }
+
+    
