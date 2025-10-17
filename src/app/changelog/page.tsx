@@ -457,7 +457,9 @@ export default function ChangelogPage() {
                 </motion.div>
               )}
 
-             <DynamicNewsletterSection />
+              <div className="mt-16">
+                 <DynamicNewsletterSection />
+              </div>
             </div>
           </section>
           <DynamicFooter />
