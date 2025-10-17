@@ -73,7 +73,9 @@ export default function ContactPage() {
                 <ContactCard
                     className="max-w-6xl mx-auto"
                     contactInfo={[
-                        { icon: Phone, label: 'Phone', value: '+1 (555) 123-4567' },
+                        { icon: Phone, label: 'WhatsApp', value: '+1 (555) 111-2222' },
+                        { icon: Phone, label: 'WhatsApp 2', value: '+1 (555) 333-4444' },
+                        { icon: Phone, label: 'Landline', value: '+1 (555) 555-6666' },
                         { icon: Mail, label: 'Email', value: 'contact@vnhax.com' },
                         { icon: MapPin, label: 'Location', value: '123 Gaming Lane, Suite 100' }
                     ]}
