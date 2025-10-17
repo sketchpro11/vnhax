@@ -650,7 +650,7 @@ const PremiumResellerApplication = () => {
                                     <input
                                       type="checkbox"
                                       value={platform}
-                                      checked={formData.platforms.secondary.includes(platform)}
+                                      checked={(formData.platforms.secondary as any).includes(platform)}
                                       onChange={(e) => {
                                         const updated = e.target.checked
                                           ? [...(formData.platforms.secondary as any), platform]
@@ -947,5 +947,3 @@ const PremiumResellerApplication = () => {
 }
 
 export default PremiumResellerApplication
-
-    
