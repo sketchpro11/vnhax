@@ -71,8 +71,8 @@ const productCards = [
   ];
 
   const legalLinks = [
-      { title: "About Us", href: "/legal/about", icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={18} height={18} /> },
-      { title: "Contact Us", href: "/legal/contact", icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={18} height={18} /> },
+      { title: "About Us", href: "/about", icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={18} height={18} /> },
+      { title: "Contact Us", href: "/contact", icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={18} height={18} /> },
       { title: "Sitemap", href: "/legal/sitemap", icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={18} height={18} /> },
       { title: "Blog", href: "/legal/blog", icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={18} height={18} /> },
       { title: "FAQ", href: "/legal/faq", icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={18} height={18} /> },
@@ -310,3 +310,5 @@ export const MobileNavDrawer = ({
     </Sheet>
   );
 };
+
+    
