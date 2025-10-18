@@ -7,6 +7,7 @@ import HomeHeader from '../header'
 import { NewsletterSection } from '@/components/ui/newsletter-section'
 import { Footer } from '@/components/ui/footer-section'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 
 
 const DynamicNewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
@@ -531,9 +532,11 @@ export default function ChangelogPage() {
                       Need help with this update? Contact our support team.
                     </p>
                     <div className="flex gap-3">
-                      <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
-                        Contact Support
-                      </button>
+                       <Link href="/contact">
+                        <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                            Contact Support
+                        </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
