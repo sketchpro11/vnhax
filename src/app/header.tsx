@@ -406,7 +406,7 @@ export default function HomeHeader() {
                 <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {legalLargeCards.map((card) => (
                     <Link href={card.href} key={card.title}>
-                        <Card className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card">
+                        <Card className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card h-full">
                         <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
                             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
                             <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -425,7 +425,7 @@ export default function HomeHeader() {
                   <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {legalBottomCards.map((card, index) => (
                       <Link href={card.href} key={card.title}>
-                        <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
+                        <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card h-full">
                           <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                             <div>
                                 <CardTitle className="text-base font-headline">{card.title}</CardTitle>
@@ -441,7 +441,7 @@ export default function HomeHeader() {
                 <div className="grid grid-cols-1 gap-2">
                   {legalRightCards.map((card, index) => (
                     <Link href={card.href} key={card.title}>
-                      <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card">
+                      <Card className="group hover:shadow-lg transition-transform duration-300 hover:-translate-y-1 bg-white dark:bg-card h-full">
                         <CardHeader className="flex flex-row items-center justify-between w-full h-full">
                             <div>
                                 <CardTitle className="font-headline">{card.title}</CardTitle>
