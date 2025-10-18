@@ -14,6 +14,8 @@ const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-secti
 const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
 
 const DownloadsPage = () => {
+  const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
+
   const downloadItems = [
     // Left Column - 7 Items
     {
@@ -182,10 +184,22 @@ const DownloadsPage = () => {
     }
   }
 
+  const handleCardHover = (itemId: string, isHovering: boolean) => {
+    setFlippedCards(prev => {
+      const newSet = new Set(prev);
+      if (isHovering) {
+        newSet.add(itemId);
+      } else {
+        newSet.delete(itemId);
+      }
+      return newSet;
+    });
+  };
+
   return (
     <>
       <Head>
-        <title>Downloads - Vnhax Tools & Drivers | Premium Gaming Software</title>
+        <title>Drivers and Tools - Vnhax | Premium Gaming Software</title>
         <meta 
           name="description" 
           content="Download Vnhax premium gaming tools, bypass software, drivers, and utilities. Free safe downloads for enhanced gaming performance." 
@@ -233,258 +247,172 @@ const DownloadsPage = () => {
         />
       </Head>
 
-      <div className="min-h-screen bg-white dark:bg-black relative">
+      <div className="min-h-screen bg-black relative overflow-hidden">
         <HomeHeader />
         
-        {/* Clean Background */}
-        <div className="absolute inset-0 -z-0 h-full w-full bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-black"></div>
+        {/* Black Background with subtle gradient */}
+        <div className="absolute inset-0 -z-0 h-full w-full bg-gradient-to-b from-black via-gray-900 to-black"></div>
 
-        <main className="relative z-10 pt-28 sm:pt-32">
-          {/* Header Section */}
-          <div className="text-center pb-12 px-4">
-            <motion.div
+        <main className="relative z-10 pt-20 sm:pt-24 pb-16">
+          {/* Header Section - Matching the image exactly */}
+          <div className="text-center pb-8 px-4">
+            <motion.h1 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-3 bg-blue-50 dark:bg-blue-900/20 backdrop-blur-sm rounded-2xl px-6 py-3 mb-8 border border-blue-200 dark:border-blue-800 mx-auto"
+              className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4"
             >
-              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-              <span className="text-blue-700 dark:text-blue-300 font-semibold tracking-wide text-base">
-                PREMIUM DOWNLOADS
-              </span>
-            </motion.div>
-
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6"
-            >
-              VNHAX <span className="text-blue-600 dark:text-blue-400">TOOLS</span>
+              DRIVERS AND TOOLS
             </motion.h1>
-
+            
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed"
+              transition={{ delay: 0.1 }}
+              className="text-lg sm:text-xl text-gray-300"
             >
-              Download premium gaming tools, bypass software, and drivers. 
-              All tools are free, safe, and optimized for maximum performance.
+              Winrar Files Password: 1 2 3
             </motion.p>
           </div>
 
-          {/* Downloads Grid */}
-          <div className="max-w-7xl mx-auto px-6 pb-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Downloads Grid - Two columns matching the image */}
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
               
               {/* Left Column */}
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-5">
                 {leftItems.map((item, index) => (
                   <motion.div
                     key={item.id}
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group"
+                    transition={{ delay: index * 0.05 }}
+                    className="relative h-16 sm:h-20"
+                    style={{ perspective: "1000px" }}
+                    onMouseEnter={() => handleCardHover(item.id, true)}
+                    onMouseLeave={() => handleCardHover(item.id, false)}
                   >
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-2xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl">
-                          {item.icon}
-                        </div>
-                        
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between mb-2">
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                              {item.title}
-                            </h3>
-                            <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium px-3 py-1 rounded-full ml-2 whitespace-nowrap">
-                              {item.category}
-                            </span>
-                          </div>
-                          
-                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
-                            {item.description}
-                          </p>
-                          
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                              <span className="font-medium">{item.fileSize}</span>
-                              <span className="text-gray-300 dark:text-gray-600">•</span>
-                              <span>v{item.version}</span>
-                            </div>
-                            
-                            <motion.button
-                              whileHover={{ scale: 1.02 }}
-                              whileTap={{ scale: 0.98 }}
-                              onClick={(e) => handleDownload(item, e)}
-                              className={`px-6 py-3 rounded-xl font-semibold text-white transition-all flex items-center gap-2 ${
-                                item.video 
-                                  ? 'bg-green-500 hover:bg-green-600' 
-                                  : 'bg-blue-500 hover:bg-blue-600'
-                              } shadow-lg`}
-                            >
-                              {item.video ? (
-                                <>
-                                  <Play size={18} />
-                                  Watch Video
-                                </>
-                              ) : item.external ? (
-                                <>
-                                  <ExternalLink size={18} />
-                                  Download
-                                </>
-                              ) : (
-                                <>
-                                  <Download size={18} />
-                                  Download Now
-                                </>
-                              )}
-                            </motion.button>
-                          </div>
-                        </div>
+                    <motion.div
+                      className="absolute inset-0 w-full h-full transition-all duration-500"
+                      style={{ 
+                        transformStyle: "preserve-3d",
+                        transform: flippedCards.has(item.id) ? "rotateY(180deg)" : "rotateY(0deg)"
+                      }}
+                    >
+                      {/* Front of card - Purple button */}
+                      <div 
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg sm:rounded-xl flex items-center justify-center px-4 cursor-pointer shadow-lg"
+                        style={{ backfaceVisibility: "hidden" }}
+                      >
+                        <h3 className="text-white font-bold text-sm sm:text-base md:text-lg text-center">{item.title}</h3>
                       </div>
-                    </div>
+                      
+                      {/* Back of card - Download button */}
+                      <div 
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-700 to-purple-800 rounded-lg sm:rounded-xl flex items-center justify-center px-4 shadow-lg"
+                        style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                      >
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          onClick={(e) => handleDownload(item, e)}
+                          className="bg-white text-purple-800 font-bold py-2 px-4 sm:py-3 sm:px-6 rounded-lg flex items-center gap-2 text-sm sm:text-base"
+                        >
+                          {item.video ? (
+                            <>
+                              <Play size={16} />
+                              Watch
+                            </>
+                          ) : item.external ? (
+                            <>
+                              <ExternalLink size={16} />
+                              Download
+                            </>
+                          ) : (
+                            <>
+                              <Download size={16} />
+                              Download
+                            </>
+                          )}
+                        </motion.button>
+                      </div>
+                    </motion.div>
                   </motion.div>
                 ))}
               </div>
 
               {/* Right Column */}
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-5">
                 {rightItems.map((item, index) => (
                   <motion.div
                     key={item.id}
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="group"
+                    transition={{ delay: index * 0.05 }}
+                    className="relative h-16 sm:h-20"
+                    style={{ perspective: "1000px" }}
+                    onMouseEnter={() => handleCardHover(item.id, true)}
+                    onMouseLeave={() => handleCardHover(item.id, false)}
                   >
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-2xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl">
-                          {item.icon}
-                        </div>
-                        
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between mb-2">
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                              {item.title}
-                            </h3>
-                            <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium px-3 py-1 rounded-full ml-2 whitespace-nowrap">
-                              {item.category}
-                            </span>
-                          </div>
-                          
-                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
-                            {item.description}
-                          </p>
-                          
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                              <span className="font-medium">{item.fileSize}</span>
-                              <span className="text-gray-300 dark:text-gray-600">•</span>
-                              <span>v{item.version}</span>
-                            </div>
-                            
-                            <motion.button
-                              whileHover={{ scale: 1.02 }}
-                              whileTap={{ scale: 0.98 }}
-                              onClick={(e) => handleDownload(item, e)}
-                              className={`px-6 py-3 rounded-xl font-semibold text-white transition-all flex items-center gap-2 ${
-                                item.video 
-                                  ? 'bg-green-500 hover:bg-green-600' 
-                                  : 'bg-blue-500 hover:bg-blue-600'
-                              } shadow-lg`}
-                            >
-                              {item.video ? (
-                                <>
-                                  <Play size={18} />
-                                  Watch Video
-                                </>
-                              ) : item.external ? (
-                                <>
-                                  <ExternalLink size={18} />
-                                  Download
-                                </>
-                              ) : (
-                                <>
-                                  <Download size={18} />
-                                  Download Now
-                                </>
-                              )}
-                            </motion.button>
-                          </div>
-                        </div>
+                    <motion.div
+                      className="absolute inset-0 w-full h-full transition-all duration-500"
+                      style={{ 
+                        transformStyle: "preserve-3d",
+                        transform: flippedCards.has(item.id) ? "rotateY(180deg)" : "rotateY(0deg)"
+                      }}
+                    >
+                      {/* Front of card - Purple button */}
+                      <div 
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg sm:rounded-xl flex items-center justify-center px-4 cursor-pointer shadow-lg"
+                        style={{ backfaceVisibility: "hidden" }}
+                      >
+                        <h3 className="text-white font-bold text-sm sm:text-base md:text-lg text-center">{item.title}</h3>
                       </div>
-                    </div>
+                      
+                      {/* Back of card - Download button */}
+                      <div 
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-700 to-purple-800 rounded-lg sm:rounded-xl flex items-center justify-center px-4 shadow-lg"
+                        style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                      >
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          onClick={(e) => handleDownload(item, e)}
+                          className="bg-white text-purple-800 font-bold py-2 px-4 sm:py-3 sm:px-6 rounded-lg flex items-center gap-2 text-sm sm:text-base"
+                        >
+                          {item.video ? (
+                            <>
+                              <Play size={16} />
+                              Watch
+                            </>
+                          ) : item.external ? (
+                            <>
+                              <ExternalLink size={16} />
+                              Download
+                            </>
+                          ) : (
+                            <>
+                              <Download size={16} />
+                              Download
+                            </>
+                          )}
+                        </motion.button>
+                      </div>
+                    </motion.div>
                   </motion.div>
                 ))}
               </div>
             </div>
 
-            {/* Trust Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="mt-20 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl p-8 sm:p-12"
-            >
-              <div className="text-center mb-12">
-                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-                  Why Choose VNHAX Tools?
-                </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                  Premium quality tools trusted by thousands of gamers worldwide
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <span className="text-3xl">🛡️</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">100% Safe & Secure</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">
-                    All tools are thoroughly tested and completely virus-free
-                  </p>
-                </div>
-                
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <span className="text-3xl">⚡</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">High Performance</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">
-                    Optimized for maximum gaming performance and FPS
-                  </p>
-                </div>
-                
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-purple-100 dark:bg-purple-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <span className="text-3xl">🆓</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Completely Free</h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">
-                    No hidden costs, subscriptions, or premium tiers
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Ad Space */}
-            <div className="mt-12 text-center">
-              <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-8 min-h-[120px] flex items-center justify-center">
-                <p className="text-gray-500 dark:text-gray-400 text-sm">
-                  Advertisement Space - Optimized for Google AdSense
-                </p>
-              </div>
+            {/* VN Logo - Bottom right corner */}
+            <div className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center shadow-lg z-20">
+              <span className="text-white font-bold text-xl">VN</span>
             </div>
           </div>
 
-          {/* Contact Section */}
-          <div className="mt-20">
+          {/* Contact Section - Simplified for mobile */}
+          <div className="mt-16 px-4 sm:px-6 lg:px-8">
             <ContactCard
-              className="max-w-6xl mx-auto"
+              className="max-w-4xl mx-auto"
               phones={[
                   { icon: Phone, label: 'Support', value: '+92 335 5448505' },
                   { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
@@ -497,13 +425,13 @@ const DownloadsPage = () => {
               ]}
             >
               <form className="space-y-4 w-full">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <AnimatedBeamInput placeholder="First Name" />
                       <AnimatedBeamInput placeholder="Last Name" />
                   </div>
                   <AnimatedBeamInput type="email" placeholder="Email Address" />
                   <AnimatedBeamInput placeholder="Subject" />
-                  <Textarea placeholder="Your Message" rows={4} className="bg-white dark:bg-gray-900"/>
+                  <Textarea placeholder="Your Message" rows={4} className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"/>
                   <ShimmerButton
                       type="submit"
                       background="hsl(var(--primary))"
