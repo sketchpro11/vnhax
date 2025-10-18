@@ -1,7 +1,7 @@
 'use client'
 import Head from 'next/head'
 import { motion } from 'framer-motion'
-import { Home, BookOpen, Shield, FileText, Users, Phone, Rss, Briefcase, Code, Star, Box, Compass, Newspaper, MessageSquare, History, AlertTriangle, UserPlus, Info, Handshake } from 'lucide-react'
+import { Home, BookOpen, Shield, FileText, Users, Phone, Rss, Briefcase, Code, Star, Box, Compass, Newspaper, MessageSquare, History, AlertTriangle, UserPlus, Info, Handshake, HelpCircle } from 'lucide-react'
 import HomeHeader from '../header'
 import { NewsletterSection } from '@/components/ui/newsletter-section'
 import { Footer } from '@/components/ui/footer-section'
