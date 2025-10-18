@@ -36,7 +36,7 @@ const footerLinks: FooterSection[] = [
 			{ title: 'Blog', href: '/blog' },
 			{ title: 'Reseller', href: '/reseller' },
 			{ title: 'Streaming', href: '/streaming' },
-			{ title: 'Social Media', href: '/social-media' },
+			{ title: 'Content Creator', href: '/content-creator' },
 		],
 	},
 	{

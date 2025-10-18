@@ -97,9 +97,9 @@ export default function HomeHeader() {
       icon: <Image src="https://iili.io/KN0FSPR.png" alt="Apply Streaming" width={20} height={20} />,
     },
     {
-      title: "Apply Social Media",
-      href: "/social-media",
-      icon: <Image src="https://iili.io/KN0f2dN.png" alt="Apply Social Media" width={20} height={20} />,
+      title: "Apply Content Creator",
+      href: "/content-creator",
+      icon: <Image src="https://iili.io/KN0f2dN.png" alt="Apply Content Creator" width={20} height={20} />,
     },
   ];
 
