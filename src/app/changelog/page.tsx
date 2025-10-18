@@ -1,4 +1,3 @@
-
 'use client'
 import Head from 'next/head'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -389,10 +388,6 @@ export default function ChangelogPage() {
 
                           {/* Action Buttons - Stack on mobile */}
                           <div className="flex flex-col xs:flex-row gap-2 sm:gap-3">
-                            <button className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition-all duration-300 flex items-center gap-2 justify-center text-sm sm:text-base">
-                              <Download className="w-4 h-4" />
-                              Download Update
-                            </button>
                             <button 
                               onClick={() => openReleaseNotes(update)}
                               className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 flex items-center gap-2 justify-center text-sm sm:text-base"
@@ -425,7 +420,7 @@ export default function ChangelogPage() {
                 </motion.div>
               )}
 
-              <div className="mt-16">
+              <div className="mt-24">
                  <DynamicNewsletterSection />
               </div>
             </div>
@@ -539,9 +534,6 @@ export default function ChangelogPage() {
                       <button className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
                         Contact Support
                       </button>
-                      <button className="bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-                        Download Now
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -553,5 +545,3 @@ export default function ChangelogPage() {
     </>
   )
 }
-
-    
