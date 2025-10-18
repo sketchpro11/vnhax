@@ -4,7 +4,7 @@ import Head from 'next/head'
 import HomeHeader from '../header'
 import dynamic from 'next/dynamic'
 import { ContactCard } from '@/components/ui/contact-card'
-import { Phone, Mail, ArrowRight, Download, ExternalLink } from 'lucide-react'
+import { Phone, Mail, ArrowRight, Download, ExternalLink, Play } from 'lucide-react'
 import AnimatedBeamInput from '@/components/ui/animated-beam-input'
 import ShimmerButton from '@/components/ui/shimmer-button'
 import { Textarea } from '@/components/ui/textarea'
@@ -14,64 +14,136 @@ const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-secti
 const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
 
 const DownloadsPage = () => {
-  const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set())
-
   const downloadItems = [
-    // Left Side - 7 Items (exactly as in your image)
+    // Left Column - 7 Items
     {
-      id: 'whax-camedriver',
-      title: 'WHAX CAMEDRIVER',
-      description: 'Advanced camera driver for enhanced gaming experience and optimized performance',
-      icon: '📷',
-      downloadUrl: '/downloads/whax-camedriver.zip',
-      fileSize: '45.2 MB',
-      version: 'v2.1.4',
-      category: 'Drivers'
+      id: 'vnhax-cmd',
+      title: 'VNHAX CMD 4.0',
+      description: 'If you want to download VNHAX CMD bypass, click here.',
+      icon: '⚡',
+      downloadUrl: '/downloads/vnhax-cmd.zip',
+      fileSize: '85.2 MB',
+      version: 'v4.0.1',
+      category: 'Bypass'
     },
     {
-      id: 'ad-runtime-tools',
-      title: 'AD RUNTIME TOOLS',
-      description: 'Essential runtime tools for ad management and performance optimization',
-      icon: '⚡',
-      downloadUrl: '/downloads/ad-runtime-tools.exe',
-      fileSize: '32.7 MB',
-      version: 'v1.8.2',
+      id: 'vnhax-imgui',
+      title: 'VNHAX IMGUI 4.0',
+      description: 'If you want to download VNHAX IMGUI BYPASS, click here.',
+      icon: '🎮',
+      downloadUrl: '/downloads/vnhax-imgui.zip',
+      fileSize: '92.7 MB',
+      version: 'v4.0.1',
+      category: 'Bypass'
+    },
+    {
+      id: 'setup-bypass',
+      title: 'SETUP BYPASS',
+      description: 'Watch video how to set up VNHAX Bypass and hack, click here.',
+      icon: '📺',
+      downloadUrl: 'https://youtube.com/watch?v=setup-bypass',
+      fileSize: 'Video Guide',
+      version: 'Tutorial',
+      category: 'Guide',
+      external: true,
+      video: true
+    },
+    {
+      id: 'gameloop-32bit',
+      title: 'GAMELOOP 32 BIT',
+      description: 'Optimized Gameloop emulator for better performance',
+      icon: '🎯',
+      downloadUrl: '/downloads/gameloop-32bit.exe',
+      fileSize: '512.4 MB',
+      version: 'v7.1.0',
+      category: 'Emulator'
+    },
+    {
+      id: 'ultra-viewer',
+      title: 'ULTRA VIEWER V6.6',
+      description: 'Advanced remote desktop and viewing tool',
+      icon: '👁️',
+      downloadUrl: '/downloads/ultra-viewer.exe',
+      fileSize: '28.9 MB',
+      version: 'v6.6.0',
       category: 'Tools'
     },
     {
-      id: 'dryice-spoofer-tool',
-      title: 'DRYICE SPOOFER TOOL',
-      description: 'Advanced hardware spoofer for enhanced privacy and security',
-      icon: '❄️',
-      downloadUrl: '/downloads/dryice-spoofer.zip',
-      fileSize: '68.9 MB',
-      version: 'v3.0.1',
+      id: 'revo-uninstaller',
+      title: 'REVO UNINSTALLER',
+      description: 'Complete software uninstallation tool',
+      icon: '🧹',
+      downloadUrl: '/downloads/revo-uninstaller.exe',
+      fileSize: '45.6 MB',
+      version: 'v2.4.5',
+      category: 'Tools'
+    },
+    {
+      id: 'vnhax-bypass-tools',
+      title: 'VNHAX BYPASS TOOLS',
+      description: 'Complete bypass toolkit for enhanced security',
+      icon: '🛡️',
+      downloadUrl: '/downloads/vnhax-bypass-tools.zip',
+      fileSize: '156.3 MB',
+      version: 'v3.2.1',
+      category: 'Security'
+    },
+
+    // Right Column - 7 Items
+    {
+      id: 'vnhax-game-driver',
+      title: 'VNHAX GAME DRIVER',
+      description: 'Advanced game driver for optimal performance',
+      icon: '🚀',
+      downloadUrl: '/downloads/vnhax-game-driver.zip',
+      fileSize: '78.9 MB',
+      version: 'v2.8.3',
+      category: 'Drivers'
+    },
+    {
+      id: 'aio-runtime-tools',
+      title: 'AIO RUNTIME TOOLS',
+      description: 'All-in-one runtime tools collection',
+      icon: '🛠️',
+      downloadUrl: '/downloads/aio-runtime-tools.exe',
+      fileSize: '124.7 MB',
+      version: 'v1.9.4',
+      category: 'Tools'
+    },
+    {
+      id: 'device-spoofer',
+      title: 'DEVICE SPOOFER TOOL',
+      description: 'Advanced device fingerprint spoofer',
+      icon: '🎭',
+      downloadUrl: '/downloads/device-spoofer.zip',
+      fileSize: '68.5 MB',
+      version: 'v3.1.2',
       category: 'Security'
     },
     {
       id: 'internet-socket-reset',
       title: 'INTERNET SOCKET RESET',
-      description: 'Network socket reset tool for fixing connection issues and optimizing speed',
+      description: 'Network socket reset and optimization tool',
       icon: '🌐',
       downloadUrl: '/downloads/socket-reset.exe',
-      fileSize: '15.3 MB',
-      version: 'v1.2.0',
+      fileSize: '15.8 MB',
+      version: 'v1.3.0',
       category: 'Network'
     },
     {
       id: 'pubg-game-versions',
       title: 'PUBG GAME VERSIONS',
-      description: 'Latest PUBG game versions and updates with optimized configurations',
-      icon: '🎮',
+      description: 'Latest PUBG game versions with optimizations',
+      icon: '📦',
       downloadUrl: '/downloads/pubg-versions.zip',
-      fileSize: '2.1 GB',
-      version: 'v2.9.4',
+      fileSize: '2.4 GB',
+      version: 'v2.9.5',
       category: 'Games'
     },
     {
       id: 'windows-10',
       title: 'DOWNLOAD WINDOWS 10',
-      description: 'Official Windows 10 ISO with optimized gaming performance settings',
+      description: 'Official Windows 10 ISO with gaming optimizations',
       icon: '🪟',
       downloadUrl: 'https://www.microsoft.com/software-download/windows10',
       fileSize: '4.8 GB',
@@ -82,105 +154,21 @@ const DownloadsPage = () => {
     {
       id: 'windows-11',
       title: 'DOWNLOAD WINDOWS 11',
-      description: 'Latest Windows 11 ISO with enhanced gaming features and security',
+      description: 'Latest Windows 11 ISO with enhanced features',
       icon: '🪟',
       downloadUrl: 'https://www.microsoft.com/software-download/windows11',
       fileSize: '5.1 GB',
       version: '23H2',
       category: 'OS',
       external: true
-    },
-    
-    // Right Side - 7 Additional Items (to make 14 total)
-    {
-      id: 'game-booster',
-      title: 'GAME BOOSTER PRO',
-      description: 'Optimize system performance for maximum gaming FPS',
-      icon: '🚀',
-      downloadUrl: '/downloads/game-booster.zip',
-      fileSize: '28.5 MB',
-      version: 'v1.5.3',
-      category: 'Performance'
-    },
-    {
-      id: 'network-accelerator',
-      title: 'NETWORK ACCELERATOR',
-      description: 'Reduce ping and latency for smoother online gaming',
-      icon: '📡',
-      downloadUrl: '/downloads/network-accelerator.exe',
-      fileSize: '12.8 MB',
-      version: 'v2.0.1',
-      category: 'Network'
-    },
-    {
-      id: 'audio-enhancer',
-      title: 'AUDIO ENHANCER',
-      description: 'Enhance game audio quality and spatial sound',
-      icon: '🔊',
-      downloadUrl: '/downloads/audio-enhancer.zip',
-      fileSize: '24.3 MB',
-      version: 'v1.2.7',
-      category: 'Audio'
-    },
-    {
-      id: 'graphics-optimizer',
-      title: 'GRAPHICS OPTIMIZER',
-      description: 'Optimize graphics settings for better visual quality',
-      icon: '🖼️',
-      downloadUrl: '/downloads/graphics-optimizer.zip',
-      fileSize: '89.6 MB',
-      version: 'v3.1.0',
-      category: 'Graphics'
-    },
-    {
-      id: 'system-cleaner',
-      title: 'SYSTEM CLEANER',
-      description: 'Clean temporary files and optimize system performance',
-      icon: '🧹',
-      downloadUrl: '/downloads/system-cleaner.exe',
-      fileSize: '18.9 MB',
-      version: 'v2.4.1',
-      category: 'Tools'
-    },
-    {
-      id: 'fps-unlocker',
-      title: 'FPS UNLOCKER',
-      description: 'Unlock FPS limits and achieve higher frame rates',
-      icon: '💫',
-      downloadUrl: '/downloads/fps-unlocker.zip',
-      fileSize: '8.7 MB',
-      version: 'v1.0.3',
-      category: 'Performance'
-    },
-    {
-      id: 'mouse-optimizer',
-      title: 'MOUSE OPTIMIZER',
-      description: 'Optimize mouse sensitivity and polling rate',
-      icon: '🖱️',
-      downloadUrl: '/downloads/mouse-optimizer.exe',
-      fileSize: '6.5 MB',
-      version: 'v1.8.2',
-      category: 'Hardware'
     }
   ]
 
   const leftItems = downloadItems.slice(0, 7)
   const rightItems = downloadItems.slice(7, 14)
 
-  const handleCardFlip = (cardId: string) => {
-    setFlippedCards(prev => {
-      const newSet = new Set(prev)
-      if (newSet.has(cardId)) {
-        newSet.delete(cardId)
-      } else {
-        newSet.add(cardId)
-      }
-      return newSet
-    })
-  }
-
   const handleDownload = (item: any, e: React.MouseEvent) => {
-    e.stopPropagation()
+    e.preventDefault()
     if (item.external) {
       window.open(item.downloadUrl, '_blank', 'noopener,noreferrer')
     } else {
@@ -197,20 +185,20 @@ const DownloadsPage = () => {
   return (
     <>
       <Head>
-        <title>Downloads - Vnhax Tools & Drivers | Free Gaming Software</title>
+        <title>Downloads - Vnhax Tools & Drivers | Premium Gaming Software</title>
         <meta 
           name="description" 
-          content="Download Vnhax gaming tools, drivers, and software. Free downloads for WHAX CAMEDRIVER, DRYICE SPOOFER, PUBG versions, and Windows OS." 
+          content="Download Vnhax premium gaming tools, bypass software, drivers, and utilities. Free safe downloads for enhanced gaming performance." 
         />
         <meta 
           name="keywords" 
-          content="vnhax download, whax camedriver, dryice spoofer, gaming tools, free drivers, pubg tools, windows download" 
+          content="vnhax download, gaming tools, bypass software, pubg tools, windows download, game drivers, vnhax cmd, vnhax imgui" 
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta property="og:title" content="Vnhax Downloads - Premium Gaming Tools & Drivers" />
+        <meta property="og:title" content="Vnhax Downloads - Premium Gaming Tools & Bypass Software" />
         <meta 
           property="og:description" 
-          content="Get free downloads of Vnhax gaming tools, drivers, and software. Enhance your gaming experience with our premium tools." 
+          content="Get free downloads of Vnhax gaming tools, bypass software, drivers, and utilities. Enhance your gaming experience with our premium tools." 
         />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://vnhax.com/og-downloads.jpg" />
@@ -224,7 +212,7 @@ const DownloadsPage = () => {
               "@context": "https://schema.org",
               "@type": "ItemList",
               "name": "Vnhax Downloads",
-              "description": "Collection of gaming tools, drivers, and software downloads",
+              "description": "Collection of premium gaming tools, bypass software, and drivers",
               "url": "https://vnhax.com/downloads",
               "numberOfItems": 14,
               "itemListElement": downloadItems.map((item, index) => ({
@@ -248,21 +236,20 @@ const DownloadsPage = () => {
       <div className="min-h-screen bg-white dark:bg-black relative">
         <HomeHeader />
         
-        {/* Background Patterns */}
-        <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
+        {/* Clean Background */}
+        <div className="absolute inset-0 -z-0 h-full w-full bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-black"></div>
 
         <main className="relative z-10 pt-28 sm:pt-32">
           {/* Header Section */}
-          <div className="text-center pb-8 sm:pb-12 px-4">
+          <div className="text-center pb-12 px-4">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-3 bg-black/5 dark:bg-white/10 backdrop-blur-sm rounded-2xl px-4 sm:px-6 py-2 sm:py-3 mb-6 sm:mb-8 border border-black/10 dark:border-white/20 mx-auto"
+              className="inline-flex items-center gap-3 bg-blue-50 dark:bg-blue-900/20 backdrop-blur-sm rounded-2xl px-6 py-3 mb-8 border border-blue-200 dark:border-blue-800 mx-auto"
             >
-              <div className="w-2 h-2 bg-blue-500 rounded-full animate-ping"></div>
-              <span className="text-black dark:text-white font-semibold tracking-wide text-sm sm:text-base">
-                DRIVERS AND TOOLS
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+              <span className="text-blue-700 dark:text-blue-300 font-semibold tracking-wide text-base">
+                PREMIUM DOWNLOADS
               </span>
             </motion.div>
 
@@ -270,82 +257,91 @@ const DownloadsPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-4 sm:mb-6 px-4"
+              className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6"
             >
-              VNHAX <span className="text-blue-500">DOWNLOADS</span>
+              VNHAX <span className="text-blue-600 dark:text-blue-400">TOOLS</span>
             </motion.h1>
 
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed px-4"
+              className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed"
             >
-              Download premium gaming tools, drivers, and software. All downloads are free, 
-              safe, and optimized for the best gaming performance.
+              Download premium gaming tools, bypass software, and drivers. 
+              All tools are free, safe, and optimized for maximum performance.
             </motion.p>
           </div>
 
-          {/* Downloads Grid - 2 Column Layout with Flip Cards */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
+          {/* Downloads Grid */}
+          <div className="max-w-7xl mx-auto px-6 pb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               
-              {/* Left Column - 7 Items */}
+              {/* Left Column */}
               <div className="space-y-6">
                 {leftItems.map((item, index) => (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="relative h-32 sm:h-36 [perspective:1000px] group"
-                    onClick={() => handleCardFlip(item.id)}
+                    className="group"
                   >
-                    <div className={`relative w-full h-full transition-all duration-500 [transform-style:preserve-3d] ${
-                      flippedCards.has(item.id) ? '[transform:rotateY(180deg)]' : ''
-                    }`}>
-                      {/* Front of Card */}
-                      <div className="absolute inset-0 w-full h-full bg-white dark:bg-black/50 backdrop-blur-sm rounded-2xl border-2 border-gray-200 dark:border-gray-800 p-6 flex items-center [backface-visibility:hidden] cursor-pointer group-hover:border-blue-500 dark:group-hover:border-blue-500 transition-all duration-300">
-                        <div className="flex items-center gap-4 w-full">
-                          <div className="text-4xl sm:text-5xl flex-shrink-0">{item.icon}</div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="text-xl sm:text-2xl font-bold text-black dark:text-white mb-1 truncate">
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-2xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl">
+                          {item.icon}
+                        </div>
+                        
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between mb-2">
+                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                               {item.title}
                             </h3>
-                            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base line-clamp-2">
-                              {item.description}
-                            </p>
-                          </div>
-                          <div className="text-right flex-shrink-0">
-                            <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
-                              {item.fileSize}
-                            </div>
-                            <div className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-lg text-xs font-medium">
+                            <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium px-3 py-1 rounded-full ml-2 whitespace-nowrap">
                               {item.category}
+                            </span>
+                          </div>
+                          
+                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
+                            {item.description}
+                          </p>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                              <span className="font-medium">{item.fileSize}</span>
+                              <span className="text-gray-300 dark:text-gray-600">•</span>
+                              <span>v{item.version}</span>
                             </div>
+                            
+                            <motion.button
+                              whileHover={{ scale: 1.02 }}
+                              whileTap={{ scale: 0.98 }}
+                              onClick={(e) => handleDownload(item, e)}
+                              className={`px-6 py-3 rounded-xl font-semibold text-white transition-all flex items-center gap-2 ${
+                                item.video 
+                                  ? 'bg-green-500 hover:bg-green-600' 
+                                  : 'bg-blue-500 hover:bg-blue-600'
+                              } shadow-lg`}
+                            >
+                              {item.video ? (
+                                <>
+                                  <Play size={18} />
+                                  Watch Video
+                                </>
+                              ) : item.external ? (
+                                <>
+                                  <ExternalLink size={18} />
+                                  Download
+                                </>
+                              ) : (
+                                <>
+                                  <Download size={18} />
+                                  Download Now
+                                </>
+                              )}
+                            </motion.button>
                           </div>
-                        </div>
-                      </div>
-
-                      {/* Back of Card - Download Side */}
-                      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-6 flex flex-col items-center justify-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                        <div className="text-white text-center">
-                          <div className="text-3xl mb-2">{item.icon}</div>
-                          <h3 className="text-lg sm:text-xl font-bold mb-2 line-clamp-1">
-                            {item.title}
-                          </h3>
-                          <div className="text-white/80 text-sm mb-4">
-                            Version: {item.version}
-                          </div>
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={(e) => handleDownload(item, e)}
-                            className="bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all shadow-lg flex items-center gap-2 mx-auto"
-                          >
-                            {item.external ? <ExternalLink size={18} /> : <Download size={18} />}
-                            {item.external ? 'Download' : 'Download Now'}
-                          </motion.button>
                         </div>
                       </div>
                     </div>
@@ -353,62 +349,71 @@ const DownloadsPage = () => {
                 ))}
               </div>
 
-              {/* Right Column - 7 Items */}
+              {/* Right Column */}
               <div className="space-y-6">
                 {rightItems.map((item, index) => (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, x: 50 }}
+                    initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="relative h-32 sm:h-36 [perspective:1000px] group"
-                    onClick={() => handleCardFlip(item.id)}
+                    className="group"
                   >
-                    <div className={`relative w-full h-full transition-all duration-500 [transform-style:preserve-3d] ${
-                      flippedCards.has(item.id) ? '[transform:rotateY(180deg)]' : ''
-                    }`}>
-                      {/* Front of Card */}
-                      <div className="absolute inset-0 w-full h-full bg-white dark:bg-black/50 backdrop-blur-sm rounded-2xl border-2 border-gray-200 dark:border-gray-800 p-6 flex items-center [backface-visibility:hidden] cursor-pointer group-hover:border-blue-500 dark:group-hover:border-blue-500 transition-all duration-300">
-                        <div className="flex items-center gap-4 w-full">
-                          <div className="text-4xl sm:text-5xl flex-shrink-0">{item.icon}</div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="text-xl sm:text-2xl font-bold text-black dark:text-white mb-1 truncate">
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-2xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl">
+                          {item.icon}
+                        </div>
+                        
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between mb-2">
+                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                               {item.title}
                             </h3>
-                            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base line-clamp-2">
-                              {item.description}
-                            </p>
-                          </div>
-                          <div className="text-right flex-shrink-0">
-                            <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
-                              {item.fileSize}
-                            </div>
-                            <div className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-lg text-xs font-medium">
+                            <span className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium px-3 py-1 rounded-full ml-2 whitespace-nowrap">
                               {item.category}
+                            </span>
+                          </div>
+                          
+                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed">
+                            {item.description}
+                          </p>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                              <span className="font-medium">{item.fileSize}</span>
+                              <span className="text-gray-300 dark:text-gray-600">•</span>
+                              <span>v{item.version}</span>
                             </div>
+                            
+                            <motion.button
+                              whileHover={{ scale: 1.02 }}
+                              whileTap={{ scale: 0.98 }}
+                              onClick={(e) => handleDownload(item, e)}
+                              className={`px-6 py-3 rounded-xl font-semibold text-white transition-all flex items-center gap-2 ${
+                                item.video 
+                                  ? 'bg-green-500 hover:bg-green-600' 
+                                  : 'bg-blue-500 hover:bg-blue-600'
+                              } shadow-lg`}
+                            >
+                              {item.video ? (
+                                <>
+                                  <Play size={18} />
+                                  Watch Video
+                                </>
+                              ) : item.external ? (
+                                <>
+                                  <ExternalLink size={18} />
+                                  Download
+                                </>
+                              ) : (
+                                <>
+                                  <Download size={18} />
+                                  Download Now
+                                </>
+                              )}
+                            </motion.button>
                           </div>
-                        </div>
-                      </div>
-
-                      {/* Back of Card - Download Side */}
-                      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-6 flex flex-col items-center justify-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                        <div className="text-white text-center">
-                          <div className="text-3xl mb-2">{item.icon}</div>
-                          <h3 className="text-lg sm:text-xl font-bold mb-2 line-clamp-1">
-                            {item.title}
-                          </h3>
-                          <div className="text-white/80 text-sm mb-4">
-                            Version: {item.version}
-                          </div>
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={(e) => handleDownload(item, e)}
-                            className="bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all shadow-lg flex items-center gap-2 mx-auto"
-                          >
-                            {item.external ? <ExternalLink size={18} /> : <Download size={18} />}
-                            {item.external ? 'Download' : 'Download Now'}
-                          </motion.button>
                         </div>
                       </div>
                     </div>
@@ -417,47 +422,58 @@ const DownloadsPage = () => {
               </div>
             </div>
 
-            {/* Trust Indicators */}
+            {/* Trust Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="mt-16 sm:mt-20 bg-gray-50 dark:bg-white/5 rounded-2xl p-6 sm:p-8"
+              className="mt-20 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl p-8 sm:p-12"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center">
-                <div>
-                  <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🛡️</span>
+              <div className="text-center mb-12">
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                  Why Choose VNHAX Tools?
+                </h2>
+                <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                  Premium quality tools trusted by thousands of gamers worldwide
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <span className="text-3xl">🛡️</span>
                   </div>
-                  <h3 className="font-bold text-black dark:text-white mb-2 text-lg">100% Safe</h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    Virus-free and thoroughly tested
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">100% Safe & Secure</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    All tools are thoroughly tested and completely virus-free
                   </p>
                 </div>
-                <div>
-                  <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">⚡</span>
+                
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-blue-100 dark:bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <span className="text-3xl">⚡</span>
                   </div>
-                  <h3 className="font-bold text-black dark:text-white mb-2 text-lg">Fast Downloads</h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    High-speed servers worldwide
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">High Performance</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    Optimized for maximum gaming performance and FPS
                   </p>
                 </div>
-                <div>
-                  <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🆓</span>
+                
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-purple-100 dark:bg-purple-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <span className="text-3xl">🆓</span>
                   </div>
-                  <h3 className="font-bold text-black dark:text-white mb-2 text-lg">Completely Free</h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    No hidden costs or subscriptions
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Completely Free</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    No hidden costs, subscriptions, or premium tiers
                   </p>
                 </div>
               </div>
             </motion.div>
 
             {/* Ad Space */}
-            <div className="mt-8 text-center">
-              <div className="bg-gray-100 dark:bg-gray-800 rounded-xl p-6 min-h-[120px] flex items-center justify-center">
+            <div className="mt-12 text-center">
+              <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-8 min-h-[120px] flex items-center justify-center">
                 <p className="text-gray-500 dark:text-gray-400 text-sm">
                   Advertisement Space - Optimized for Google AdSense
                 </p>
@@ -466,7 +482,7 @@ const DownloadsPage = () => {
           </div>
 
           {/* Contact Section */}
-          <div className="mt-16">
+          <div className="mt-20">
             <ContactCard
               className="max-w-6xl mx-auto"
               phones={[
