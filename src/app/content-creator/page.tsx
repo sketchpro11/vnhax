@@ -187,7 +187,7 @@ const ContentCreatorApplication = () => {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-3 bg-black/5 dark:bg-white/10 backdrop-blur-sm rounded-2xl px-4 sm:px-6 py-2 sm:py-3 mb-6 sm:mb-8 border border-black/10 dark:border-white/20 mx-auto"
             >
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
+              <div className="w-2 h-2 bg-blue-500 rounded-full animate-ping"></div>
               <span className="text-black dark:text-white font-semibold tracking-wide text-sm sm:text-base">
                 CONTENT CREATOR PROGRAM
               </span>
@@ -199,7 +199,7 @@ const ContentCreatorApplication = () => {
               transition={{ delay: 0.2 }}
               className="text-3xl sm:text-4xl md:text-5xl font-semibold text-black dark:text-white mb-4 sm:mb-6 px-4"
             >
-              Become a <span className="text-green-500">Vnhax</span> Content Creator
+              Become a <span className="text-blue-500">Vnhax</span> Content Creator
             </motion.h1>
 
             <motion.p 
@@ -292,7 +292,7 @@ const ContentCreatorApplication = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       className="text-center py-12"
                     >
-                      <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <div className="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
                         <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
@@ -320,7 +320,7 @@ const ContentCreatorApplication = () => {
                             agreeToRules: false
                           })
                         }}
-                        className="bg-green-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors"
+                        className="bg-blue-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-blue-600 transition-colors"
                       >
                         Submit Another Application
                       </button>
@@ -351,7 +351,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.fullName}
                               onChange={(e) => handleInputChange('fullName', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="Enter your full name"
                             />
                           </div>
@@ -364,7 +364,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.whatsappNumber}
                               onChange={(e) => handleInputChange('whatsappNumber', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="+1 (555) 000-0000"
                             />
                           </div>
@@ -380,7 +380,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.discordUsername}
                               onChange={(e) => handleInputChange('discordUsername', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="username#1234"
                             />
                           </div>
@@ -398,7 +398,7 @@ const ContentCreatorApplication = () => {
                                   setShowCountryDropdown(true)
                                 }}
                                 onFocus={() => setShowCountryDropdown(true)}
-                                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base pr-10"
+                                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base pr-10"
                                 placeholder="Search or select country"
                               />
                               <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -434,7 +434,7 @@ const ContentCreatorApplication = () => {
                             required
                             value={formData.state}
                             onChange={(e) => handleInputChange('state', e.target.value)}
-                            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                             placeholder="Enter your state or province"
                           />
                         </div>
@@ -459,7 +459,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.youtubeChannel1}
                               onChange={(e) => handleInputChange('youtubeChannel1', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="https://youtube.com/channel/..."
                             />
                           </div>
@@ -472,7 +472,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.youtubeChannel2}
                               onChange={(e) => handleInputChange('youtubeChannel2', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="https://youtube.com/channel/..."
                             />
                           </div>
@@ -498,7 +498,7 @@ const ContentCreatorApplication = () => {
                               required
                               value={formData.pubgUsername}
                               onChange={(e) => handleInputChange('pubgUsername', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="Your PUBG username"
                             />
                           </div>
@@ -512,7 +512,7 @@ const ContentCreatorApplication = () => {
                               min="40"
                               value={formData.pubgLevel}
                               onChange={(e) => handleInputChange('pubgLevel', e.target.value)}
-                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                               placeholder="Minimum Level 40"
                             />
                           </div>
@@ -526,7 +526,7 @@ const ContentCreatorApplication = () => {
                             required
                             value={formData.recordingSetup}
                             onChange={(e) => handleInputChange('recordingSetup', e.target.value)}
-                            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm sm:text-base"
+                            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
                           >
                             <option value="">Select Recording Software</option>
                             {recordingSetups.map(setup => (
@@ -544,17 +544,17 @@ const ContentCreatorApplication = () => {
                             required
                             checked={formData.agreeToRules}
                             onChange={(e) => handleInputChange('agreeToRules', e.target.checked)}
-                            className="w-4 h-4 text-green-500 focus:ring-green-500 mt-1 flex-shrink-0"
+                            className="w-4 h-4 text-blue-500 focus:ring-blue-500 mt-1 flex-shrink-0"
                           />
                           <span className="text-sm text-gray-700 dark:text-gray-300">
                             I have read and agree to follow all Vnhax Content Creator Rules. I understand that 
                             violation of these rules may result in permanent removal from the program without notice.
                             By submitting this application, I agree to the{' '}
-                            <a href="https://vnhax.site/terms" target="_blank" rel="noopener noreferrer" className="text-green-500 hover:underline">
+                            <a href="https://vnhax.site/terms" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
                               Terms of Service
                             </a>{' '}
                             and{' '}
-                            <a href="https://vnhax.site/privacy" target="_blank" rel="noopener noreferrer" className="text-green-500 hover:underline">
+                            <a href="https://vnhax.site/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
                               Privacy Policy
                             </a>{' '}
                             of Vnhax. I confirm my PUBG account meets all requirements.
@@ -565,7 +565,7 @@ const ContentCreatorApplication = () => {
                       {/* Submit Button */}
                       <button
                         type="submit"
-                        className="w-full bg-green-500 text-white py-3 sm:py-4 rounded-xl font-semibold hover:bg-green-600 transition-all shadow-lg text-base sm:text-lg"
+                        className="w-full bg-blue-500 text-white py-3 sm:py-4 rounded-xl font-semibold hover:bg-blue-600 transition-all shadow-lg text-base sm:text-lg"
                       >
                         Submit Content Creator Application
                       </button>
