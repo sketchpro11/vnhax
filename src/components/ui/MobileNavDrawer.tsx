@@ -67,7 +67,7 @@ const productCards = [
     { title: "Changelog", href: "/changelog", icon: <Image src="https://iili.io/KN0JM7e.png" alt="Changelog" width={18} height={18} /> },
     { title: "Apply Reseller", href: "/reseller", icon: <Image src="https://iili.io/KN0dWFI.png" alt="Apply Reseller" width={18} height={18} /> },
     { title: "Apply Streaming", href: "/streaming", icon: <Image src="https://iili.io/KN0FSPR.png" alt="Apply Streaming" width={18} height={18} />},
-    { title: "Apply Content Creator", href: "/content-creator", icon: <Image src="https://iili.io/KN0f2dN.png" alt="Apply Content Creator" width={18} height={18} />},
+    { title: "Content Creator", href: "/content-creator", icon: <Image src="https://iili.io/KN0f2dN.png" alt="Content Creator" width={18} height={18} />},
   ];
 
   const legalLinks = [
