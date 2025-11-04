@@ -16,7 +16,6 @@ import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 import HowItWorks from '@/components/how-it-works';
-import VnhaxTextSvg from '@/components/sections/vnhax-text-svg';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -307,10 +306,6 @@ export default function Home() {
         <PricingSection />
         <ClientFeedback />
         <FaqSection />
-
-        <section className="relative flex h-96 items-center justify-center">
-            <VnhaxTextSvg />
-        </section>
         
         <NewsletterSection />
         <div ref={footerRef}>
@@ -333,6 +328,7 @@ export default function Home() {
   );
 
     
+
 
 
 
