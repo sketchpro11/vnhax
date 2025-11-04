@@ -1,172 +1,172 @@
-'use client'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { ArrowUp, CalendarCheck, Globe, Play, Plus, Signature, Sparkles, Target } from 'lucide-react'
+"use client";
+import React from "react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Facebook,
+  Instagram,
+  Twitter,
+  Dribbble,
+  Globe,
+} from "lucide-react";
+import {FooterBackgroundGradient} from "@/components/ui/hover-footer";
+import { TextHoverEffect } from "@/components/ui/hover-footer";
 
-const MESCHAC_AVATAR = 'https://avatars.githubusercontent.com/u/47919550?v=4'
-const BERNARD_AVATAR = 'https://avatars.githubusercontent.com/u/31113941?v=4'
-const THEO_AVATAR = 'https://avatars.githubusercontent.com/u/68236786?v=4'
-const GLODIE_AVATAR = 'https://avatars.githubusercontent.com/u/99137927?v=4'
+function HoverFooter() {
+  // Footer link data
+  const footerLinks = [
+    {
+      title: "About Us",
+      links: [
+        { label: "Company History", href: "#" },
+        { label: "Meet the Team", href: "#" },
+        { label: "Employee Handbook", href: "#" },
+        { label: "Careers", href: "#" },
+      ],
+    },
+    {
+      title: "Helpful Links",
+      links: [
+        { label: "FAQs", href: "#" },
+        { label: "Support", href: "#" },
+        {
+          label: "Live Chat",
+          href: "#",
+          pulse: true,
+        },
+      ],
+    },
+  ];
 
-export default function FeaturesSection() {
-    return (
-        <section>
-            <div className="py-24">
-                <div className="mx-auto w-full max-w-5xl px-6">
-                    <div>
-                        <h2 className="text-foreground max-w-2xl text-balance text-4xl font-semibold">Empowering developers with AI-driven solutions</h2>
-                    </div>
-                    <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                        <Card
-                            variant="soft"
-                            className="overflow-hidden p-6">
-                            <Target className="text-primary size-5" />
-                            <h3 className="text-foreground mt-5 text-lg font-semibold">AI Code Generation</h3>
-                            <p className="text-muted-foreground mt-3 text-balance">Our advanced AI models transform natural language into production-ready code.</p>
+  // Contact info data
+  const contactInfo = [
+    {
+      icon: <Mail size={18} className="text-[#3ca2fa]" />,
+      text: "hello@nurui.com",
+      href: "mailto:hello@nurui.com",
+    },
+    {
+      icon: <Phone size={18} className="text-[#3ca2fa]" />,
+      text: "+91 86373 73116",
+      href: "tel:+918637373116",
+    },
+    {
+      icon: <MapPin size={18} className="text-[#3ca2fa]" />,
+      text: "Sylhet, Bangladesh",
+    },
+  ];
 
-                            <MeetingIllustration />
-                        </Card>
+  // Social media icons
+  const socialLinks = [
+    { icon: <Facebook size={20} />, label: "Facebook", href: "#" },
+    { icon: <Instagram size={20} />, label: "Instagram", href: "#" },
+    { icon: <Twitter size={20} />, label: "Twitter", href: "#" },
+    { icon: <Dribbble size={20} />, label: "Dribbble", href: "#" },
+    { icon: <Globe size={20} />, label: "Globe", href: "#" },
+  ];
 
-                        <Card
-                            variant="soft"
-                            className="group overflow-hidden px-6 pt-6">
-                            <CalendarCheck className="text-primary size-5" />
-                            <h3 className="text-foreground mt-5 text-lg font-semibold">Intelligent Code Review</h3>
-                            <p className="text-muted-foreground mt-3 text-balance">Our AI analyzes your code for bugs, security issues, and optimization opportunities.</p>
-
-                            <CodeReviewIllustration />
-                        </Card>
-                        <Card
-                            variant="soft"
-                            className="group overflow-hidden px-6 pt-6">
-                            <Sparkles className="text-primary size-5" />
-                            <h3 className="text-foreground mt-5 text-lg font-semibold">Contextual AI Assistant</h3>
-                            <p className="text-muted-foreground mt-3 text-balance">A personalized AI companion that understands your codebase and helps solve complex...</p>
-
-                            <div className="mask-b-from-50 -mx-2 -mt-2 px-2 pt-2">
-                                <AIAssistantIllustration />
-                            </div>
-                        </Card>
-                    </div>
-                </div>
+  return (
+    <footer className="bg-[#0F0F11]/10 relative h-fit rounded-3xl overflow-hidden m-8">
+      <div className="max-w-7xl mx-auto p-14 z-40 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-16 pb-12">
+          {/* Brand section */}
+          <div className="flex flex-col space-y-4">
+            <div className="flex items-center space-x-2">
+              <span className="text-[#3ca2fa] text-3xl font-extrabold">
+                &hearts;
+              </span>
+              <span className="text-white text-3xl font-bold">Nur/ui</span>
             </div>
-        </section>
-    )
-}
+            <p className="text-sm leading-relaxed">
+              Nur UI is a modern React and Next.js based UI component library.
+            </p>
+          </div>
 
-const MeetingIllustration = () => {
-    return (
-        <Card
-            aria-hidden
-            className="mt-9 aspect-video p-4">
-            <div className="relative hidden h-fit">
-                <div className="absolute -left-1.5 bottom-1.5 rounded-md border-t border-red-700 bg-red-500 px-1 py-px text-[10px] font-medium text-white shadow-md shadow-red-500/35">PDF</div>
-                <div className="h-10 w-8 rounded-md border bg-gradient-to-b from-zinc-100 to-zinc-200"></div>
+          {/* Footer link sections */}
+          {footerLinks.map((section) => (
+            <div key={section.title}>
+              <h4 className="text-white text-lg font-semibold mb-6">
+                {section.title}
+              </h4>
+              <ul className="space-y-3">
+                {section.links.map((link) => (
+                  <li key={link.label} className="relative">
+                    <a
+                      href={link.href}
+                      className="hover:text-[#3ca2fa] transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                    {link.pulse && (
+                      <span className="absolute top-0 right-[-10px] w-2 h-2 rounded-full bg-[#3ca2fa] animate-pulse"></span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="mb-0.5 text-sm font-semibold">AI Strategy Meeting</div>
-            <div className="mb-4 flex gap-2 text-sm">
-                <span className="text-muted-foreground">2:30 - 3:45 PM</span>
-            </div>
-            <div className="mb-2 flex -space-x-1.5">
-                <div className="flex -space-x-1.5">
-                    {[
-                        { src: MESCHAC_AVATAR, alt: 'Méschac Irung' },
-                        { src: BERNARD_AVATAR, alt: 'Bernard Ngandu' },
-                        { src: THEO_AVATAR, alt: 'Théo Balick' },
-                        { src: GLODIE_AVATAR, alt: 'Glodie Lukose' },
-                    ].map((avatar, index) => (
-                        <div
-                            key={index}
-                            className="bg-background size-7 rounded-full border p-0.5 shadow shadow-zinc-950/5">
-                            <img
-                                className="aspect-square rounded-full object-cover"
-                                src={avatar.src}
-                                alt={avatar.alt}
-                                height="460"
-                                width="460"
-                            />
-                        </div>
-                    ))}
-                </div>
-            </div>
-            <div className="text-muted-foreground text-sm font-medium">ML Pipeline Discussion</div>
-        </Card>
-    )
-}
+          ))}
 
-const CodeReviewIllustration = () => {
-    return (
-        <div
-            aria-hidden
-            className="relative mt-6">
-            <Card className="aspect-video w-4/5 translate-y-4 p-3 transition-transform duration-200 ease-in-out group-hover:-rotate-3">
-                <div className="mb-3 flex items-center gap-2">
-                    <div className="bg-background size-6 rounded-full border p-0.5 shadow shadow-zinc-950/5">
-                        <img
-                            className="aspect-square rounded-full object-cover"
-                            src={MESCHAC_AVATAR}
-                            alt="M Irung"
-                            height="460"
-                            width="460"
-                        />
-                    </div>
-                    <span className="text-muted-foreground text-sm font-medium">Méschac Irung</span>
-
-                    <span className="text-muted-foreground/75 text-xs">2m</span>
-                </div>
-
-                <div className="ml-8 space-y-2">
-                    <div className="bg-foreground/10 h-2 rounded-full"></div>
-                    <div className="bg-foreground/10 h-2 w-3/5 rounded-full"></div>
-                    <div className="bg-foreground/10 h-2 w-1/2 rounded-full"></div>
-                </div>
-
-                <Signature className="ml-8 mt-3 size-5" />
-            </Card>
-            <Card className="aspect-3/5 absolute -top-4 right-0 flex w-2/5 translate-y-4 p-2 transition-transform duration-200 ease-in-out group-hover:rotate-3">
-                <div className="bg-foreground/5 m-auto flex size-10 rounded-full">
-                    <Play className="fill-foreground/50 stroke-foreground/50 m-auto size-4" />
-                </div>
-            </Card>
+          {/* Contact section */}
+          <div>
+            <h4 className="text-white text-lg font-semibold mb-6">
+              Contact Us
+            </h4>
+            <ul className="space-y-4">
+              {contactInfo.map((item, i) => (
+                <li key={i} className="flex items-center space-x-3">
+                  {item.icon}
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="hover:text-[#3ca2fa] transition-colors"
+                    >
+                      {item.text}
+                    </a>
+                  ) : (
+                    <span className="hover:text-[#3ca2fa] transition-colors">
+                      {item.text}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-    )
+
+        <hr className="border-t border-gray-700 my-8" />
+
+        {/* Footer bottom */}
+        <div className="flex flex-col md:flex-row justify-between items-center text-sm space-y-4 md:space-y-0">
+          {/* Social icons */}
+          <div className="flex space-x-6 text-gray-400">
+            {socialLinks.map(({ icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                className="hover:text-[#3ca2fa] transition-colors"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+
+          {/* Copyright */}
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} Nurui. All rights reserved.
+          </p>
+        </div>
+      </div>
+
+      {/* Text hover effect */}
+      <div className="lg:flex hidden h-[30rem] -mt-52 -mb-36">
+        <TextHoverEffect text="Nurui" className="z-50" />
+      </div>
+
+      <FooterBackgroundGradient />
+    </footer>
+  );
 }
 
-const AIAssistantIllustration = () => {
-    return (
-        <Card
-            aria-hidden
-            className="mt-6 aspect-video translate-y-4 p-4 pb-6 transition-transform duration-200 group-hover:translate-y-0">
-            <div className="w-fit">
-                <Sparkles className="size-3.5 fill-purple-300 stroke-purple-300" />
-                <p className="mt-2 line-clamp-2 text-sm">How can I optimize my neural network to reduce inference time while maintaining accuracy?</p>
-            </div>
-            <div className="bg-foreground/5 -mx-3 -mb-3 mt-3 space-y-3 rounded-lg p-3">
-                <div className="text-muted-foreground text-sm">Ask AI Assistant</div>
-
-                <div className="flex justify-between">
-                    <div className="flex gap-2">
-                        <Button
-                            variant="outline"
-                            size="icon"
-                            className="size-7 rounded-2xl bg-transparent shadow-none">
-                            <Plus />
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="icon"
-                            className="size-7 rounded-2xl bg-transparent shadow-none">
-                            <Globe />
-                        </Button>
-                    </div>
-
-                    <Button
-                        size="icon"
-                        className="size-7 rounded-2xl bg-black">
-                        <ArrowUp strokeWidth={3} />
-                    </Button>
-                </div>
-            </div>
-        </Card>
-    )
-} 
+export default HoverFooter;
