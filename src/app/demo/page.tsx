@@ -10,7 +10,6 @@ import {
   Dribbble,
   Globe,
 } from "lucide-react";
-import {FooterBackgroundGradient} from "@/components/ui/hover-footer";
 import { TextHoverEffect } from "@/components/ui/hover-footer";
 
 function HoverFooter() {
@@ -163,8 +162,6 @@ function HoverFooter() {
       <div className="lg:flex hidden h-[30rem] -mt-52 -mb-36">
         <TextHoverEffect text="Nurui" className="z-50" />
       </div>
-
-      <FooterBackgroundGradient />
     </footer>
   );
 }
