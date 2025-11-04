@@ -10,6 +10,7 @@ import {
   Dribbble,
   Globe,
 } from "lucide-react";
+import {FooterBackgroundGradient} from "@/components/ui/hover-footer";
 import { TextHoverEffect } from "@/components/ui/hover-footer";
 
 function HoverFooter() {
@@ -66,7 +67,7 @@ function HoverFooter() {
   ];
 
   return (
-    <footer className="bg-[#0F0F11]/10 relative h-fit rounded-3xl overflow-hidden m-8">
+    <footer className="bg-[#0F0F11] text-white relative h-fit rounded-3xl overflow-hidden m-8">
       <div className="max-w-7xl mx-auto p-14 z-40 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-16 pb-12">
           {/* Brand section */}
@@ -77,7 +78,7 @@ function HoverFooter() {
               </span>
               <span className="text-white text-3xl font-bold">Nur/ui</span>
             </div>
-            <p className="text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-gray-400">
               Nur UI is a modern React and Next.js based UI component library.
             </p>
           </div>
@@ -88,7 +89,7 @@ function HoverFooter() {
               <h4 className="text-white text-lg font-semibold mb-6">
                 {section.title}
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-3 text-gray-400">
                 {section.links.map((link) => (
                   <li key={link.label} className="relative">
                     <a
@@ -98,7 +99,7 @@ function HoverFooter() {
                       {link.label}
                     </a>
                     {link.pulse && (
-                      <span className="absolute top-0 right-[-10px] w-2 h-2 rounded-full bg-[#3ca2fa] animate-pulse"></span>
+                      <span className="absolute top-1 -right-3 w-2 h-2 rounded-full bg-[#3ca2fa] animate-pulse"></span>
                     )}
                   </li>
                 ))}
@@ -111,7 +112,7 @@ function HoverFooter() {
             <h4 className="text-white text-lg font-semibold mb-6">
               Contact Us
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-gray-400">
               {contactInfo.map((item, i) => (
                 <li key={i} className="flex items-center space-x-3">
                   {item.icon}
@@ -123,7 +124,7 @@ function HoverFooter() {
                       {item.text}
                     </a>
                   ) : (
-                    <span className="hover:text-[#3ca2fa] transition-colors">
+                    <span className=" transition-colors">
                       {item.text}
                     </span>
                   )}
@@ -152,7 +153,7 @@ function HoverFooter() {
           </div>
 
           {/* Copyright */}
-          <p className="text-center md:text-left">
+          <p className="text-center md:text-left text-gray-400">
             &copy; {new Date().getFullYear()} Nurui. All rights reserved.
           </p>
         </div>
@@ -160,7 +161,7 @@ function HoverFooter() {
 
       {/* Text hover effect */}
       <div className="lg:flex hidden h-[30rem] -mt-52 -mb-36">
-        <TextHoverEffect text="Nurui" className="z-50" />
+        <TextHoverEffect text="Nurui" className="z-0" />
       </div>
     </footer>
   );
