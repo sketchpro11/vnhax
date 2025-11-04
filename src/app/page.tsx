@@ -16,7 +16,7 @@ import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 import HowItWorks from '@/components/how-it-works';
-import { TextHoverEffect, FooterBackgroundGradient } from '@/components/ui/text-hover-effect';
+import VnhaxTextSvg from '@/components/sections/vnhax-text-svg';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -41,7 +41,7 @@ const productCards = [
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
+      icon: <div className="p_1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
       href: "/products/android",
     },
   ];
@@ -309,8 +309,7 @@ export default function Home() {
         <FaqSection />
 
         <section className="relative flex h-96 items-center justify-center">
-            <FooterBackgroundGradient />
-            <TextHoverEffect text="VNHAX" />
+            <VnhaxTextSvg />
         </section>
         
         <NewsletterSection />
@@ -334,6 +333,8 @@ export default function Home() {
   );
 
     
+
+
 
 
 
