@@ -3,9 +3,10 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { BotMessageSquare, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
+import { BotMessageSquare, Code, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { XIcon } from '@/app/header';
 
 interface FooterLink {
 	title: string;
@@ -52,10 +53,10 @@ const footerLinks: FooterSection[] = [
 	{
 		label: 'Social Links',
 		links: [
-			{ title: 'Support Team', href: '#', icon: <Image src="https://iili.io/Ke0mMIs.png" alt="Whatsapp" width={16} height={16} /> },
-			{ title: 'Developer', href: '#', icon: <Image src="https://iili.io/Ke0mWQf.png" alt="Developer" width={16} height={16} /> },
-			{ title: 'Discord', href: '#', icon: <Image src="https://iili.io/Ke0mVhG.png" alt="Discord" width={16} height={16} /> },
-			{ title: 'Telegram', href: '#', icon: <Image src="https://iili.io/Ke0mhB4.png" alt="Telegram" width={16} height={16} /> },
+			{ title: 'Whatsapp', href: 'https://wa.me/923355448505', icon: <Image src="https://iili.io/Ke0mMIs.png" alt="Whatsapp" width={16} height={16} /> },
+			{ title: 'Discord', href: 'https://discord.gg/vnhax', icon: <Image src="https://iili.io/Ke0mVhG.png" alt="Discord" width={16} height={16} /> },
+			{ title: 'Telegram', href: 'https://t.me/vnhax', icon: <Image src="https://iili.io/Ke0mhB4.png" alt="Telegram" width={16} height={16} /> },
+            { title: 'X', href: 'https://x.com/vnhax', icon: <XIcon className="h-3 w-3 fill-current" /> },
 		],
 	},
 ];
