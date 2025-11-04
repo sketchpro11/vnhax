@@ -3,7 +3,7 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { BotMessageSquare, Code, MessageSquare, Phone, ShieldCheck } from 'lucide-react';
+import { BotMessageSquare, Code, MessageSquare, Phone, Send, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { XIcon } from '@/app/header';
@@ -53,9 +53,9 @@ const footerLinks: FooterSection[] = [
 	{
 		label: 'Social Links',
 		links: [
-			{ title: 'Whatsapp', href: 'https://wa.me/923355448505', icon: <Image src="https://iili.io/Ke0mMIs.png" alt="Whatsapp" width={16} height={16} /> },
-			{ title: 'Discord', href: 'https://discord.gg/vnhax', icon: <Image src="https://iili.io/Ke0mVhG.png" alt="Discord" width={16} height={16} /> },
-			{ title: 'Telegram', href: 'https://t.me/vnhax', icon: <Image src="https://iili.io/Ke0mhB4.png" alt="Telegram" width={16} height={16} /> },
+			{ title: 'Whatsapp', href: 'https://wa.me/923355448505', icon: <BotMessageSquare className="h-4 w-4" /> },
+			{ title: 'Discord', href: 'https://discord.gg/vnhax', icon: <MessageSquare className="h-4 w-4" /> },
+			{ title: 'Telegram', href: 'https://t.me/vnhax', icon: <Send className="h-4 w-4" /> },
             { title: 'X', href: 'https://x.com/vnhax', icon: <XIcon className="h-3 w-3 fill-current" /> },
 		],
 	},
