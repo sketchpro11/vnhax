@@ -16,6 +16,7 @@ import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 import HowItWorks from '@/components/how-it-works';
+import { Web3HeroAnimated } from '@/components/sections/web3-hero-animated';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -306,6 +307,7 @@ export default function Home() {
         <PricingSection />
         <ClientFeedback />
         <FaqSection />
+        <Web3HeroAnimated />
         <NewsletterSection />
         <div ref={footerRef}>
           <Footer />
@@ -327,6 +329,7 @@ export default function Home() {
   );
 
     
+
 
 
 
