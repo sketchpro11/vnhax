@@ -282,7 +282,7 @@ export default function Home() {
                     Download
                 </span>
                 </ParticleButton>
-                <LiquidGlass className="w-full !py-4 rounded-full bg-primary">
+                <LiquidGlass className="w-full !py-4 rounded-full bg-primary hover-shimmer-button">
                     <div className="flex items-center justify-center gap-4">
                         <Image
                             src="https://iili.io/KjDgb1V.png"
