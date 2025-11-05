@@ -29,19 +29,19 @@ const productCards = [
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} /></div>,
+      icon: <Laptop />,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} /></div>,
+      icon: <Smartphone />,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p_1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
+      icon: <Tablet />,
       href: "/products/android",
     },
   ];
@@ -271,12 +271,12 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
                  <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
                     <LiquidGlass 
-                      className="w-full !py-4 rounded-full hover-shimmer-button"
+                      className="w-full rounded-full hover-shimmer-button"
                       style={{
                         '--shimmer-color': '#000000',
                       } as React.CSSProperties}
                     >
-                        <div className="flex items-center justify-center gap-4">
+                        <div className="flex items-center justify-center gap-4 py-4">
                             <Image
                                 src="https://iili.io/KwWNaLX.png"
                                 alt="Download"

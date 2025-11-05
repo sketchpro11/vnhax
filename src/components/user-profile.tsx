@@ -1,3 +1,4 @@
+
 "use client";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import ShimmerButton from "@/components/ui/shimmer-button";
@@ -59,19 +60,19 @@ export default function HomeHeader({
     {
       title: "PC Products",
       description: "PC Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFR1t.png" alt="PC Products" width={24} height={24} /></div>,
+      icon: <Laptop />,
       href: "/products/pc",
     },
     {
       title: "iOS Products",
       description: "iOS iPhone & iPad Gaming Tools and Drivers",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFa7s.png" alt="iOS Products" width={24} height={24} /></div>,
+      icon: <Smartphone />,
       href: "/products/ios",
     },
     {
       title: "Android Products",
       description: "Android Root & Non-Rooted Gaming Tools",
-      icon: <div className="p-1.5 bg-black dark:bg-transparent rounded-lg w-fit h-fit"><Image src="https://iili.io/KwbFY2n.png" alt="Android Products" width={24} height={24} /></div>,
+      icon: <Tablet />,
       href: "/products/android",
     },
   ];
