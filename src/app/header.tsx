@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
 import { ShimmeringText } from "@/components/ui/shimmering-text";
 import SlideButton from "../components/ui/slide-button";
+import { LiquidGlass } from '@/components/ui/liquid-glass';
 
 
 
@@ -322,7 +323,11 @@ export default function HomeHeader() {
                Login
              </a>
              <Link href="/signup">
-                <SlideButton name1="Signup" name2="Let's Go" />
+                <LiquidGlass className="h-10 items-center flex justify-center px-4 rounded-full hover:bg-white/20 transition-colors">
+                    <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
+                        Signup
+                    </span>
+                </LiquidGlass>
              </Link>
            </nav>
           </>
