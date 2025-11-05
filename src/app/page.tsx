@@ -246,7 +246,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative pt-32 sm:pt-40 flex flex-col items-center">
+        <section className="relative min-h-screen flex flex-col items-center justify-center">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
@@ -272,9 +272,6 @@ export default function Home() {
                  <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
                     <LiquidGlass 
                       className="w-full rounded-full hover-shimmer-button"
-                      style={{
-                        '--shimmer-color': '#000000',
-                      } as React.CSSProperties}
                     >
                         <div className="flex items-center justify-center gap-4 py-4">
                             <Image
