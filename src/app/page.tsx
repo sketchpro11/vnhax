@@ -16,6 +16,7 @@ import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 import HowItWorks from '@/components/how-it-works';
+import { LiquidGlass } from '@/components/ui/liquid-glass';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -281,19 +282,19 @@ export default function Home() {
                     Download
                 </span>
                 </ParticleButton>
-                <ParticleButton
-                className="w-full rounded-full !bg-primary !py-4 hover-shimmer-button"
-                >
-                <Image
-                    src="https://iili.io/KjDgb1V.png"
-                    alt="Discord"
-                    width={24}
-                    height={24}
-                />
-                <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
-                    Join Discord
-                </span>
-                </ParticleButton>
+                <LiquidGlass className="w-full !py-4 rounded-full bg-primary">
+                    <div className="flex items-center justify-center gap-4">
+                        <Image
+                            src="https://iili.io/KjDgb1V.png"
+                            alt="Discord"
+                            width={24}
+                            height={24}
+                        />
+                        <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
+                            Join Discord
+                        </span>
+                    </div>
+                </LiquidGlass>
             </div>
             
             <div className="mt-12">
@@ -326,14 +327,4 @@ export default function Home() {
       </motion.div>
     </div>
   );
-
-    
-
-
-
-
-
-
-
-
-
+}
