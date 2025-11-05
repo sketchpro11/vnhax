@@ -26,6 +26,7 @@ import { MobileNavDrawer } from "@/components/ui/MobileNavDrawer";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
 import { ShimmeringText } from "@/components/ui/shimmering-text";
+import SlideButton from "../components/ui/slide-button";
 
 
 
@@ -321,14 +322,7 @@ export default function HomeHeader() {
                Login
              </a>
              <Link href="/signup">
-                <ShimmerButton
-                  background="hsl(var(--primary))"
-                  className="h-10 items-center flex justify-center px-3 rounded-md hover-shimmer-button"
-                >
-                 <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
-                   Signup
-                 </span>
-                </ShimmerButton>
+                <SlideButton name1="Signup" name2="Let's Go" />
              </Link>
            </nav>
           </>
