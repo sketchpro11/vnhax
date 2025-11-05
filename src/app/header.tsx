@@ -324,7 +324,7 @@ export default function HomeHeader() {
              </a>
              <Link href="/signup">
                 <LiquidGlass className="h-10 items-center flex justify-center px-4 rounded-full hover:bg-white/20 transition-colors border border-blue-500">
-                    <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black">
+                    <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black dark:text-white">
                         Signup
                     </span>
                 </LiquidGlass>
