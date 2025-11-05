@@ -7,7 +7,6 @@ import HomeHeader from './header';
 import NewItemsLoading from './new-items-loading';
 import WordAnimator from './word-animator';
 import MinimalistDock from '@/components/ui/minimal-dock';
-import ParticleButton from '@/components/ui/particle-button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Radio, Users, Handshake, ScrollText, ShieldAlert, ArrowRight, Phone, FileWarning, Map, HelpCircle, Leaf, ShieldCheck, FileText, Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
@@ -271,7 +270,12 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
                  <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
-                    <LiquidGlass className="w-full !py-4 rounded-full hover-shimmer-button">
+                    <LiquidGlass 
+                      className="w-full !py-4 rounded-full hover-shimmer-button"
+                      style={{
+                        '--shimmer-color': '#000000',
+                      } as React.CSSProperties}
+                    >
                         <div className="flex items-center justify-center gap-4">
                             <Image
                                 src="https://iili.io/KwWNaLX.png"
