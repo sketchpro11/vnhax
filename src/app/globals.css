@@ -6,6 +6,9 @@
   html {
     @apply scroll-smooth;
   }
+  body {
+    @apply bg-background text-foreground;
+  }
   :root {
     --background: 240 60% 98%;
     --foreground: 240 10% 3.9%;
@@ -367,3 +370,6 @@
     
 
   
+
+
+    
