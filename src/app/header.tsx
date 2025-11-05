@@ -29,6 +29,7 @@ import { ShimmeringText } from "@/components/ui/shimmering-text";
 
 
 
+
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -320,14 +321,14 @@ export default function HomeHeader() {
                Login
              </a>
              <Link href="/signup">
-               <ShimmerButton
-                 background="hsl(var(--primary))"
-                 className="h-10 items-center flex justify-center px-3 rounded-md hover-shimmer-button"
-               >
+                <ShimmerButton
+                  background="hsl(var(--primary))"
+                  className="h-10 items-center flex justify-center px-3 rounded-md hover-shimmer-button"
+                >
                  <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
                    Signup
                  </span>
-               </ShimmerButton>
+                </ShimmerButton>
              </Link>
            </nav>
           </>
