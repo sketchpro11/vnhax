@@ -185,7 +185,7 @@ export default function Home() {
   const words = ['Better ', 'Perfect', 'Modern ', 'Unique '];
 
   return (
-    <div className="relative dark:bg-black bg-white overflow-x-hidden">
+    <div className="relative dark:bg-black bg-white">
       <HomeHeader />
       
       <div className="relative">
@@ -246,7 +246,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative min-h-screen flex flex-col items-center justify-center">
+        <section className="relative pt-48 pb-20">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
@@ -334,5 +334,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
