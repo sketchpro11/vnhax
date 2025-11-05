@@ -282,19 +282,21 @@ export default function Home() {
                     Download
                 </span>
                 </ParticleButton>
-                <LiquidGlass className="w-full !py-4 rounded-full bg-primary hover-shimmer-button">
-                    <div className="flex items-center justify-center gap-4">
-                        <Image
-                            src="https://iili.io/KjDgb1V.png"
-                            alt="Discord"
-                            width={24}
-                            height={24}
-                        />
-                        <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
-                            Join Discord
-                        </span>
-                    </div>
-                </LiquidGlass>
+                <Link href="https://discord.gg/Dfrtu2tZeU" target="_blank" rel="noopener noreferrer" className="w-full">
+                    <LiquidGlass className="w-full !py-4 rounded-full bg-primary hover-shimmer-button">
+                        <div className="flex items-center justify-center gap-4">
+                            <Image
+                                src="https://iili.io/KjDgb1V.png"
+                                alt="Discord"
+                                width={24}
+                                height={24}
+                            />
+                            <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-white">
+                                Join Discord
+                            </span>
+                        </div>
+                    </LiquidGlass>
+                </Link>
             </div>
             
             <div className="mt-12">
