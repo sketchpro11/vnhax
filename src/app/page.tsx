@@ -17,6 +17,7 @@ import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
 import HowItWorks from '@/components/how-it-works';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
+import SlideButton from "@/components/ui/slide-button";
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
 const ClientFeedback = dynamic(() => import('@/components/sections/client-feedback'), { loading: () => null });
@@ -270,16 +271,18 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
                  <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
-                    <LiquidGlass className="w-full !py-4 rounded-full hover-shimmer-button flex items-center justify-center gap-4">
-                        <Image
-                            src="https://iili.io/KwWNaLX.png"
-                            alt="Download"
-                            width={24}
-                            height={24}
-                        />
-                        <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
-                            Download
-                        </span>
+                    <LiquidGlass className="w-full !py-4 rounded-full hover-shimmer-button">
+                        <div className="flex items-center justify-center gap-4">
+                            <Image
+                                src="https://iili.io/KwWNaLX.png"
+                                alt="Download"
+                                width={24}
+                                height={24}
+                            />
+                            <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
+                                Download
+                            </span>
+                        </div>
                     </LiquidGlass>
                 </Link>
                 <Link href="https://discord.gg/Dfrtu2tZeU" target="_blank" rel="noopener noreferrer" className="w-full">
