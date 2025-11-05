@@ -269,19 +269,17 @@ export default function Home() {
                 secure experience for every gamer.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
-                <ParticleButton
-                className="w-full rounded-full border border-neutral-200 dark:border-neutral-800 !py-4 hover-shimmer-button"
-                >
-                <Image
-                    src="https://iili.io/KwWNaLX.png"
-                    alt="Download"
-                    width={24}
-                    height={24}
-                />
-                <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
-                    Download
-                </span>
-                </ParticleButton>
+                <LiquidGlass className="w-full !py-4 rounded-full hover-shimmer-button flex items-center justify-center gap-4">
+                    <Image
+                        src="https://iili.io/KwWNaLX.png"
+                        alt="Download"
+                        width={24}
+                        height={24}
+                    />
+                    <span className="whitespace-pre-wrap text-center text-lg font-medium leading-none tracking-tight text-black dark:text-white">
+                        Download
+                    </span>
+                </LiquidGlass>
                 <Link href="https://discord.gg/Dfrtu2tZeU" target="_blank" rel="noopener noreferrer" className="w-full">
                     <LiquidGlass className="w-full !py-4 rounded-full bg-primary hover-shimmer-button">
                         <div className="flex items-center justify-center gap-4">
