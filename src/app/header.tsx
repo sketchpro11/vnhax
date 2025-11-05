@@ -185,7 +185,7 @@ export default function HomeHeader() {
   ];
 
   return (
-    <header className="w-full top-0 z-50 lg:fixed lg:flex lg:items-center px-4 lg:px-8 py-0 mt-4">
+    <header className="w-full top-0 z-50 lg:fixed lg:items-center px-4 lg:px-8 py-0 mt-4">
       <div 
         className={cn("flex max-w-screen-xl mx-auto w-full items-center relative justify-between h-16 p-2", isMobile ? "bg-card/80 backdrop-blur-md border border-border rounded-xl" : "bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border dark:border-neutral-800 border-neutral-200 rounded-xl")}
         onMouseLeave={() => {
@@ -404,7 +404,7 @@ export default function HomeHeader() {
             <div className="max-w-screen-xl mx-auto p-4 sm:p-6 lg:p-8 rounded-xl bg-gray-50 dark:bg-black border dark:border-neutral-800 border-neutral-200">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {legalLargeCards.map((card) => (
+                  {legalLargeCards.map((card, index) => (
                     <Link href={card.href} key={card.title}>
                         <Card className="relative overflow-hidden group hover:shadow-lg transition-all duration-300 bg-white dark:bg-card h-full">
                         <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
