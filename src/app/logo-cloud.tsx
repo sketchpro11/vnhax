@@ -1,39 +1,65 @@
 
 'use client';
-import Image from 'next/image';
-import Marquee from '@/components/ui/marquee';
+import { ReactNode } from "react";
 
-const logos = [
-  { src: 'https://iili.io/KeLxIpf.png', alt: 'React' },
-  { src: 'https://iili.io/KeLxo2n.png', alt: 'Firebase' },
-  { src: 'https://iili.io/KeLxRQ2.png', alt: 'TypeScript' },
-  { src: 'https://iili.io/KeLx7BS.png', alt: 'Tailwind CSS' },
-  { src: 'https://iili.io/KeLxuI4.png', alt: 'Python' },
-  { src: 'https://iili.io/KeLxAhl.png', alt: 'Supabase' },
-];
+import { siteConfig } from "@/config/site";
 
-export default function LogoCloud() {
+import Figma from "@/components/logos/figma";
+import ReactLogo from "@/components/logos/react";
+import ShadcnUi from "@/components/logos/shadcn-ui";
+import Tailwind from "@/components/logos/tailwind";
+import TypeScript from "@/components/logos/typescript";
+import { Badge } from "@/components/ui/badge";
+import Logo from "@/components/ui/logo";
+import { Section } from "@/components/ui/section";
+
+interface LogosProps {
+  title?: string;
+  badge?: ReactNode | false;
+  logos?: ReactNode[] | false;
+  className?: string;
+}
+
+export default function LogoCloud({
+  title = "Built with industry-standard tools and best practices",
+  badge = (
+    <Badge variant="outline" className="border-yellow-500/30 text-yellow-600 dark:text-yellow-500">
+      Last updated: {siteConfig.stats.updated}
+    </Badge>
+  ),
+  logos = [
+    <Logo key="figma" image={Figma} name="Figma" />,
+    <Logo key="react" image={ReactLogo} name="React" version="19.2.0" />,
+    <Logo
+      key="typescript"
+      image={TypeScript}
+      name="TypeScript"
+      version="5.9.3"
+    />,
+    <Logo
+      key="shadcn"
+      image={ShadcnUi}
+      name="Shadcn/ui"
+      version="3.4.2"
+      badge="New"
+    />,
+    <Logo key="tailwind" image={Tailwind} name="Tailwind" version="4.1.14" />,
+  ],
+  className,
+}: LogosProps) {
   return (
-    <div className="relative w-full max-w-5xl mx-auto py-12">
-      <p className="text-sm text-center text-muted-foreground mb-4">
-        Built with cutting-edge technologies for your security and performance.
-      </p>
-      <div className="relative flex w-full overflow-hidden">
-        <Marquee pauseOnHover className="[--duration:60s] [--gap:2rem] md:[--gap:4rem]">
-          {logos.map((logo, index) => (
-            <div key={index} className="w-28 h-16 flex flex-col items-center justify-center gap-2">
-              <Image
-                src={logo.src}
-                alt={logo.alt}
-                width={32}
-                height={32}
-                className="object-contain filter grayscale hover:filter-none transition-all duration-300"
-              />
-              <span className="text-xs text-muted-foreground font-medium">{logo.alt}</span>
-            </div>
-          ))}
-        </Marquee>
+    <Section className={className}>
+      <div className="max-w-container mx-auto flex flex-col items-center gap-8 text-center">
+        <div className="flex flex-col items-center gap-6">
+          {badge !== false && badge}
+          <h2 className="text-md font-semibold sm:text-2xl">{title}</h2>
+        </div>
+        {logos !== false && logos.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            {logos}
+          </div>
+        )}
       </div>
-    </div>
+    </Section>
   );
 }
