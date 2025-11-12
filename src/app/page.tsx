@@ -268,7 +268,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
                  <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
                     <LiquidGlass 
-                      className="w-full rounded-full hover-shimmer-button"
+                      className="w-full rounded-xl hover-shimmer-button"
                     >
                         <div className="flex items-center justify-center gap-4 py-4">
                             <Image
@@ -284,7 +284,7 @@ export default function Home() {
                     </LiquidGlass>
                 </Link>
                 <Link href="https://discord.gg/Dfrtu2tZeU" target="_blank" rel="noopener noreferrer" className="w-full">
-                    <LiquidGlass className="w-full !py-4 rounded-full bg-primary hover-shimmer-button">
+                    <LiquidGlass className="w-full !py-4 rounded-xl bg-primary hover-shimmer-button">
                         <div className="flex items-center justify-center gap-4">
                             <Image
                                 src="https://iili.io/KjDgb1V.png"
