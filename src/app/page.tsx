@@ -254,10 +254,10 @@ export default function Home() {
                     Don't Just Visit, Use Vnhax.
                     </span>
                 </h1>
-                 <div className="flex items-center justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl font-bold">
-                    <span className="text-black dark:text-white">Vnhax&nbsp;</span>
+                 <div className="flex items-baseline justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl font-bold">
+                    <span className="text-black dark:text-white" style={{fontStyle: 'normal', fontWeight: 700, lineHeight: 1, verticalAlign: 'middle'}}>Vnhax&nbsp;</span>
                     <WordAnimator words={words} />
-                    <span className="text-black dark:text-white">&nbsp;Ones.</span>
+                    <span className="text-black dark:text-white" style={{fontStyle: 'normal', fontWeight: 700, lineHeight: 1, verticalAlign: 'middle'}}>&nbsp;Ones.</span>
                 </div>
             </div>
             <p className="mx-auto w-full sm:w-[85%] lg:w-[800px] text-center text-base sm:text-lg mt-6 text-black/80 dark:text-white/80">

@@ -20,11 +20,9 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
   const [containerWidth, setContainerWidth] = useState<number | string>('auto');
   const spanRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // Memoize words to avoid re-calculation
   const memoizedWords = useMemo(() => words.map(word => word.trim()), [words]);
 
   useEffect(() => {
-    // Calculate the max width of the words
     const calculateMaxWidth = () => {
       let maxWidth = 0;
       spanRefs.current.forEach(span => {
@@ -36,8 +34,6 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         setContainerWidth(maxWidth);
       }
     };
-
-    // Use a small timeout to allow fonts to load and spans to render
     const timer = setTimeout(calculateMaxWidth, 100);
     return () => clearTimeout(timer);
   }, [memoizedWords]);
@@ -52,9 +48,9 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
 
   return (
     <div
-      style={{ width: containerWidth, height: 'auto' }}
+      style={{ width: containerWidth, minWidth: containerWidth, lineHeight: 1 }}
       className={cn(
-        "relative inline-flex items-center justify-center align-baseline",
+        "relative inline-flex items-center justify-center align-middle",
         "bg-black/20 dark:bg-white/10 rounded-lg p-2 overflow-hidden",
         className,
       )}
@@ -62,33 +58,37 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
       <div className="bg-noise opacity-50" />
       {children}
       <AnimatePresence>
-        <motion.span
-          key={currentIndex}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          style={{
-            position: "absolute",
-            backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
-          }}
-          className="w-full bg-clip-text text-transparent text-center font-bold"
-        >
-          {memoizedWords[currentIndex]}
-        </motion.span>
+        {memoizedWords.map((word, index) => (
+          <motion.span
+            key={`${word}-${index}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: index === currentIndex ? 1 : 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+            style={{
+              position: "absolute",
+              backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
+              fontStyle: 'normal',
+              fontWeight: 700,
+              lineHeight: 1,
+              verticalAlign: 'middle'
+            }}
+            className="w-full bg-clip-text text-transparent text-center"
+          >
+            {word}
+          </motion.span>
+        ))}
       </AnimatePresence>
       
-      {/* Hidden spans to calculate width */}
-      <div style={{ position: 'absolute', visibility: 'hidden', pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', visibility: 'hidden', pointerEvents: 'none', top: '-9999px', left: '-9999px' }}>
         {memoizedWords.map((word, index) => (
-          <span key={index} ref={el => spanRefs.current[index] = el} className="font-bold">
+          <span key={index} ref={el => spanRefs.current[index] = el} style={{ fontWeight: 700 }}>
             {word}
           </span>
         ))}
       </div>
 
-      {/* Visible placeholder to maintain height */}
-      <span style={{ visibility: "hidden" }} className="font-bold">
+      <span style={{ visibility: "hidden", fontWeight: 700, lineHeight: 1 }}>
         {memoizedWords.reduce((longest, current) => current.length > longest.length ? current : longest, "")}
       </span>
     </div>
