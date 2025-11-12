@@ -55,7 +55,7 @@ export default function LogoCloud({
           <h2 className="text-md font-semibold sm:text-2xl">{title}</h2>
         </div>
         {logos !== false && logos.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-8">
+          <div className="flex flex-wrap items-center justify-center gap-y-4 gap-x-8">
             {logos}
           </div>
         )}
