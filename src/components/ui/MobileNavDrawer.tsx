@@ -212,7 +212,7 @@ export const MobileNavDrawer = ({
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
                 className="pl-4 overflow-hidden"
               >
-                  <div className="pt-2 space-y-0.5">
+                  <div className="pt-2 space-y-0.5 bg-black/10 dark:bg-white/5 p-2 rounded-lg">
                     {[...productCards, ...productLinks].map(item => <SubMenuItem key={item.href} {...item} />)}
                   </div>
               </motion.div>
@@ -244,7 +244,7 @@ export const MobileNavDrawer = ({
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
                 className="pl-4 overflow-hidden"
               >
-                  <div className="pt-2 space-y-0.5">
+                  <div className="pt-2 space-y-0.5 bg-black/10 dark:bg-white/5 p-2 rounded-lg">
                       {legalLinks.map(link => (
                           <SubMenuItem key={link.href} {...link} />
                       ))}
