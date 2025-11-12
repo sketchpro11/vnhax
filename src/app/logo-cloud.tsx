@@ -41,7 +41,7 @@ export default function LogoCloud({
       name="Shadcn"
       badge="Latest"
     />,
-    <Logo key="tailwind" image={Tailwind} name="Tailwind" version="4.1.14" />,
+    <Logo key="tailwind" image={Tailwind} name="Tailwind" />,
   ],
   className,
 }: LogosProps) {
