@@ -34,7 +34,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         verticalAlign: "bottom",
       }}
       className={cn(
-        "text-left overflow-hidden",
+        "text-center overflow-hidden",
         "bg-black/20 dark:bg-white/10 rounded-lg p-2 relative",
         className,
       )}
