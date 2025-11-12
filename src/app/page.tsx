@@ -248,19 +248,21 @@ export default function Home() {
         <section className="relative flex min-h-screen flex-col items-center justify-center pt-8 lg:pt-20 pb-8">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
-            <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
-                <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
-                Don't Just Visit, Use Vnhax.
-                </span>{' '}
-                <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
-                Vnhax{' '}
-                <WordAnimator
-                    words={words}
-                    duration={5}
-                />{' '}
-                Ones.
-                </span>
-            </h1>
+            <div className="flex items-center justify-center">
+                <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
+                    <span className="text-4xl sm:text-5xl md:text-6xl text-black dark:text-white block pb-2">
+                    Don't Just Visit, Use Vnhax.
+                    </span>{' '}
+                    <span className="relative translate-x-0 flex gap-2 justify-center text-4xl sm:text-5xl md:text-7xl xl:text-8xl">
+                    Vnhax{' '}
+                    <WordAnimator
+                        words={words}
+                        duration={5}
+                    />{' '}
+                    Ones.
+                    </span>
+                </h1>
+            </div>
             <p className="mx-auto w-full sm:w-[85%] lg:w-[800px] text-center text-base sm:text-lg mt-6 text-black/80 dark:text-white/80">
                 Vnhax provides powerful tools and drivers for PUBG Mobile —
                 improving performance, boosting gameplay, and ensuring a safe,
