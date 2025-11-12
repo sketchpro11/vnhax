@@ -12,61 +12,50 @@ import { Button } from "./button";
 
 const plans = [
   {
-    name: "Starter",
-    description:
-      "Great for small businesses and startups looking to get started with AI",
-    price: 12,
-    yearlyPrice: 99,
+    name: "Anubis BP",
+    description: "Stealth sniper kit — silent, precise takedowns",
+    price: 5,
+    yearlyPrice: 50,
     buttonText: "Get started",
     buttonVariant: "outline" as const,
     includes: [
-      "Free includes:",
-      "Unlimted Cards",
-      "Custom background & stickers",
-      "2-factor authentication",
-      "Free includes:",
-      "Unlimted Cards",
-      "Custom background & stickers",
-      "2-factor authentication",
+      "Silent Aimbot",
+      "Aimbot FOV value",
+      "Draw FOV as Circle",
+      "Skip Knocked Enemies",
+      "Show Current Aim Position",
+      "Draw Line to Target Bone",
     ],
   },
   {
-    name: "Business",
-    description:
-      "Best value for growing businesses that need more advanced features",
-    price: 48,
-    yearlyPrice: 399,
+    name: "Vnhax BP",
+    description: "Boost PUBG performance safely for competitive ranks",
+    price: 5,
+    yearlyPrice: 50,
     buttonText: "Get started",
     buttonVariant: "default" as const,
     popular: true,
     includes: [
-      "Everything in Starter, plus:",
-      "Advanced checklists",
-      "Custom fields",
-      "Servedless functions",
-      "Everything in Starter, plus:",
-      "Advanced checklists",
-      "Custom fields",
-      "Servedless functions",
+      "100% Safe & Secure",
+      "Special Kill Effects",
+      "Best Recoil Control",
+      "ESP, Skins & Aimbot",
+      "Integrated Emulator Bypass",
     ],
   },
   {
-    name: "Enterprise",
-    description:
-      "Advanced plan with enhanced security and unlimited access for large teams",
-    price: 96,
-    yearlyPrice: 899,
+    name: "Redeye BP",
+    description: "Aggressive toolkit for full-map awareness & wins",
+    price: 5,
+    yearlyPrice: 50,
     buttonText: "Get started",
     buttonVariant: "outline" as const,
     includes: [
-      "Everything in Business, plus:",
-      "Multi-board management",
-      "Multi-board guest",
-      "Attachment permissions",
-      "Everything in Business, plus:",
-      "Multi-board management",
-      "Multi-board guest",
-      "Attachment permissions",
+      "Players, Bots & Airdrop ESP",
+      "HWID Spoofer & Emulator Bypass",
+      "Aimbot & Recoil Control",
+      "Radar & Item Visuals",
+      "24/7 Dedicated Support",
     ],
   },
 ];
@@ -220,14 +209,14 @@ export default function PricingSection() {
                 </Pricing.Plan>
                 <Pricing.Price>
                   <Pricing.MainPrice>${isYearly ? plan.yearlyPrice : plan.price}</Pricing.MainPrice>
-                  <Pricing.Period>/{isYearly ? "year" : "month"}</Pricing.Period>
+                  <Pricing.Period>/ Starting</Pricing.Period>
                 </Pricing.Price>
                 <Pricing.Description>{plan.description}</Pricing.Description>
               </Pricing.Header>
               <Pricing.Body>
                 <Button variant={plan.buttonVariant} className="w-full transition-all hover:scale-105 hover:shadow-lg">{plan.buttonText}</Button>
                 <Pricing.List>
-                  {plan.includes.slice(1).map((feature, i) => (
+                  {plan.includes.map((feature, i) => (
                      <Pricing.ListItem key={i}>
                        <span className="h-2.5 w-2.5 bg-muted-foreground/50 rounded-full grid place-content-center"></span>
                        <span>{feature}</span>
@@ -242,6 +231,7 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
 
 
