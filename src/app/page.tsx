@@ -14,7 +14,6 @@ import { AnimatedTooltipPreview } from './animated-tooltip-preview';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import LogoCloud from './logo-cloud';
-import HowItWorks from '@/components/how-it-works';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
 import SlideButton from "@/components/ui/slide-button";
 
@@ -246,7 +245,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative flex min-h-screen flex-col items-center justify-center pb-12 pt-32 lg:pt-32">
+        <section className="relative flex min-h-screen flex-col items-center justify-center pt-32 lg:pt-32 pb-8">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
@@ -260,7 +259,7 @@ export default function Home() {
                     duration={5}
                     className="italic w-fit pr-3 dark:bg-gray-800/80 bg-gray-200/80 dark:border-neutral-800 border-neutral-200 relative"
                 >
-                    <div className="bg-noise opacity-30" />
+                    <div className="bg-noise" />
                 </WordAnimator>{' '}
                 Ones.
                 </span>
@@ -311,7 +310,6 @@ export default function Home() {
             </article>
         </section>
         
-        <HowItWorks />
         <PricingSection />
         <ClientFeedback />
         <FaqSection />
