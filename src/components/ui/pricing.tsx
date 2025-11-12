@@ -213,7 +213,7 @@ export default function PricingSection() {
               className={cn(plan.popular ? "z-20" : "z-10")}
             >
               {plan.popular && <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />}
-              <Pricing.Header>
+              <Pricing.Header glassEffect>
                 <Pricing.Plan>
                   <Pricing.PlanName>{plan.name}</Pricing.PlanName>
                   {plan.popular && <Pricing.Badge>Most Popular</Pricing.Badge>}
@@ -225,7 +225,7 @@ export default function PricingSection() {
                 <Pricing.Description>{plan.description}</Pricing.Description>
               </Pricing.Header>
               <Pricing.Body>
-                <Button variant={plan.buttonVariant} className="w-full">{plan.buttonText}</Button>
+                <Button variant={plan.buttonVariant} className="w-full transition-all hover:scale-105 hover:shadow-lg">{plan.buttonText}</Button>
                 <Pricing.List>
                   {plan.includes.slice(1).map((feature, i) => (
                      <Pricing.ListItem key={i}>
@@ -242,4 +242,5 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
