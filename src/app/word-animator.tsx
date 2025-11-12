@@ -34,8 +34,14 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         setContainerWidth(maxWidth);
       }
     };
+    // A small delay to allow fonts to load before calculating width
     const timer = setTimeout(calculateMaxWidth, 100);
-    return () => clearTimeout(timer);
+    window.addEventListener('resize', calculateMaxWidth);
+    
+    return () => {
+        clearTimeout(timer);
+        window.removeEventListener('resize', calculateMaxWidth);
+    };
   }, [memoizedWords]);
 
   useEffect(() => {
@@ -50,7 +56,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
     <div
       style={{ width: containerWidth, minWidth: containerWidth, lineHeight: 1 }}
       className={cn(
-        "relative inline-flex items-center justify-center align-top",
+        "relative inline-flex items-center justify-center align-middle",
         "bg-black/20 dark:bg-white/10 rounded-lg p-2 overflow-hidden",
         className,
       )}
@@ -67,6 +73,8 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             transition={{ duration: 0.7, ease: "easeInOut" }}
             style={{
               position: "absolute",
+              left: "50%",
+              transform: "translateX(-50%)",
               backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
               fontStyle: 'normal',
               fontWeight: 700,
