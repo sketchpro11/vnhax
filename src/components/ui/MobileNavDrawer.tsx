@@ -59,7 +59,7 @@ const productCards = [
     {
       title: "Android Products",
       href: "/products/android",
-      icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" fillRule="evenodd" d="M20 14v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5zm-5-7a1 1 0 1 0 0 2a1 1 0 0 0 0-2M9 7a1 1 0 1 0 0 2a1 1 0 0 0 0-2"/><path fill="currentColor" fillRule="evenodd" d="M12 3c1.33 0 2.584.324 3.687.899l.606-.606a1 1 0 1 1 1.414 1.414l-.35.35A7.98 7.98 0 0 1 20 11v1H4v-1a7.98 7.98 0 0 1 2.644-5.942l-.351-.35a1 1 0 1 1 1.414-1.415l.606.606A8 8 0 0 1 12 3" opacity=".3"/></svg>,
+      icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" fillRule="evenodd" d="M20 14v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5zm-5-7a1 1 0 1 0 0 2a1 1 0 0 0 0-2M9 7a1 1 0 1 0 0 2a1 1 0 0 0 0-2" /><path fill="currentColor" fillRule="evenodd" d="M12 3c1.33 0 2.584.324 3.687.899l.606-.606a1 1 0 1 1 1.414 1.414l-.35.35A7.98 7.98 0 0 1 20 11v1H4v-1a7.98 7.98 0 0 1 2.644-5.942l-.351-.35a1 1 0 1 1 1.414-1.415l.606.606A8 8 0 0 1 12 3" opacity=".3"/></svg>,
     },
   ];
 
@@ -74,12 +74,12 @@ const productCards = [
   const legalLinks = [
       { title: "About Us", href: "/about", icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={18} height={18} /> },
       { title: "Contact Us", href: "/contact", icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={18} height={18} /> },
-      { title: "Sitemap", href: "/legal/sitemap", icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={18} height={18} /> },
-      { title: "Blog", href: "/legal/blog", icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={18} height={18} /> },
-      { title: "FAQ", href: "/legal/faq", icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={18} height={18} /> },
-      { title: "Terms of Service", href: "/legal/tos", icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={18} height={18} /> },
-      { title: "Privacy Policy", href: "/legal/privacy", icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={18} height={18} /> },
-      { title: "Disclaimer", href: "/legal/disclaimer", icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={18} height={18} /> },
+      { title: "Sitemap", href: "/sitemap", icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={18} height={18} /> },
+      { title: "Blog", href: "/blog", icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={18} height={18} /> },
+      { title: "FAQ", href: "/faq", icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={18} height={18} /> },
+      { title: "Terms of Service", href: "/terms", icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={18} height={18} /> },
+      { title: "Privacy Policy", href: "/privacy", icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={18} height={18} /> },
+      { title: "Disclaimer", href: "/disclaimer", icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={18} height={18} /> },
   ]
 
 
