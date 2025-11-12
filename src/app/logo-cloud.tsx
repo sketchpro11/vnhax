@@ -38,9 +38,8 @@ export default function LogoCloud({
     <Logo
       key="shadcn"
       image={ShadcnUi}
-      name="Shadcn/ui"
-      version="3.4.2"
-      badge="New"
+      name="Shadcn"
+      badge="Latest"
     />,
     <Logo key="tailwind" image={Tailwind} name="Tailwind" version="4.1.14" />,
   ],
