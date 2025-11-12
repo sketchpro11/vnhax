@@ -7,12 +7,14 @@ interface WordAnimatorProps {
   words: string[];
   duration?: number;
   className?: string;
+  children?: React.ReactNode;
 }
 
 const WordAnimator: React.FC<WordAnimatorProps> = ({
   words,
   duration = 2,
   className = "",
+  children,
 }) => {
   const [currentIndex, setCurrentIndex] = React.useState(0);
 
@@ -31,8 +33,9 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         position: "relative",
         verticalAlign: "bottom",
       }}
-      className={cn(" text-left overflow-hidden border rounded-md ", className)}
+      className={cn("text-left overflow-hidden border rounded-md px-4", className)}
     >
+      {children}
       <AnimatePresence mode="popLayout">
         <motion.span
           key={currentIndex}
@@ -48,7 +51,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             display: "block",
             left: 0,
             right: 0,
-            backgroundImage: "linear-gradient(to top, #9fccfa, #2463EB)",
+            backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
           }}
           className="w-full bg-clip-text text-transparent"
         >
