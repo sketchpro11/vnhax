@@ -57,13 +57,13 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
             position: "absolute",
             backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
           }}
-          className="w-full bg-clip-text text-transparent text-center"
+          className="w-full bg-clip-text text-transparent text-center font-bold"
         >
           {words[currentIndex]}
         </motion.span>
       </AnimatePresence>
       {/* Invisible text to maintain correct spacing */}
-      <span style={{ visibility: "hidden" }} className="text-center">{words[currentIndex]}</span>
+      <span style={{ visibility: "hidden" }} className="text-center font-bold">{words[currentIndex]}</span>
     </div>
   );
 };

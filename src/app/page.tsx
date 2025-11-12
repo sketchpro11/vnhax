@@ -257,7 +257,6 @@ export default function Home() {
                 <WordAnimator
                     words={words}
                     duration={5}
-                    className="italic"
                 />{' '}
                 Ones.
                 </span>
