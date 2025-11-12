@@ -258,7 +258,7 @@ export default function Home() {
                 <WordAnimator
                     words={words}
                     duration={5}
-                    className=" italic w-fit pr-3 dark:bg-gray-800 bg-gray-200 dark:border-neutral-800 border-neutral-200"
+                    className=" italic w-fit pr-3 dark:bg-gray-800 bg-gray-200 dark:border-neutral-800 border-neutral-200 bg-noise"
                 />{' '}
                 Ones.
                 </span>
