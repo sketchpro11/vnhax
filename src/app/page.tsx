@@ -245,7 +245,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative flex min-h-screen flex-col items-center justify-center pt-24 lg:pt-32 pb-8">
+        <section className="relative flex min-h-screen flex-col items-center justify-center pt-8 lg:pt-32 pb-8">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <h1 className="text-center font-headline font-semibold tracking-tight text-black dark:text-white mt-4">
