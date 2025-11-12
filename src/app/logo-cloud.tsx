@@ -1,4 +1,3 @@
-
 'use client';
 import { ReactNode } from "react";
 
@@ -29,7 +28,7 @@ export default function LogoCloud({
   ),
   logos = [
     <Logo key="figma" image={Figma} name="Figma" />,
-    <Logo key="react" image={ReactLogo} name="React" version="19.2.0" />,
+    <Logo key="react" image={ReactLogo} name="React" />,
     <Logo
       key="typescript"
       image={TypeScript}
