@@ -27,14 +27,19 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
   }, [words.length, duration]);
 
   return (
-    <span
+    <div
       style={{
         display: "inline-block",
         position: "relative",
         verticalAlign: "bottom",
       }}
-      className={cn("text-left overflow-hidden", className)}
+      className={cn(
+        "text-left overflow-hidden",
+        "bg-black/20 dark:bg-white/10 rounded-lg p-2 relative",
+        className,
+      )}
     >
+      <div className="bg-noise opacity-50" />
       {children}
       <AnimatePresence mode="popLayout">
         <motion.span
@@ -60,7 +65,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
       </AnimatePresence>
       {/* Invisible text to maintain correct spacing */}
       <span style={{ visibility: "hidden" }}>{words[currentIndex]}</span>
-    </span>
+    </div>
   );
 };
 
