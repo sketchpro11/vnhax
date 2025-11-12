@@ -29,7 +29,9 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
   return (
     <div
       style={{
-        display: "inline-block",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
         position: "relative",
         verticalAlign: "bottom",
       }}
@@ -54,9 +56,6 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
           style={{
             position: "absolute",
             backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
-            left: "50%",
-            transform: "translateX(-50%)",
-            top: "0.5rem", /* p-2 */
           }}
           className="w-full bg-clip-text text-transparent text-center"
         >
