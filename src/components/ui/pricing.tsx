@@ -210,7 +210,7 @@ export default function PricingSection() {
             customVariants={revealVariants}
           >
             <Pricing.Card
-              className={cn(plan.popular ? "z-20" : "z-10")}
+              className={cn(plan.popular ? "z-20 border-blue-500 shadow-blue-500/20" : "z-10")}
             >
               {plan.popular && <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />}
               <Pricing.Header glassEffect>
@@ -242,5 +242,6 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
 
