@@ -33,7 +33,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         position: "relative",
         verticalAlign: "bottom",
       }}
-      className={cn("text-left overflow-hidden border rounded-md px-4", className)}
+      className={cn("text-left overflow-hidden", className)}
     >
       {children}
       <AnimatePresence mode="popLayout">

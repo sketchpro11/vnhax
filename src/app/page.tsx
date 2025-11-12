@@ -257,10 +257,8 @@ export default function Home() {
                 <WordAnimator
                     words={words}
                     duration={5}
-                    className="italic w-fit pr-3 dark:bg-gray-800/80 bg-gray-200/80 dark:border-neutral-800 border-neutral-200 relative"
-                >
-                    <div className="bg-noise" />
-                </WordAnimator>{' '}
+                    className="italic"
+                />{' '}
                 Ones.
                 </span>
             </h1>
