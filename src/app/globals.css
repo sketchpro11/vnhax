@@ -319,7 +319,7 @@
   background-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(255, 255, 255, 0.4) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
     transparent 100%
   );
   animation: shimmer-button 3s infinite;
@@ -352,7 +352,7 @@
   background-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.4) 50%,
+    rgba(255, 255, 255, 0.4) 50%,
     transparent 100%
   );
 }
@@ -380,6 +380,9 @@
     pointer-events: none;
 }
   
+
+
+    
 
 
     
