@@ -57,7 +57,8 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
       style={{ width: containerWidth, minWidth: containerWidth, lineHeight: 1 }}
       className={cn(
         "relative inline-flex items-center justify-center align-middle",
-        "bg-black/20 dark:bg-white/10 rounded-lg p-2 top-0.5 overflow-hidden",
+        "px-2 py-1",
+        "bg-black/20 dark:bg-white/10 rounded-lg overflow-hidden",
         className,
       )}
     >
