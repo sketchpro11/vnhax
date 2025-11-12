@@ -27,7 +27,6 @@ const plans = [
       "Draw Line to Target Bone",
       "Low CPU Usage",
       "Customizable Aim Smoothing",
-      "Undetectable Updates",
     ],
   },
   {
@@ -240,8 +239,3 @@ export default function PricingSection() {
     </div>
   );
 }
-
-
-
-
-
