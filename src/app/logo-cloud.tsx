@@ -23,7 +23,7 @@ interface LogosProps {
 export default function LogoCloud({
   title = "Built with industry-standard tools and best practices",
   badge = (
-    <Badge variant="outline" className="border-yellow-500/30 text-yellow-600 dark:text-yellow-500">
+    <Badge variant="outline" className="border-primary/30 text-primary">
       Last updated: {siteConfig.stats.updated}
     </Badge>
   ),

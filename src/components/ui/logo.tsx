@@ -27,7 +27,7 @@ export default function Logo({
         {badge && (
           <Badge
             variant="outline"
-            className="border-yellow-500/30 bg-yellow-500/10 text-yellow-500"
+            className="border-primary/30 bg-primary/10 text-primary"
           >
             {badge}
           </Badge>
