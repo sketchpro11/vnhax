@@ -146,7 +146,7 @@ export default function PricingSection() {
 
   return (
     <div
-      className="mx-auto relative py-16"
+      className="mx-auto relative py-12 sm:py-16 px-4"
       ref={pricingRef}
     >
       <div className="absolute top-0 -z-10 h-96 w-screen [mask-image:radial-gradient(50%_50%,white,transparent)]">
@@ -160,8 +160,8 @@ export default function PricingSection() {
         />
       </div>
 
-      <article className="text-center mb-6 pt-16 max-w-3xl mx-auto space-y-2 relative z-10">
-        <h2 className="text-4xl font-headline font-medium text-black dark:text-white">
+      <article className="text-center mb-6 pt-12 sm:pt-16 max-w-3xl mx-auto space-y-2 relative z-10">
+        <h2 className="text-3xl sm:text-4xl font-headline font-medium text-black dark:text-white">
           <VerticalCutReveal
             splitBy="words"
             staggerDuration={0.15}
@@ -184,7 +184,7 @@ export default function PricingSection() {
           animationNum={0}
           timelineRef={pricingRef}
           customVariants={revealVariants}
-          className="text-gray-600 dark:text-gray-300"
+          className="text-gray-600 dark:text-gray-300 text-sm sm:text-base"
         >
           Trusted by millions, We help teams all around the world, Explore which
           option is right for you.
@@ -200,7 +200,7 @@ export default function PricingSection() {
         </TimelineContent>
       </article>
 
-      <div className="grid md:grid-cols-3 max-w-5xl gap-4 py-6 mx-auto relative z-10 px-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 max-w-5xl gap-4 py-6 mx-auto relative z-10">
         {plans.map((plan, index) => (
           <TimelineContent
             key={plan.name}
