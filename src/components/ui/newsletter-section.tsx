@@ -55,7 +55,7 @@ export function NewsletterSection() {
                                <ShimmerButton
                                  type="submit"
                                  background="hsl(var(--primary))"
-                                 className="h-12 w-full sm:w-auto px-6 rounded-xl hover-shimmer-button flex-shrink-0"
+                                 className="h-12 w-full md:w-auto px-6 rounded-xl hover-shimmer-button flex-shrink-0"
                                >
                                   <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white flex items-center gap-2">
                                     <span>Subscribe</span>
