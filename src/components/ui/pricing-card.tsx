@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { cn } from '@/lib/utils';
 
@@ -26,7 +27,7 @@ function Header({
  	return (
  		<div
  			className={cn(
- 				'bg-muted/80 dark:bg-muted/50 relative mb-4 rounded-xl border p-4',
+ 				'bg-muted/30 dark:bg-muted/20 relative mb-4 rounded-xl border p-4 backdrop-blur-md',
  				className,
  			)}
  			{...props}
