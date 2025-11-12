@@ -29,12 +29,14 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
   return (
     <div
       style={{
-        display: "inline-block",
+        display: "inline-flex",
         position: "relative",
         verticalAlign: "bottom",
+        alignItems: "center",
+        justifyContent: "center",
       }}
       className={cn(
-        "text-center overflow-hidden",
+        "overflow-hidden",
         "bg-black/20 dark:bg-white/10 rounded-lg p-2 relative",
         className,
       )}
@@ -53,9 +55,6 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
           }}
           style={{
             position: "absolute",
-            display: "block",
-            left: 0,
-            right: 0,
             backgroundImage: "linear-gradient(to top, #9fccfa80, #2463EB)",
           }}
           className="w-full bg-clip-text text-transparent"
@@ -64,7 +63,7 @@ const WordAnimator: React.FC<WordAnimatorProps> = ({
         </motion.span>
       </AnimatePresence>
       {/* Invisible text to maintain correct spacing */}
-      <span style={{ visibility: "hidden" }}>{words[currentIndex]}</span>
+      <span style={{ visibility: "hidden" }} className="text-center">{words[currentIndex]}</span>
     </div>
   );
 };
