@@ -1,6 +1,5 @@
 
 "use client";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
@@ -8,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { BorderBeam } from "@/components/ui/border-beam";
+import * as Pricing from "@/components/ui/pricing-card";
+import { Button } from "./button";
 
 const plans = [
   {
@@ -208,59 +209,33 @@ export default function PricingSection() {
             timelineRef={pricingRef}
             customVariants={revealVariants}
           >
-            <Card
-              className={cn("relative sm:w-auto w-full rounded-xl",
-                  plan.popular ? "z-20 dark:bg-neutral-900 bg-card" : "z-10 dark:bg-neutral-900 bg-card"
-              )}
-              >
-              <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />
-              <CardHeader className="text-left p-4 sm:p-6">
-                <div className="flex justify-between">
-                  <h3 className="text-sm sm:text-lg font-headline mb-2">{plan.name}</h3>
-                </div>
-                <div className="flex items-baseline">
-                  <span className="text-lg sm:text-xl font-semibold ">
-                    $
-                    {isYearly ? plan.yearlyPrice : plan.price}
-                  </span>
-                  <span className="text-muted-foreground ml-1">
-                    /{isYearly ? "year" : "month"}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground mb-4">{plan.description}</p>
-              </CardHeader>
-
-              <CardContent className="pt-0 p-4 sm:p-6">
-                <button
-                  className={cn(`w-full mb-6 p-2 sm:p-3 text-sm rounded-xl`,
-                      plan.popular
-                      ? "bg-gradient-to-t from-primary to-primary/80 shadow-lg border border-primary text-white"
-                      : plan.buttonVariant === "outline"
-                          ? "bg-gradient-to-t from-neutral-200 to-neutral-50 dark:from-neutral-950 dark:to-neutral-600  shadow-lg dark:shadow-neutral-900 border dark:border-neutral-800 text-foreground"
-                          : ""
-                  )}
-                >
-                  {plan.buttonText}
-                </button>
-
-                <div className="space-y-3 pt-4 border-t dark:border-neutral-700">
-                  <h4 className="font-medium text-xs mb-3">
-                    {plan.includes[0]}
-                  </h4>
-                  <ul className="space-y-2">
-                    {plan.includes.slice(1).map((feature, featureIndex) => (
-                      <li
-                        key={featureIndex}
-                        className="flex items-center gap-2"
-                      >
-                        <span className="h-2.5 w-2.5 bg-muted-foreground/50 rounded-full grid place-content-center"></span>
-                        <span className="text-xs">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+            <Pricing.Card
+              className={cn(plan.popular ? "z-20" : "z-10")}
+            >
+              {plan.popular && <BorderBeam colorFrom="hsl(var(--primary))" colorTo="hsl(var(--primary))" />}
+              <Pricing.Header>
+                <Pricing.Plan>
+                  <Pricing.PlanName>{plan.name}</Pricing.PlanName>
+                  {plan.popular && <Pricing.Badge>Most Popular</Pricing.Badge>}
+                </Pricing.Plan>
+                <Pricing.Price>
+                  <Pricing.MainPrice>${isYearly ? plan.yearlyPrice : plan.price}</Pricing.MainPrice>
+                  <Pricing.Period>/{isYearly ? "year" : "month"}</Pricing.Period>
+                </Pricing.Price>
+                <Pricing.Description>{plan.description}</Pricing.Description>
+              </Pricing.Header>
+              <Pricing.Body>
+                <Button variant={plan.buttonVariant} className="w-full">{plan.buttonText}</Button>
+                <Pricing.List>
+                  {plan.includes.slice(1).map((feature, i) => (
+                     <Pricing.ListItem key={i}>
+                       <span className="h-2.5 w-2.5 bg-muted-foreground/50 rounded-full grid place-content-center"></span>
+                       <span>{feature}</span>
+                     </Pricing.ListItem>
+                  ))}
+                </Pricing.List>
+              </Pricing.Body>
+            </Pricing.Card>
           </TimelineContent>
         ))}
       </div>
