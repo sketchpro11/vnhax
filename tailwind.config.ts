@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -120,6 +121,13 @@ export default {
             "offset-distance": "100%",
           },
         },
+        "bg-color-change": {
+          "0%": { borderColor: "hsla(217, 91%, 60%, 0.5)", boxShadow: "0 0 10px hsla(217, 91%, 60%, 0.3)" },
+          "25%": { borderColor: "hsla(280, 88%, 60%, 0.5)", boxShadow: "0 0 10px hsla(280, 88%, 60%, 0.3)" },
+          "50%": { borderColor: "hsla(160, 91%, 60%, 0.5)", boxShadow: "0 0 10px hsla(160, 91%, 60%, 0.3)" },
+          "75%": { borderColor: "hsla(40, 88%, 60%, 0.5)", boxShadow: "0 0 10px hsla(40, 88%, 60%, 0.3)" },
+          "100%": { borderColor: "hsla(217, 91%, 60%, 0.5)", boxShadow: "0 0 10px hsla(217, 91%, 60%, 0.3)" },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -128,8 +136,11 @@ export default {
         marquee: "marquee var(--duration) linear infinite",
         "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
         "border-beam": "border-beam calc(var(--duration)*1s) infinite linear",
+        "bg-color-change": "bg-color-change 10s infinite linear",
       },
     },
   },
   plugins: [require('tailwindcss-animate'), require('tailwind-scrollbar')({ nocompatible: true })],
 } satisfies Config;
+
+    
