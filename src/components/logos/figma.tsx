@@ -2,16 +2,21 @@ export default function Figma(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="36"
+      viewBox="0 0 24 24"
+      width="32"
+      height="32"
       fill="none"
-      viewBox="0 0 24 36"
       {...props}
     >
       <path
+        opacity=".5"
+        d="M12 10a4 4 0 0 0 4-4H8a4 4 0 0 0 4 4Z"
         fill="currentColor"
-        d="M12 36c3.314 0 6-2.686 6-6v-6h-6a6 6 0 0 1 0-12h6V6a6 6 0 1 1 12 0v6h-6a6 6 0 1 0 0 12h6v6a6 6 0 0 1-6 6H12Zm0-12a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z"
-      ></path>
+      />
+      <path
+        d="M8 2a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h4a4 4 0 0 0-4-4V2ZM12 10a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
