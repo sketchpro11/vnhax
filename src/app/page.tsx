@@ -245,7 +245,7 @@ export default function Home() {
           {blocks}
         </div>
 
-        <section className="relative flex min-h-screen flex-col items-center justify-center pt-0 lg:pt-20 pb-8">
+        <section className="relative flex min-h-[90vh] lg:min-h-screen flex-col items-center justify-center pt-0 lg:pt-20 pb-8">
             <article className="h-full w-full flex flex-col items-center relative z-[2] px-4">
             <NewItemsLoading />
             <div className="flex flex-col items-center justify-center">
