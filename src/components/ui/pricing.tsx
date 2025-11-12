@@ -25,6 +25,9 @@ const plans = [
       "Skip Knocked Enemies",
       "Show Current Aim Position",
       "Draw Line to Target Bone",
+      "Low CPU Usage",
+      "Customizable Aim Smoothing",
+      "Undetectable Updates",
     ],
   },
   {
@@ -41,6 +44,9 @@ const plans = [
       "Best Recoil Control",
       "ESP, Skins & Aimbot",
       "Integrated Emulator Bypass",
+      "Easy One-Click Setup",
+      "Regular Undetected Updates",
+      "Low Resource Usage",
     ],
   },
   {
@@ -56,6 +62,9 @@ const plans = [
       "Aimbot & Recoil Control",
       "Radar & Item Visuals",
       "24/7 Dedicated Support",
+      "Intuitive HUD",
+      "Auto-Config Presets",
+      "Priority Updates & Hotfixes",
     ],
   },
 ];
@@ -231,6 +240,7 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
 
 
