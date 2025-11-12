@@ -16,14 +16,14 @@ export const LiquidGlass = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        'relative overflow-hidden rounded-full',
+        'relative overflow-hidden',
         'bg-white/10 backdrop-blur-md',
         'border border-white/20',
         'shadow-lg shadow-black/10',
         // Inner shadow for lensing effect
-        'before:absolute before:inset-0 before:rounded-full before:shadow-[inset_0_2px_4px_rgba(255,255,255,0.1)]',
+        'before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_2px_4px_rgba(255,255,255,0.1)]',
         // Subtle top highlight
-        'after:absolute after:inset-0 after:rounded-full after:bg-gradient-to-b after:from-white/10 after:to-transparent',
+        'after:absolute after:inset-0 after:rounded-[inherit] after:bg-gradient-to-b after:from-white/10 after:to-transparent',
         className
       )}
       {...props}
