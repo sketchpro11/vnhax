@@ -1,3 +1,4 @@
+
 'use client';
 import { ReactNode } from "react";
 
@@ -33,7 +34,6 @@ export default function LogoCloud({
       key="typescript"
       image={TypeScript}
       name="TypeScript"
-      version="5.9.3"
     />,
     <Logo
       key="shadcn"
