@@ -2,7 +2,6 @@
 'use client'
 import React from 'react'
 import HomeHeader from '@/app/header'
-import { motion } from 'framer-motion'
 import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -161,39 +160,28 @@ export default function PCProductsPage() {
 
             <main className="pt-32 pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
+                    <div
                         className="text-center mb-12"
                     >
                         <h1 className="text-4xl sm:text-5xl font-bold text-foreground">PC Products</h1>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                             Explore our range of high-performance tools for PC gaming. Each product is crafted for security, speed, and a competitive edge.
                         </p>
-                    </motion.div>
+                    </div>
 
                     <div className="space-y-16">
-                        {products.map((product, productIndex) => (
-                            <motion.div
+                        {products.map((product) => (
+                            <div
                                 key={product.name}
-                                initial={{ opacity: 0, y: 50 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.5, delay: productIndex * 0.1 }}
                             >
                                 <div className="text-center mb-8">
                                     <h2 className="text-3xl font-bold text-foreground capitalize">{product.name}</h2>
                                     <p className="mt-2 text-muted-foreground max-w-xl mx-auto">{product.description}</p>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch justify-center">
-                                    {product.plans.map((plan, planIndex) => (
-                                        <motion.div
+                                    {product.plans.map((plan) => (
+                                        <div
                                             key={plan.name}
-                                            initial={{ opacity: 0, scale: 0.9 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
-                                            viewport={{ once: true, amount: 0.5 }}
-                                            transition={{ duration: 0.5, delay: planIndex * 0.1 }}
                                             className={cn(
                                                 "relative flex flex-col rounded-2xl border bg-card/80 backdrop-blur-sm p-8 shadow-lg",
                                                 plan.popular ? "border-primary/50" : "border-border"
@@ -236,10 +224,10 @@ export default function PCProductsPage() {
                                             >
                                                 Purchase Now
                                             </Button>
-                                        </motion.div>
+                                        </div>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>
