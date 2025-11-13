@@ -61,7 +61,7 @@ const products = [
         ]
     },
     {
-        name: 'redeye - bypass',
+        name: 'Redeye - bypass',
         description: 'Redeye offers powerful tools for boosting your performance in games, ensuring enhanced gameplay with a focus on security, speed, and efficiency.',
         plans: [
             {
