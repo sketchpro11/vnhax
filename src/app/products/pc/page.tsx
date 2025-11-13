@@ -1,6 +1,5 @@
 
 'use client'
-
 import React, { useEffect, useMemo, useState } from 'react'
 import HomeHeader from '@/app/header'
 import { Check, Star } from 'lucide-react'
@@ -144,7 +143,7 @@ export default function PCProductsPage() {
           {/* PRODUCTS GRID */}
           <section className="space-y-12">
             {products.map(product => (
-              <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}> 
+              <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}>
                 <div className="mb-4">
                   <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">{product.name}</h2>
                   <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
@@ -189,7 +188,7 @@ export default function PCProductsPage() {
                                       className={cn('rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
                                         plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border')}
                                     >
-                                      <div className="text-lg sm:text-2xl">
+                                      <div className="text-lg sm:text-xl">
                                         {numeric === null ? 'Contact' : `$${displayCount}`}
                                       </div>
                                       <div className="text-xs text-muted-foreground capitalize">{period}</div>
