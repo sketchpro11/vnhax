@@ -14,7 +14,7 @@ const PERIODS: { key: PeriodKey; label: string }[] = [
   { key: 'admin', label: 'Admin' },
 ]
 
-// --- data (prices per period) ---
+// ---------- Data (prices kept as strings here for display simplicity) ----------
 const products = [
   {
     name: 'VNHAX VIP - bypass',
@@ -47,11 +47,23 @@ const products = [
   },
 ]
 
-// --- Component ---
+// ---------- Component ----------
 export default function PCProductsPage() {
   const [period, setPeriod] = useState<PeriodKey>('month')
-
   const periodIndex = useMemo(() => PERIODS.findIndex(p => p.key === period), [period])
+
+  // keyboard navigation for switcher (Left / Right)
+  function handleSwitcherKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      const next = (periodIndex + 1) % PERIODS.length
+      setPeriod(PERIODS[next].key)
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const prev = (periodIndex - 1 + PERIODS.length) % PERIODS.length
+      setPeriod(PERIODS[prev].key)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f6fbff] to-white dark:from-[#03050a] dark:to-[#061018]">
@@ -63,34 +75,43 @@ export default function PCProductsPage() {
           <section className="text-center mb-8">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">PC Products</h1>
             <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
-              Select a billing period and see animated prices. Clean, premium cards — quick actions.
+              Choose a billing period — prices update in place with subtle motion for clarity.
             </p>
           </section>
 
           {/* TAPE SWITCHER */}
-          <section className="mb-10 flex justify-center">
+          <section className="mb-10 flex justify-center" aria-label="Billing period switcher">
             <div className="w-full max-w-xl">
-              <div className="relative bg-black/5 dark:bg-white/6 rounded-full p-1 shadow-inner">
+              <div
+                role="tablist"
+                aria-label="Billing periods"
+                tabIndex={0}
+                onKeyDown={handleSwitcherKey}
+                className="relative bg-muted/10 dark:bg-white/6 rounded-full p-1 shadow-inner focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
                 {/* sliding indicator */}
                 <motion.div
                   layout
                   initial={false}
                   transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                  className="absolute top-1 left-1 h-9 rounded-full bg-gradient-to-r from-primary to-primary/75 shadow-[0_6px_18px_rgba(14,165,233,0.12)]"
+                  className="absolute top-1 left-1 h-9 rounded-full bg-gradient-to-r from-primary to-primary/75 shadow-[0_8px_24px_rgba(59,130,246,0.12)]"
                   style={{ width: `${100 / PERIODS.length}%`, transform: `translateX(${periodIndex * 100}%)` }}
+                  aria-hidden
                 />
-                <div className="relative grid grid-cols-4">
-                  {PERIODS.map((p, idx) => {
-                    const active = p.key === period
+                <div className="relative z-10 grid grid-cols-4">
+                  {PERIODS.map((p) => {
+                    const isActive = p.key === period
                     return (
                       <button
                         key={p.key}
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-pressed={isActive}
                         onClick={() => setPeriod(p.key)}
                         className={cn(
-                          'py-2 px-3 text-sm font-semibold rounded-full z-10 transition-colors',
-                          active ? 'text-primary-foreground' : 'text-muted-foreground'
+                          'py-2 px-3 text-sm font-semibold rounded-full z-10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/30',
+                          isActive ? 'text-primary-foreground' : 'text-muted-foreground'
                         )}
-                        aria-pressed={active}
                       >
                         {p.label}
                       </button>
@@ -126,81 +147,100 @@ export default function PCProductsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {product.plans.map((plan) => (
-                    <article
-                      key={plan.name}
-                      className={cn(
-                        'relative rounded-2xl overflow-hidden shadow-xl transform transition-all duration-300 hover:scale-[1.01]',
-                        plan.popular ? 'ring-2 ring-primary/30' : ''
-                      )}
-                      aria-label={`${product.name} ${plan.name}`}
-                    >
-                      {/* diagonal split */}
-                      <div className="relative flex flex-col sm:flex-row">
-                        <div className="sm:w-1/2 w-full relative">
-                          <div className="absolute inset-0 bg-gradient-to-tr from-primary/6 to-transparent"></div>
-                          {/* visual left pane */}
-                          <div className="h-40 sm:h-full sm:min-h-[220px] flex items-center justify-center p-6 bg-white/80 dark:bg-[#071018]/70 backdrop-blur-sm">
-                            <div className="flex flex-col items-center gap-2">
-                              <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-sm">
-                                <Star className="w-5 h-5 text-white" />
+                  {product.plans.map((plan) => {
+                    const raw = plan.prices[period]
+                    return (
+                      <article
+                        key={plan.name}
+                        className={cn(
+                          'relative rounded-2xl overflow-hidden shadow-md transition-transform duration-250 hover:shadow-xl hover:-translate-y-1',
+                          plan.popular ? 'ring-2 ring-primary/30' : ''
+                        )}
+                        aria-label={`${product.name} ${plan.name}`}
+                      >
+                        {/* decorative diagonal accent */}
+                        <div className="absolute -left-12 -top-12 h-36 w-36 bg-gradient-to-tr from-primary/12 to-transparent rotate-45 pointer-events-none" />
+
+                        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 bg-white/90 dark:bg-[#061218]/70 backdrop-blur-md">
+                          {/* left visual / stacked on mobile */}
+                          <div className="p-6 flex flex-col items-center justify-center gap-3 border-b sm:border-b-0 sm:border-r border-border/40">
+                            <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-sm">
+                              <Star className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="text-sm font-semibold text-foreground text-center">{plan.name}</div>
+                            {plan.popular && (
+                              <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>
+                            )}
+                          </div>
+
+                          {/* right content */}
+                          <div className="p-6 flex flex-col justify-between gap-4">
+                            <div>
+                              <div className="flex items-start justify-between gap-3">
+                                <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
+
+                                {/* price badge with animated presence; aria-live to announce change */}
+                                <div aria-live="polite" className="flex items-center">
+                                  <AnimatePresence mode="wait" initial={false}>
+                                    <motion.div
+                                      key={`${period}-${plan.name}`}
+                                      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                                      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                                      className={cn(
+                                        'rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
+                                        plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
+                                      )}
+                                    >
+                                      <div className="text-lg sm:text-xl">
+                                        {raw}
+                                      </div>
+                                      <div className="text-xs text-muted-foreground capitalize">{period}</div>
+                                    </motion.div>
+                                  </AnimatePresence>
+                                </div>
                               </div>
-                              <div className="text-sm font-medium text-foreground">{plan.name}</div>
-                              {plan.popular && <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>}
+
+                              <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
+
+                              <ul className="mt-4 grid grid-cols-1 gap-2">
+                                {plan.features.map((f: string, i: number) => (
+                                  <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
+                                      <Check className="w-4 h-4 text-primary" />
+                                    </span>
+                                    <span>{f}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="flex gap-3">
+                              <Button
+                                className={cn('flex-1 py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')}
+                                aria-label={`Purchase ${plan.name}`}
+                              >
+                                Purchase
+                              </Button>
+
+                              <button
+                                type="button"
+                                className="hidden sm:inline-flex items-center justify-center px-4 py-3 rounded-md text-sm font-medium border border-border bg-transparent hover:bg-muted/80 text-foreground"
+                                aria-label={`Details for ${plan.name}`}
+                                onClick={() => {
+                                  // placeholder: open details modal / route
+                                  // console.log('Open details for', plan.name)
+                                }}
+                              >
+                                Details
+                              </button>
                             </div>
                           </div>
                         </div>
-
-                        {/* content right */}
-                        <div className="sm:w-1/2 w-full p-6 sm:p-8 bg-white/90 dark:bg-[#061218]/80 backdrop-blur-sm flex flex-col justify-between gap-4">
-                          <div>
-                            <div className="flex items-start justify-between gap-3">
-                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
-
-                              {/* animated price badge */}
-                              <div className="flex items-center">
-                                <AnimatePresence mode="wait" initial={false}>
-                                  <motion.div
-                                    key={period + plan.name}
-                                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                                    transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                                    className={cn(
-                                      'rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
-                                      plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
-                                    )}
-                                  >
-                                    <div className="text-lg sm:text-xl">{plan.prices[period]}</div>
-                                    <div className="text-xs text-muted-foreground capitalize">{period}</div>
-                                  </motion.div>
-                                </AnimatePresence>
-                              </div>
-                            </div>
-
-                            <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
-
-                            <ul className="mt-4 grid grid-cols-1 gap-2">
-                              {plan.features.map((f, i) => (
-                                <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
-                                    <Check className="w-4 h-4 text-primary" />
-                                  </span>
-                                  <span>{f}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="mt-4">
-                            <Button className={cn('w-full py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')} aria-label={`Purchase ${plan.name}`}>
-                              Purchase
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
+                      </article>
+                    )
+                  })}
                 </div>
               </section>
             ))}
