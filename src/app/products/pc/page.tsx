@@ -1,6 +1,5 @@
-
 'use client'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import HomeHeader from '@/app/header'
 import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -53,18 +52,6 @@ export default function PCProductsPage() {
   const [period, setPeriod] = useState<PeriodKey>('month')
 
   const periodIndex = useMemo(() => PERIODS.findIndex(p => p.key === period), [period])
-  
-  function handleSwitcherKey(e: React.KeyboardEvent<HTMLDivElement>) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault()
-      const next = (periodIndex + 1) % PERIODS.length
-      setPeriod(PERIODS[next].key)
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault()
-      const prev = (periodIndex - 1 + PERIODS.length) % PERIODS.length
-      setPeriod(PERIODS[prev].key)
-    }
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f6fbff] to-white dark:from-[#03050a] dark:to-[#061018]">
@@ -81,15 +68,9 @@ export default function PCProductsPage() {
           </section>
 
           {/* TAPE SWITCHER */}
-          <section className="mb-10 flex justify-center" aria-label="Billing period switcher">
+          <section className="mb-10 flex justify-center">
             <div className="w-full max-w-xl">
-              <div
-                role="tablist"
-                aria-label="Billing periods"
-                tabIndex={0}
-                onKeyDown={handleSwitcherKey}
-                className="relative bg-black/5 dark:bg-white/6 rounded-full p-1 shadow-inner focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-              >
+              <div className="relative bg-black/5 dark:bg-white/6 rounded-full p-1 shadow-inner">
                 {/* sliding indicator */}
                 <motion.div
                   layout
@@ -97,7 +78,6 @@ export default function PCProductsPage() {
                   transition={{ type: 'spring', stiffness: 300, damping: 28 }}
                   className="absolute top-1 left-1 h-9 rounded-full bg-gradient-to-r from-primary to-primary/75 shadow-[0_6px_18px_rgba(14,165,233,0.12)]"
                   style={{ width: `${100 / PERIODS.length}%`, transform: `translateX(${periodIndex * 100}%)` }}
-                  aria-hidden
                 />
                 <div className="relative grid grid-cols-4">
                   {PERIODS.map((p, idx) => {
@@ -105,14 +85,12 @@ export default function PCProductsPage() {
                     return (
                       <button
                         key={p.key}
-                        role="tab"
-                        aria-selected={active}
-                        aria-pressed={active}
                         onClick={() => setPeriod(p.key)}
                         className={cn(
                           'py-2 px-3 text-sm font-semibold rounded-full z-10 transition-colors',
                           active ? 'text-primary-foreground' : 'text-muted-foreground'
                         )}
+                        aria-pressed={active}
                       >
                         {p.label}
                       </button>
