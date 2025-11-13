@@ -1,426 +1,233 @@
 
 'use client'
-import React, { useState } from 'react'
+
+import React, { useEffect, useMemo, useState } from 'react'
 import HomeHeader from '@/app/header'
-import { Check, Star, Crown, Shield, Zap, Sparkles, GamepadIcon, Target, Lock, Bot, Calendar, Clock, Users, Rocket } from 'lucide-react'
+import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
 
-// Enhanced product data with prices per period
-const products = [
-    {
-        id: 1,
-        name: 'VNHAX VIP',
-        category: 'Premium Bypass',
-        icon: Crown,
-        gradient: 'from-purple-500 to-pink-500',
-        badgeGradient: 'from-purple-600 to-pink-600',
-        description: 'Exclusive features for advanced gameplay with top-tier security and enhanced performance.',
-        features: [
-            '100% Safe & Secure',
-            'Special Kill Effects', 
-            'Best Recoil Control',
-            'ESP, Skins & Aimbot',
-            'Integrated Emulator Bypass',
-            'Easy One-Click Setup',
-            'Regular Undetected Updates',
-            'Low Resource Usage'
-        ],
-        plans: {
-            day: {
-                price: 5,
-                originalPrice: 8,
-                period: 'day',
-                duration: '24 Hours',
-                popular: false,
-                savings: 38
-            },
-            week: {
-                price: 15,
-                originalPrice: 25,
-                period: 'week',
-                duration: '7 Days',
-                popular: false,
-                savings: 40
-            },
-            month: {
-                price: 30,
-                originalPrice: 50,
-                period: 'month',
-                duration: '30 Days',
-                popular: true,
-                savings: 40
-            }
-        }
-    },
-    {
-        id: 2,
-        name: 'Redeye',
-        category: 'Performance Boost',
-        icon: Target,
-        gradient: 'from-blue-500 to-cyan-500',
-        badgeGradient: 'from-blue-600 to-cyan-600',
-        description: 'Powerful tools for boosting performance with focus on security, speed, and efficiency.',
-        features: [
-            'Players, Bots & Airdrop ESP',
-            'HWID Spoofer & Emulator Bypass',
-            'Aimbot & Recoil Control',
-            'Radar & Item Visuals',
-            '24/7 Dedicated Support',
-            'Intuitive HUD',
-            'Auto-Config Presets',
-            'Priority Updates & Hotfixes'
-        ],
-        plans: {
-            day: {
-                price: 5,
-                originalPrice: 7,
-                period: 'day',
-                duration: '24 Hours',
-                popular: false,
-                savings: 29
-            },
-            week: {
-                price: 15,
-                originalPrice: 20,
-                period: 'week',
-                duration: '7 Days',
-                popular: false,
-                savings: 25
-            },
-            month: {
-                price: 30,
-                originalPrice: 40,
-                period: 'month',
-                duration: '30 Days',
-                popular: true,
-                savings: 25
-            }
-        }
-    },
-    {
-        id: 3,
-        name: 'Anubis',
-        category: 'Rank Booster',
-        icon: Bot,
-        gradient: 'from-green-500 to-emerald-500',
-        badgeGradient: 'from-green-600 to-emerald-600',
-        description: 'Enhance your PUBG rank with safe and secure gameplay for smooth climbing experience.',
-        features: [
-            'Silent Aimbot',
-            'Aimbot FOV Value',
-            'Draw FOV as Circle',
-            'Skip Knocked Enemies',
-            'Show Current Aim Position',
-            'Draw Line to Target Bone',
-            'Low CPU Usage',
-            'Customizable Aim Smoothing'
-        ],
-        plans: {
-            week: {
-                price: 20,
-                originalPrice: 30,
-                period: 'week',
-                duration: '7 Days',
-                popular: false,
-                savings: 33
-            },
-            month: {
-                price: 40,
-                originalPrice: 60,
-                period: 'month',
-                duration: '30 Days',
-                popular: true,
-                savings: 33
-            }
-        }
-    }
+type PeriodKey = 'day' | 'week' | 'month' | 'admin'
+const PERIODS: { key: PeriodKey; label: string }[] = [
+  { key: 'day', label: 'Day' },
+  { key: 'week', label: 'Week' },
+  { key: 'month', label: 'Month' },
+  { key: 'admin', label: 'Admin' },
 ]
 
-type BillingPeriod = 'day' | 'week' | 'month'
+// --- data (prices per period) ---
+const products = [
+  {
+    name: 'VNHAX VIP - bypass',
+    description:
+      'Top-tier security, enhanced performance and priority support — crafted for competitive players.',
+    plans: [
+      { name: 'Vnhax Frozen Key', prices: { day: 5, week: 15, month: 30, admin: -1 }, features: ['100% Safe', 'Special Kill Effects', 'ESP & Aimbot', 'One-click setup'] },
+      { name: 'Vnhax Week Key', prices: { day: 8, week: 18, month: 35, admin: -1 }, features: ['Low CPU', 'Recoil Control', 'Priority Updates', 'Custom Presets'] },
+      { name: 'Vnhax Month Key', prices: { day: 10, week: 25, month: 50, admin: -1 }, popular: true, features: ['All features', 'Dedicated Support', 'Auto Config', 'Hotfixes'] },
+    ],
+  },
+  {
+    name: 'Redeye - bypass',
+    description:
+      'Powerful performance tools centered on security and speed for serious players.',
+    plans: [
+      { name: 'Redeye Frozen Key', prices: { day: 5, week: 15, month: 30, admin: -1 }, features: ['ESP', 'HWID Spoofer', 'Aimbot', 'Radar'] },
+      { name: 'Redeye Week Key', prices: { day: 8, week: 18, month: 35, admin: -1 }, features: ['Auto-Config', 'HUD', '24/7 Support', 'Priority Fixes'] },
+      { name: 'Redeye Month Key', prices: { day: 12, week: 30, month: 60, admin: -1 }, popular: true, features: ['Pro Pack', 'Full Support', 'Immediate Updates', 'Low Detection'] },
+    ],
+  },
+  {
+    name: 'Anubis - bypass',
+    description:
+      'Risk-managed rank boosting with smart controls and minimal footprint.',
+    plans: [
+      { name: 'Anubis Week Key', prices: { day: 6, week: 20, month: 40, admin: -1 }, features: ['Silent Aimbot', 'FOV Circle', 'Skip Knocked', 'Aim Positioning'] },
+      { name: 'Anubis Month Key', prices: { day: 10, week: 40, month: 80, admin: -1 }, popular: true, features: ['Custom Smoothing', 'Low CPU', 'Line to Bone', 'Auto Updates'] },
+    ],
+  },
+]
+
+function formatPrice(val: number) {
+  if (val < 0) return 'Contact'
+  return `$${val}`
+}
+
+// small hook: animate numeric count-up (ms)
+function useCountUp(target: number | null, duration = 350) {
+  const [value, setValue] = useState<number>(target ?? 0)
+  useEffect(() => {
+    if (target === null || target === undefined) return
+    if (target < 0) return
+    let start = performance.now()
+    const from = value
+    const diff = target - from
+    const tick = (t: number) => {
+      const elapsed = t - start
+      const progress = Math.min(1, elapsed / duration)
+      setValue(Math.round(from + diff * progress))
+      if (progress < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target])
+  return value
+}
 
 export default function PCProductsPage() {
-    const [activePeriod, setActivePeriod] = useState<BillingPeriod>('month')
-    const [animatePrice, setAnimatePrice] = useState(false)
+  const [period, setPeriod] = useState<PeriodKey>('month')
 
-    const handlePeriodChange = (period: BillingPeriod) => {
-        setAnimatePrice(true)
-        setActivePeriod(period)
-        setTimeout(() => setAnimatePrice(false), 500)
-    }
+  // For layout indicator
+  const idx = useMemo(() => PERIODS.findIndex(p => p.key === period), [period])
 
-    const getPeriodLabel = (period: BillingPeriod) => {
-        switch (period) {
-            case 'day': return 'Daily'
-            case 'week': return 'Weekly'
-            case 'month': return 'Monthly'
-            default: return 'Monthly'
-        }
-    }
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#f7fbff] to-white dark:from-[#06070a] dark:to-[#071218]">
+      <HomeHeader />
 
-    return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-blue-950/20 dark:to-purple-950/10">
-            <HomeHeader />
+      <main className="pt-28 pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* HERO */}
+          <section className="text-center mb-10">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">PC Products</h1>
+            <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
+              Choose billing period — prices update with a sleek animation. Premium & clean.
+            </p>
+          </section>
 
-            <main className="pt-28 pb-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    {/* Header Section */}
-                    <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 shadow-lg mb-8">
-                            <Rocket className="w-5 h-5 text-blue-500" />
-                            <span className="text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                                FLEXIBLE PLANS FOR EVERY GAMER
-                            </span>
-                            <Rocket className="w-5 h-5 text-blue-500" />
-                        </div>
-                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black mb-6">
-                            <span className="bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 dark:from-gray-100 dark:via-blue-100 dark:to-purple-100 bg-clip-text text-transparent">
-                                PC Products
-                            </span>
-                        </h1>
-                        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                            Choose your preferred billing cycle. <span className="font-semibold text-blue-600 dark:text-blue-400">Switch between Daily, Weekly, and Monthly</span> plans with ease.
-                        </p>
-                    </div>
-
-                    {/* Period Switching Tabs */}
-                    <div className="flex justify-center mb-12">
-                        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-2 border border-gray-200/50 dark:border-gray-700/50 shadow-lg">
-                            <div className="flex gap-1">
-                                {(['day', 'week', 'month'] as BillingPeriod[]).map((period) => (
-                                    <button
-                                        key={period}
-                                        onClick={() => handlePeriodChange(period)}
-                                        className={cn(
-                                            "px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                                            activePeriod === period
-                                                ? "bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg"
-                                                : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-700/50"
-                                        )}
-                                    >
-                                        {period === 'day' && <Clock className="w-4 h-4" />}
-                                        {period === 'week' && <Calendar className="w-4 h-4" />}
-                                        {period === 'month' && <Users className="w-4 h-4" />}
-                                        {getPeriodLabel(period)}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Products Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-                        {products.map((product) => {
-                            const IconComponent = product.icon
-                            const plan = product.plans[activePeriod]
-                            
-                            if (!plan) return null
-
-                            return (
-                                <div
-                                    key={`${product.id}-${activePeriod}`}
-                                    className="group relative"
-                                >
-                                    {/* Main Product Card */}
-                                    <div className={cn(
-                                        "relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl border-2 p-8 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-2 h-full flex flex-col",
-                                        plan.popular 
-                                            ? "border-yellow-400/50 bg-gradient-to-br from-yellow-50/50 to-orange-50/30 dark:from-yellow-950/20 dark:to-orange-950/10" 
-                                            : "border-gray-200/50 dark:border-gray-700/50"
-                                    )}>
-                                        {/* Popular Badge */}
-                                        {plan.popular && (
-                                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                                                <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg">
-                                                    <Star className="w-4 h-4 fill-current" />
-                                                    MOST POPULAR
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {/* Product Header */}
-                                        <div className="text-center mb-6">
-                                            <div className={cn(
-                                                "w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br flex items-center justify-center mb-4 shadow-lg",
-                                                product.gradient
-                                            )}>
-                                                <IconComponent className="w-8 h-8 text-white" />
-                                            </div>
-                                            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                                                {product.name}
-                                            </h3>
-                                            <div className={cn(
-                                                "inline-flex px-3 py-1 rounded-full text-xs font-bold text-white",
-                                                `bg-gradient-to-r ${product.badgeGradient}`
-                                            )}>
-                                                {product.category}
-                                            </div>
-                                        </div>
-
-                                        {/* Description */}
-                                        <p className="text-gray-600 dark:text-gray-300 text-center text-sm leading-relaxed mb-6 flex-grow-0">
-                                            {product.description}
-                                        </p>
-
-                                        {/* Animated Price Section */}
-                                        <div className="text-center mb-6">
-                                            <div className={cn(
-                                                "transition-all duration-500 transform",
-                                                animatePrice ? "scale-110 opacity-0" : "scale-100 opacity-100"
-                                            )}>
-                                                <div className="flex items-center justify-center gap-2 mb-2">
-                                                    <span className="text-4xl font-black text-gray-900 dark:text-white">
-                                                        ${plan.price}
-                                                    </span>
-                                                    <span className="text-lg font-semibold text-gray-500 dark:text-gray-400">
-                                                        / {activePeriod}
-                                                    </span>
-                                                </div>
-                                                <div className="flex items-center justify-center gap-2 text-sm">
-                                                    <span className="text-gray-400 dark:text-gray-500 line-through">
-                                                        ${plan.originalPrice}
-                                                    </span>
-                                                    <span className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-1 rounded-full font-bold">
-                                                        Save {plan.savings}%
-                                                    </span>
-                                                </div>
-                                                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                                                    {plan.duration} access
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        {/* Features List */}
-                                        <div className="space-y-3 mb-8 flex-grow">
-                                            {product.features.map((feature, index) => (
-                                                <div 
-                                                    key={index}
-                                                    className="flex items-center gap-3 group/item"
-                                                >
-                                                    <div className={cn(
-                                                        "w-6 h-6 flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-300",
-                                                        plan.popular 
-                                                            ? "bg-gradient-to-r from-yellow-400 to-orange-500 text-white" 
-                                                            : `bg-gradient-to-r ${product.gradient} text-white`
-                                                    )}>
-                                                        <Check className="w-3.5 h-3.5" />
-                                                    </div>
-                                                    <span className="text-sm text-gray-600 dark:text-gray-300 group-hover/item:text-gray-900 dark:group-hover/item:text-white transition-colors">
-                                                        {feature}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* CTA Button */}
-                                        <Button
-                                            className={cn(
-                                                "w-full text-base font-bold py-4 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105",
-                                                plan.popular
-                                                    ? "bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-gray-900"
-                                                    : `bg-gradient-to-r ${product.gradient} hover:shadow-2xl text-white`
-                                            )}
-                                        >
-                                            <GamepadIcon className="w-5 h-5 mr-2" />
-                                            Get {product.name} - ${plan.price}
-                                        </Button>
-                                    </div>
-
-                                    {/* Floating Background Elements */}
-                                    <div className={cn(
-                                        "absolute -z-10 top-4 -right-4 w-24 h-24 rounded-full blur-xl opacity-50 transition-all duration-500",
-                                        product.gradient.includes('purple') && "bg-purple-200/40 dark:bg-purple-400/10",
-                                        product.gradient.includes('blue') && "bg-blue-200/40 dark:bg-blue-400/10",
-                                        product.gradient.includes('green') && "bg-green-200/40 dark:bg-green-400/10"
-                                    )}></div>
-                                    <div className={cn(
-                                        "absolute -z-10 bottom-4 -left-4 w-20 h-20 rounded-full blur-xl opacity-50 transition-all duration-500",
-                                        product.gradient.includes('purple') && "bg-pink-200/40 dark:bg-pink-400/10",
-                                        product.gradient.includes('blue') && "bg-cyan-200/40 dark:bg-cyan-400/10",
-                                        product.gradient.includes('green') && "bg-emerald-200/40 dark:bg-emerald-400/10"
-                                    )}></div>
-                                </div>
-                            )
-                        })}
-                    </div>
-
-                    {/* Comparison Section */}
-                    <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl border border-gray-200/50 dark:border-gray-700/50 p-8 shadow-2xl mb-12">
-                        <div className="text-center mb-8">
-                            <h2 className="text-3xl font-black bg-gradient-to-r from-gray-900 to-blue-900 dark:from-gray-100 dark:to-blue-100 bg-clip-text text-transparent mb-4">
-                                Plan Comparison
-                            </h2>
-                            <p className="text-gray-600 dark:text-gray-300">
-                                Choose the perfect plan that fits your gaming needs and budget
-                            </p>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {(['day', 'week', 'month'] as BillingPeriod[]).map((period) => (
-                                <div 
-                                    key={period}
-                                    className={cn(
-                                        "text-center p-6 rounded-2xl border-2 transition-all duration-300 cursor-pointer",
-                                        activePeriod === period
-                                            ? "border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 shadow-lg scale-105"
-                                            : "border-gray-200/50 dark:border-gray-600/50 hover:border-gray-300 dark:hover:border-gray-500"
-                                    )}
-                                    onClick={() => handlePeriodChange(period)}
-                                >
-                                    <div className={cn(
-                                        "w-12 h-12 mx-auto rounded-xl flex items-center justify-center mb-4 transition-all duration-300",
-                                        activePeriod === period
-                                            ? "bg-blue-500 text-white"
-                                            : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-                                    )}>
-                                        {period === 'day' && <Clock className="w-6 h-6" />}
-                                        {period === 'week' && <Calendar className="w-6 h-6" />}
-                                        {period === 'month' && <Users className="w-6 h-6" />}
-                                    </div>
-                                    <h3 className="font-bold text-gray-900 dark:text-white mb-2">
-                                        {getPeriodLabel(period)}
-                                    </h3>
-                                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                                        {period === 'day' && 'Perfect for testing'}
-                                        {period === 'week' && 'Great for tournaments'}
-                                        {period === 'month' && 'Best value for pros'}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Bottom CTA */}
-                    <div className="text-center">
-                        <div className="bg-gradient-to-r from-gray-900 to-blue-900 rounded-3xl p-12 text-white shadow-2xl">
-                            <Sparkles className="w-12 h-12 mx-auto mb-4 text-yellow-400" />
-                            <h3 className="text-3xl font-black mb-4">
-                                Ready to Level Up Your Game?
-                            </h3>
-                            <p className="text-gray-300 mb-8 text-lg max-w-2xl mx-auto">
-                                Join thousands of professional gamers who trust our premium tools. Switch between flexible plans that suit your gaming schedule.
-                            </p>
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <Button 
-                                    size="lg"
-                                    className="bg-white text-gray-900 hover:bg-gray-100 px-8 py-6 text-lg font-bold rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300"
-                                >
-                                    <GamepadIcon className="w-5 h-5 mr-2" />
-                                    Start Gaming Now
-                                </Button>
-                                <Button 
-                                    size="lg"
-                                    variant="outline" 
-                                    className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg font-bold rounded-2xl backdrop-blur-sm hover:scale-105 transition-transform duration-300"
-                                >
-                                    View All Features
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
+          {/* TAPE SWITCHER */}
+          <section className="mb-8 flex justify-center">
+            <div className="w-full max-w-lg">
+              <div className="relative rounded-full bg-muted/30 p-1 shadow-inner">
+                {/* sliding track */}
+                <div
+                  aria-hidden
+                  className="absolute top-1 left-1 h-10 rounded-full bg-gradient-to-r from-primary to-primary/70 shadow-[0_8px_24px_rgba(59,130,246,0.12)]"
+                  style={{ width: `${(100 / PERIODS.length).toFixed(2)}%`, transform: `translateX(${idx * 100}%)`, transition: 'transform 320ms cubic-bezier(.2,.9,.2,1)' }}
+                />
+                <div className="relative grid grid-cols-4 z-10">
+                  {PERIODS.map(p => {
+                    const active = p.key === period
+                    return (
+                      <button
+                        key={p.key}
+                        onClick={() => setPeriod(p.key)}
+                        aria-pressed={active}
+                        className={cn(
+                          'py-2 px-3 text-sm font-semibold rounded-full transition-colors outline-none',
+                          active ? 'text-primary-foreground' : 'text-muted-foreground'
+                        )}
+                      >
+                        {p.label}
+                      </button>
+                    )
+                  })}
                 </div>
-            </main>
+              </div>
+
+              <div className="mt-4 flex justify-center">
+                <motion.div
+                  key={period}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.26 }}
+                  className="inline-flex items-center gap-2 bg-white/90 dark:bg-[#071218]/85 px-4 py-2 rounded-full shadow-sm text-xs"
+                >
+                  <span className="text-muted-foreground">Showing:</span>
+                  <span className="font-semibold text-foreground capitalize">{period}</span>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* PRODUCTS GRID */}
+          <section className="space-y-12">
+            {products.map(product => (
+              <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}> 
+                <div className="mb-4">
+                  <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">{product.name}</h2>
+                  <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {product.plans.map(plan => {
+                    // current numeric price (null if 'Contact')
+                    const rawPrice = plan.prices[period] ?? -1
+                    const numeric = rawPrice >= 0 ? rawPrice : null
+                    const displayCount = useCountUp(numeric, 380)
+                    return (
+                      <article key={plan.name} className={cn('relative rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-transform transform hover:-translate-y-1.5')}>
+                        {/* diagonal accent */}
+                        <div className="absolute -left-12 -top-12 h-36 w-36 bg-gradient-to-tr from-primary/14 to-transparent rotate-45 pointer-events-none" />
+
+                        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 bg-white/85 dark:bg-[#061217]/70 backdrop-blur-md">
+                          {/* left pane visual */}
+                          <div className="p-6 flex flex-col items-center justify-center gap-3 border-b sm:border-b-0 sm:border-r border-border/40">
+                            <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow">
+                              <Star className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="text-sm font-semibold text-foreground">{plan.name}</div>
+                            {plan.popular && <div className="text-xs px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>}
+                          </div>
+
+                          {/* right pane content */}
+                          <div className="p-6 flex flex-col justify-between gap-4">
+                            <div>
+                              <div className="flex items-start justify-between gap-3">
+                                <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
+
+                                {/* Price pill: animated (scale + fade) and count-up */}
+                                <div className="flex items-center">
+                                  <AnimatePresence mode="wait" initial={false}>
+                                    <motion.div
+                                      key={`${period}-${plan.name}`}
+                                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                                      exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                                      className={cn('rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
+                                        plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border')}
+                                    >
+                                      <div className="text-lg sm:text-2xl">
+                                        {numeric === null ? 'Contact' : `$${displayCount}`}
+                                      </div>
+                                      <div className="text-xs text-muted-foreground capitalize">{period}</div>
+                                    </motion.div>
+                                  </AnimatePresence>
+                                </div>
+                              </div>
+
+                              <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
+
+                              <ul className="mt-4 grid grid-cols-1 gap-2">
+                                {plan.features.map((f: string, i: number) => (
+                                  <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
+                                      <Check className="w-4 h-4 text-primary" />
+                                    </span>
+                                    <span>{f}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div>
+                              <Button className={cn('w-full py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')} aria-label={`Purchase ${plan.name}`}>
+                                Purchase
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              </section>
+            ))}
+          </section>
         </div>
-    )
+      </main>
+    </div>
+  )
 }
