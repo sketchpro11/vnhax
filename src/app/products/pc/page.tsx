@@ -1,128 +1,183 @@
 'use client'
-import React, { useState, useMemo } from 'react'
+import React from 'react'
 import HomeHeader from '@/app/header'
 import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { motion, AnimatePresence } from 'framer-motion'
 
-type PeriodKey = 'day' | 'week' | 'month' | 'admin'
-const PERIODS: { key: PeriodKey; label: string }[] = [
-  { key: 'day', label: 'Day' },
-  { key: 'week', label: 'Week' },
-  { key: 'month', label: 'Month' },
-  { key: 'admin', label: 'Admin' },
-]
-
-// --- data (prices per period) ---
 const products = [
   {
     name: 'VNHAX VIP - bypass',
     description:
-      'Top-tier security, enhanced performance and priority support — crafted for competitive players.',
+      'VNHAX VIP provides exclusive features for advanced gameplay, offering top-tier security, enhanced performance, and priority support for a premium gaming experience.',
     plans: [
-      { name: 'Frozen Key', prices: { day: '$5', week: '$15', month: '$30', admin: 'Contact' }, features: ['100% Safe', 'Special Kill Effects', 'ESP & Aimbot', 'One-click setup'] },
-      { name: 'Week Key', prices: { day: '$8', week: '$18', month: '$35', admin: 'Contact' }, features: ['Low CPU', 'Recoil Control', 'Priority Updates', 'Custom Presets'] },
-      { name: 'Month Key', prices: { day: '$10', week: '$25', month: '$50', admin: 'Contact' }, popular: true, features: ['All features', 'Dedicated Support', 'Auto Config', 'Hotfixes'] },
+      {
+        name: 'Vnhax Frozen Key',
+        price: '$5',
+        period: '/ Day',
+        features: [
+          '100% Safe & Secure',
+          'Special Kill Effects',
+          'Best Recoil Control',
+          'ESP, Skins & Aimbot',
+          'Integrated Emulator Bypass',
+          'Easy One-Click Setup',
+          'Regular Undetected Updates',
+          'Low Resource Usage',
+        ],
+      },
+      {
+        name: 'Vnhax Week Key',
+        price: '$15',
+        period: '/ Week',
+        features: [
+          '100% Safe & Secure',
+          'Special Kill Effects',
+          'Best Recoil Control',
+          'ESP, Skins & Aimbot',
+          'Integrated Emulator Bypass',
+          'Easy One-Click Setup',
+          'Regular Undetected Updates',
+          'Low Resource Usage',
+        ],
+      },
+      {
+        name: 'Vnhax Month Key',
+        price: '$30',
+        period: '/ Month',
+        popular: true,
+        features: [
+          '100% Safe & Secure',
+          'Special Kill Effects',
+          'Best Recoil Control',
+          'ESP, Skins & Aimbot',
+          'Integrated Emulator Bypass',
+          'Easy One-Click Setup',
+          'Regular Undetected Updates',
+          'Low Resource Usage',
+        ],
+      },
     ],
   },
   {
     name: 'Redeye - bypass',
     description:
-      'Powerful performance tools centered on security and speed for serious players.',
+      'Redeye offers powerful tools for boosting your performance in games, ensuring enhanced gameplay with a focus on security, speed, and efficiency.',
     plans: [
-      { name: 'Frozen Key', prices: { day: '$5', week: '$15', month: '$30', admin: 'Contact' }, features: ['ESP', 'HWID Spoofer', 'Aimbot', 'Radar'] },
-      { name: 'Week Key', prices: { day: '$8', week: '$18', month: '$35', admin: 'Contact' }, features: ['Auto-Config', 'HUD', '24/7 Support', 'Priority Fixes'] },
-      { name: 'Month Key', prices: { day: '$12', week: '$30', month: '$60', admin: 'Contact' }, popular: true, features: ['Pro Pack', 'Full Support', 'Immediate Updates', 'Low Detection'] },
+      {
+        name: 'Redeye Frozen Key',
+        price: '$5',
+        period: '/ Day',
+        features: [
+          'Players, Bots & Airdrop ESP',
+          'HWID Spoofer & Emulator Bypass',
+          'Aimbot & Recoil Control',
+          'Radar & Item Visuals',
+          '24/7 Dedicated Support',
+          'Intuitive HUD',
+          'Auto-Config Presets',
+          'Priority Updates & Hotfixes',
+        ],
+      },
+      {
+        name: 'Redeye Week Key',
+        price: '$15',
+        period: '/ Week',
+        features: [
+          'Players, Bots & Airdrop ESP',
+          'HWID Spoofer & Emulator Bypass',
+          'Aimbot & Recoil Control',
+          'Radar & Item Visuals',
+          '24/7 Dedicated Support',
+          'Intuitive HUD',
+          'Auto-Config Presets',
+          'Priority Updates & Hotfixes',
+        ],
+      },
+      {
+        name: 'Redeye Month Key',
+        price: '$30',
+        period: '/ Month',
+        popular: true,
+        features: [
+          'Players, Bots & Airdrop ESP',
+          'HWID Spoofer & Emulator Bypass',
+          'Aimbot & Recoil Control',
+          'Radar & Item Visuals',
+          '24/7 Dedicated Support',
+          'Intuitive HUD',
+          'Auto-Config Presets',
+          'Priority Updates & Hotfixes',
+        ],
+      },
     ],
   },
   {
     name: 'Anubis - bypass',
     description:
-      'Risk-managed rank boosting with smart controls and minimal footprint.',
+      'Anubis Boost enhances your PUBG rank with safe and secure gameplay, ensuring a smooth and risk-free experience while climbing the ranks.',
     plans: [
-      { name: 'Week Key', prices: { day: '$6', week: '$20', month: '$40', admin: 'Contact' }, features: ['Silent Aimbot', 'FOV Circle', 'Skip Knocked', 'Aim Positioning'] },
-      { name: 'Month Key', prices: { day: '$10', week: '$40', month: '$80', admin: 'Contact' }, popular: true, features: ['Custom Smoothing', 'Low CPU', 'Line to Bone', 'Auto Updates'] },
+      {
+        name: 'Anubis Week Key',
+        price: '$20',
+        period: '/ Week',
+        features: [
+          'Silent Aimbot',
+          'Aimbot FOV value',
+          'Draw FOV as Circle',
+          'Skip Knocked Enemies',
+          'Show Current Aim Position',
+          'Draw Line to Target Bone',
+          'Low CPU Usage',
+          'Customizable Aim Smoothing',
+        ],
+      },
+      {
+        name: 'Anubis Month Key',
+        price: '$40',
+        period: '/ Month',
+        popular: true,
+        features: [
+          'Silent Aimbot',
+          'Aimbot FOV value',
+          'Draw FOV as Circle',
+          'Skip Knocked Enemies',
+          'Show Current Aim Position',
+          'Draw Line to Target Bone',
+          'Low CPU Usage',
+          'Customizable Aim Smoothing',
+        ],
+      },
     ],
   },
 ]
 
-// --- Component ---
 export default function PCProductsPage() {
-  const [period, setPeriod] = useState<PeriodKey>('month')
-
-  const periodIndex = useMemo(() => PERIODS.findIndex(p => p.key === period), [period])
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f6fbff] to-white dark:from-[#03050a] dark:to-[#061018]">
+    <div className="min-h-screen bg-gradient-to-b from-[#f7fbff] to-white dark:from-[#05060a] dark:to-[#071018]">
       <HomeHeader />
 
       <main className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* HERO */}
-          <section className="text-center mb-8">
+          <section className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">PC Products</h1>
             <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
-              Select a billing period and see animated prices. Clean, premium cards — quick actions.
+              Handpicked plans designed for performance, privacy, and instant access — polished UI & clear choices.
             </p>
           </section>
 
-          {/* TAPE SWITCHER */}
-          <section className="mb-10 flex justify-center">
-            <div className="w-full max-w-xl">
-              <div className="relative bg-black/5 dark:bg-white/6 rounded-full p-1 shadow-inner">
-                {/* sliding indicator */}
-                <motion.div
-                  layout
-                  initial={false}
-                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                  className="absolute top-1 left-1 h-9 rounded-full bg-gradient-to-r from-primary to-primary/75 shadow-[0_6px_18px_rgba(14,165,233,0.12)]"
-                  style={{ width: `${100 / PERIODS.length}%`, transform: `translateX(${periodIndex * 100}%)` }}
-                />
-                <div className="relative grid grid-cols-4">
-                  {PERIODS.map((p, idx) => {
-                    const active = p.key === period
-                    return (
-                      <button
-                        key={p.key}
-                        onClick={() => setPeriod(p.key)}
-                        className={cn(
-                          'py-2 px-3 text-sm font-semibold rounded-full z-10 transition-colors',
-                          active ? 'text-primary-foreground' : 'text-muted-foreground'
-                        )}
-                        aria-pressed={active}
-                      >
-                        {p.label}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* floating caption */}
-              <div className="mt-4 flex justify-center">
-                <motion.div
-                  key={period}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.26 }}
-                  className="inline-flex items-center gap-3 bg-white/90 dark:bg-[#071218]/90 px-4 py-2 rounded-full shadow-sm text-xs"
-                >
-                  <span className="text-muted-foreground">Pricing:</span>
-                  <span className="font-semibold text-foreground capitalize">{period}</span>
-                </motion.div>
-              </div>
-            </div>
-          </section>
-
-          {/* PRODUCTS GRID */}
-          <section className="space-y-12">
+          {/* Product groups */}
+          <section className="space-y-14">
             {products.map((product) => (
               <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}>
-                <div className="mb-4">
-                  <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">{product.name}</h2>
-                  <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
+                <div className="flex items-center justify-between mb-6 gap-4">
+                  <div>
+                    <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">
+                      {product.name}
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground max-w-xl">{product.description}</p>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -130,75 +185,86 @@ export default function PCProductsPage() {
                     <article
                       key={plan.name}
                       className={cn(
-                        'relative rounded-2xl overflow-hidden shadow-xl transform transition-all duration-300 hover:scale-[1.01]',
+                        'relative flex flex-col overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 hover:-translate-y-2',
                         plan.popular ? 'ring-2 ring-primary/30' : ''
                       )}
-                      aria-label={`${product.name} ${plan.name}`}
+                      aria-label={`${product.name} - ${plan.name}`}
                     >
-                      {/* diagonal split */}
-                      <div className="relative flex flex-col sm:flex-row">
-                        <div className="sm:w-1/2 w-full relative">
-                          <div className="absolute inset-0 bg-gradient-to-tr from-primary/6 to-transparent"></div>
-                          {/* visual left pane */}
-                          <div className="h-40 sm:h-full sm:min-h-[220px] flex items-center justify-center p-6 bg-white/80 dark:bg-[#071018]/70 backdrop-blur-sm">
-                            <div className="flex flex-col items-center gap-2">
-                              <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-sm">
-                                <Star className="w-5 h-5 text-white" />
+                      {/* Left color accent */}
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-primary/60"></div>
+
+                      {/* Top decorative curve */}
+                      <div className="absolute -top-10 right-0 w-40 h-40 rounded-bl-full opacity-10 bg-gradient-to-tr from-primary to-transparent pointer-events-none"></div>
+
+                      {/* Card body */}
+                      <div className="relative z-10 bg-white/80 dark:bg-[#061218]/70 backdrop-blur-sm p-6 sm:p-8 flex-1 flex flex-col">
+                        {/* Header row: icon + title + price pill */}
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-center gap-4">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 ring-1 ring-primary/10">
+                              <div className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-white dark:bg-[#071018] shadow-sm">
+                                <Star className="w-4 h-4 text-primary" />
                               </div>
-                              <div className="text-sm font-medium text-foreground">{plan.name}</div>
-                              {plan.popular && <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>}
                             </div>
+
+                            <div>
+                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
+                              <p className="text-xs text-muted-foreground mt-1 hidden sm:block">Best for players who want reliable performance.</p>
+                            </div>
+                          </div>
+
+                          {/* Price vertical badge */}
+                          <div className={cn(
+                            'text-right rounded-full px-3 py-2 font-extrabold text-sm tracking-tight',
+                            plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground shadow-md' : 'bg-gray-50 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
+                          )}>
+                            <div className="text-xl sm:text-2xl">{plan.price}</div>
+                            <div className="text-xs font-medium text-muted-foreground">{plan.period}</div>
                           </div>
                         </div>
 
-                        {/* content right */}
-                        <div className="sm:w-1/2 w-full p-6 sm:p-8 bg-white/90 dark:bg-[#061218]/80 backdrop-blur-sm flex flex-col justify-between gap-4">
-                          <div>
-                            <div className="flex items-start justify-between gap-3">
-                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
+                        {/* Divider */}
+                        <div className="my-4 h-px bg-border/70"></div>
 
-                              {/* animated price badge */}
-                              <div className="flex items-center">
-                                <AnimatePresence mode="wait" initial={false}>
-                                  <motion.div
-                                    key={period + plan.name}
-                                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                                    transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                                    className={cn(
-                                      'rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
-                                      plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
-                                    )}
-                                  >
-                                    <div className="text-lg sm:text-xl">{plan.prices[period]}</div>
-                                    <div className="text-xs text-muted-foreground capitalize">{period}</div>
-                                  </motion.div>
-                                </AnimatePresence>
+                        {/* Features grid */}
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 flex-1">
+                          {plan.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-start gap-3">
+                              <div className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10">
+                                <Check className="w-4 h-4 text-primary" />
                               </div>
-                            </div>
+                              <span className="text-sm text-muted-foreground">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
 
-                            <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
+                        {/* CTA + small notes */}
+                        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                          <Button
+                            className={cn(
+                              'w-full sm:w-auto px-5 py-2.5 font-semibold transition-transform duration-200',
+                              plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80'
+                            )}
+                            aria-label={`Purchase ${plan.name}`}
+                          >
+                            Purchase Now
+                          </Button>
 
-                            <ul className="mt-4 grid grid-cols-1 gap-2">
-                              {plan.features.map((f, i) => (
-                                <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
-                                    <Check className="w-4 h-4 text-primary" />
-                                  </span>
-                                  <span>{f}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="mt-4">
-                            <Button className={cn('w-full py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')} aria-label={`Purchase ${plan.name}`}>
-                              Purchase
-                            </Button>
+                          <div className="text-xs text-muted-foreground text-center sm:text-right">
+                            <div>Secure checkout • Instant delivery</div>
                           </div>
                         </div>
                       </div>
+
+                      {/* Popular ribbon diagonal */}
+                      {plan.popular && (
+                        <div className="absolute top-3 left-0 -translate-x-1/2">
+                          <div className="rotate-12 inline-flex items-center gap-2 bg-primary px-3 py-1 rounded-full text-xs font-semibold text-primary-foreground shadow-sm">
+                            <Star className="w-3.5 h-3.5" />
+                            MOST POPULAR
+                          </div>
+                        </div>
+                      )}
                     </article>
                   ))}
                 </div>
