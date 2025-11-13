@@ -1,261 +1,210 @@
-
 'use client'
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import HomeHeader from '@/app/header'
-import { Check, Star, Crown, Target, Bot, Zap, Shield, Sparkles, Calendar, Clock, Users, GamepadIcon, ArrowRight } from 'lucide-react'
+import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { motion, AnimatePresence } from 'framer-motion'
 
-type BillingPeriod = 'day' | 'week' | 'month'
-
-const products = [
-  {
-    id: 1,
-    name: 'VNHAX VIP',
-    icon: Crown,
-    category: 'Ultimate Bypass',
-    tagline: 'Premium security with advanced features',
-    gradient: 'from-purple-500 to-pink-500',
-    features: ['100% Undetected', 'Kill Effects', 'Recoil Control', 'ESP & Aimbot'],
-    plans: {
-      day: { price: 5, duration: '24 Hours', popular: false },
-      week: { price: 15, duration: '7 Days', popular: false },
-      month: { price: 30, duration: '30 Days', popular: true }
-    }
-  },
-  {
-    id: 2, 
-    name: 'Redeye',
-    icon: Target,
-    category: 'Performance Boost',
-    tagline: 'Maximum speed and efficiency',
-    gradient: 'from-blue-500 to-cyan-500',
-    features: ['HWID Spoofer', 'Aimbot', 'Radar Visuals', '24/7 Support'],
-    plans: {
-      day: { price: 5, duration: '24 Hours', popular: false },
-      week: { price: 15, duration: '7 Days', popular: false },
-      month: { price: 30, duration: '30 Days', popular: true }
-    }
-  },
-  {
-    id: 3,
-    name: 'Anubis',
-    icon: Bot,
-    category: 'Rank Booster', 
-    tagline: 'Climb ranks effortlessly',
-    gradient: 'from-green-500 to-emerald-500',
-    features: ['Silent Aimbot', 'Low CPU Usage', 'Customizable', 'Smooth Aiming'],
-    plans: {
-      week: { price: 20, duration: '7 Days', popular: false },
-      month: { price: 40, duration: '30 Days', popular: true }
-    }
-  }
+type PeriodKey = 'day' | 'week' | 'month' | 'admin'
+const PERIODS: { key: PeriodKey; label: string }[] = [
+  { key: 'day', label: 'Day' },
+  { key: 'week', label: 'Week' },
+  { key: 'month', label: 'Month' },
+  { key: 'admin', label: 'Admin' },
 ]
 
-export default function PCProductsPage() {
-  const [activePeriod, setActivePeriod] = useState<BillingPeriod>('month')
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null)
+// --- data (prices per period) ---
+const products = [
+  {
+    name: 'VNHAX VIP - bypass',
+    description:
+      'Top-tier security, enhanced performance and priority support — crafted for competitive players.',
+    plans: [
+      { name: 'Frozen Key', prices: { day: '$5', week: '$15', month: '$30', admin: 'Contact' }, features: ['100% Safe', 'Special Kill Effects', 'ESP & Aimbot', 'One-click setup'] },
+      { name: 'Week Key', prices: { day: '$8', week: '$18', month: '$35', admin: 'Contact' }, features: ['Low CPU', 'Recoil Control', 'Priority Updates', 'Custom Presets'] },
+      { name: 'Month Key', prices: { day: '$10', week: '$25', month: '$50', admin: 'Contact' }, popular: true, features: ['All features', 'Dedicated Support', 'Auto Config', 'Hotfixes'] },
+    ],
+  },
+  {
+    name: 'Redeye - bypass',
+    description:
+      'Powerful performance tools centered on security and speed for serious players.',
+    plans: [
+      { name: 'Frozen Key', prices: { day: '$5', week: '$15', month: '$30', admin: 'Contact' }, features: ['ESP', 'HWID Spoofer', 'Aimbot', 'Radar'] },
+      { name: 'Week Key', prices: { day: '$8', week: '$18', month: '$35', admin: 'Contact' }, features: ['Auto-Config', 'HUD', '24/7 Support', 'Priority Fixes'] },
+      { name: 'Month Key', prices: { day: '$12', week: '$30', month: '$60', admin: 'Contact' }, popular: true, features: ['Pro Pack', 'Full Support', 'Immediate Updates', 'Low Detection'] },
+    ],
+  },
+  {
+    name: 'Anubis - bypass',
+    description:
+      'Risk-managed rank boosting with smart controls and minimal footprint.',
+    plans: [
+      { name: 'Week Key', prices: { day: '$6', week: '$20', month: '$40', admin: 'Contact' }, features: ['Silent Aimbot', 'FOV Circle', 'Skip Knocked', 'Aim Positioning'] },
+      { name: 'Month Key', prices: { day: '$10', week: '$40', month: '$80', admin: 'Contact' }, popular: true, features: ['Custom Smoothing', 'Low CPU', 'Line to Bone', 'Auto Updates'] },
+    ],
+  },
+]
 
-  const periodLabels = {
-    day: { label: 'Daily', icon: Clock, desc: 'Perfect for testing' },
-    week: { label: 'Weekly', icon: Calendar, desc: 'Great for tournaments' }, 
-    month: { label: 'Monthly', icon: Users, desc: 'Best value for pros' }
-  }
+// --- Component ---
+export default function PCProductsPage() {
+  const [period, setPeriod] = useState<PeriodKey>('month')
+
+  const periodIndex = useMemo(() => PERIODS.findIndex(p => p.key === period), [period])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/20 dark:from-gray-900 dark:to-blue-950/10">
+    <div className="min-h-screen bg-gradient-to-b from-[#f6fbff] to-white dark:from-[#03050a] dark:to-[#061018]">
       <HomeHeader />
-      
-      <main className="pt-24 pb-16">
+
+      <main className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* 🎯 Professional Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 mb-6">
-              <Shield className="w-4 h-4" />
-              <span className="text-sm font-semibold">TRUSTED BY PRO GAMERS</span>
-            </div>
-            
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Premium <span className="text-blue-600">PC Gaming</span> Tools
-            </h1>
-            
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Choose from our carefully crafted gaming solutions. Switch between flexible billing cycles.
+          {/* HERO */}
+          <section className="text-center mb-8">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">PC Products</h1>
+            <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
+              Select a billing period and see animated prices. Clean, premium cards — quick actions.
             </p>
-          </div>
+          </section>
 
-          {/* 🔄 Smart Period Switcher */}
-          <div className="flex justify-center mb-12">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-lg border border-gray-200 dark:border-gray-700">
-              <div className="flex gap-1">
-                {(Object.keys(periodLabels) as BillingPeriod[]).map((period) => {
-                  const PeriodIcon = periodLabels[period].icon
-                  return (
-                    <button
-                      key={period}
-                      onClick={() => setActivePeriod(period)}
-                      className={cn(
-                        "flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300",
-                        activePeriod === period
-                          ? "bg-blue-500 text-white shadow-md"
-                          : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-700/50"
-                      )}
-                    >
-                      <PeriodIcon className="w-4 h-4" />
-                      {periodLabels[period].label}
-                    </button>
-                  )
-                })}
+          {/* TAPE SWITCHER */}
+          <section className="mb-10 flex justify-center">
+            <div className="w-full max-w-xl">
+              <div className="relative bg-black/5 dark:bg-white/6 rounded-full p-1 shadow-inner">
+                {/* sliding indicator */}
+                <motion.div
+                  layout
+                  initial={false}
+                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                  className="absolute top-1 left-1 h-9 rounded-full bg-gradient-to-r from-primary to-primary/75 shadow-[0_6px_18px_rgba(14,165,233,0.12)]"
+                  style={{ width: `${100 / PERIODS.length}%`, transform: `translateX(${periodIndex * 100}%)` }}
+                />
+                <div className="relative grid grid-cols-4">
+                  {PERIODS.map((p, idx) => {
+                    const active = p.key === period
+                    return (
+                      <button
+                        key={p.key}
+                        onClick={() => setPeriod(p.key)}
+                        className={cn(
+                          'py-2 px-3 text-sm font-semibold rounded-full z-10 transition-colors',
+                          active ? 'text-primary-foreground' : 'text-muted-foreground'
+                        )}
+                        aria-pressed={active}
+                      >
+                        {p.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* floating caption */}
+              <div className="mt-4 flex justify-center">
+                <motion.div
+                  key={period}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.26 }}
+                  className="inline-flex items-center gap-3 bg-white/90 dark:bg-[#071218]/90 px-4 py-2 rounded-full shadow-sm text-xs"
+                >
+                  <span className="text-muted-foreground">Pricing:</span>
+                  <span className="font-semibold text-foreground capitalize">{period}</span>
+                </motion.div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* 🃏 Unique Product Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => {
-              const IconComponent = product.icon
-              const plan = product.plans[activePeriod]
-              
-              if (!plan) return null
+          {/* PRODUCTS GRID */}
+          <section className="space-y-12">
+            {products.map((product) => (
+              <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}>
+                <div className="mb-4">
+                  <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">{product.name}</h2>
+                  <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
+                </div>
 
-              return (
-                <div
-                  key={product.id}
-                  className="group relative"
-                  onMouseEnter={() => setHoveredCard(product.id)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                >
-                  {/* Main Card */}
-                  <div className={cn(
-                    "relative bg-white dark:bg-gray-800 rounded-3xl border-2 p-8 transition-all duration-500 h-full flex flex-col",
-                    plan.popular 
-                      ? "border-blue-500 shadow-2xl" 
-                      : "border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl"
-                  )}>
-                    
-                    {/* Popular Badge */}
-                    {plan.popular && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                        <div className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
-                          ⭐ MOST POPULAR
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Product Header */}
-                    <div className="text-center mb-6">
-                      <div className={cn(
-                        "w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br flex items-center justify-center mb-4 shadow-lg",
-                        product.gradient
-                      )}>
-                        <IconComponent className="w-8 h-8 text-white" />
-                      </div>
-                      
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                        {product.name}
-                      </h3>
-                      
-                      <p className="text-blue-600 dark:text-blue-400 font-semibold text-sm mb-1">
-                        {product.category}
-                      </p>
-                      
-                      <p className="text-gray-500 dark:text-gray-400 text-sm">
-                        {product.tagline}
-                      </p>
-                    </div>
-
-                    {/* Animated Price Section */}
-                    <div className="text-center mb-6 bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-4 transition-all duration-300 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/20">
-                      <div className="flex items-center justify-center gap-2 mb-2">
-                        <span className="text-3xl font-bold text-gray-900 dark:text-white">
-                          ${plan.price}
-                        </span>
-                        <span className="text-gray-500 dark:text-gray-400">
-                          / {activePeriod}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {plan.duration} access
-                      </p>
-                    </div>
-
-                    {/* Features List */}
-                    <div className="space-y-3 mb-6 flex-grow">
-                      {product.features.map((feature, index) => (
-                        <div key={index} className="flex items-center gap-3">
-                          <div className={cn(
-                            "w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0",
-                            plan.popular 
-                              ? "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400"
-                              : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-                          )}>
-                            <Check className="w-3 h-3" />
-                          </div>
-                          <span className="text-sm text-gray-700 dark:text-gray-300">
-                            {feature}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* CTA Button */}
-                    <Button
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {product.plans.map((plan) => (
+                    <article
+                      key={plan.name}
                       className={cn(
-                        "w-full font-semibold py-3 rounded-xl transition-all duration-300",
-                        plan.popular
-                          ? "bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white shadow-lg hover:shadow-xl hover:scale-105"
-                          : "bg-gray-900 dark:bg-gray-700 text-white hover:bg-gray-800 dark:hover:bg-gray-600 hover:scale-105"
+                        'relative rounded-2xl overflow-hidden shadow-xl transform transition-all duration-300 hover:scale-[1.01]',
+                        plan.popular ? 'ring-2 ring-primary/30' : ''
                       )}
+                      aria-label={`${product.name} ${plan.name}`}
                     >
-                      Get Started
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
+                      {/* diagonal split */}
+                      <div className="relative flex flex-col sm:flex-row">
+                        <div className="sm:w-1/2 w-full relative">
+                          <div className="absolute inset-0 bg-gradient-to-tr from-primary/6 to-transparent"></div>
+                          {/* visual left pane */}
+                          <div className="h-40 sm:h-full sm:min-h-[220px] flex items-center justify-center p-6 bg-white/80 dark:bg-[#071018]/70 backdrop-blur-sm">
+                            <div className="flex flex-col items-center gap-2">
+                              <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-sm">
+                                <Star className="w-5 h-5 text-white" />
+                              </div>
+                              <div className="text-sm font-medium text-foreground">{plan.name}</div>
+                              {plan.popular && <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>}
+                            </div>
+                          </div>
+                        </div>
 
-                  {/* Floating Animation Elements */}
-                  <div className={cn(
-                    "absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-xl transition-all duration-500 -z-10",
-                    hoveredCard === product.id ? "opacity-100 scale-105" : "opacity-0 scale-100"
-                  )} />
-                </div>
-              )
-            })}
-          </div>
+                        {/* content right */}
+                        <div className="sm:w-1/2 w-full p-6 sm:p-8 bg-white/90 dark:bg-[#061218]/80 backdrop-blur-sm flex flex-col justify-between gap-4">
+                          <div>
+                            <div className="flex items-start justify-between gap-3">
+                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
 
-          {/* 💡 Feature Highlights */}
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Shield,
-                title: "100% Secure",
-                description: "Advanced anti-detection technology"
-              },
-              {
-                icon: Zap, 
-                title: "High Performance",
-                description: "Low resource usage, maximum FPS"
-              },
-              {
-                icon: Sparkles,
-                title: "Regular Updates",
-                description: "Always up-to-date with latest patches"
-              }
-            ].map((feature, index) => (
-              <div key={index} className="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
-                <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                              {/* animated price badge */}
+                              <div className="flex items-center">
+                                <AnimatePresence mode="wait" initial={false}>
+                                  <motion.div
+                                    key={period + plan.name}
+                                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                                    className={cn(
+                                      'rounded-full px-4 py-2 font-extrabold text-sm tracking-tight shadow-md whitespace-nowrap',
+                                      plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
+                                    )}
+                                  >
+                                    <div className="text-lg sm:text-xl">{plan.prices[period]}</div>
+                                    <div className="text-xs text-muted-foreground capitalize">{period}</div>
+                                  </motion.div>
+                                </AnimatePresence>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
+
+                            <ul className="mt-4 grid grid-cols-1 gap-2">
+                              {plan.features.map((f, i) => (
+                                <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
+                                    <Check className="w-4 h-4 text-primary" />
+                                  </span>
+                                  <span>{f}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="mt-4">
+                            <Button className={cn('w-full py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')} aria-label={`Purchase ${plan.name}`}>
+                              Purchase
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm">
-                  {feature.description}
-                </p>
-              </div>
+              </section>
             ))}
-          </div>
-
+          </section>
         </div>
       </main>
     </div>
