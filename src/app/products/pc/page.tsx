@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import HomeHeader from '@/app/header'
 import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -46,6 +46,45 @@ const products = [
     ],
   },
 ]
+
+// ---------- Small helper: parse numeric (for a soft count-up visual) ----------
+function parseNumeric(price: string) {
+  if (!price) return null
+  if (price.toLowerCase() === 'contact') return null
+  const n = Number(price.replace(/[^0-9.-]+/g, ''))
+  return Number.isFinite(n) ? n : null
+}
+
+// ---------- Hook: optional count-up (respects prefers-reduced-motion) ----------
+function useCountUp(target: number | null, duration = 380) {
+  const [value, setValue] = useState<number | null>(target)
+  useEffect(() => {
+    if (target === null) {
+      setValue(null)
+      return
+    }
+    // prefer reduced motion
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      setValue(target)
+      return
+    }
+    const start = performance.now()
+    const from = value ?? 0
+    const diff = target - from
+    let raf = 0
+    function step(now: number) {
+      const t = Math.min(1, (now - start) / duration)
+      const current = Math.round(from + diff * t)
+      setValue(current)
+      if (t < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target])
+  return value
+}
 
 // ---------- Component ----------
 export default function PCProductsPage() {
@@ -149,41 +188,44 @@ export default function PCProductsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {product.plans.map((plan) => {
                     const raw = plan.prices[period]
+                    const numeric = parseNumeric(String(raw))
+                    const displayNumber = useCountUp(numeric, 360) // will be null if Contact
                     return (
                       <article
                         key={plan.name}
                         className={cn(
-                          'relative rounded-2xl overflow-hidden shadow-md transition-transform duration-250 hover:shadow-xl hover:-translate-y-1',
+                          'relative rounded-2xl overflow-hidden shadow-xl transform transition-all duration-300 hover:scale-[1.01]',
                           plan.popular ? 'ring-2 ring-primary/30' : ''
                         )}
                         aria-label={`${product.name} ${plan.name}`}
                       >
-                        {/* decorative diagonal accent */}
-                        <div className="absolute -left-12 -top-12 h-36 w-36 bg-gradient-to-tr from-primary/12 to-transparent rotate-45 pointer-events-none" />
-
-                        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 bg-white/90 dark:bg-[#061218]/70 backdrop-blur-md">
-                          {/* left visual / stacked on mobile */}
-                          <div className="p-6 flex flex-col items-center justify-center gap-3 border-b sm:border-b-0 sm:border-r border-border/40">
-                            <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-sm">
-                              <Star className="w-5 h-5 text-white" />
+                        {/* diagonal split */}
+                        <div className="relative flex flex-col sm:flex-row">
+                          <div className="sm:w-1/2 w-full relative">
+                            <div className="absolute inset-0 bg-gradient-to-tr from-primary/6 to-transparent"></div>
+                            {/* visual left pane */}
+                            <div className="h-40 sm:h-full sm:min-h-[220px] flex items-center justify-center p-6 bg-white/80 dark:bg-[#071018]/70 backdrop-blur-sm">
+                              <div className="flex flex-col items-center gap-2">
+                                <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shadow-sm">
+                                  <Star className="w-5 h-5 text-white" />
+                                </div>
+                                <div className="text-sm font-medium text-foreground">{plan.name}</div>
+                                {plan.popular && <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>}
+                              </div>
                             </div>
-                            <div className="text-sm font-semibold text-foreground text-center">{plan.name}</div>
-                            {plan.popular && (
-                              <div className="text-xs mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-primary-foreground font-semibold">POPULAR</div>
-                            )}
                           </div>
 
-                          {/* right content */}
-                          <div className="p-6 flex flex-col justify-between gap-4">
+                          {/* content right */}
+                          <div className="sm:w-1/2 w-full p-6 sm:p-8 bg-white/90 dark:bg-[#061218]/80 backdrop-blur-sm flex flex-col justify-between gap-4">
                             <div>
                               <div className="flex items-start justify-between gap-3">
                                 <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
 
-                                {/* price badge with animated presence; aria-live to announce change */}
-                                <div aria-live="polite" className="flex items-center">
+                                {/* animated price badge */}
+                                <div className="flex items-center">
                                   <AnimatePresence mode="wait" initial={false}>
                                     <motion.div
-                                      key={`${period}-${plan.name}`}
+                                      key={period + plan.name}
                                       initial={{ opacity: 0, y: -8, scale: 0.98 }}
                                       animate={{ opacity: 1, y: 0, scale: 1 }}
                                       exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -193,9 +235,7 @@ export default function PCProductsPage() {
                                         plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground' : 'bg-gray-100 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
                                       )}
                                     >
-                                      <div className="text-lg sm:text-xl">
-                                        {raw}
-                                      </div>
+                                      <div className="text-lg sm:text-xl">{plan.prices[period]}</div>
                                       <div className="text-xs text-muted-foreground capitalize">{period}</div>
                                     </motion.div>
                                   </AnimatePresence>
@@ -205,7 +245,7 @@ export default function PCProductsPage() {
                               <div className="mt-3 text-xs text-muted-foreground">Secure checkout • Instant delivery</div>
 
                               <ul className="mt-4 grid grid-cols-1 gap-2">
-                                {plan.features.map((f: string, i: number) => (
+                                {plan.features.map((f, i) => (
                                   <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
                                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-primary/10">
                                       <Check className="w-4 h-4 text-primary" />
@@ -216,25 +256,10 @@ export default function PCProductsPage() {
                               </ul>
                             </div>
 
-                            <div className="flex gap-3">
-                              <Button
-                                className={cn('flex-1 py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')}
-                                aria-label={`Purchase ${plan.name}`}
-                              >
+                            <div className="mt-4">
+                              <Button className={cn('w-full py-3 font-semibold', plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80')} aria-label={`Purchase ${plan.name}`}>
                                 Purchase
                               </Button>
-
-                              <button
-                                type="button"
-                                className="hidden sm:inline-flex items-center justify-center px-4 py-3 rounded-md text-sm font-medium border border-border bg-transparent hover:bg-muted/80 text-foreground"
-                                aria-label={`Details for ${plan.name}`}
-                                onClick={() => {
-                                  // placeholder: open details modal / route
-                                  // console.log('Open details for', plan.name)
-                                }}
-                              >
-                                Details
-                              </button>
                             </div>
                           </div>
                         </div>
