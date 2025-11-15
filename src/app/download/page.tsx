@@ -92,7 +92,8 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                             "bg-black/10 dark:bg-black/20 border border-foreground/10 backdrop-blur-sm",
                             "hover:bg-primary/20 hover:border-primary/50",
                             "disabled:bg-muted/50 disabled:border-border disabled:cursor-not-allowed",
-                            "disabled:hover:bg-muted/50"
+                            "disabled:hover:bg-muted/50",
+                            "hover-shimmer-button"
                         )}
                     >
                         <AnimatePresence mode="wait">
