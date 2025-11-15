@@ -315,10 +315,10 @@ export default function AndroidProductsPage() {
       
       <HomeHeader /> 
       
-      <main className="relative z-10 pt-28 sm:pt-32 pb-16 px-4"> 
+      <main className="relative z-10 pt-28 sm:pt-32 lg:pt-48 pb-16 px-4"> 
         <div className="max-w-7xl mx-auto"> 
           
-          <div className="text-center mb-12 lg:mb-16 pt-8 sm:pt-0">
+          <div className="text-center mb-12 lg:mb-16">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
                 Android Gaming Products
             </h1>

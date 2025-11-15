@@ -252,7 +252,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
 export default function PCProductsPage() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-x-hidden">
+    <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-hidden">
         <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-background/95 from-background via-transparent to-transparent"></div>
         <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
@@ -315,10 +315,10 @@ export default function PCProductsPage() {
       
       <HomeHeader /> 
       
-      <main className="relative z-10 pt-28 sm:pt-32 pb-16 px-4"> 
+      <main className="relative z-10 pt-28 sm:pt-32 lg:pt-48 pb-16 px-4"> 
         <div className="max-w-7xl mx-auto"> 
           
-          <div className="text-center mb-12 lg:mb-16 pt-8 sm:pt-0">
+          <div className="text-center mb-12 lg:mb-16">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
                 PC Gaming Products
             </h1>
