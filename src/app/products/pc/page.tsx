@@ -230,7 +230,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
               {/* Check icon color changed from text-emerald-500 to text-blue-500 */}
-              <Check className="w-4 h-4 text-lime-400 shrink-0 mt-0.5"/> 
+              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
               {/* Added font-space-grotesk class here for consistency */}
               <span className="text-sm text-white/80 font-space-grotesk">{f}</span>
             </li>
@@ -372,11 +372,11 @@ export default function PCProductsPage() {
       <main className="relative z-10 pt-28 sm:pt-32 pb-16 px-4"> 
         <div className="max-w-7xl mx-auto"> 
           
-          <div className="text-center mb-12 md:mb-16">
+          <div className="text-center mb-12 lg:mb-16 pt-8 sm:pt-0">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
                 PC Gaming Products
             </h1>
-            <p className="text-base sm:text-lg text-white/70 max-w-xl mx-auto font-light">
+            <p className="text-sm md:text-base text-white/70 max-w-xl mx-auto font-light px-4 sm:px-0">
                 Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
             </p>
           </div>
