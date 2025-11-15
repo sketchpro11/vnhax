@@ -13,37 +13,95 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
 import {
   Menu,
-  Grid3x3,
-  Lock,
-  BookOpen,
   ChevronUp,
-  ChevronRight,
-  FileText,
-  Bell,
   LogIn,
   UserPlus,
   Moon,
   Sun,
   Briefcase,
-  Code,
-  ShieldAlert,
-  ScrollText,
-  Users,
-  Handshake,
-  Radio,
-  Phone,
-  Map,
-  Leaf,
-  HelpCircle,
-  ShieldCheck,
-  FileWarning
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from 'next/link';
 import Image from 'next/image';
-import { XIcon } from "@/app/header";
+
+const AboutUsIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <path fill="currentColor" d="M12 13c2.396 0 4.575.694 6.178 1.671c.8.49 1.484 1.065 1.978 1.69c.486.616.844 1.352.844 2.139c0 .845-.411 1.511-1.003 1.986c-.56.45-1.299.748-2.084.956c-1.578.417-3.684.558-5.913.558s-4.335-.14-5.913-.558c-.785-.208-1.524-.506-2.084-.956C3.41 20.01 3 19.345 3 18.5c0-.787.358-1.523.844-2.139c.494-.625 1.177-1.2 1.978-1.69C7.425 13.694 9.605 13 12 13" />
+        <path fill="currentColor" d="M12 2c3.849 0 6.255 4.167 4.33 7.5A5 5 0 0 1 12 12c-3.849 0-6.255-4.167-4.33-7.5A5 5 0 0 1 12 2" opacity=".3" />
+    </svg>
+);
+const ContactUsIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <g fill="currentColor">
+            <path d="M24 5a3 3 0 1 1-6 0a3 3 0 0 1 6 0Zm-6.766 2.464l-1.537 1.28c-1.026.856-1.738 1.447-2.34 1.834c-.582.375-.977.5-1.357.5s-.774-.125-1.357-.5c-.601-.386-1.314-.978-2.34-1.834L5.928 6.765a.825.825 0 0 0-1.056 1.268l2.416 2.014c.975.812 1.765 1.47 2.463 1.92c.726.466 1.434.762 2.25.762c.814 0 1.522-.296 2.248-.763c.698-.448 1.488-1.107 2.463-1.92l1.666-1.388a4.524 4.524 0 0 1-1.144-1.194Z" />
+            <path d="M18.454 6.587a.825.825 0 0 1 .958.959a3.015 3.015 0 0 1-.958-.959Z" />
+            <path d="M16.958 3.021C16.156 3 15.244 3 14.2 3H9.8C5.652 3 3.577 3 2.289 4.318C1 5.636 1 7.758 1 12c0 4.243 0 6.364 1.289 7.682C3.577 21 5.652 21 9.8 21h4.4c4.148 0 6.223 0 7.511-1.318C23 18.364 23 16.242 23 12c0-1.067 0-2-.02-2.82a4.4 4.4 0 0 1-1.98.468c-2.485 0-4.5-2.06-4.5-4.603c0-.726.165-1.413.458-2.024Z" opacity=".5" />
+        </g>
+    </svg>
+);
+const SitemapIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+        <g fill="none">
+            <path fill="currentColor" d="M23 2.434v2.87c0 .792-1.07 1.435-2.391 1.435s-2.392-.642-2.392-1.435v-2.87" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M23 2.434v2.87c0 .792-1.07 1.435-2.391 1.435s-2.392-.642-2.392-1.435v-2.87" />
+            <path fill="currentColor" d="M5.783 2.434v2.87c0 .792-1.07 1.435-2.392 1.435C2.071 6.739 1 6.097 1 5.304v-2.87" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M5.783 2.434v2.87c0 .792-1.07 1.435-2.392 1.435C2.071 6.739 1 6.097 1 5.304v-2.87" />
+            <path fill="currentColor" d="M23 18.695v2.87c0 .792-1.07 1.434-2.391 1.434s-2.392-.642-2.392-1.434v-2.87" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M23 18.695v2.87c0 .792-1.07 1.434-2.391 1.434s-2.392-.642-2.392-1.434v-2.87" />
+            <path fill="currentColor" d="M5.783 18.695v2.87c0 .792-1.07 1.434-2.392 1.434C2.071 23 1 22.359 1 21.565v-2.87" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M5.783 18.695v2.87c0 .792-1.07 1.434-2.392 1.434C2.071 23 1 22.359 1 21.565v-2.87" />
+            <path fill="#b2b2b2" d="M6.74 8.173v7.653c0 1.32 2.355 2.39 5.26 2.39s5.261-1.07 5.261-2.39V8.173z" />
+            <path fill="#e3e3e3" d="M12 8.173H6.74v7.653c0 1.32 2.355 2.39 5.26 2.39z" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M6.74 8.173v7.653c0 1.32 2.355 2.39 5.26 2.39s5.261-1.07 5.261-2.39V8.173" />
+            <path fill="gray" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M12 10.566c2.906 0 5.261-1.07 5.261-2.392c0-1.32-2.355-2.39-5.26-2.39c-2.906 0-5.262 1.07-5.262 2.39S9.095 10.566 12 10.566m8.609-6.696c1.32 0 2.39-.642 2.39-1.435C23 1.643 21.93 1 20.61 1s-2.392.643-2.392 1.435s1.07 1.435 2.392 1.435m-17.219 0c1.321 0 2.392-.642 2.392-1.435C5.783 1.643 4.712 1 3.39 1S1 1.643 1 2.435S2.07 3.87 3.391 3.87m17.218 16.26c1.32 0 2.39-.641 2.39-1.434s-1.07-1.435-2.39-1.435s-2.392.643-2.392 1.435s1.07 1.435 2.392 1.435M3.391 20.13c1.321 0 2.392-.641 2.392-1.434s-1.071-1.435-2.392-1.435S1 17.904 1 18.696s1.07 1.435 2.391 1.435" />
+            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" d="M17.261 12c0 1.32-2.356 2.39-5.26 2.39c-2.906 0-5.262-1.069-5.262-2.39M5.6 5.857l1.475 1.475M18.4 5.857l-1.475 1.475M5.644 18.214l1.483-1.484m11.229 1.484l-1.484-1.484" />
+        </g>
+    </svg>
+);
+
+const BlogIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+        <g fill="none">
+            <path fill="currentColor" fillOpacity=".25" d="M5 10c0-1.87 0-2.804.402-3.5A3 3 0 0 1 6.5 5.402C7.196 5 8.13 5 10 5h4c1.87 0 2.804 0 3.5.402A3 3 0 0 1 18.598 6.5C19 7.196 19 8.13 19 10z" />
+            <rect width="14" height="14" x="5" y="5" stroke="currentColor" strokeWidth="1.2" rx="3" />
+            <path stroke="currentColor" strokeLinecap="round" strokeWidth="1.2" d="M5 10h14" />
+        </g>
+    </svg>
+);
+const FaqIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <g fill="currentColor">
+            <path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2s10 4.477 10 10Z" opacity=".5" />
+            <path d="M12 7.75c-.621 0-1.125.504-1.125 1.125a.75.75 0 0 1-1.5 0a2.625 2.625 0 1 1 4.508 1.829c-.092.095-.18.183-.264.267a6.666 6.666 0 0 0-.571.617c-.22.282-.298.489-.298.662V13a.75.75 0 0 1-1.5 0v-.75c0-.655.305-1.186.614-1.583c.229-.294.516-.58.75-.814c.07-.07.136-.135.193-.194A1.125 1.125 0 0 0 12 7.75ZM12 17a1 1 0 1 0 0-2a1 1 0 0 0 0 2Z" />
+        </g>
+    </svg>
+);
+const TermsIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <g fill="currentColor">
+            <path d="M12 20.028V18H8v2.028c0 .277 0 .416.095.472c.095.056.224-.006.484-.13l1.242-.593c.088-.042.132-.063.179-.063c.047 0 .091.02.179.063l1.242.593c.26.124.39.186.484.13c.095-.056.095-.195.095-.472Z" opacity=".5" />
+            <path d="M8 18h-.574c-1.084 0-1.462.006-1.753.068c-.513.11-.96.347-1.285.667c-.11.108-.164.161-.291.505c-.127.343-.107.489-.066.78l.022.15c.11.653.31.998.616 1.244c.307.246.737.407 1.55.494c.837.09 1.946.092 3.536.092h4.43c1.59 0 2.7-.001 3.536-.092c.813-.087 1.243-.248 1.55-.494c.306-.246.506-.591.616-1.243c.091-.548.11-1.241.113-2.171h-8v2.028c0 .277 0 .416-.095.472c-.095.056-.224-.006-.484-.13l-1.242-.593c-.088-.042-.132-.063-.179-.063c-.047 0-.091.02-.179.063l-1.242.593c-.26.124-.39.186-.484.13C8 20.444 8 20.305 8 20.028V18Z" />
+            <path d="M4.727 2.733c.306-.308.734-.508 1.544-.618C7.105 2.002 8.209 2 9.793 2h4.414c1.584 0 2.688.002 3.522.115c.81.11 1.238.31 1.544.618c.305.308.504.74.613 1.557c.112.84.114 1.955.114 3.552V18H7.426c-1.084 0-1.462.006-1.753.068c-.513.11-.96.347-1.285.667c-.11.108-.164.161-.291.505A1.273 1.273 0 0 0 4 19.7V7.842c0-1.597.002-2.711.114-3.552c.109-.816.308-1.249.613-1.557Z" opacity=".5" />
+            <path d="M7.25 7A.75.75 0 0 1 8 6.25h8a.75.75 0 0 1 0 1.5H8A.75.75 0 0 1 7.25 7ZM8 9.75a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5H8Z" />
+        </g>
+    </svg>
+);
+const PrivacyIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <g fill="currentColor">
+            <path d="M3 10.417c0-3.198 0-4.797.378-5.335c.377-.537 1.88-1.052 4.887-2.081l.573-.196C10.405 2.268 11.188 2 12 2c.811 0 1.595.268 3.162.805l.573.196c3.007 1.029 4.51 1.544 4.887 2.081C21 5.62 21 7.22 21 10.417v1.574c0 5.638-4.239 8.375-6.899 9.536C13.38 21.842 13.02 22 12 22s-1.38-.158-2.101-.473C7.239 20.365 3 17.63 3 11.991v-1.574Z" opacity=".5" />
+            <path d="M12 7.25a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V8a.75.75 0 0 1 .75-.75ZM12 16a1 1 0 1 0 0-2a1 1 0 0 0 0 2Z" />
+        </g>
+    </svg>
+);
+const DisclaimerIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" {...props}>
+        <path fill="currentColor" fillRule="evenodd" d="M6 2a2 2 0 0 0-2 2v1a1 1 0 1 0 0 2v2a1 1 0 1 0 0 2v2a1 1 0 1 0 0 2v2a1 1 0 1 0 0 2v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" opacity=".3" />
+        <path fill="currentColor" fillRule="evenodd" d="M8.5 6A1.5 1.5 0 0 0 7 7.5v1A1.5 1.5 0 0 0 8.5 10h7A1.5 1.5 0 0 0 17 8.5v-1A1.5 1.5 0 0 0 15.5 6z" />
+    </svg>
+);
 
 const productCards = [
     {
@@ -72,14 +130,14 @@ const productCards = [
   ];
 
   const legalLinks = [
-      { title: "About Us", href: "/about", icon: <Image src="https://iili.io/KN0CgyB.png" alt="About Us" width={18} height={18} /> },
-      { title: "Contact Us", href: "/contact", icon: <Image src="https://iili.io/KN0AirX.png" alt="Contact Us" width={18} height={18} /> },
-      { title: "Sitemap", href: "/sitemap", icon: <Image src="https://iili.io/KN0MC1j.png" alt="Sitemap" width={18} height={18} /> },
-      { title: "Blog", href: "/blog", icon: <Image src="https://iili.io/KN0W8X9.png" alt="Blog" width={18} height={18} /> },
-      { title: "FAQ", href: "/faq", icon: <Image src="https://iili.io/KN0N0MP.png" alt="FAQ" width={18} height={18} /> },
-      { title: "Terms of Service", href: "/terms", icon: <Image src="https://iili.io/KN0RsnV.png" alt="Terms of Service" width={18} height={18} /> },
-      { title: "Privacy Policy", href: "/privacy", icon: <Image src="https://iili.io/KN07PEB.png" alt="Privacy Policy" width={18} height={18} /> },
-      { title: "Disclaimer", href: "/disclaimer", icon: <Image src="https://iili.io/KN0EBje.png" alt="Disclaimer" width={18} height={18} /> },
+      { title: "About Us", href: "/about", icon: <AboutUsIcon /> },
+      { title: "Contact Us", href: "/contact", icon: <ContactUsIcon /> },
+      { title: "Sitemap", href: "/sitemap", icon: <SitemapIcon /> },
+      { title: "Blog", href: "/blog", icon: <BlogIcon /> },
+      { title: "FAQ", href: "/faq", icon: <FaqIcon /> },
+      { title: "Terms of Service", href: "/terms", icon: <TermsIcon /> },
+      { title: "Privacy Policy", href: "/privacy", icon: <PrivacyIcon /> },
+      { title: "Disclaimer", href: "/disclaimer", icon: <DisclaimerIcon /> },
   ]
 
 
@@ -229,7 +287,7 @@ export const MobileNavDrawer = ({
           
            <div>
             <NavItem 
-              iconNode={<Image src="https://iili.io/KN1KMZu.png" alt="Legal" width={20} height={20} />}
+              icon={Briefcase}
               label="Legal" 
               isAccordion 
               isOpen={openAccordion === 'legal'}
@@ -313,3 +371,4 @@ export const MobileNavDrawer = ({
 };
 
     
+
