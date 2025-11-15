@@ -141,7 +141,7 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
     );
 };
 
-const DownloadPageContent = () => {
+const DownloadsPage = () => {
     const leftTools = tools.slice(0, 7);
     const rightTools = tools.slice(7);
 
@@ -150,7 +150,7 @@ const DownloadPageContent = () => {
             <HomeHeader />
             <div className="relative pt-32 pb-16 px-4">
                 {/* Background Gradient */}
-                <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.1),rgba(255,255,255,0))]"></div>
+                 <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.1),rgba(255,255,255,0))]"></div>
                 
                 <motion.h1 
                     className="text-center text-foreground text-4xl lg:text-5xl font-bold mb-4"
@@ -220,6 +220,8 @@ const DownloadPageContent = () => {
     );
 };
 
-export default DownloadPageContent;
+export default DownloadsPage;
+
+    
 
     
