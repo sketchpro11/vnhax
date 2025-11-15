@@ -1,9 +1,10 @@
 'use client'
 import React, { useState, useMemo } from 'react';
-import { Check, X } from 'lucide-react'; 
+import { Check, X } from 'lucide-react';
+import HomeHeader from '@/app/header';
 
 // Utility function (Mocked for single file context)
-const cn = (...classes) => classes.filter(Boolean).join(' ');
+const cn = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(' ');
 
 // Dummy Plan Data (Based on the 2x3 grid in the image)
 const plansData = [
@@ -26,7 +27,7 @@ const features = [
 ];
 
 // Helper component for the individual plan tile
-const PlanTile = ({ plan, isSelected, onClick }) => {
+const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolean, onClick: () => void }) => {
   const isDiscounted = plan.price !== plan.discounted;
   
   // Custom logic to handle the specific layout from the image
@@ -47,37 +48,37 @@ const PlanTile = ({ plan, isSelected, onClick }) => {
       className={cn(
         'relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-lg transition-all duration-200 text-left w-full h-full text-center',
         isSelected 
-          ? 'bg-purple-600/50 border border-purple-500 shadow-lg shadow-purple-500/20' 
-          : 'bg-[#151515] hover:bg-white/10 border border-[#151515] hover:border-purple-500/50'
+          ? 'bg-primary/20 border border-primary' 
+          : 'bg-muted/50 hover:bg-muted/80 border border-transparent hover:border-primary/50'
       )}
     >
       {/* Discount Tag on Top Right */}
       {topDiscountLabel && (
-        <div className="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-700 text-white/90">
+        <div className="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
           -{topDiscountLabel}
         </div>
       )}
 
       {/* Period/Duration */}
-      <div className="text-sm font-semibold tracking-wider text-white/90">
+      <div className="text-sm font-semibold tracking-wider text-foreground/90">
         {plan.period}
       </div>
 
       {/* Discounted Price (Big) */}
-      <div className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+      <div className="mt-1 text-2xl sm:text-3xl font-extrabold text-foreground">
         {plan.discounted}
       </div>
 
       {/* Original Price (Strikethrough) */}
       {isDiscounted && (
-        <div className="text-xs line-through text-white/50 -mt-1">
+        <div className="text-xs line-through text-muted-foreground -mt-1">
           {plan.price}
         </div>
       )}
 
       {/* Discount Tag on Bottom Left */}
       {bottomDiscountLabel && (
-        <div className="absolute bottom-0 left-0 transform -translate-x-1/3 translate-y-1/3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-700 text-white/90">
+        <div className="absolute bottom-0 left-0 transform -translate-x-1/3 translate-y-1/3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
           -{bottomDiscountLabel}
         </div>
       )}
@@ -86,7 +87,7 @@ const PlanTile = ({ plan, isSelected, onClick }) => {
 };
 
 // Custom Button Component to fix ReferenceError
-const Button = ({ children, onClick, className, ...props }) => (
+const Button = ({ children, onClick, className, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
   <button
     onClick={onClick}
     className={cn('px-4 py-2 rounded-lg font-semibold transition-colors', className)}
@@ -99,9 +100,7 @@ const Button = ({ children, onClick, className, ...props }) => (
 // Main Pricing Card Component
 const PricingCard = () => {
   const [selectedPlanIndex, setSelectedPlanIndex] = useState(0); // Default to '1 month'
-  const [promo, setPromo] = useState('');
-  const [promoApplied, setPromoApplied] = useState<{ code: string; discountPercent: number } | null>(null);
-
+  
   const activePlan = plansData[selectedPlanIndex];
 
   // Logic to parse price (assuming it's always in '$X.X' format and only the number is needed)
@@ -112,53 +111,29 @@ const PricingCard = () => {
   
   const numericDiscountedPrice = parseNumeric(activePlan.discounted);
   const total = numericDiscountedPrice; 
-  
-  // Promocode logic (Placeholder)
-  const applyPromo = () => {
-    const code = promo.trim().toLowerCase();
-    if (code === 'save40') {
-      setPromoApplied({ code: 'SAVE40', discountPercent: 40 });
-    } else {
-      setPromoApplied(null);
-    }
-  };
 
-  // Calculate final discounted price if promo is applied
-  const finalTotal = useMemo(() => {
-    if (promoApplied) {
-      // Apply promo discount to the already discounted price (total)
-      const discounted = total * (1 - promoApplied.discountPercent / 100);
-      return +discounted.toFixed(2);
-    }
-    return +total.toFixed(2);
-  }, [total, promoApplied]);
-
-  // Price for display in total (adjusted if promo is applied)
-  const displayTotal = promoApplied ? finalTotal : total;
+  const displayTotal = total;
   
   // Custom implementation of the image layout in a single card
   return (
-    <div className="bg-[#0f0f0f] p-4 sm:p-6 rounded-2xl border border-white/10 shadow-2xl w-full max-w-sm mx-auto flex flex-col font-['Inter'] h-full">
+    <div className="bg-card p-4 sm:p-6 rounded-2xl border border-border shadow-lg w-full max-w-sm mx-auto flex flex-col h-full">
       
       {/* Header: Premium */}
       <div className="text-center mb-5">
-        <h2 className="text-2xl font-extrabold text-white">Premium</h2>
-        <p className="text-sm text-white/60">All screener features — one price!</p>
+        <h2 className="text-2xl font-extrabold text-foreground">Premium</h2>
+        <p className="text-sm text-muted-foreground">All screener features — one price!</p>
       </div>
 
       {/* Features List */}
       <ul className="space-y-2 mb-6">
         {features.map((f, i) => (
           <li key={i} className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-500 shrink-0"/>
-            <span className="text-sm text-white/80">{f}</span>
+            <Check className="w-4 h-4 text-green-500 shrink-0"/>
+            <span className="text-sm text-muted-foreground">{f}</span>
           </li>
         ))}
       </ul>
       
-      {/* Pricing Grid (2x2 visually, but using 4 tiles) */}
-      {/* NOTE: The image shows 4 tiles but arranged to look like a 2x3 grid with extra spacing, 
-          I will make it a 2x2 grid that is perfectly spaced for cleanliness and responsiveness. */}
       <div className="grid grid-cols-2 gap-3 mb-6">
         {plansData.map((plan, index) => (
           <PlanTile
@@ -169,55 +144,23 @@ const PricingCard = () => {
           />
         ))}
       </div>
-
-      {/* Loyal User Special Discount Banner */}
-      <div className="bg-[#151515] p-4 rounded-xl mb-6 flex flex-col items-center border border-purple-500/20">
-        <div className="text-xl font-extrabold text-purple-400 mb-2">-40%</div>
-        <div className="text-sm text-white/70 text-center">Loyal user special discount — limited!</div>
-        
-        {/* Countdown / Special Number Display (Static recreation of 2 4 0 0) */}
-        <div className="mt-3 flex gap-2 justify-center">
-            {['2', '4', '0', '0'].map((digit, i) => (
-                <div key={i} className="bg-black text-white text-lg font-bold w-8 h-10 flex items-center justify-center rounded-md border border-white/10 shadow-inner">
-                    {digit}
-                </div>
-            ))}
-        </div>
-      </div>
-
-      {/* Promocode Input and Apply Button */}
-      <div className="flex gap-3 items-center mb-4">
-        <input 
-          className="flex-1 px-3 py-2 rounded-lg bg-[#151515] border border-white/10 text-sm placeholder-white/50 focus:border-purple-500 focus:bg-black/20 transition-colors" 
-          placeholder="Promocode" 
-          value={promo} 
-          onChange={(e) => setPromo(e.target.value)} 
-        />
-        <Button 
-          onClick={applyPromo} 
-          className="bg-purple-700 hover:bg-purple-600 text-white"
-        >
-          Apply
-        </Button>
-      </div>
       
       {/* Total and Checkout Buttons */}
-      <div className="flex justify-between items-center mb-4 pt-3 border-t border-white/10">
-        <span className="text-base text-white/70">Total</span>
-        {/* Price Placement Fixed: Now perfectly inside the card */}
-        <span className="text-xl font-extrabold text-white">${displayTotal.toFixed(2)}</span> 
+      <div className="flex justify-between items-center mb-4 pt-3 border-t border-border">
+        <span className="text-base text-muted-foreground">Total</span>
+        <span className="text-xl font-extrabold text-foreground">${displayTotal.toFixed(2)}</span> 
       </div>
       
-      <div className="flex gap-3">
+      <div className="flex gap-3 mt-auto">
         <Button 
-          onClick={() => { /* Placeholder for payment logic */ console.log('Initiating Payment...'); }} // alert() replaced with console.log
-          className="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 font-bold text-black text-lg shadow-lg shadow-purple-500/30 hover:opacity-90 transition-opacity"
+          onClick={() => { /* Placeholder for payment logic */ console.log('Initiating Payment...'); }}
+          className="flex-1 py-3 rounded-xl bg-primary text-primary-foreground font-bold text-lg shadow-lg hover:bg-primary/90"
         >
           Pay
         </Button>
         <Button 
           onClick={() => { /* Placeholder for closing/returning */ }} 
-          className="py-3 px-6 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+          className="py-3 px-6 rounded-xl bg-muted hover:bg-muted/80 text-foreground"
         >
           Close
         </Button>
@@ -230,11 +173,60 @@ const PricingCard = () => {
 // Main Wrapper component to display three cards as per the image
 export default function PCProductsPage() {
   return (
-    // Main container with dark background, only including the essential styles
-    <div className="min-h-screen bg-gradient-to-b from-black via-[#07121a] to-black text-white py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      
-      {/* Render three Pricing Cards side-by-side (responsive) */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="relative min-h-screen bg-background text-foreground py-12 px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
+        <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
+            <svg
+                width="1512"
+                height="1714"
+                viewBox="0 0 1512 1714"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="pointer-events-none absolute left-0 top-0 h-auto w-full lg:w-1/2 "
+            >
+                <g clipPath="url(#clip0_143_13)">
+                    <g filter="url(#filter0_f_143_13)">
+                        <path
+                            d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
+                            fill="currentColor"
+                            className="text-foreground/10"
+                        ></path>
+                    </g>
+                </g>
+                <defs>
+                    <filter
+                        id="filter0_f_143_13"
+                        x="-595.645"
+                        y="38"
+                        width="1902.26"
+                        height="1213.13"
+                        filterUnits="userSpaceOnUse"
+                        colorInterpolationFilters="sRGB"
+                    >
+                        <feFlood
+                            floodOpacity="0"
+                            result="BackgroundImageFix"
+                        ></feFlood>
+                        <feBlend
+                            mode="normal"
+                            in="SourceGraphic"
+                            in2="BackgroundImageFix"
+                            result="shape"
+                        ></feBlend>
+                        <feGaussianBlur
+                            stdDeviation="64"
+                            result="effect1_foregroundBlur_143_13"
+                        ></feGaussianBlur>
+                    </filter>
+                    <clipPath id="clip0_143_13">
+                        <rect width="1512" height="1714" fill="white"></rect>
+                    </clipPath>
+                </defs>
+            </svg>
+        </div>
+      <HomeHeader />
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 pt-24">
         <PricingCard />
         <PricingCard />
         <PricingCard />
