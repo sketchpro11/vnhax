@@ -324,10 +324,10 @@ export default function PCProductsPage() {
           {/* SEO Title and Description Block */}
           <div className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
-              Aapki Gaming Needs ke Liye Best PC Products
+              Elite PC Gaming Enhancements
             </h1>
             <p className="text-lg text-white/70 max-w-3xl mx-auto font-light">
-              Trusted ESP, Aimbot, aur Recoil Control solutions ke saath apne game ko level up karein. Humare sabse popular aur latest products ko dekhein.
+              Unlock your true potential with our suite of premium tools for PC gaming. From performance boosts to precision enhancements, find the perfect product to elevate your gameplay.
             </p>
           </div>
           
