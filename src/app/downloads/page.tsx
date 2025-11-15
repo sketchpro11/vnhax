@@ -1,4 +1,3 @@
-
 import DownloadPageContent from "../download/page";
 
 export default function DownloadsPage() {
