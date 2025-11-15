@@ -1,275 +1,314 @@
+
 'use client'
-import React from 'react'
+import React, { useMemo, useState } from 'react'
 import HomeHeader from '@/app/header'
-import { Check, Star } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+type PeriodKey = 'day' | 'week' | 'month' | 'admin'
+
 const products = [
   {
-    name: 'VNHAX VIP - bypass',
-    description:
-      'VNHAX VIP provides exclusive features for advanced gameplay, offering top-tier security, enhanced performance, and priority support for a premium gaming experience.',
-    plans: [
-      {
-        name: 'Vnhax Frozen Key',
-        price: '$5',
-        period: '/ Day',
-        features: [
-          '100% Safe & Secure',
-          'Special Kill Effects',
-          'Best Recoil Control',
-          'ESP, Skins & Aimbot',
-          'Integrated Emulator Bypass',
-          'Easy One-Click Setup',
-          'Regular Undetected Updates',
-          'Low Resource Usage',
-        ],
-      },
-      {
-        name: 'Vnhax Week Key',
-        price: '$15',
-        period: '/ Week',
-        features: [
-          '100% Safe & Secure',
-          'Special Kill Effects',
-          'Best Recoil Control',
-          'ESP, Skins & Aimbot',
-          'Integrated Emulator Bypass',
-          'Easy One-Click Setup',
-          'Regular Undetected Updates',
-          'Low Resource Usage',
-        ],
-      },
-      {
-        name: 'Vnhax Month Key',
-        price: '$30',
-        period: '/ Month',
-        popular: true,
-        features: [
-          '100% Safe & Secure',
-          'Special Kill Effects',
-          'Best Recoil Control',
-          'ESP, Skins & Aimbot',
-          'Integrated Emulator Bypass',
-          'Easy One-Click Setup',
-          'Regular Undetected Updates',
-          'Low Resource Usage',
-        ],
-      },
+    id: 'vnhax',
+    name: 'VNHAX VIP',
+    category: 'Premium Bypass',
+    logo: 'https://i.postimg.cc/LX9qtnFV/5A40F9.png',
+    accent: 'from-purple-500 to-pink-500',
+    features: [
+      'Dedicated Support',
+      'Auto Updates',
+      'Low Resource Usage',
+      'Integrated Emulator Bypass',
+      'Easy One-Click Setup'
     ],
+    plans: {
+      day: { price: '$5', label: '24 Hours' },
+      week: { price: '$15', label: '7 Days' },
+      month: { price: '$30', label: '30 Days', popular: true, discount: 0 },
+      admin: { price: 'Contact', label: 'Custom' }
+    }
   },
   {
-    name: 'Redeye - bypass',
-    description:
-      'Redeye offers powerful tools for boosting your performance in games, ensuring enhanced gameplay with a focus on security, speed, and efficiency.',
-    plans: [
-      {
-        name: 'Redeye Frozen Key',
-        price: '$5',
-        period: '/ Day',
-        features: [
-          'Players, Bots & Airdrop ESP',
-          'HWID Spoofer & Emulator Bypass',
-          'Aimbot & Recoil Control',
-          'Radar & Item Visuals',
-          '24/7 Dedicated Support',
-          'Intuitive HUD',
-          'Auto-Config Presets',
-          'Priority Updates & Hotfixes',
-        ],
-      },
-      {
-        name: 'Redeye Week Key',
-        price: '$15',
-        period: '/ Week',
-        features: [
-          'Players, Bots & Airdrop ESP',
-          'HWID Spoofer & Emulator Bypass',
-          'Aimbot & Recoil Control',
-          'Radar & Item Visuals',
-          '24/7 Dedicated Support',
-          'Intuitive HUD',
-          'Auto-Config Presets',
-          'Priority Updates & Hotfixes',
-        ],
-      },
-      {
-        name: 'Redeye Month Key',
-        price: '$30',
-        period: '/ Month',
-        popular: true,
-        features: [
-          'Players, Bots & Airdrop ESP',
-          'HWID Spoofer & Emulator Bypass',
-          'Aimbot & Recoil Control',
-          'Radar & Item Visuals',
-          '24/7 Dedicated Support',
-          'Intuitive HUD',
-          'Auto-Config Presets',
-          'Priority Updates & Hotfixes',
-        ],
-      },
-    ],
+    id: 'redeye',
+    name: 'Redeye',
+    category: 'Performance Boost',
+    logo: 'https://i.postimg.cc/cJ4gYvSt/5A40F9-2.png',
+    accent: 'from-cyan-500 to-blue-500',
+    features: ['Priority Updates', 'Low Detection', 'Aimbot & Recoil Control', 'Radar'],
+    plans: {
+      day: { price: '$5', label: '24 Hours' },
+      week: { price: '$15', label: '7 Days' },
+      month: { price: '$30', label: '30 Days', popular: true, discount: 0 },
+      admin: { price: 'Contact', label: 'Custom' }
+    }
   },
   {
-    name: 'Anubis - bypass',
-    description:
-      'Anubis Boost enhances your PUBG rank with safe and secure gameplay, ensuring a smooth and risk-free experience while climbing the ranks.',
-    plans: [
-      {
-        name: 'Anubis Week Key',
-        price: '$20',
-        period: '/ Week',
-        features: [
-          'Silent Aimbot',
-          'Aimbot FOV value',
-          'Draw FOV as Circle',
-          'Skip Knocked Enemies',
-          'Show Current Aim Position',
-          'Draw Line to Target Bone',
-          'Low CPU Usage',
-          'Customizable Aim Smoothing',
-        ],
-      },
-      {
-        name: 'Anubis Month Key',
-        price: '$40',
-        period: '/ Month',
-        popular: true,
-        features: [
-          'Silent Aimbot',
-          'Aimbot FOV value',
-          'Draw FOV as Circle',
-          'Skip Knocked Enemies',
-          'Show Current Aim Position',
-          'Draw Line to Target Bone',
-          'Low CPU Usage',
-          'Customizable Aim Smoothing',
-        ],
-      },
-    ],
-  },
+    id: 'anubis',
+    name: 'Anubis',
+    category: 'Rank Booster',
+    logo: 'https://i.postimg.cc/PJ8dYjJm/5A40F9-1.png',
+    accent: 'from-emerald-400 to-cyan-400',
+    features: ['Silent Aimbot', 'FOV Circle', 'Skip Knocked', 'Custom Smoothing'],
+    plans: {
+      day: { price: '$6', label: '24 Hours' },
+      week: { price: '$20', label: '7 Days' },
+      month: { price: '$40', label: '30 Days', popular: true, discount: 0 },
+      admin: { price: 'Contact', label: 'Custom' }
+    }
+  }
 ]
 
+function parseNumeric(price: string | number | undefined) {
+  if (price == null) return null
+  const n = Number(String(price).replace(/[^0-9.-]+/g, ''))
+  return Number.isFinite(n) ? n : null
+}
+
+/** quick JSON-LD generator for SEO (basic) */
+function generateJsonLd(productsData: typeof products) {
+  const items = productsData.map((p) => {
+    const offers = Object.entries(p.plans).map(([k, v]: any) => ({
+      '@type': 'Offer',
+      'sku': `${p.id}-${k}`,
+      'price': (parseNumeric(v.price) ?? 0).toString(),
+      'priceCurrency': 'USD',
+      'availability': 'http://schema.org/InStock',
+      'url': `https://yourdomain.com/products/${p.id}#${k}`
+    }))
+    return {
+      '@type': 'Product',
+      'name': p.name,
+      'image': [p.logo],
+      'description': `${p.category} — ${p.features.join(', ')}`,
+      'offers': offers
+    }
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'itemListElement': items.map((it, i) => ({ '@type': 'ListItem', 'position': i + 1, 'item': it }))
+  }
+}
+
 export default function PCProductsPage() {
+  const [openProduct, setOpenProduct] = useState<string | null>(null)
+  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey | null>(null)
+  const [promo, setPromo] = useState('')
+  const [promoApplied, setPromoApplied] = useState<{ code: string; discountPercent: number } | null>(null)
+
+  const active = products.find((p) => p.id === openProduct) ?? null
+  const activePlan = active && selectedPeriod ? (active.plans as any)[selectedPeriod] : null
+
+  const applyPromo = () => {
+    if (promo.trim().toLowerCase() === 'save40') {
+      setPromoApplied({ code: 'save40', discountPercent: 40 })
+    } else if (promo.trim().toLowerCase() === 'save10') {
+      setPromoApplied({ code: 'save10', discountPercent: 10 })
+    } else {
+      setPromoApplied(null)
+    }
+  }
+
+  const numericPrice = activePlan ? parseNumeric(activePlan.price) : null
+  const total = numericPrice != null ? numericPrice : 0
+  const discounted = promoApplied ? +(total * (1 - promoApplied.discountPercent / 100)).toFixed(2) : total
+
+  const jsonLd = useMemo(() => JSON.stringify(generateJsonLd(products)), [])
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f7fbff] to-white dark:from-[#05060a] dark:to-[#071018]">
+    <div className="min-h-screen bg-gradient-to-b from-[#061022] via-[#071427] to-[#07121a] text-white">
       <HomeHeader />
+
+      {/* JSON-LD for SEO */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <main className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* HERO */}
-          <section className="text-center mb-12">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">PC Products</h1>
-            <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
-              Handpicked plans designed for performance, privacy, and instant access — polished UI & clear choices.
-            </p>
-          </section>
+          <header className="text-center mb-8">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2">PC Products</h1>
+            <p className="max-w-2xl mx-auto text-sm text-muted">Click a product to open the detailed plan panel. Choose Frozen / Weekly / Monthly / Admin inside the expanded panel.</p>
+          </header>
 
-          {/* Product groups */}
-          <section className="space-y-14">
-            {products.map((product) => (
-              <section key={product.name} aria-labelledby={product.name.replace(/\s+/g, '-')}>
-                <div className="flex items-center justify-between mb-6 gap-4">
-                  <div>
-                    <h2 id={product.name.replace(/\s+/g, '-')} className="text-lg md:text-2xl font-semibold text-foreground capitalize">
-                      {product.name}
-                    </h2>
-                    <p className="mt-1 text-sm text-muted-foreground max-w-xl">{product.description}</p>
+          <section aria-label="Products list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 auto-rows-fr">
+            {products.map((p) => (
+              <article key={p.id} className="relative rounded-2xl border border-white/6 bg-[linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.005))] p-6 shadow-md flex flex-col justify-between min-h-[240px]" itemScope itemType="http://schema.org/Product">
+                <div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                      <img src={p.logo} alt={`${p.name} logo`} className="w-10 h-10 object-contain" />
+                    </div>
+
+                    <div>
+                      <h2 className="text-lg font-semibold" itemProp="name">{p.name}</h2>
+                      <p className="text-xs text-muted mt-1" itemProp="description">{p.category}</p>
+                    </div>
+
+                    <div className="ml-auto">
+                      <div className="text-xs px-3 py-1 rounded-full bg-white/6 text-white/90">{p.id === 'vnhax' ? 'Most Advanced' : p.id === 'redeye' ? 'Best Value' : 'New'}</div>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-muted mt-4">{p.features.slice(0, 3).join(' • ')}</p>
+
+                  <div className="mt-5">
+                    <div className="flex gap-2 bg-white/3 p-1 rounded-full inline-flex" role="tablist" aria-label={`Quick plan choose for ${p.name}`}>
+                      {(['day', 'week', 'month', 'admin'] as PeriodKey[]).map((key) => (
+                        <button
+                          key={key}
+                          onClick={() => { setOpenProduct(p.id); setSelectedPeriod(key) }}
+                          className="px-3 py-2 rounded-full text-xs font-semibold bg-transparent hover:bg-white/4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          aria-label={`Select ${key}`}
+                        >
+                          {key === 'day' ? 'Frozen' : key === 'week' ? 'Weekly' : key === 'month' ? 'Monthly' : 'Admin'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {product.plans.map((plan) => (
-                    <article
-                      key={plan.name}
-                      className={cn(
-                        'relative flex flex-col overflow-hidden rounded-2xl shadow-lg transition-transform duration-300 hover:-translate-y-2',
-                        plan.popular ? 'ring-2 ring-primary/30' : ''
-                      )}
-                      aria-label={`${product.name} - ${plan.name}`}
-                    >
-                      {/* Left color accent */}
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-primary/60"></div>
+                <div className="mt-6 flex items-center justify-between">
+                  <div className="text-sm text-muted">No plan selected</div>
+                  <div>
+                    <button onClick={() => { setOpenProduct(p.id); setSelectedPeriod(null) }} className="px-4 py-2 rounded-lg bg-white/6 hover:bg-white/8 text-sm font-semibold" aria-label={`Open ${p.name} details`}>View</button>
+                  </div>
+                </div>
 
-                      {/* Top decorative curve */}
-                      <div className="absolute -top-10 right-0 w-40 h-40 rounded-bl-full opacity-10 bg-gradient-to-tr from-primary to-transparent pointer-events-none"></div>
+                {/* microdata offers for SEO - list each plan as offers */}
+                <meta itemProp="brand" content="VNHAX" />
+                <div style={{ display: 'none' }}>
+                  {(Object.entries(p.plans) as any).map(([k, v]: any) => (
+                    <div key={k} itemProp="offers" itemScope itemType="http://schema.org/Offer">
+                      <meta itemProp="sku" content={`${p.id}-${k}`} />
+                      <meta itemProp="price" content={`${parseNumeric(v.price) ?? ''}`} />
+                      <meta itemProp="priceCurrency" content="USD" />
+                      <link itemProp="availability" href="http://schema.org/InStock" />
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </section>
 
-                      {/* Card body */}
-                      <div className="relative z-10 bg-white/80 dark:bg-[#061218]/70 backdrop-blur-sm p-6 sm:p-8 flex-1 flex flex-col">
-                        {/* Header row: icon + title + price pill */}
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 ring-1 ring-primary/10">
-                              <div className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-white dark:bg-[#071018] shadow-sm">
-                                <Star className="w-4 h-4 text-primary" />
-                              </div>
-                            </div>
+          {/* Expanded center panel (reference middle card) */}
+          <section aria-hidden={!active} className={cn('relative z-20', !active && 'pointer-events-none opacity-0')}>
+            <div className="mx-auto max-w-4xl">
+              {active && (
+                <div className="relative">
+                  {/* subtle radial glow behind */}
+                  <div className="absolute -inset-x-6 -top-24 -z-10 flex justify-center">
+                    <div style={{ width: 680, height: 220, background: 'radial-gradient(closest-side, rgba(124,58,237,0.12), rgba(6,182,212,0.02), transparent)', filter: 'blur(40px)' }} />
+                  </div>
 
-                            <div>
-                              <h3 className="text-base font-semibold text-foreground">{plan.name}</h3>
-                              <p className="text-xs text-muted-foreground mt-1 hidden sm:block">Best for players who want reliable performance.</p>
-                            </div>
-                          </div>
+                  <article className="rounded-2xl overflow-hidden border border-white/6 backdrop-blur-lg bg-gradient-to-b from-black/60 to-black/40 p-6 shadow-2xl" aria-labelledby={`${active.id}-panel-title`} role="region">
+                    <header className="mb-4">
+                      <h3 id={`${active.id}-panel-title`} className="text-xl font-bold">{active.name} — <span className="text-sm font-medium text-muted">{active.category}</span></h3>
+                    </header>
 
-                          {/* Price vertical badge */}
-                          <div className={cn(
-                            'text-right rounded-full px-3 py-2 font-extrabold text-sm tracking-tight',
-                            plan.popular ? 'bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground shadow-md' : 'bg-gray-50 dark:bg-[#0b1720] text-foreground ring-1 ring-border'
-                          )}>
-                            <div className="text-xl sm:text-2xl">{plan.price}</div>
-                            <div className="text-xs font-medium text-muted-foreground">{plan.period}</div>
-                          </div>
-                        </div>
-
-                        {/* Divider */}
-                        <div className="my-4 h-px bg-border/70"></div>
-
-                        {/* Features grid */}
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 flex-1">
-                          {plan.features.map((feature, idx) => (
-                            <li key={idx} className="flex items-start gap-3">
-                              <div className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10">
-                                <Check className="w-4 h-4 text-primary" />
-                              </div>
-                              <span className="text-sm text-muted-foreground">{feature}</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* left column */}
+                      <div className="p-4">
+                        <ul className="space-y-3" aria-label={`${active.name} features`}>
+                          {active.features.map((f, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400" aria-hidden><Check className="w-4 h-4" /></span>
+                              <span className="text-sm">{f}</span>
                             </li>
                           ))}
                         </ul>
+                        <p className="mt-6 text-sm text-muted">Unlimited screener features included with selected plan.</p>
+                      </div>
 
-                        {/* CTA + small notes */}
-                        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                          <Button
-                            className={cn(
-                              'w-full sm:w-auto px-5 py-2.5 font-semibold transition-transform duration-200',
-                              plan.popular ? 'bg-primary hover:bg-primary/95' : 'border border-border bg-transparent hover:bg-muted/80'
-                            )}
-                            aria-label={`Purchase ${plan.name}`}
-                          >
-                            Purchase Now
-                          </Button>
+                      {/* right column */}
+                      <div className="p-4">
+                        <h4 className="text-base font-semibold mb-3">Choose a plan</h4>
 
-                          <div className="text-xs text-muted-foreground text-center sm:text-right">
-                            <div>Secure checkout • Instant delivery</div>
+                        {/* plan tiles grid */}
+                        <div className="grid grid-cols-2 gap-3">
+                          {(['day', 'week', 'month', 'admin'] as PeriodKey[]).map((k) => {
+                            const plan = (active.plans as any)[k]
+                            const numeric = parseNumeric(plan.price)
+                            const isPopular = plan.popular
+                            return (
+                              <button
+                                key={k}
+                                onClick={() => setSelectedPeriod(k)}
+                                aria-pressed={selectedPeriod === k}
+                                className={cn(
+                                  'flex flex-col items-start gap-2 p-3 rounded-lg border transition-shadow',
+                                  selectedPeriod === k ? 'bg-gradient-to-br from-white/10 to-white/6 border-transparent shadow-lg' : 'bg-white/3 border-white/6 hover:shadow-md'
+                                )}
+                                aria-label={`Select ${k} plan`}
+                              >
+                                <div className="flex items-center justify-between w-full">
+                                  <div className="text-sm font-semibold">{k === 'day' ? '1 month' : k === 'week' ? '3 months' : k === 'month' ? '6 months' : '1 year'}</div>
+                                  {isPopular && <div className="text-xs px-2 py-0.5 rounded-full bg-yellow-400 text-black font-bold">BEST</div>}
+                                </div>
+
+                                <div className="mt-1">
+                                  <div className="text-2xl font-extrabold">{numeric == null ? plan.price : plan.price}</div>
+                                  <div className="text-xs text-muted mt-1">{plan.label}</div>
+                                </div>
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        {/* promo banner - fixed: countdown inside banner */}
+                        <div className="mt-4 rounded-lg overflow-hidden border border-white/6 bg-[#2b2410]/30">
+                          <div className="px-4 py-5 bg-gradient-to-r from-yellow-400/8 to-yellow-300/6 flex items-center justify-between gap-4">
+                            <div>
+                              <div className="text-3xl font-extrabold -mb-1">-40%</div>
+                              <div className="text-sm text-muted">Loyal user special discount — limited!</div>
+                            </div>
+
+                            {/* countdown / small boxes — now inside banner */}
+                            <div className="flex items-center gap-2">
+                              {['2','4','0','0'].map((d, idx) => (
+                                <div key={idx} className="w-8 h-8 rounded bg-black/60 border border-white/8 flex items-center justify-center text-sm font-semibold">
+                                  {d}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* promo code & totals */}
+                        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                          <input aria-label="Promocode input" className="col-span-2 px-3 py-2 rounded-lg bg-white/5 border border-white/6 text-sm" placeholder="Promocode" value={promo} onChange={(e) => setPromo(e.target.value)} />
+                          <button onClick={applyPromo} className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500">Apply</button>
+
+                          <div className="col-span-3 flex items-center justify-between mt-3">
+                            <div className="text-sm text-muted">Total</div>
+                            <div className="text-xl font-extrabold">${discounted.toFixed(2)}</div>
+                          </div>
+
+                          <div className="col-span-3 mt-3 flex gap-3">
+                            <button onClick={() => { /* trigger checkout */ }} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 font-bold text-black" aria-label="Pay now">Pay</button>
+                            <button onClick={() => { setOpenProduct(null); setSelectedPeriod(null); setPromo(''); setPromoApplied(null) }} className="py-3 px-4 rounded-xl border border-white/6">Close</button>
                           </div>
                         </div>
                       </div>
-
-                      {/* Popular ribbon diagonal */}
-                      {plan.popular && (
-                        <div className="absolute top-3 left-0 -translate-x-1/2">
-                          <div className="rotate-12 inline-flex items-center gap-2 bg-primary px-3 py-1 rounded-full text-xs font-semibold text-primary-foreground shadow-sm">
-                            <Star className="w-3.5 h-3.5" />
-                            MOST POPULAR
-                          </div>
-                        </div>
-                      )}
-                    </article>
-                  ))}
+                    </div>
+                  </article>
                 </div>
-              </section>
-            ))}
+              )}
+            </div>
+          </section>
+
+          {/* features & CTA */}
+          <section className="mt-10 bg-white/4 backdrop-blur-sm border border-white/6 rounded-3xl p-6 sm:p-8" aria-label="Why choose us">
+            <div className="max-w-4xl mx-auto text-center mb-4">
+              <h2 className="text-2xl font-bold">Why choose our tools?</h2>
+              <p className="text-sm text-muted mt-2">Designed for pro gamers — secure, fast, and elegantly styled.</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="text-center p-3"><h3 className="font-semibold">100% Undetected</h3><p className="text-xs text-muted mt-1">Advanced bypass tech</p></div>
+              <div className="text-center p-3"><h3 className="font-semibold">High Performance</h3><p className="text-xs text-muted mt-1">Low CPU & fast</p></div>
+              <div className="text-center p-3"><h3 className="font-semibold">Secure</h3><p className="text-xs text-muted mt-1">Regular updates</p></div>
+              <div className="text-center p-3"><h3 className="font-semibold">Easy to use</h3><p className="text-xs text-muted mt-1">One-click setup</p></div>
+            </div>
           </section>
         </div>
       </main>
