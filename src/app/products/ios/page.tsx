@@ -207,7 +207,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-lime-400 shrink-0 mt-0.5"/> 
+              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
               <span className="text-sm text-white/80 font-space-grotesk">{f}</span>
             </li>
           ))}
@@ -356,5 +356,3 @@ export default function IOSProductsPage() {
     </div>
   );
 }
-
-    
