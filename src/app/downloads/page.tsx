@@ -1,6 +1,6 @@
 
 'use client';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
@@ -8,11 +8,12 @@ import { motion } from 'framer-motion';
 import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop, Link as LinkIcon, Rocket, Check } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { CountdownButton } from '@/components/ui/countdown-button';
 
 const tools = [
-    { type: 'popup', icon: Terminal, name: 'VNHAX CMD 4.1', popupText: 'If you want to download VNHAX CMD bypass,', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
-    { type: 'popup', icon: Box, name: 'VNHAX IMGUI 4.1', popupText: 'If you want to download VNHAX IMGUI BYPASS,', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
-    { type: 'popup', icon: Play, name: 'SETUP BYPASS', popupText: 'Watch video how to set up VNHAX Bypass and hack,', link: 'https://drive.google.com/file/d/1QL192xqm8s_10Qo3GCIEQQqvw3xMsClE/view?usp=sharing', video: true },
+    { type: 'popup', icon: Terminal, name: 'VNHAX CMD 4.1', popupText: 'Download VNHAX CMD bypass', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
+    { type: 'popup', icon: Box, name: 'VNHAX IMGUI 4.1', popupText: 'Download VNHAX IMGUI BYPASS', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
+    { type: 'popup', icon: Play, name: 'SETUP BYPASS', popupText: 'Watch setup video for VNHAX Bypass', link: 'https://drive.google.com/file/d/1QL192xqm8s_10Qo3GCIEQQqvw3xMsClE/view?usp=sharing', video: true },
     { type: 'flip', icon: Gamepad, name: 'GAMELOOP 32 BIT', link: 'https://drive.google.com/file/d/1zPd4e56b6SrFOn1H1o-18rldvj3niACB/view' },
     { type: 'flip', icon: Monitor, name: 'ULTRA VIEWER V6.6', link: 'https://drive.google.com/file/d/1HSaQGSzy6WdmX4vCvrYbePPqV30A2lBJ/view' },
     { type: 'flip', icon: Cog, name: 'REVO UNINSTALLER', link: 'https://drive.google.com/file/d/1zN06kSycYIrII3siN9GI8go1OyMkzYwh/view' },
@@ -26,92 +27,57 @@ const tools = [
     { type: 'flip', icon: Laptop, name: 'DOWNLOAD WINDOWS 11', link: 'https://www.microsoft.com/en-us/software-download/windows11' }
 ];
 
-const CountdownButton = ({ link }: { link: string }) => {
-    const [countdown, setCountdown] = useState<number | null>(null);
-    const [isDownloading, setIsDownloading] = useState(false);
-
-    useEffect(() => {
-        if (countdown === null) return;
-        if (countdown > 0) {
-            const timer = setTimeout(() => {
-                setCountdown(countdown - 1);
-            }, 1000);
-            return () => clearTimeout(timer);
-        } else {
-            setIsDownloading(true);
-            setTimeout(() => {
-                window.open(link, '_blank');
-                setIsDownloading(false);
-                setCountdown(null);
-            }, 500);
-        }
-    }, [countdown, link]);
-
-    const startCountdown = () => {
-        if (countdown === null) {
-            setCountdown(10);
-        }
-    };
-
-    const progress = countdown !== null ? ((10 - countdown) / 10) * 100 : 0;
-
-    return (
-        <button
-            onClick={startCountdown}
-            disabled={countdown !== null}
-            className="relative w-full h-12 rounded-lg bg-blue-600 text-white font-semibold overflow-hidden transition-all duration-300 hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed"
-        >
-            <motion.div
-                className="absolute top-0 left-0 h-full bg-green-500"
-                initial={{ width: '0%' }}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 1, ease: "linear" }}
-            />
-            <div className="relative z-10 flex items-center justify-center h-full">
-                {isDownloading ? (
-                    <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} className="flex items-center gap-2">
-                        <Check className="w-5 h-5" />
-                        <span>Redirecting...</span>
-                    </motion.div>
-                ) : countdown !== null ? (
-                    <span className="font-mono text-lg">{countdown}s</span>
-                ) : (
-                    <div className="flex items-center gap-2">
-                        <Rocket className="w-5 h-5" />
-                        <span>Launch Download</span>
-                    </div>
-                )}
-            </div>
-        </button>
-    );
-};
-
-
 const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) => {
     const Icon = tool.icon;
+    const isPopup = tool.type === 'popup';
+    const [isFlipped, setIsFlipped] = React.useState(false);
 
+    const cardVariants = {
+        initial: { opacity: 0, y: 50, scale: 0.95 },
+        animate: { 
+            opacity: 1, y: 0, scale: 1,
+            transition: { duration: 0.5, delay: index * 0.07, ease: "easeOut" }
+        }
+    };
+    
     return (
         <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.05 }}
-            className="group relative bg-gray-900/50 border border-blue-500/20 rounded-2xl overflow-hidden p-6 flex flex-col justify-between h-56 hover:border-blue-400 transition-all duration-300"
+            variants={cardVariants}
+            className="group [perspective:1000px] h-40"
         >
-            <div className="absolute top-0 left-0 w-full h-full bg-black opacity-30 group-hover:opacity-40 transition-opacity"></div>
             <div 
-                className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-            />
-            
-            <div className="relative z-10">
-                <div className="w-12 h-12 bg-gray-800/80 rounded-lg flex items-center justify-center mb-4 border border-gray-700">
-                    <Icon className="w-6 h-6 text-blue-400" />
+                className={cn(
+                    "relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d]",
+                    {'[transform:rotateY(180deg)]': isFlipped && !isPopup}
+                )}
+            >
+                {/* Front Side */}
+                <div className="absolute w-full h-full [backface-visibility:hidden] rounded-2xl bg-gray-900/60 border border-blue-500/20 shadow-xl backdrop-blur-sm p-5 flex flex-col justify-between overflow-hidden">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.15),transparent_40%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                     <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-700">
+                            <Icon className="w-5 h-5 text-blue-400" />
+                        </div>
+                        <div>
+                            <h3 className="text-base font-bold text-white">{tool.name}</h3>
+                            {isPopup && <p className="text-xs text-gray-400">{tool.popupText}</p>}
+                        </div>
+                    </div>
+                    <div className="mt-auto">
+                        <CountdownButton link={tool.link} onFlip={() => setIsFlipped(true)} isPopup={isPopup} />
+                    </div>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-1">{tool.name}</h3>
-                {tool.type === 'popup' && <p className="text-xs text-gray-400">{tool.popupText}</p>}
-            </div>
 
-            <div className="relative z-10 mt-auto">
-                <CountdownButton link={tool.link} />
+                {/* Back Side (for flip cards) */}
+                {!isPopup && (
+                    <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl bg-gray-900/80 border border-green-500/30 shadow-2xl backdrop-blur-md p-5 flex flex-col items-center justify-center overflow-hidden">
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(40,150,90,0.2),transparent_60%)]"></div>
+                        <Check className="w-12 h-12 text-green-400 mb-2" />
+                        <p className="text-lg font-semibold text-white">Downloading...</p>
+                        <p className="text-xs text-gray-400">Your download has started.</p>
+                        <button onClick={() => setIsFlipped(false)} className="absolute bottom-3 text-xs text-gray-500 hover:text-gray-300 transition-colors">Go Back</button>
+                    </div>
+                )}
             </div>
         </motion.div>
     );
@@ -119,6 +85,9 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
 
 
 const DownloadsPage = () => {
+    const leftTools = tools.slice(0, 7);
+    const rightTools = tools.slice(7);
+
     return (
         <div className="bg-black text-white min-h-screen">
             <HomeHeader />
@@ -154,11 +123,36 @@ const DownloadsPage = () => {
                         ))}
                     </div>
                 </motion.div>
+                
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+                    {/* Left Column */}
+                    <motion.div 
+                        className="w-full md:w-1/2 space-y-6"
+                        initial="initial"
+                        animate="animate"
+                    >
+                        {leftTools.map((tool, i) => (
+                            <ToolCard key={`left-${tool.name}-${i}`} tool={tool} index={i} />
+                        ))}
+                    </motion.div>
+                    
+                    {/* Divider */}
+                    <div className="hidden md:flex flex-col items-center h-full self-stretch">
+                        <div className="w-px h-full bg-gradient-to-b from-transparent via-blue-500/50 to-transparent"></div>
+                    </div>
+                     <div className="block md:hidden w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent my-8"></div>
 
-                <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {tools.map((tool, i) => (
-                         <ToolCard key={`${tool.name}-${i}`} tool={tool} index={i} />
-                    ))}
+
+                    {/* Right Column */}
+                    <motion.div 
+                        className="w-full md:w-1/2 space-y-6"
+                        initial="initial"
+                        animate="animate"
+                    >
+                        {rightTools.map((tool, i) => (
+                            <ToolCard key={`right-${tool.name}-${i}`} tool={tool} index={i + 7} />
+                        ))}
+                    </motion.div>
                 </div>
 
             </div>
