@@ -1,456 +1,134 @@
+
 'use client'
-import React, { useState } from 'react'
-import Head from 'next/head'
-import HomeHeader from '../header'
-import dynamic from 'next/dynamic'
-import { ContactCard } from '@/components/ui/contact-card'
-import { Phone, Mail, ArrowRight, Download, ExternalLink, Play } from 'lucide-react'
-import AnimatedBeamInput from '@/components/ui/animated-beam-input'
-import ShimmerButton from '@/components/ui/shimmer-button'
-import { Textarea } from '@/components/ui/textarea'
-import { motion } from 'framer-motion'
+import React from 'react';
+import HomeHeader from '../header';
+import { NewsletterSection } from '@/components/ui/newsletter-section';
+import { Footer } from '@/components/ui/footer-section';
+import { motion } from 'framer-motion';
+import { Download, Play, Terminal, Cube, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Windows } from 'lucide-react';
+import Link from 'next/link';
 
-const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
-const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
+const DownloadPageContent = () => {
 
-const DownloadsPage = () => {
-  const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
+    const popupTools = [
+        {
+            icon: <Terminal className="w-6 h-6 text-white" />,
+            name: 'VNHAX CMD 4.1',
+            popupText: 'If you want to download VNHAX CMD bypass,',
+            link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing'
+        },
+        {
+            icon: <Cube className="w-6 h-6 text-white" />,
+            name: 'VNHAX IMGUI 4.1',
+            popupText: 'If you want to download VNHAX IMGUI BYPASS,',
+            link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing'
+        },
+        {
+            icon: <Play className="w-6 h-6 text-white" />,
+            name: 'SETUP BYPASS',
+            popupText: 'Watch video how to set up VNHAX Bypass and hack,',
+            link: 'https://drive.google.com/file/d/1QL192xqm8s_10Qo3GCIEQQqvw3xMsClE/view?usp=sharing'
+        }
+    ];
 
-  const downloadItems = [
-    // Left Column - 7 Items
-    {
-      id: 'vnhax-cmd',
-      title: 'VNHAX CMD 4.0',
-      description: 'If you want to download VNHAX CMD bypass, click here.',
-      icon: '⚡',
-      downloadUrl: '/downloads/vnhax-cmd.zip',
-      fileSize: '85.2 MB',
-      version: 'v4.0.1',
-      category: 'Bypass'
-    },
-    {
-      id: 'vnhax-imgui',
-      title: 'VNHAX IMGUI 4.0',
-      description: 'If you want to download VNHAX IMGUI BYPASS, click here.',
-      icon: '🎮',
-      downloadUrl: '/downloads/vnhax-imgui.zip',
-      fileSize: '92.7 MB',
-      version: 'v4.0.1',
-      category: 'Bypass'
-    },
-    {
-      id: 'setup-bypass',
-      title: 'SETUP BYPASS',
-      description: 'Watch video how to set up VNHAX Bypass and hack, click here.',
-      icon: '📺',
-      downloadUrl: 'https://youtube.com/watch?v=setup-bypass',
-      fileSize: 'Video Guide',
-      version: 'Tutorial',
-      category: 'Guide',
-      external: true,
-      video: true
-    },
-    {
-      id: 'gameloop-32bit',
-      title: 'GAMELOOP 32 BIT',
-      description: 'Optimized Gameloop emulator for better performance',
-      icon: '🎯',
-      downloadUrl: '/downloads/gameloop-32bit.exe',
-      fileSize: '512.4 MB',
-      version: 'v7.1.0',
-      category: 'Emulator'
-    },
-    {
-      id: 'ultra-viewer',
-      title: 'ULTRA VIEWER V6.6',
-      description: 'Advanced remote desktop and viewing tool',
-      icon: '👁️',
-      downloadUrl: '/downloads/ultra-viewer.exe',
-      fileSize: '28.9 MB',
-      version: 'v6.6.0',
-      category: 'Tools'
-    },
-    {
-      id: 'revo-uninstaller',
-      title: 'REVO UNINSTALLER',
-      description: 'Complete software uninstallation tool',
-      icon: '🧹',
-      downloadUrl: '/downloads/revo-uninstaller.exe',
-      fileSize: '45.6 MB',
-      version: 'v2.4.5',
-      category: 'Tools'
-    },
-    {
-      id: 'vnhax-bypass-tools',
-      title: 'VNHAX BYPASS TOOLS',
-      description: 'Complete bypass toolkit for enhanced security',
-      icon: '🛡️',
-      downloadUrl: '/downloads/vnhax-bypass-tools.zip',
-      fileSize: '156.3 MB',
-      version: 'v3.2.1',
-      category: 'Security'
-    },
+    const flipToolsCol1 = [
+        { icon: <Gamepad className="w-6 h-6 text-white" />, name: 'GAMELOOP 32 BIT', link: 'https://drive.google.com/file/d/1zPd4e56b6SrFOn1H1o-18rldvj3niACB/view' },
+        { icon: <Monitor className="w-6 h-6 text-white" />, name: 'ULTRA VIEWER V6.6', link: 'https://drive.google.com/file/d/1HSaQGSzy6WdmX4vCvrYbePPqV30A2lBJ/view' },
+        { icon: <Cog className="w-6 h-6 text-white" />, name: 'REVO UNINSTALLER', link: 'https://drive.google.com/file/d/1zN06kSycYIrII3siN9GI8go1OyMkzYwh/view' },
+        { icon: <LayoutGrid className="w-6 h-6 text-white" />, name: 'VNHAX BYPASS TOOLS', link: 'https://drive.google.com/file/d/1gfw2qsqHRX-mwLQf9rHGCQKv3IWwByWg/view' }
+    ];
 
-    // Right Column - 7 Items
-    {
-      id: 'vnhax-game-driver',
-      title: 'VNHAX GAME DRIVER',
-      description: 'Advanced game driver for optimal performance',
-      icon: '🚀',
-      downloadUrl: '/downloads/vnhax-game-driver.zip',
-      fileSize: '78.9 MB',
-      version: 'v2.8.3',
-      category: 'Drivers'
-    },
-    {
-      id: 'aio-runtime-tools',
-      title: 'AIO RUNTIME TOOLS',
-      description: 'All-in-one runtime tools collection',
-      icon: '🛠️',
-      downloadUrl: '/downloads/aio-runtime-tools.exe',
-      fileSize: '124.7 MB',
-      version: 'v1.9.4',
-      category: 'Tools'
-    },
-    {
-      id: 'device-spoofer',
-      title: 'DEVICE SPOOFER TOOL',
-      description: 'Advanced device fingerprint spoofer',
-      icon: '🎭',
-      downloadUrl: '/downloads/device-spoofer.zip',
-      fileSize: '68.5 MB',
-      version: 'v3.1.2',
-      category: 'Security'
-    },
-    {
-      id: 'internet-socket-reset',
-      title: 'INTERNET SOCKET RESET',
-      description: 'Network socket reset and optimization tool',
-      icon: '🌐',
-      downloadUrl: '/downloads/socket-reset.exe',
-      fileSize: '15.8 MB',
-      version: 'v1.3.0',
-      category: 'Network'
-    },
-    {
-      id: 'pubg-game-versions',
-      title: 'PUBG GAME VERSIONS',
-      description: 'Latest PUBG game versions with optimizations',
-      icon: '📦',
-      downloadUrl: '/downloads/pubg-versions.zip',
-      fileSize: '2.4 GB',
-      version: 'v2.9.5',
-      category: 'Games'
-    },
-    {
-      id: 'windows-10',
-      title: 'DOWNLOAD WINDOWS 10',
-      description: 'Official Windows 10 ISO with gaming optimizations',
-      icon: '🪟',
-      downloadUrl: 'https://www.microsoft.com/software-download/windows10',
-      fileSize: '4.8 GB',
-      version: '22H2',
-      category: 'OS',
-      external: true
-    },
-    {
-      id: 'windows-11',
-      title: 'DOWNLOAD WINDOWS 11',
-      description: 'Latest Windows 11 ISO with enhanced features',
-      icon: '🪟',
-      downloadUrl: 'https://www.microsoft.com/software-download/windows11',
-      fileSize: '5.1 GB',
-      version: '23H2',
-      category: 'OS',
-      external: true
-    }
-  ]
+    const flipToolsCol2 = [
+        { icon: <Cpu className="w-6 h-6 text-white" />, name: 'VNHAX GAME DRIVER', link: 'https://drive.google.com/file/d/1bOQfinhc5yaQoPNgvwms3Qmai8RH4JWd/view' },
+        { icon: <Box className="w-6 h-6 text-white" />, name: 'AIO RUNTIME TOOLS', link: 'https://drive.google.com/file/d/1Z8pFh463532z6EITsSvkdOxm9sWVeyon/view' },
+        { icon: <Wrench className="w-6 h-6 text-white" />, name: 'DEVICE SPOOFER TOOL', link: 'https://drive.google.com/file/d/1nhJe3q38ngZ5ELa8pymQB-ZiKz10gREe/view' },
+        { icon: <Wifi className="w-6 h-6 text-white" />, name: 'INTERNET SOCKET RESET', link: 'https://drive.google.com/file/d/1zrBcD6QS3KxkQhwI3pQ5T_Zv3xfFonDR/view' },
+        { icon: <FileArchive className="w-6 h-6 text-white" />, name: 'PUBG GAME VERSIONS', link: 'https://www.mediafire.com/folder/cpk2xe4l5zdpd/PUBG+32BIT+4.1' },
+        { icon: <Windows className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 10', link: 'https://www.microsoft.com/en-us/software-download/windows10' },
+        { icon: <Windows className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 11', link: 'https://www.microsoft.com/en-us/software-download/windows11' }
+    ];
 
-  const leftItems = downloadItems.slice(0, 7)
-  const rightItems = downloadItems.slice(7, 14)
-
-  const handleDownload = (item: any, e: React.MouseEvent) => {
-    e.preventDefault()
-    if (item.external) {
-      window.open(item.downloadUrl, '_blank', 'noopener,noreferrer')
-    } else {
-      // Simulate download
-      const link = document.createElement('a')
-      link.href = item.downloadUrl
-      link.download = item.title.toLowerCase().replace(/\s+/g, '-') + '.zip'
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    }
-  }
-
-  const handleCardHover = (itemId: string, isHovering: boolean) => {
-    setFlippedCards(prev => {
-      const newSet = new Set(prev);
-      if (isHovering) {
-        newSet.add(itemId);
-      } else {
-        newSet.delete(itemId);
-      }
-      return newSet;
-    });
-  };
-
-  return (
-    <>
-      <Head>
-        <title>Drivers and Tools - Vnhax | Premium Gaming Software</title>
-        <meta 
-          name="description" 
-          content="Download Vnhax premium gaming tools, bypass software, drivers, and utilities. Free safe downloads for enhanced gaming performance." 
-        />
-        <meta 
-          name="keywords" 
-          content="vnhax download, gaming tools, bypass software, pubg tools, windows download, game drivers, vnhax cmd, vnhax imgui" 
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta property="og:title" content="Vnhax Downloads - Premium Gaming Tools & Bypass Software" />
-        <meta 
-          property="og:description" 
-          content="Get free downloads of Vnhax gaming tools, bypass software, drivers, and utilities. Enhance your gaming experience with our premium tools." 
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://vnhax.com/og-downloads.jpg" />
-        <link rel="canonical" href="https://vnhax.com/downloads" />
-        
-        {/* Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "name": "Vnhax Downloads",
-              "description": "Collection of premium gaming tools, bypass software, and drivers",
-              "url": "https://vnhax.com/downloads",
-              "numberOfItems": 14,
-              "itemListElement": downloadItems.map((item, index) => ({
-                "@type": "ListItem",
-                "position": index + 1,
-                "item": {
-                  "@type": "SoftwareApplication",
-                  "name": item.title,
-                  "description": item.description,
-                  "applicationCategory": item.category,
-                  "fileSize": item.fileSize,
-                  "softwareVersion": item.version,
-                  "downloadUrl": item.downloadUrl
-                }
-              }))
-            })
-          }}
-        />
-      </Head>
-
-      <div className="min-h-screen bg-black relative overflow-hidden">
-        <HomeHeader />
-        
-        {/* Black Background with subtle gradient */}
-        <div className="absolute inset-0 -z-0 h-full w-full bg-gradient-to-b from-black via-gray-900 to-black"></div>
-
-        <main className="relative z-10 pt-20 sm:pt-24 pb-16">
-          {/* Header Section - Matching the image exactly */}
-          <div className="text-center pb-8 px-4">
-            <motion.h1 
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4"
-            >
-              DRIVERS AND TOOLS
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg sm:text-xl text-gray-300"
-            >
-              Winrar Files Password: 1 2 3
-            </motion.p>
-          </div>
-
-          {/* Downloads Grid - Two columns matching the image */}
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              
-              {/* Left Column */}
-              <div className="space-y-4 sm:space-y-5">
-                {leftItems.map((item, index) => (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="relative h-16 sm:h-20"
-                    style={{ perspective: "1000px" }}
-                    onMouseEnter={() => handleCardHover(item.id, true)}
-                    onMouseLeave={() => handleCardHover(item.id, false)}
-                  >
+    const renderCard = (tool: any) => (
+         <div className="group relative h-32 [perspective:1000px]">
+            <div className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:rotate-y-180">
+                <div className="absolute w-full h-full [backface-visibility:hidden] rounded-lg p-4 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-purple-600 to-blue-600 shadow-lg">
+                    {tool.icon}
+                    <span className="text-sm font-medium text-center text-white">{tool.name}</span>
+                </div>
+                <div className="absolute w-full h-full [backface-visibility:hidden] rounded-lg p-4 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-purple-600 to-blue-600 shadow-lg [transform:rotateY(180deg)]">
                     <motion.div
-                      className="absolute inset-0 w-full h-full transition-all duration-500"
-                      style={{ 
-                        transformStyle: "preserve-3d",
-                        transform: flippedCards.has(item.id) ? "rotateY(180deg)" : "rotateY(0deg)"
-                      }}
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.2 }}
                     >
-                      {/* Front of card - Purple button */}
-                      <div 
-                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg sm:rounded-xl flex items-center justify-center px-4 cursor-pointer shadow-lg"
-                        style={{ backfaceVisibility: "hidden" }}
-                      >
-                        <h3 className="text-white font-bold text-sm sm:text-base md:text-lg text-center">{item.title}</h3>
-                      </div>
-                      
-                      {/* Back of card - Download button */}
-                      <div 
-                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-700 to-purple-800 rounded-lg sm:rounded-xl flex items-center justify-center px-4 shadow-lg"
-                        style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-                      >
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={(e) => handleDownload(item, e)}
-                          className="bg-white text-purple-800 font-bold py-2 px-4 sm:py-3 sm:px-6 rounded-lg flex items-center gap-2 text-sm sm:text-base"
-                        >
-                          {item.video ? (
-                            <>
-                              <Play size={16} />
-                              Watch
-                            </>
-                          ) : item.external ? (
-                            <>
-                              <ExternalLink size={16} />
-                              Download
-                            </>
-                          ) : (
-                            <>
-                              <Download size={16} />
-                              Download
-                            </>
-                          )}
-                        </motion.button>
-                      </div>
+                        <Link href={tool.link} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2">
+                             <Download className="w-8 h-8 text-white animate-bounce" />
+                             <span className="font-semibold text-sm uppercase text-white bg-gradient-to-br from-purple-700 to-blue-700 px-4 py-2 rounded-full shadow-inner hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
+                                Download Now
+                            </span>
+                        </Link>
                     </motion.div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Right Column */}
-              <div className="space-y-4 sm:space-y-5">
-                {rightItems.map((item, index) => (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="relative h-16 sm:h-20"
-                    style={{ perspective: "1000px" }}
-                    onMouseEnter={() => handleCardHover(item.id, true)}
-                    onMouseLeave={() => handleCardHover(item.id, false)}
-                  >
-                    <motion.div
-                      className="absolute inset-0 w-full h-full transition-all duration-500"
-                      style={{ 
-                        transformStyle: "preserve-3d",
-                        transform: flippedCards.has(item.id) ? "rotateY(180deg)" : "rotateY(0deg)"
-                      }}
-                    >
-                      {/* Front of card - Purple button */}
-                      <div 
-                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-600 to-purple-700 rounded-lg sm:rounded-xl flex items-center justify-center px-4 cursor-pointer shadow-lg"
-                        style={{ backfaceVisibility: "hidden" }}
-                      >
-                        <h3 className="text-white font-bold text-sm sm:text-base md:text-lg text-center">{item.title}</h3>
-                      </div>
-                      
-                      {/* Back of card - Download button */}
-                      <div 
-                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-700 to-purple-800 rounded-lg sm:rounded-xl flex items-center justify-center px-4 shadow-lg"
-                        style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-                      >
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={(e) => handleDownload(item, e)}
-                          className="bg-white text-purple-800 font-bold py-2 px-4 sm:py-3 sm:px-6 rounded-lg flex items-center gap-2 text-sm sm:text-base"
-                        >
-                          {item.video ? (
-                            <>
-                              <Play size={16} />
-                              Watch
-                            </>
-                          ) : item.external ? (
-                            <>
-                              <ExternalLink size={16} />
-                              Download
-                            </>
-                          ) : (
-                            <>
-                              <Download size={16} />
-                              Download
-                            </>
-                          )}
-                        </motion.button>
-                      </div>
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </div>
+                </div>
             </div>
-
-            {/* VN Logo - Bottom right corner */}
-            <div className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-purple-600 to-purple-700 rounded-full flex items-center justify-center shadow-lg z-20">
-              <span className="text-white font-bold text-xl">VN</span>
+        </div>
+    );
+     const renderPopupCard = (tool: any) => (
+        <div className="group relative h-32 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg shadow-lg flex flex-col items-center justify-center p-4 gap-3">
+            {tool.icon}
+            <span className="text-sm font-medium text-center text-white">{tool.name}</span>
+            <div className="absolute inset-0 bg-purple-600 rounded-lg p-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <p className="text-xs text-center text-white">
+                    {tool.popupText} <Link href={tool.link} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-300 hover:text-white underline">click here</Link>.
+                </p>
             </div>
-          </div>
+        </div>
+    );
 
-          {/* Contact Section - Simplified for mobile */}
-          <div className="mt-16 px-4 sm:px-6 lg:px-8">
-            <ContactCard
-              className="max-w-4xl mx-auto"
-              phones={[
-                  { icon: Phone, label: 'Support', value: '+92 335 5448505' },
-                  { icon: Phone, label: 'Developer', value: '+92 302 1550385' },
-                  { icon: Phone, label: 'General', value: '+44 7532 830145' },
-              ]}
-              emails={[
-                  { icon: Mail, label: 'Sales', value: 'sales@vnhax.site' },
-                  { icon: Mail, label: 'Support', value: 'support@vnhax.com' },
-                  { icon: Mail, label: 'General', value: 'info@vnhax.com' },
-              ]}
-            >
-              <form className="space-y-4 w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <AnimatedBeamInput placeholder="First Name" />
-                      <AnimatedBeamInput placeholder="Last Name" />
-                  </div>
-                  <AnimatedBeamInput type="email" placeholder="Email Address" />
-                  <AnimatedBeamInput placeholder="Subject" />
-                  <Textarea placeholder="Your Message" rows={4} className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"/>
-                  <ShimmerButton
-                      type="submit"
-                      background="hsl(var(--primary))"
-                      className="h-12 w-full rounded-xl hover-shimmer-button flex-shrink-0"
-                      >
-                      <span className="whitespace-pre-wrap text-center text-base font-medium leading-none tracking-tight text-white flex items-center gap-2">
-                          <span>Send Message</span>
-                          <ArrowRight className="w-4 h-4" />
-                      </span>
-                  </ShimmerButton>
-              </form>
-            </ContactCard>
-          </div>
-        </main>
-        <NewsletterSection />
-        <Footer />
-      </div>
-    </>
-  )
-}
 
-export default DownloadsPage
+    return (
+        <div className="bg-black text-white min-h-screen p-4 sm:p-8">
+            <HomeHeader />
+            <div className="max-w-7xl mx-auto pb-8">
+                <h1 className="text-center text-white text-4xl font-bold mb-4 mt-20" style={{ textShadow: '0 0 20px rgba(34, 211, 238, 0.3)' }}>
+                    Drivers and Tools
+                </h1>
+
+                <div className="text-center mb-12 text-lg">
+                    <span>Winrar Files Password: </span>
+                    <span className="inline-block px-4 py-2 mx-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg animate-bounce" style={{ animationDelay: '0s' }}>1</span>
+                    <span className="inline-block px-4 py-2 mx-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg animate-bounce" style={{ animationDelay: '0.2s' }}>2</span>
+                    <span className="inline-block px-4 py-2 mx-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg animate-bounce" style={{ animationDelay: '0.4s' }}>3</span>
+                </div>
+
+                <div className="flex flex-col lg:flex-row gap-12 justify-center items-stretch relative pt-8">
+                    <div className="flex flex-col gap-4 flex-1 max-w-md">
+                        {popupTools.map((tool, i) => renderPopupCard(tool))}
+                        {flipToolsCol1.map((tool, i) => renderCard(tool))}
+                    </div>
+
+                    <div className="hidden lg:flex justify-center items-center">
+                        <div className="w-1 h-full bg-gradient-to-b from-transparent via-purple-500 to-transparent relative">
+                            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_center,_#CE7CF5,_transparent)]">
+                                <div className="w-6 h-6 bg-purple-500 rounded-full shadow-[0_0_20px_#CE7CF5] animate-pulse" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="block lg:hidden w-4/5 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent mx-auto my-8 relative">
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_center,_#CE7CF5,_transparent)]">
+                            <div className="w-5 h-5 bg-purple-500 rounded-full shadow-[0_0_20px_#CE7CF5] animate-pulse" />
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-4 flex-1 max-w-md">
+                        {flipToolsCol2.map((tool, i) => renderCard(tool))}
+                    </div>
+                </div>
+            </div>
+            <NewsletterSection />
+            <Footer />
+        </div>
+    );
+};
+
+export default DownloadPageContent;
