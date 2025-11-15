@@ -5,7 +5,7 @@ import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 import { motion } from 'framer-motion';
-import { Download, Play, Terminal, Cube, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Windows } from 'lucide-react';
+import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop } from 'lucide-react';
 import Link from 'next/link';
 
 const DownloadPageContent = () => {
@@ -18,7 +18,7 @@ const DownloadPageContent = () => {
             link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing'
         },
         {
-            icon: <Cube className="w-6 h-6 text-white" />,
+            icon: <Box className="w-6 h-6 text-white" />,
             name: 'VNHAX IMGUI 4.1',
             popupText: 'If you want to download VNHAX IMGUI BYPASS,',
             link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing'
@@ -44,8 +44,8 @@ const DownloadPageContent = () => {
         { icon: <Wrench className="w-6 h-6 text-white" />, name: 'DEVICE SPOOFER TOOL', link: 'https://drive.google.com/file/d/1nhJe3q38ngZ5ELa8pymQB-ZiKz10gREe/view' },
         { icon: <Wifi className="w-6 h-6 text-white" />, name: 'INTERNET SOCKET RESET', link: 'https://drive.google.com/file/d/1zrBcD6QS3KxkQhwI3pQ5T_Zv3xfFonDR/view' },
         { icon: <FileArchive className="w-6 h-6 text-white" />, name: 'PUBG GAME VERSIONS', link: 'https://www.mediafire.com/folder/cpk2xe4l5zdpd/PUBG+32BIT+4.1' },
-        { icon: <Windows className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 10', link: 'https://www.microsoft.com/en-us/software-download/windows10' },
-        { icon: <Windows className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 11', link: 'https://www.microsoft.com/en-us/software-download/windows11' }
+        { icon: <Laptop className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 10', link: 'https://www.microsoft.com/en-us/software-download/windows10' },
+        { icon: <Laptop className="w-6 h-6 text-white" />, name: 'DOWNLOAD WINDOWS 11', link: 'https://www.microsoft.com/en-us/software-download/windows11' }
     ];
 
     const renderCard = (tool: any) => (
