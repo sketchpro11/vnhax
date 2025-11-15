@@ -12,8 +12,8 @@ import { Footer } from '@/components/ui/footer-section';
 const cn = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
 
 // --- Data for Android Products ---
-const vnhaxKernelFeatures = [
-  'Full Android Compatibility (Root & Non-Root)',
+const nonRootFeatures1 = [
+  'Full Android Compatibility (Non-Root)',
   'Advanced ESP & Aimbot',
   'Built-in Safety for Main IDs',
   'One-Click Secure Installation',
@@ -23,9 +23,9 @@ const vnhaxKernelFeatures = [
   'Intuitive Mobile Interface',
 ];
 
-const sparkFeatures = [
+const nonRootFeatures2 = [
   'Player & Item ESP',
-  'Root & Non-Root Support',
+  'Guaranteed Non-Root Support',
   'Aimbot & Recoil Control',
   'Radar & Vehicle Visuals',
   '24/7 Priority Support',
@@ -34,7 +34,7 @@ const sparkFeatures = [
   'Instant OTA Updates',
 ];
 
-const ghostFeatures = [
+const nonRootFeatures3 = [
   'Stealthy Silent Aimbot',
   'Adjustable Aimbot FOV',
   'Draw FOV Circle on Screen',
@@ -45,28 +45,63 @@ const ghostFeatures = [
   'Custom Aim Acceleration',
 ];
 
-// Plans data for VNHax Kernel
-const vnhaxKernelPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$13', discount: '13%' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$25', discount: '16%' },
-  { period: 'Admin', duration: 'LifeTime', type: 'price', price: '$190', discounted: '$150', discount: '21%' },
+const rootFeatures1 = [
+    'Full Root-Level Access & Control',
+    'Kernel-Level ESP & Aimbot',
+    'Maximum Performance on Rooted Devices',
+    'Advanced System Tweaks',
+    'Regular Updates for Rooted Kernels',
+    'Priority Support for Root Users',
+    'Deep System Integration',
+    'Highly Customizable Interface',
 ];
 
-// Plans data for Spark
-const sparkPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+const rootFeatures2 = [
+    'Advanced Player & Item ESP with Root',
+    'Kernel-Level Anti-Cheat Bypass',
+    'Precision Aimbot & Zero Recoil',
+    'Advanced Radar & Vehicle Integration',
+    'Expert 24/7 Root Support',
+    'Pro-Gamer Touch Controls',
+    'Custom ROM & Kernel Support',
+    'Instant OTA Updates for Rooted Builds',
 ];
 
-// Plans data for Ghost
-const ghostPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'coming_soon', price: '', discounted: '', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+
+// Plans data
+const zoloPlansData = [
+  { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
+  { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
+  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
+
+const shieldPlansData = [
+  { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
+  { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
+  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
+
+const kingMoodPlansData = [
+  { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
+  { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
+  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
+
+const kernalNinjaPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
+
+const sharpshooterPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 
@@ -78,7 +113,7 @@ const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolea
   const isComingSoon = plan.type === 'coming_soon';
   const isPricePlan = plan.type === 'price' || (!isContactTile && !isComingSoon);
   
-  const discountValue = plan.discount.replace('%', '');
+  const discountValue = plan.discount ? plan.discount.replace('%', '') : '0';
   const is10Percent = parseInt(discountValue) < 15;
 
   const handleClick = () => {
@@ -180,7 +215,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         </div>
       )}
 
-      <div className="bg-card p-4 sm:p-5 rounded-xl border border-border shadow-lg w-full flex flex-col h-full text-card-foreground">
+      <div className="bg-card text-card-foreground p-4 sm:p-5 rounded-xl border border-border shadow-lg w-full flex flex-col h-full">
         
         <div className="text-left mb-5">
           <h2 className="text-xl font-bold text-foreground mb-1 font-space-grotesk">{title}</h2>
@@ -196,7 +231,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
           ))}
         </ul>
         
-        <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {plans.map((plan, index) => (
             <PlanTile
               key={index}
@@ -252,10 +287,10 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
 export default function AndroidProductsPage() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-x-hidden">
-        <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-background/95 from-background via-transparent to-transparent"></div>
-        <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
+    <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-hidden">
+        <div className="absolute inset-0 -z-0 h-full w-full bg-background dark:bg-black bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b from-background via-transparent to-transparent"></div>
+        <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)] dark:[mask-image:radial-gradient(transparent_5%,black)]">
             <svg
                 width="1512"
                 height="1714"
@@ -269,7 +304,7 @@ export default function AndroidProductsPage() {
                         <path
                             d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
                             fill="currentColor"
-                            className="text-foreground/5 dark:text-foreground/10"
+                            className="text-primary/5 dark:text-primary/10"
                         ></path>
                     </g>
                 </g>
@@ -322,16 +357,28 @@ export default function AndroidProductsPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
                 Android Gaming Products
             </h1>
-            <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
+            <p className="text-sm md:text-lg text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
                 Explore our premium tools for Android, supporting both Root and Non-Root devices for a superior gaming experience.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
-            <PricingCard title="VNHax Kernel" features={vnhaxKernelFeatures} plans={vnhaxKernelPlansData} isPopular={true} />
-            <PricingCard title="Spark" features={sparkFeatures} plans={sparkPlansData} />
-            <PricingCard title="Ghost" features={ghostFeatures} plans={ghostPlansData} />
+
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold text-center mb-8 font-space-grotesk tracking-tight text-foreground">Non-Rooted Devices</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
+              <PricingCard title="Zolo Non-Root" features={nonRootFeatures1} plans={zoloPlansData} isPopular={true} />
+              <PricingCard title="Shield Non-Root" features={nonRootFeatures2} plans={shieldPlansData} />
+              <PricingCard title="King Mood Android" features={nonRootFeatures3} plans={kingMoodPlansData} />
+            </div>
           </div>
+          
+          <div>
+            <h2 className="text-2xl font-bold text-center mb-8 font-space-grotesk tracking-tight text-foreground">Rooted Devices</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start justify-center lg:max-w-4xl mx-auto"> 
+              <PricingCard title="Kernal Ninja" features={rootFeatures1} plans={kernalNinjaPlansData} />
+              <PricingCard title="Sharpshooter" features={rootFeatures2} plans={sharpshooterPlansData} />
+            </div>
+          </div>
+
         </div>
       </main>
       <NewsletterSection />
@@ -339,3 +386,4 @@ export default function AndroidProductsPage() {
     </div>
   );
 }
+
