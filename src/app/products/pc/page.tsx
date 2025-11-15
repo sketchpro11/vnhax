@@ -369,15 +369,15 @@ export default function PCProductsPage() {
       
       <HomeHeader /> 
       
-      <main className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative z-10"> 
-        <div className="max-w-7xl mx-auto pt-8 md:pt-12"> 
+      <main className="relative z-10 pt-28 sm:pt-32 pb-16 px-4"> 
+        <div className="max-w-7xl mx-auto"> 
           
           <div className="text-center mb-12 md:mb-16">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
                 PC Gaming Products
             </h1>
-            <p className="text-base sm:text-lg text-white/70 max-w-3xl mx-auto font-light">
-                Unlock your true potential with our suite of premium tools for PC gaming. From performance boosts to precision enhancements, find the perfect product to elevate your gameplay.
+            <p className="text-base sm:text-lg text-white/70 max-w-xl mx-auto font-light">
+                Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
             </p>
           </div>
           
