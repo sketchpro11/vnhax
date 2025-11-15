@@ -2,16 +2,14 @@
 'use client'
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
-import HomeHeader from '@/app/header';
+import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 
-
-// --- Utility Functions & Components (Added to fix imports) ---
+// --- Utility Functions & Components ---
 
 // Custom cn utility function to replace external import
 const cn = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
-
 
 // --- Data ---
 const vnhaxFeatures = [
@@ -231,7 +229,8 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-lime-400 shrink-0 mt-0.5"/>
+              {/* Check icon color changed from text-lime-400 to text-blue-500 */}
+              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
               {/* Added font-space-grotesk class here for consistency */}
               <span className="text-sm text-white/80 font-space-grotesk">{f}</span>
             </li>
@@ -303,8 +302,13 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 export default function PCProductsPage() {
   return (
     <div className="relative min-h-screen bg-black text-white font-['Inter']">
+        {/* This is the DOTTED BACKGROUND - z-0 is fine, it is below everything else */}
         <div className="absolute inset-0 -z-0 h-full w-full bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        {/* This is the GRADIENT BACKGROUND - z-10 is also fine */}
         <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b from-[#050505] via-transparent to-transparent"></div>
+        
+        {/* This is the SVG IMAGE - z-10 is also fine. We will also add pointer-events-none here */}
         <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
             <svg
                 width="1512"
@@ -365,7 +369,7 @@ export default function PCProductsPage() {
       
       <HomeHeader /> 
       
-      <main className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
+      <main className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative z-10"> 
         <div className="max-w-7xl mx-auto pt-16"> 
           
           <div className="text-center mb-16">
