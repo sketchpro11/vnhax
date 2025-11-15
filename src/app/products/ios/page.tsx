@@ -12,18 +12,18 @@ import { Footer } from '@/components/ui/footer-section';
 const cn = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
 
 // --- Data for iOS Products ---
-const vniOSFeatures = [
+const starIOSFeatures = [
   'Full iOS Compatibility',
   'ESP & Aimbot Features',
-  'Jailbreak & Non-Jailbreak Support',
   'One-Click Secure Installation',
+  'Jailbreak & Non-Jailbreak Support',
   'Regular Updates & Patches',
   'Dedicated iOS Support',
   'Low Power Consumption',
   'Intuitive Mobile Interface',
 ];
 
-const tornadoiOSFeatures = [
+const oasisIOSFeatures = [
   'Advanced Player & Item ESP',
   'Built-in Anti-Cheat Bypass',
   'Smooth Aimbot & Recoil Control',
@@ -31,10 +31,10 @@ const tornadoiOSFeatures = [
   '24/7 Priority Support',
   'User-Friendly Touch Controls',
   'Auto-Configuration for iOS Devices',
-  'Instant OTA Updates',
+  'Instant OTA Updates via IPA',
 ];
 
-const zohoiOSFeatures = [
+const kingIOSFeatures = [
   'Stealthy Silent Aimbot',
   'Adjustable Aimbot FOV',
   'Draw FOV Circle on Screen',
@@ -42,31 +42,61 @@ const zohoiOSFeatures = [
   'Visualize Current Aim Target',
   'Draw Line to Enemy',
   'Optimized for Battery Life',
-  'Customizable Aim Acceleration',
+  'IPA Installation',
 ];
 
-// Plans data for Vn iOS
-const vniOSPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$18', discounted: '$16', discount: '11%' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$35', discounted: '$30', discount: '14%' },
-  { period: 'Admin', duration: 'LifeTime', type: 'price', price: '$200', discounted: '$160', discount: '20%' },
+const gameMasterFeatures = [
+  'Full Jailbreak-Level Access',
+  'Kernel-Level ESP & Aimbot',
+  'Maximum Performance on Jailbroken Devices',
+  'Advanced System Tweaks',
+  'Regular Updates for Jailbroken Kernels',
+  'Priority Support for Jailbreak Users',
+  'Deep System Integration',
+  'Highly Customizable Interface',
 ];
 
-// Plans data for Tornado iOS
-const tornadoiOSPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$7', discounted: '$7', discount: '' },
-  { period: 'Week', duration: '7-Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
-  { period: 'Month', duration: '30-Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+const anubisJailbreakFeatures = [
+  'Advanced Player & Item ESP with Root',
+  'Kernel-Level Anti-Cheat Bypass',
+  'Precision Aimbot & Zero Recoil',
+  'Advanced Radar & Vehicle Integration',
+  'Expert 24/7 Jailbreak Support',
+  'Pro-Gamer Touch Controls',
+  'Custom iOS Version Support',
+  'Instant OTA Updates for Jailbroken Builds',
 ];
 
-// Plans data for Zoho iOS
-const zohoiOSPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'coming_soon', price: '', discounted: '', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$25', discounted: '$25', discount: '' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$50', discounted: '$50', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+
+// Plans data
+const starIOSPlansData = [
+  { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
+  { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
+];
+
+const oasisIOSPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+];
+
+const kingIOSPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+];
+
+const gameMasterPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+];
+
+const anubisJailbreakPlansData = [
+  { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
+  { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
 ];
 
 
@@ -78,7 +108,7 @@ const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolea
   const isComingSoon = plan.type === 'coming_soon';
   const isPricePlan = plan.type === 'price' || (!isContactTile && !isComingSoon);
   
-  const discountValue = plan.discount.replace('%', '');
+  const discountValue = plan.discount ? plan.discount.replace('%', '') : '0';
   const is10Percent = parseInt(discountValue) < 15;
 
   const handleClick = () => {
@@ -147,7 +177,7 @@ const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolea
   );
 };
 
-const PricingCard = ({ title, features, plans, isPopular = false }: { title: string; features: string[]; plans: any[]; isPopular?: boolean; }) => {
+const PricingCard = ({ title, features, plans, isPopular = false, description }: { title: string; features: string[]; plans: any[]; isPopular?: boolean; description?: string; }) => {
   const defaultIndex = plans.findIndex(plan => plan.type === 'price');
   const initialIndex = defaultIndex !== -1 ? defaultIndex : 0;
   
@@ -167,6 +197,8 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
   const isContactPlan = activePlan.type === 'contact';
   const isComingSoonPlan = activePlan.type === 'coming_soon';
 
+  const planDurations = ['1 Day', '7 Days', '30 Days'];
+
   return (
     <div className="relative w-full mx-auto flex flex-col h-full">
       {isPopular && (
@@ -180,27 +212,27 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         </div>
       )}
 
-      <div className="bg-card p-4 sm:p-5 rounded-xl border border-border shadow-lg w-full flex flex-col h-full text-card-foreground">
+      <div className="bg-card text-card-foreground p-4 sm:p-5 rounded-xl border border-border shadow-lg w-full flex flex-col h-full">
         
         <div className="text-left mb-5">
           <h2 className="text-xl font-bold text-foreground mb-1 font-space-grotesk">{title}</h2>
-          <p className="text-xs text-muted-foreground">All screener features — one price!</p>
+          <p className="text-xs text-muted-foreground">{description || 'All screener features — one price!'}</p>
         </div>
 
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
+              <Check className="w-4 h-4 text-primary shrink-0 mt-0.5"/> 
               <span className="text-sm text-muted-foreground font-space-grotesk">{f}</span>
             </li>
           ))}
         </ul>
         
-        <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="grid grid-cols-3 gap-3 mb-6">
           {plans.map((plan, index) => (
             <PlanTile
               key={index}
-              plan={plan}
+              plan={{ ...plan, period: planDurations[index] }}
               isSelected={selectedPlanIndex === index}
               onClick={() => setSelectedPlanIndex(index)}
             />
@@ -326,12 +358,24 @@ export default function IOSProductsPage() {
                 Discover our range of premium tools for iOS. Enhance your gaming on iPhone and iPad with our optimized solutions.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
-            <PricingCard title="Vn iOS" features={vniOSFeatures} plans={vniOSPlansData} isPopular={true} />
-            <PricingCard title="Tornado iOS" features={tornadoiOSFeatures} plans={tornadoiOSPlansData} />
-            <PricingCard title="Zoho iOS" features={zohoiOSFeatures} plans={zohoiOSPlansData} />
+
+           <div className="mb-12">
+            <h2 className="text-2xl font-bold text-center mb-8 font-space-grotesk tracking-tight text-foreground">Non-Jailbreak Devices</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
+              <PricingCard title="Star iOS" features={starIOSFeatures} plans={starIOSPlansData} isPopular={true} description="Popular one click to install" />
+              <PricingCard title="Oasis iOS" features={oasisIOSFeatures} plans={oasisIOSPlansData} description="Through IPA installation" />
+              <PricingCard title="King iOS" features={kingIOSFeatures} plans={kingIOSPlansData} description="Through IPA installation" />
+            </div>
           </div>
+          
+          <div>
+            <h2 className="text-2xl font-bold text-center mb-8 font-space-grotesk tracking-tight text-foreground">Jailbreak Devices</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start justify-center lg:max-w-4xl mx-auto"> 
+              <PricingCard title="Game Master" features={gameMasterFeatures} plans={gameMasterPlansData} />
+              <PricingCard title="Anubis Jailbreak" features={anubisJailbreakFeatures} plans={anubisJailbreakPlansData} />
+            </div>
+          </div>
+          
         </div>
       </main>
       <NewsletterSection />
