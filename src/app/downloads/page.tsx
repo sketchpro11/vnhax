@@ -5,8 +5,9 @@ import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop, Link as LinkIcon, Rocket, Check } from 'lucide-react';
+import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ShimmerButton from '@/components/ui/shimmer-button';
 
 const tools = [
     { type: 'popup', icon: Terminal, name: 'VNHAX CMD 4.1', popupText: 'Download VNHAX CMD bypass', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
@@ -83,7 +84,7 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                 </div>
 
                 <div className="mt-auto">
-                    <button
+                    <ShimmerButton
                         onClick={startDownload}
                         disabled={countdown !== null}
                         className={cn(
@@ -109,7 +110,7 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                                             <motion.circle
                                                 className="text-primary" strokeWidth="2" strokeLinecap="round" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10"
                                                 initial={{ strokeDashoffset: 2 * Math.PI * 8 }}
-                                                animate={{ strokeDashoffset: (2 * Math.PI * 8) * (1 - (10 - countdown) / 10) }}
+                                                animate={{ strokeDashoffset: (2 * Math.PI * 8) * (1 - (10 - (countdown ?? 0)) / 10) }}
                                                 transition={{ duration: 1, ease: 'linear' }}
                                                 style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%' }}
                                                 strokeDasharray={2 * Math.PI * 8}
@@ -132,7 +133,7 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                                 </motion.div>
                             )}
                         </AnimatePresence>
-                    </button>
+                    </ShimmerButton>
                 </div>
             </div>
         </motion.div>
