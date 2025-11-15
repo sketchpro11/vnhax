@@ -1,3 +1,4 @@
+
 'use client';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
@@ -265,7 +266,7 @@ export default function Home() {
                 secure experience for every gamer.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-6 w-full max-w-xs sm:max-w-xl">
-                 <Link href="https://vnhax.site/download/" target="_blank" rel="noopener noreferrer" className="w-full">
+                 <Link href="/download" className="w-full">
                     <LiquidGlass 
                       className="w-full rounded-lg hover-shimmer-button"
                     >
