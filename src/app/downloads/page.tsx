@@ -1,3 +1,4 @@
+
 'use client';
 import React, { useState, useEffect } from 'react';
 import HomeHeader from '../header';
@@ -66,18 +67,18 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
             className="group relative w-full h-48 rounded-2xl overflow-hidden [transform-style:preserve-3d] transition-all duration-500 hover:[transform:rotateY(5deg)_rotateX(5deg)]"
         >
             {/* Background & Glare */}
-            <div className="absolute inset-0 bg-gray-900/60 border border-white/10 backdrop-blur-sm rounded-2xl"></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div className="absolute top-0 left-0 h-1/2 w-full bg-white/5 [mask-image:radial-gradient(ellipse_100%_50%_at_50%_0%,#fff,transparent)] opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="absolute inset-0 bg-card/60 border border-border backdrop-blur-sm rounded-2xl"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="absolute top-0 left-0 h-1/2 w-full bg-foreground/5 [mask-image:radial-gradient(ellipse_100%_50%_at_50%_0%,#fff,transparent)] opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
             
-            <div className="relative h-full flex flex-col justify-between p-5 text-white z-10">
+            <div className="relative h-full flex flex-col justify-between p-5 text-foreground z-10">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
-                        <Icon className="w-6 h-6 text-blue-300" />
+                    <div className="w-12 h-12 bg-foreground/5 rounded-xl flex items-center justify-center border border-foreground/10">
+                        <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                        <h3 className="text-base font-bold text-white leading-tight">{tool.name}</h3>
-                        {tool.popupText && <p className="text-xs text-gray-400 leading-tight">{tool.popupText}</p>}
+                        <h3 className="text-base font-bold text-foreground leading-tight">{tool.name}</h3>
+                        {tool.popupText && <p className="text-xs text-muted-foreground leading-tight">{tool.popupText}</p>}
                     </div>
                 </div>
 
@@ -86,11 +87,11 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                         onClick={startDownload}
                         disabled={countdown !== null}
                         className={cn(
-                            "w-full h-10 rounded-lg text-white font-semibold overflow-hidden transition-all duration-300 flex items-center justify-center",
-                            "bg-black/20 border border-white/20 backdrop-blur-sm",
-                            "hover:bg-blue-600/50 hover:border-blue-400",
-                            "disabled:bg-gray-800/50 disabled:border-gray-700 disabled:cursor-not-allowed",
-                            "disabled:hover:bg-gray-800/50"
+                            "w-full h-10 rounded-lg text-foreground font-semibold overflow-hidden transition-all duration-300 flex items-center justify-center",
+                            "bg-black/10 dark:bg-black/20 border border-foreground/10 backdrop-blur-sm",
+                            "hover:bg-primary/20 hover:border-primary/50",
+                            "disabled:bg-muted/50 disabled:border-border disabled:cursor-not-allowed",
+                            "disabled:hover:bg-muted/50"
                         )}
                     >
                         <AnimatePresence mode="wait">
@@ -104,9 +105,9 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                                 >
                                     <div className="relative w-5 h-5">
                                         <svg className="w-full h-full" viewBox="0 0 20 20">
-                                            <circle className="text-gray-600" strokeWidth="2" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10" />
+                                            <circle className="text-muted-foreground/30" strokeWidth="2" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10" />
                                             <motion.circle
-                                                className="text-blue-400" strokeWidth="2" strokeLinecap="round" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10"
+                                                className="text-primary" strokeWidth="2" strokeLinecap="round" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10"
                                                 initial={{ strokeDashoffset: 2 * Math.PI * 8 }}
                                                 animate={{ strokeDashoffset: (2 * Math.PI * 8) * (1 - (10 - countdown) / 10) }}
                                                 transition={{ duration: 1, ease: 'linear' }}
@@ -116,7 +117,7 @@ const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) =
                                         </svg>
                                         <span className="absolute inset-0 flex items-center justify-center text-xs font-mono">{countdown}</span>
                                     </div>
-                                    <span>{isDownloading ? 'Redirecting...' : 'Preparing...'}</span>
+                                    <span className="text-muted-foreground">{isDownloading ? 'Redirecting...' : 'Preparing...'}</span>
                                 </motion.div>
                             ) : (
                                 <motion.div
@@ -143,14 +144,14 @@ const DownloadsPage = () => {
     const rightTools = tools.slice(7);
 
     return (
-        <div className="bg-black text-white min-h-screen">
+        <div className="bg-background text-foreground min-h-screen">
             <HomeHeader />
             <div className="relative pt-32 pb-16 px-4">
                 {/* Background Gradient */}
-                <div className="absolute inset-0 -z-10 h-full w-full bg-black bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
+                 <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.1),rgba(255,255,255,0))]"></div>
                 
                 <motion.h1 
-                    className="text-center text-white text-4xl lg:text-5xl font-bold mb-4"
+                    className="text-center text-foreground text-4xl lg:text-5xl font-bold mb-4"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
@@ -159,7 +160,7 @@ const DownloadsPage = () => {
                 </motion.h1>
 
                 <motion.div 
-                    className="text-center mb-12 text-lg text-gray-400 flex items-center justify-center gap-3"
+                    className="text-center mb-12 text-lg text-muted-foreground flex items-center justify-center gap-3"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.5 }}
@@ -169,7 +170,7 @@ const DownloadsPage = () => {
                         {['1', '2', '3'].map((digit, i) => (
                             <motion.span
                                 key={i}
-                                className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-bold text-white shadow-lg"
+                                className="inline-block px-4 py-2 bg-gradient-to-r from-primary to-accent rounded-lg font-bold text-primary-foreground shadow-lg"
                                 animate={{ y: [0, -5, 0] }}
                                 transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.2 }}
                             >
@@ -193,9 +194,9 @@ const DownloadsPage = () => {
                     
                     {/* Divider */}
                     <div className="hidden lg:flex flex-col items-center h-auto self-stretch">
-                        <div className="w-px h-full bg-gradient-to-b from-transparent via-blue-500/50 to-transparent"></div>
+                        <div className="w-px h-full bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
                     </div>
-                     <div className="block lg:hidden w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent my-8"></div>
+                     <div className="block lg:hidden w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent my-8"></div>
 
 
                     {/* Right Column */}
@@ -218,3 +219,5 @@ const DownloadsPage = () => {
 };
 
 export default DownloadsPage;
+
+    
