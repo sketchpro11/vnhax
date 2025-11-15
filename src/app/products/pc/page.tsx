@@ -1,4 +1,3 @@
-
 'use client'
 import React, { useMemo, useState } from 'react'
 import HomeHeader from '@/app/header'
@@ -65,32 +64,6 @@ function parseNumeric(price: string | number | undefined) {
   return Number.isFinite(n) ? n : null
 }
 
-/** quick JSON-LD generator for SEO (basic) */
-function generateJsonLd(productsData: typeof products) {
-  const items = productsData.map((p) => {
-    const offers = Object.entries(p.plans).map(([k, v]: any) => ({
-      '@type': 'Offer',
-      'sku': `${p.id}-${k}`,
-      'price': (parseNumeric(v.price) ?? 0).toString(),
-      'priceCurrency': 'USD',
-      'availability': 'http://schema.org/InStock',
-      'url': `https://yourdomain.com/products/${p.id}#${k}`
-    }))
-    return {
-      '@type': 'Product',
-      'name': p.name,
-      'image': [p.logo],
-      'description': `${p.category} — ${p.features.join(', ')}`,
-      'offers': offers
-    }
-  })
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    'itemListElement': items.map((it, i) => ({ '@type': 'ListItem', 'position': i + 1, 'item': it }))
-  }
-}
-
 export default function PCProductsPage() {
   const [openProduct, setOpenProduct] = useState<string | null>(null)
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey | null>(null)
@@ -114,14 +87,9 @@ export default function PCProductsPage() {
   const total = numericPrice != null ? numericPrice : 0
   const discounted = promoApplied ? +(total * (1 - promoApplied.discountPercent / 100)).toFixed(2) : total
 
-  const jsonLd = useMemo(() => JSON.stringify(generateJsonLd(products)), [])
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#061022] via-[#071427] to-[#07121a] text-white">
       <HomeHeader />
-
-      {/* JSON-LD for SEO */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <main className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
