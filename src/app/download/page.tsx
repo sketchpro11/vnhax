@@ -102,8 +102,8 @@ const DownloadPageContent = () => {
 
                 <div className="flex flex-col lg:flex-row gap-12 justify-center items-stretch relative pt-8">
                     <div className="flex flex-col gap-4 flex-1 max-w-md">
-                        {popupTools.map((tool, i) => renderPopupCard(tool))}
-                        {flipToolsCol1.map((tool, i) => renderCard(tool))}
+                        {popupTools.map((tool, i) => React.cloneElement(renderPopupCard(tool), { key: `popup-${i}` }))}
+                        {flipToolsCol1.map((tool, i) => React.cloneElement(renderCard(tool), { key: `flip1-${i}` }))}
                     </div>
 
                     <div className="hidden lg:flex justify-center items-center">
@@ -121,7 +121,7 @@ const DownloadPageContent = () => {
                     </div>
 
                     <div className="flex flex-col gap-4 flex-1 max-w-md">
-                        {flipToolsCol2.map((tool, i) => renderCard(tool))}
+                        {flipToolsCol2.map((tool, i) => React.cloneElement(renderCard(tool), { key: `flip2-${i}` }))}
                     </div>
                 </div>
             </div>
