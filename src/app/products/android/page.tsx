@@ -190,7 +190,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-primary shrink-0 mt-0.5"/> 
+              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
               <span className="text-sm text-muted-foreground font-space-grotesk">{f}</span>
             </li>
           ))}
@@ -232,7 +232,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
           <button
             onClick={() => { console.log('Initiating Payment...'); }}
             className={cn(
-              "w-full py-3 rounded-lg text-base font-bold transition-colors shadow-lg font-space-grotesk", 
+              "w-full py-3 rounded-lg text-base font-bold transition-colors shadow-lg font-space-grotesk hover-shimmer-button", 
               isComingSoonPlan
                 ? "bg-muted cursor-not-allowed shadow-none text-muted-foreground" 
                 : isContactPlan
@@ -254,7 +254,7 @@ export default function AndroidProductsPage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-x-hidden">
         <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-[#050505] from-background via-transparent to-transparent"></div>
+        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-background/95 from-background via-transparent to-transparent"></div>
         <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
             <svg
                 width="1512"
@@ -269,7 +269,7 @@ export default function AndroidProductsPage() {
                         <path
                             d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
                             fill="currentColor"
-                            className="text-foreground/10"
+                            className="text-foreground/5 dark:text-foreground/10"
                         ></path>
                     </g>
                 </g>
