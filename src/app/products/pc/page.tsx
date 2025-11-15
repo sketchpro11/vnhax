@@ -2,7 +2,7 @@
 'use client'
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
-import HomeHeader from '../header';
+import HomeHeader from '../../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 
