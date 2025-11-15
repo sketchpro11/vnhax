@@ -16,8 +16,8 @@ const tools = [
     { type: 'flip', icon: Gamepad, name: 'GAMELOOP 32 BIT', link: 'https://drive.google.com/file/d/1zPd4e56b6SrFOn1H1o-18rldvj3niACB/view' },
     { type: 'flip', icon: Monitor, name: 'ULTRA VIEWER V6.6', link: 'https://drive.google.com/file/d/1HSaQGSzy6WdmX4vCvrYbePPqV30A2lBJ/view' },
     { type: 'flip', icon: Cog, name: 'REVO UNINSTALLER', link: 'https://drive.google.com/file/d/1zN06kSycYIrII3siN9GI8go1OyMkzYwh/view' },
-    { type: 'flip', icon: LayoutGrid, name: 'VNHAX BYPASS TOOLS', link: 'https://drive.google.com/file/d/1gfw2qsqHRX-mwLQf9rHGCQKv3IWwByWg/view' },
     { type: 'flip', icon: Cpu, name: 'VNHAX GAME DRIVER', link: 'https://drive.google.com/file/d/1bOQfinhc5yaQoPNgvwms3Qmai8RH4JWd/view' },
+    { type: 'flip', icon: LayoutGrid, name: 'VNHAX BYPASS TOOLS', link: 'https://drive.google.com/file/d/1gfw2qsqHRX-mwLQf9rHGCQKv3IWwByWg/view' },
     { type: 'flip', icon: Box, name: 'AIO RUNTIME TOOLS', link: 'https://drive.google.com/file/d/1Z8pFh463532z6EITsSvkdOxm9sWVeyon/view' },
     { type: 'flip', icon: Wrench, name: 'DEVICE SPOOFER TOOL', link: 'https://drive.google.com/file/d/1nhJe3q38ngZ5ELa8pymQB-ZiKz10gREe/view' },
     { type: 'flip', icon: Wifi, name: 'INTERNET SOCKET RESET', link: 'https://drive.google.com/file/d/1zrBcD6QS3KxkQhwI3pQ5T_Zv3xfFonDR/view' },
@@ -168,17 +168,10 @@ const DownloadsPage = () => {
                     transition={{ delay: 0.2, duration: 0.5 }}
                 >
                     <span>Winrar Files Password:</span>
-                    <div className="flex gap-2">
-                        {['1', '2', '3'].map((digit, i) => (
-                            <motion.span
-                                key={i}
-                                className="inline-block px-4 py-2 bg-gradient-to-r from-primary to-accent rounded-lg font-bold text-primary-foreground shadow-lg"
-                                animate={{ y: [0, -5, 0] }}
-                                transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.2 }}
-                            >
-                                {digit}
-                            </motion.span>
-                        ))}
+                     <div className="flex items-center gap-2 font-mono text-foreground font-bold text-lg">
+                        <div className="bg-card border rounded-lg px-3 py-1 shadow-sm">1</div>
+                        <div className="bg-card border rounded-lg px-3 py-1 shadow-sm">2</div>
+                        <div className="bg-card border rounded-lg px-3 py-1 shadow-sm">3</div>
                     </div>
                 </motion.div>
                 
@@ -221,5 +214,3 @@ const DownloadsPage = () => {
 };
 
 export default DownloadsPage;
-
-    
