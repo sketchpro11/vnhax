@@ -1,14 +1,11 @@
-
 'use client';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop, Link as LinkIcon, Rocket, Check } from 'lucide-react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { CountdownButton } from '@/components/ui/countdown-button';
 
 const tools = [
     { type: 'popup', icon: Terminal, name: 'VNHAX CMD 4.1', popupText: 'Download VNHAX CMD bypass', link: 'https://drive.google.com/file/d/1-6xRRKUB4GIeDEKUD7CnEH5_lPNFHgVO/view?usp=sharing' },
@@ -29,60 +26,117 @@ const tools = [
 
 const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) => {
     const Icon = tool.icon;
-    const isPopup = tool.type === 'popup';
-    const [isFlipped, setIsFlipped] = React.useState(false);
+    const [isDownloading, setIsDownloading] = useState(false);
+    const [countdown, setCountdown] = useState<number | null>(null);
+
+    const startDownload = (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isDownloading || countdown !== null) return;
+
+        setCountdown(10);
+    };
+
+    useEffect(() => {
+        if (countdown === null) return;
+        if (countdown > 0) {
+            const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+            return () => clearTimeout(timer);
+        } else {
+            setIsDownloading(true);
+            setTimeout(() => {
+                window.open(tool.link, '_blank');
+                setIsDownloading(false);
+                setCountdown(null);
+            }, 1000);
+        }
+    }, [countdown, tool.link]);
 
     const cardVariants = {
         initial: { opacity: 0, y: 50, scale: 0.95 },
         animate: { 
             opacity: 1, y: 0, scale: 1,
-            transition: { duration: 0.5, delay: index * 0.07, ease: "easeOut" }
+            transition: { duration: 0.5, delay: index * 0.05, ease: "easeOut" }
         }
     };
-    
+
     return (
         <motion.div
             variants={cardVariants}
-            className="group [perspective:1000px] h-40"
+            className="group relative w-full h-48 rounded-2xl overflow-hidden [transform-style:preserve-3d] transition-all duration-500 hover:[transform:rotateY(5deg)_rotateX(5deg)]"
         >
-            <div 
-                className={cn(
-                    "relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d]",
-                    {'[transform:rotateY(180deg)]': isFlipped && !isPopup}
-                )}
-            >
-                {/* Front Side */}
-                <div className="absolute w-full h-full [backface-visibility:hidden] rounded-2xl bg-gray-900/60 border border-blue-500/20 shadow-xl backdrop-blur-sm p-5 flex flex-col justify-between overflow-hidden">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(37,99,235,0.15),transparent_40%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-700">
-                            <Icon className="w-5 h-5 text-blue-400" />
-                        </div>
-                        <div>
-                            <h3 className="text-base font-bold text-white">{tool.name}</h3>
-                            {isPopup && <p className="text-xs text-gray-400">{tool.popupText}</p>}
-                        </div>
+            {/* Background & Glare */}
+            <div className="absolute inset-0 bg-gray-900/60 border border-white/10 backdrop-blur-sm rounded-2xl"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="absolute top-0 left-0 h-1/2 w-full bg-white/5 [mask-image:radial-gradient(ellipse_100%_50%_at_50%_0%,#fff,transparent)] opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <div className="relative h-full flex flex-col justify-between p-5 text-white z-10">
+                <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
+                        <Icon className="w-6 h-6 text-blue-300" />
                     </div>
-                    <div className="mt-auto">
-                        <CountdownButton link={tool.link} onFlip={() => setIsFlipped(true)} isPopup={isPopup} />
+                    <div>
+                        <h3 className="text-base font-bold text-white leading-tight">{tool.name}</h3>
+                        {tool.popupText && <p className="text-xs text-gray-400 leading-tight">{tool.popupText}</p>}
                     </div>
                 </div>
 
-                {/* Back Side (for flip cards) */}
-                {!isPopup && (
-                    <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl bg-gray-900/80 border border-green-500/30 shadow-2xl backdrop-blur-md p-5 flex flex-col items-center justify-center overflow-hidden">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(40,150,90,0.2),transparent_60%)]"></div>
-                        <Check className="w-12 h-12 text-green-400 mb-2" />
-                        <p className="text-lg font-semibold text-white">Downloading...</p>
-                        <p className="text-xs text-gray-400">Your download has started.</p>
-                        <button onClick={() => setIsFlipped(false)} className="absolute bottom-3 text-xs text-gray-500 hover:text-gray-300 transition-colors">Go Back</button>
-                    </div>
-                )}
+                <div className="mt-auto">
+                    <button
+                        onClick={startDownload}
+                        disabled={countdown !== null}
+                        className={cn(
+                            "w-full h-10 rounded-lg text-white font-semibold overflow-hidden transition-all duration-300 flex items-center justify-center",
+                            "bg-black/20 border border-white/20 backdrop-blur-sm",
+                            "hover:bg-blue-600/50 hover:border-blue-400",
+                            "disabled:bg-gray-800/50 disabled:border-gray-700 disabled:cursor-not-allowed",
+                            "disabled:hover:bg-gray-800/50"
+                        )}
+                    >
+                        <AnimatePresence mode="wait">
+                            {countdown !== null ? (
+                                <motion.div
+                                    key="countdown"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    className="flex items-center gap-2"
+                                >
+                                    <div className="relative w-5 h-5">
+                                        <svg className="w-full h-full" viewBox="0 0 20 20">
+                                            <circle className="text-gray-600" strokeWidth="2" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10" />
+                                            <motion.circle
+                                                className="text-blue-400" strokeWidth="2" strokeLinecap="round" stroke="currentColor" fill="transparent" r="8" cx="10" cy="10"
+                                                initial={{ strokeDashoffset: 2 * Math.PI * 8 }}
+                                                animate={{ strokeDashoffset: (2 * Math.PI * 8) * (1 - (10 - countdown) / 10) }}
+                                                transition={{ duration: 1, ease: 'linear' }}
+                                                style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%' }}
+                                                strokeDasharray={2 * Math.PI * 8}
+                                            />
+                                        </svg>
+                                        <span className="absolute inset-0 flex items-center justify-center text-xs font-mono">{countdown}</span>
+                                    </div>
+                                    <span>{isDownloading ? 'Redirecting...' : 'Preparing...'}</span>
+                                </motion.div>
+                            ) : (
+                                <motion.div
+                                    key="default"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    className="flex items-center gap-2"
+                                >
+                                    {tool.video ? <Play className="w-4 h-4" /> : <Download className="w-4 h-4" />}
+                                    <span>{tool.video ? "Watch" : "Download"}</span>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </button>
+                </div>
             </div>
         </motion.div>
     );
 };
-
 
 const DownloadsPage = () => {
     const leftTools = tools.slice(0, 7);
@@ -92,6 +146,7 @@ const DownloadsPage = () => {
         <div className="bg-black text-white min-h-screen">
             <HomeHeader />
             <div className="relative pt-32 pb-16 px-4">
+                {/* Background Gradient */}
                 <div className="absolute inset-0 -z-10 h-full w-full bg-black bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
                 
                 <motion.h1 
@@ -124,10 +179,10 @@ const DownloadsPage = () => {
                     </div>
                 </motion.div>
                 
-                <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
                     {/* Left Column */}
                     <motion.div 
-                        className="w-full md:w-1/2 space-y-6"
+                        className="w-full lg:w-1/2 grid grid-cols-1 md:grid-cols-2 gap-6"
                         initial="initial"
                         animate="animate"
                     >
@@ -137,15 +192,15 @@ const DownloadsPage = () => {
                     </motion.div>
                     
                     {/* Divider */}
-                    <div className="hidden md:flex flex-col items-center h-full self-stretch">
+                    <div className="hidden lg:flex flex-col items-center h-auto self-stretch">
                         <div className="w-px h-full bg-gradient-to-b from-transparent via-blue-500/50 to-transparent"></div>
                     </div>
-                     <div className="block md:hidden w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent my-8"></div>
+                     <div className="block lg:hidden w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent my-8"></div>
 
 
                     {/* Right Column */}
                     <motion.div 
-                        className="w-full md:w-1/2 space-y-6"
+                        className="w-full lg:w-1/2 grid grid-cols-1 md:grid-cols-2 gap-6"
                         initial="initial"
                         animate="animate"
                     >
