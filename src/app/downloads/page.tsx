@@ -1,11 +1,11 @@
 
 'use client';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import HomeHeader from '../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 import { motion } from 'framer-motion';
-import { Download, Play, Terminal, Box, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Wrench, Wifi, FileArchive, Laptop, Link as LinkIcon } from 'lucide-react';
+import { Download, Play, Terminal, Gamepad, Monitor, Cog, LayoutGrid, Cpu, Box, Wrench, Wifi, FileArchive, Laptop, Link as LinkIcon, Rocket, Check } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -26,104 +26,107 @@ const tools = [
     { type: 'flip', icon: Laptop, name: 'DOWNLOAD WINDOWS 11', link: 'https://www.microsoft.com/en-us/software-download/windows11' }
 ];
 
-const ArcLayout = ({ children }: { children: React.ReactNode }) => {
-    const childArray = React.Children.toArray(children);
-    const numChildren = childArray.length;
-    const radius = 400; // adjust radius as needed
-    const angleStep = Math.PI / (numChildren - 1);
+const CountdownButton = ({ link }: { link: string }) => {
+    const [countdown, setCountdown] = useState<number | null>(null);
+    const [isDownloading, setIsDownloading] = useState(false);
+
+    useEffect(() => {
+        if (countdown === null) return;
+        if (countdown > 0) {
+            const timer = setTimeout(() => {
+                setCountdown(countdown - 1);
+            }, 1000);
+            return () => clearTimeout(timer);
+        } else {
+            setIsDownloading(true);
+            setTimeout(() => {
+                window.open(link, '_blank');
+                setIsDownloading(false);
+                setCountdown(null);
+            }, 500);
+        }
+    }, [countdown, link]);
+
+    const startCountdown = () => {
+        if (countdown === null) {
+            setCountdown(10);
+        }
+    };
+
+    const progress = countdown !== null ? ((10 - countdown) / 10) * 100 : 0;
 
     return (
-        <div className="relative w-full h-[300px] hidden lg:flex justify-center items-center">
-            {React.Children.map(childArray, (child, i) => {
-                const angle = i * angleStep - Math.PI / 2;
-                const x = radius * Math.cos(angle);
-                const y = radius * Math.sin(angle);
-                return (
-                    <div
-                        className="absolute"
-                        style={{
-                            transform: `translate(${x}px, ${y}px)`
-                        }}
-                    >
-                        {child}
+        <button
+            onClick={startCountdown}
+            disabled={countdown !== null}
+            className="relative w-full h-12 rounded-lg bg-blue-600 text-white font-semibold overflow-hidden transition-all duration-300 hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed"
+        >
+            <motion.div
+                className="absolute top-0 left-0 h-full bg-green-500"
+                initial={{ width: '0%' }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 1, ease: "linear" }}
+            />
+            <div className="relative z-10 flex items-center justify-center h-full">
+                {isDownloading ? (
+                    <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} className="flex items-center gap-2">
+                        <Check className="w-5 h-5" />
+                        <span>Redirecting...</span>
+                    </motion.div>
+                ) : countdown !== null ? (
+                    <span className="font-mono text-lg">{countdown}s</span>
+                ) : (
+                    <div className="flex items-center gap-2">
+                        <Rocket className="w-5 h-5" />
+                        <span>Launch Download</span>
                     </div>
-                );
-            })}
-        </div>
+                )}
+            </div>
+        </button>
     );
 };
 
-const ToolCard = ({ tool }: { tool: typeof tools[0] }) => {
+
+const ToolCard = ({ tool, index }: { tool: (typeof tools)[0], index: number }) => {
     const Icon = tool.icon;
-    const [isFlipped, setIsFlipped] = React.useState(false);
-
-    const cardContent = (
-        <div className="flex flex-col items-center justify-center gap-2 text-center p-4 h-full">
-            <Icon className="w-8 h-8 text-primary" />
-            <span className="text-sm font-semibold text-foreground mt-1">{tool.name}</span>
-        </div>
-    );
-
-    if (tool.type === 'popup') {
-        return (
-            <motion.div
-                whileHover="hover"
-                className="group relative w-48 h-32"
-            >
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
-                <div className="relative w-full h-full bg-card rounded-xl border border-border flex flex-col items-center justify-center cursor-pointer">
-                    {cardContent}
-                    <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                        variants={{ hover: { opacity: 1, y: 0, scale: 1 } }}
-                        transition={{ duration: 0.3 }}
-                        className="absolute inset-0 bg-black/80 backdrop-blur-sm rounded-xl p-4 flex flex-col items-center justify-center text-center opacity-0 group-hover:opacity-100"
-                    >
-                        <p className="text-sm text-gray-300 mb-3">{tool.popupText}</p>
-                        <Link href={tool.link} target="_blank" rel="noopener noreferrer" className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-primary/90 transition-colors">
-                            {tool.video ? 'Watch Video' : 'Click Here'} <LinkIcon className="w-4 h-4" />
-                        </Link>
-                    </motion.div>
-                </div>
-            </motion.div>
-        );
-    }
 
     return (
-        <div className="w-48 h-32 [perspective:1000px]">
-            <motion.div
-                className="relative w-full h-full transition-transform duration-500"
-                style={{ transformStyle: 'preserve-3d' }}
-                onHoverStart={() => setIsFlipped(true)}
-                onHoverEnd={() => setIsFlipped(false)}
-                animate={{ rotateY: isFlipped ? 180 : 0 }}
-            >
-                {/* Front */}
-                <div className="absolute w-full h-full bg-card rounded-xl border border-border [backface-visibility:hidden]">
-                    {cardContent}
+        <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.5, delay: index * 0.05 }}
+            className="group relative bg-gray-900/50 border border-blue-500/20 rounded-2xl overflow-hidden p-6 flex flex-col justify-between h-56 hover:border-blue-400 transition-all duration-300"
+        >
+            <div className="absolute top-0 left-0 w-full h-full bg-black opacity-30 group-hover:opacity-40 transition-opacity"></div>
+            <div 
+                className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            />
+            
+            <div className="relative z-10">
+                <div className="w-12 h-12 bg-gray-800/80 rounded-lg flex items-center justify-center mb-4 border border-gray-700">
+                    <Icon className="w-6 h-6 text-blue-400" />
                 </div>
-                {/* Back */}
-                <div className="absolute w-full h-full bg-primary rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden] flex items-center justify-center">
-                    <Link href={tool.link} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-primary-foreground">
-                        <motion.div animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 1 }}>
-                            <Download className="w-8 h-8" />
-                        </motion.div>
-                        <span className="text-sm font-semibold">Download Now</span>
-                    </Link>
-                </div>
-            </motion.div>
-        </div>
+                <h3 className="text-lg font-bold text-white mb-1">{tool.name}</h3>
+                {tool.type === 'popup' && <p className="text-xs text-gray-400">{tool.popupText}</p>}
+            </div>
+
+            <div className="relative z-10 mt-auto">
+                <CountdownButton link={tool.link} />
+            </div>
+        </motion.div>
     );
 };
 
 
 const DownloadsPage = () => {
     return (
-        <div className="bg-background text-white min-h-screen">
+        <div className="bg-black text-white min-h-screen">
             <HomeHeader />
-            <div className="max-w-7xl mx-auto py-8 px-4">
+            <div className="relative pt-32 pb-16 px-4">
+                <div className="absolute inset-0 -z-10 h-full w-full bg-black bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
+                
                 <motion.h1 
-                    className="text-center text-foreground text-4xl lg:text-5xl font-bold mb-4 mt-20"
+                    className="text-center text-white text-4xl lg:text-5xl font-bold mb-4"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
@@ -132,7 +135,7 @@ const DownloadsPage = () => {
                 </motion.h1>
 
                 <motion.div 
-                    className="text-center mb-12 text-lg text-muted-foreground flex items-center justify-center gap-3"
+                    className="text-center mb-12 text-lg text-gray-400 flex items-center justify-center gap-3"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.5 }}
@@ -142,7 +145,7 @@ const DownloadsPage = () => {
                         {['1', '2', '3'].map((digit, i) => (
                             <motion.span
                                 key={i}
-                                className="inline-block px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg font-bold text-white shadow-lg"
+                                className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-bold text-white shadow-lg"
                                 animate={{ y: [0, -5, 0] }}
                                 transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.2 }}
                             >
@@ -152,27 +155,9 @@ const DownloadsPage = () => {
                     </div>
                 </motion.div>
 
-                {/* Desktop Arc Layout */}
-                <div className="hidden lg:block my-24">
-                   <ArcLayout>
-                        {tools.map((tool, i) => (
-                           <ToolCard key={`${tool.name}-${i}`} tool={tool} />
-                        ))}
-                    </ArcLayout>
-                </div>
-                
-                 {/* Mobile Grid Layout */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:hidden">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {tools.map((tool, i) => (
-                         <motion.div 
-                            key={`${tool.name}-${i}-mobile`}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.05, duration: 0.5 }}
-                            className="flex justify-center"
-                         >
-                            <ToolCard tool={tool} />
-                         </motion.div>
+                         <ToolCard key={`${tool.name}-${i}`} tool={tool} index={i} />
                     ))}
                 </div>
 
@@ -184,5 +169,3 @@ const DownloadsPage = () => {
 };
 
 export default DownloadsPage;
-
-    
