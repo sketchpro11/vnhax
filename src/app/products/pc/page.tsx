@@ -301,7 +301,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
 export default function PCProductsPage() {
   return (
-    <div className="relative min-h-screen bg-black text-white font-['Inter']">
+    <div className="relative min-h-screen bg-black text-white font-['Inter'] overflow-x-hidden">
         {/* This is the DOTTED BACKGROUND - z-0 is fine, it is below everything else */}
         <div className="absolute inset-0 -z-0 h-full w-full bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
@@ -393,3 +393,4 @@ export default function PCProductsPage() {
     </div>
   );
 }
+
