@@ -73,35 +73,30 @@ const zoloPlansData = [
   { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
   { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
   { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
-  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 const shieldPlansData = [
   { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
   { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
   { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
-  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 const kingMoodPlansData = [
   { period: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
   { period: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
   { period: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
-  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 const kernalNinjaPlansData = [
   { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
   { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
   { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
-  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 const sharpshooterPlansData = [
   { period: '1 Day', type: 'price', price: '$6', discounted: '$6', discount: '' },
   { period: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
   { period: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
-  { period: 'Lifetime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
 ];
 
 
@@ -231,7 +226,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
           ))}
         </ul>
         
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-3 gap-3 mb-6">
           {plans.map((plan, index) => (
             <PlanTile
               key={index}
@@ -386,4 +381,3 @@ export default function AndroidProductsPage() {
     </div>
   );
 }
-
