@@ -302,13 +302,61 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
 export default function PCProductsPage() {
   return (
-    // Setting up the dark background for the page
-    <div className="relative min-h-screen font-['Inter'] bg-black text-white">
-      {/* Space Grotesk Font Loading and Configuration */}
+    <div className="relative min-h-screen bg-black text-white font-['Inter']">
+        <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-[#050505] from-white from-0% via-transparent via-40% to-transparent to-100%"></div>
+        <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
+            <svg
+                width="1512"
+                height="1714"
+                viewBox="0 0 1512 1714"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="pointer-events-none absolute left-0 top-0 h-auto w-full lg:w-1/2 "
+            >
+                <g clipPath="url(#clip0_143_13)">
+                    <g filter="url(#filter0_f_143_13)">
+                        <path
+                            d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
+                            fill="white"
+                            fillOpacity="0.15"
+                        ></path>
+                    </g>
+                </g>
+                <defs>
+                    <filter
+                        id="filter0_f_143_13"
+                        x="-595.645"
+                        y="38"
+                        width="1902.26"
+                        height="1213.13"
+                        filterUnits="userSpaceOnUse"
+                        colorInterpolationFilters="sRGB"
+                    >
+                        <feFlood
+                            floodOpacity="0"
+                            result="BackgroundImageFix"
+                        ></feFlood>
+                        <feBlend
+                            mode="normal"
+                            in="SourceGraphic"
+                            in2="BackgroundImageFix"
+                            result="shape"
+                        ></feBlend>
+                        <feGaussianBlur
+                            stdDeviation="64"
+                            result="effect1_foregroundBlur_143_13"
+                        ></feGaussianBlur>
+                    </filter>
+                    <clipPath id="clip0_143_13">
+                        <rect width="1512" height="1714" fill="white"></rect>
+                    </clipPath>
+                </defs>
+            </svg>
+        </div>
       <style>
         {`
           @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
-          /* font-space-grotesk class to apply the new font */
           .font-space-grotesk {
             font-family: 'Space Grotesk', sans-serif;
           }
@@ -317,33 +365,25 @@ export default function PCProductsPage() {
       
       <HomeHeader /> 
       
-      {/* Main Content (Title, Description, and Cards) */}
-      <div className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto pt-24"> 
+      <main className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto pt-16"> 
           
-          {/* SEO Title and Description Block */}
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
-              Elite PC Gaming Enhancements
+                PC Gaming Products
             </h1>
             <p className="text-lg text-white/70 max-w-3xl mx-auto font-light">
-              Unlock your true potential with our suite of premium tools for PC gaming. From performance boosts to precision enhancements, find the perfect product to elevate your gameplay.
+                Unlock your true potential with our suite of premium tools for PC gaming. From performance boosts to precision enhancements, find the perfect product to elevate your gameplay.
             </p>
           </div>
           
-          {/* Card Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch h-full"> 
-            {/* Vnhax VIP uses the NEW custom pricing data and is marked as Popular */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"> 
             <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
-            
-            {/* RedEye now uses the custom pricing data */}
             <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
-            
-            {/* Anubis now uses the new custom pricing data */}
             <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
           </div>
         </div>
-      </div>
+      </main>
       <NewsletterSection />
       <Footer />
     </div>
