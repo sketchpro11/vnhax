@@ -216,7 +216,7 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
       {/* Styling based on the new image (dark card, border, specific padding) 
           Used flex flex-col h-full to enable content stretching */}
-      <div className="bg-[#121212] p-5 rounded-xl border border-[#2b2b2b] shadow-xl w-full flex flex-col h-full text-white">
+      <div className="bg-[#121212] p-4 sm:p-5 rounded-xl border border-[#2b2b2b] shadow-xl w-full flex flex-col h-full text-white">
         
         {/* Title and Description - Now left-aligned */}
         <div className="text-left mb-5">
@@ -229,8 +229,8 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
             <li key={i} className="flex items-start gap-2">
-              {/* Check icon color changed from text-lime-400 to text-blue-500 */}
-              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
+              {/* Check icon color changed from text-emerald-500 to text-blue-500 */}
+              <Check className="w-4 h-4 text-lime-400 shrink-0 mt-0.5"/> 
               {/* Added font-space-grotesk class here for consistency */}
               <span className="text-sm text-white/80 font-space-grotesk">{f}</span>
             </li>
@@ -370,18 +370,18 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative z-10"> 
-        <div className="max-w-7xl mx-auto pt-16"> 
+        <div className="max-w-7xl mx-auto pt-8 md:pt-12"> 
           
-          <div className="text-center mb-16">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
+          <div className="text-center mb-12 md:mb-16">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
                 PC Gaming Products
             </h1>
-            <p className="text-lg text-white/70 max-w-3xl mx-auto font-light">
+            <p className="text-base sm:text-lg text-white/70 max-w-3xl mx-auto font-light">
                 Unlock your true potential with our suite of premium tools for PC gaming. From performance boosts to precision enhancements, find the perfect product to elevate your gameplay.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"> 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
             <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
             <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
             <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
@@ -393,4 +393,3 @@ export default function PCProductsPage() {
     </div>
   );
 }
-
