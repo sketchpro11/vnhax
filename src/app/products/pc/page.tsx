@@ -1,246 +1,351 @@
 
-'use client';
-import React, { useMemo, useState } from 'react';
-import HomeHeader from '@/app/header';
+'use client'
+import React, { useState } from 'react';
 import { Check } from 'lucide-react';
-import dynamic from 'next/dynamic';
+import HomeHeader from '@/app/header';
+import { NewsletterSection } from '@/components/ui/newsletter-section';
+import { Footer } from '@/components/ui/footer-section';
 
 
-// Utility function (Mocked for single file context)
+// --- Utility Functions & Components (Added to fix imports) ---
+
+// Custom cn utility function to replace external import
 const cn = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
 
-const NewsletterSection = dynamic(() => import('@/components/ui/newsletter-section').then(mod => mod.NewsletterSection), { loading: () => null });
-const Footer = dynamic(() => import('@/components/ui/footer-section').then(mod => mod.Footer), { loading: () => null });
+
+// --- Data ---
+const vnhaxFeatures = [
+  '100% Safe & Secure',
+  'Special Kill Effects',
+  'Best Recoil Control',
+  'ESP, Skins & Aimbot',
+  'Integrated Emulator Bypass',
+  'Easy One-Click Setup',
+  'Regular Undetected Updates',
+  'Low Resource Usage',
+];
+
+const redeyeFeatures = [
+  'Players, Bots & Airdrop ESP',
+  'HWID Spoofer & Emulator Bypass',
+  'Aimbot & Recoil Control',
+  'Radar & Item Visuals',
+  '24/7 Dedicated Support',
+  'Intuitive HUD',
+  'Auto-Config Presets',
+  'Priority Updates & Hotfixes',
+];
+
+const anubisFeatures = [
+  'Silent Aimbot',
+  'Aimbot FOV value',
+  'Draw FOV as Circle',
+  'Skip Knocked Enemies',
+  'Show Current Aim Position',
+  'Draw Line to Target Bone',
+  'Low CPU Usage',
+  'Customizable Aim Smoothing',
+];
+
+// Plans data for Vnhax VIP
+const vnhaxPlansData = [
+  // Frozen Key (Day Key) $5 - NO OFF
+  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  // Week Key (07 Days) $15, price $13 (2/15 = 13.3%)
+  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$13', discount: '13%' },
+  // Month Key (30 Days) $30, price $25 (5/30 = 16.7%)
+  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$25', discount: '16%' },
+  // Admin Key (LifeTime Key) $190, price $150 (21.1%)
+  { period: 'Admin', duration: 'LifeTime', type: 'price', price: '$190', discounted: '$150', discount: '21%' },
+];
+
+// Plans data for RedEye
+const redeyePlansData = [
+  // Frozen Key
+  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
+  // Week Key
+  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
+  // Month Key
+  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
+  // Admin Key changed to Contact
+  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
+
+// Plans data for Anubis
+const anubisPlansData = [
+  // Frozen Key: Coming Soon (Changed to N/A display)
+  { period: 'Frozen', duration: '1 Day', type: 'coming_soon', price: '', discounted: '', discount: '' },
+  // Week Key: $20
+  { period: 'Week', duration: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
+  // Month Key: $40
+  { period: 'Month', duration: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
+  // Admin Key changed to Contact
+  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
+];
 
 
-type PeriodKey = 'day' | 'week' | 'month' | 'admin'
+// --- Components ---
 
-const products = [
-  {
-    id: 'vnhax',
-    name: 'VNHAX VIP',
-    category: 'Premium Bypass',
-    logo: 'https://i.postimg.cc/LX9qtnFV/5A40F9.png',
-    accent: 'from-purple-500 to-pink-500',
-    features: [
-      'Dedicated Support',
-      'Auto Updates',
-      'Low Resource Usage',
-      'Integrated Emulator Bypass',
-      'Easy One-Click Setup'
-    ],
-    plans: {
-      day: { price: '$5', label: '24 Hours' },
-      week: { price: '$13', original: '$15', label: '7 Days' },
-      month: { price: '$25', original: '$30', label: '30 Days', popular: true, discount: 0 },
-      admin: { price: '$150', original: '$190', label: 'Lifetime' }
+const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolean, onClick: () => void }) => {
+  const isDiscounted = plan.price !== plan.discounted;
+  const isContactTile = plan.type === 'contact'; // Check for contact type
+  const isComingSoon = plan.type === 'coming_soon'; // Check for coming soon type
+  const isPricePlan = plan.type === 'price' || (!isContactTile && !isComingSoon); // Default to price if type is missing/generic
+  
+  // Custom logic to determine discount tag color based on the user's image (10% blue, 20% purple/primary)
+  const discountValue = plan.discount.replace('%', '');
+  const is10Percent = discountValue === '10' || discountValue === '13'; 
+
+  const handleClick = () => {
+    if (isContactTile && plan.link) {
+      // If it's the contact tile, open the link in a new tab
+      window.open(plan.link, '_blank');
     }
-  },
-  {
-    id: 'redeye',
-    name: 'RedEye',
-    category: 'Performance Boost',
-    logo: 'https://i.postimg.cc/cJ4gYvSt/5A40F9-2.png',
-    accent: 'from-cyan-500 to-blue-500',
-    features: ['Priority Updates', 'Low Detection', 'Aimbot & Recoil Control', 'Radar'],
-    plans: {
-      day: { price: '$5', label: '24 Hours' },
-      week: { price: '$15', label: '7 Days' },
-      month: { price: '$30', label: '30 Days', popular: true, discount: 0 },
-      admin: { price: 'Contact', label: 'Custom' }
+    // Only allow selection if it's not "Coming Soon"
+    if (!isComingSoon) {
+      onClick();
     }
-  },
-  {
-    id: 'anubis',
-    name: 'Anubis',
-    category: 'Rank Booster',
-    logo: 'https://i.postimg.cc/PJ8dYjJm/5A40F9-1.png',
-    accent: 'from-emerald-400 to-cyan-400',
-    features: ['Silent Aimbot', 'FOV Circle', 'Skip Knocked', 'Custom Smoothing'],
-    plans: {
-      day: { price: '$6', label: '24 Hours' },
-      week: { price: '$20', label: '7 Days' },
-      month: { price: '$40', label: '30 Days', popular: true, discount: 0 },
-      admin: { price: 'Contact', label: 'Custom' }
-    }
-  }
-]
-
-function parseNumeric(price: string | number | undefined) {
-  if (price == null) return null
-  const n = Number(String(price).replace(/[^0-9.-]+/g, ''))
-  return Number.isFinite(n) ? n : null
-}
-
-export default function PCProductsPage() {
-  const [openProduct, setOpenProduct] = useState<string | null>(null)
-  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey | null>(null)
-
-  const active = products.find((p) => p.id === openProduct) ?? null
-  const activePlan = active && selectedPeriod ? (active.plans as any)[selectedPeriod] : null
-
-  const numericPrice = activePlan ? parseNumeric(activePlan.price) : null
-  const total = numericPrice != null ? numericPrice : 0
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#061022] via-[#071427] to-[#07121a] text-white">
-      <HomeHeader />
-      <main className="pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="text-center mb-8">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2">PC Products</h1>
-            <p className="max-w-2xl mx-auto text-sm text-muted-foreground">Click a product to open the detailed plan panel. Choose Frozen / Weekly / Monthly / Admin inside the expanded panel.</p>
-          </header>
-
-          <section aria-label="Products list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 auto-rows-fr">
-            {products.map((p) => (
-              <article key={p.id} className="relative rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.005))] p-6 shadow-md flex flex-col justify-between min-h-[240px]" itemScope itemType="http://schema.org/Product">
-                <div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.02)' }}>
-                      <img src={p.logo} alt={`${p.name} logo`} className="w-10 h-10 object-contain" />
-                    </div>
-
-                    <div>
-                      <h2 className="text-lg font-semibold" itemProp="name">{p.name}</h2>
-                      <p className="text-xs text-muted-foreground mt-1" itemProp="description">{p.category}</p>
-                    </div>
-
-                    <div className="ml-auto">
-                      <div className="text-xs px-3 py-1 rounded-full bg-white/10 text-white/90">{p.id === 'vnhax' ? 'Most Advanced' : p.id === 'redeye' ? 'Best Value' : 'New'}</div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-muted-foreground mt-4">{p.features.slice(0, 3).join(' • ')}</p>
-
-                  <div className="mt-5">
-                    <div className="flex gap-2 bg-white/5 p-1 rounded-full inline-flex" role="tablist" aria-label={`Quick plan choose for ${p.name}`}>
-                      {(['day', 'week', 'month', 'admin'] as PeriodKey[]).map((key) => (
-                        <button
-                          key={key}
-                          onClick={() => { setOpenProduct(p.id); setSelectedPeriod(key) }}
-                          className="px-3 py-2 rounded-full text-xs font-semibold bg-transparent hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                          aria-label={`Select ${key}`}
-                        >
-                          {key === 'day' ? 'Frozen' : key === 'week' ? 'Weekly' : key === 'month' ? 'Monthly' : 'Admin'}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between">
-                  <div className="text-sm text-muted-foreground">No plan selected</div>
-                  <div>
-                    <button onClick={() => { setOpenProduct(p.id); setSelectedPeriod(null) }} className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-semibold" aria-label={`Open ${p.name} details`}>View</button>
-                  </div>
-                </div>
-
-                <meta itemProp="brand" content="VNHAX" />
-                <div style={{ display: 'none' }}>
-                  {(Object.entries(p.plans) as any).map(([k, v]: any) => (
-                    <div key={k} itemProp="offers" itemScope itemType="http://schema.org/Offer">
-                      <meta itemProp="sku" content={`${p.id}-${k}`} />
-                      <meta itemProp="price" content={`${parseNumeric(v.price) ?? ''}`} />
-                      <meta itemProp="priceCurrency" content="USD" />
-                      <link itemProp="availability" href="http://schema.org/InStock" />
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </section>
-
-          <section aria-hidden={!active} className={cn('relative z-20', !active && 'pointer-events-none opacity-0')}>
-            <div className="mx-auto max-w-4xl">
-              {active && (
-                <div className="relative">
-                  <div className="absolute -inset-x-6 -top-24 -z-10 flex justify-center">
-                    <div style={{ width: 680, height: 220, background: 'radial-gradient(closest-side, rgba(124,58,237,0.12), rgba(6,182,212,0.02), transparent)', filter: 'blur(40px)' }} />
-                  </div>
-
-                  <article className="rounded-2xl overflow-hidden border border-white/10 backdrop-blur-lg bg-gradient-to-b from-black/60 to-black/40 p-6 shadow-2xl" aria-labelledby={`${active.id}-panel-title`} role="region">
-                    <header className="mb-4">
-                      <h3 id={`${active.id}-panel-title`} className="text-xl font-bold">{active.name} — <span className="text-sm font-medium text-muted-foreground">{active.category}</span></h3>
-                    </header>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      <div className="p-4">
-                        <ul className="space-y-3" aria-label={`${active.name} features`}>
-                          {active.features.map((f, i) => (
-                            <li key={i} className="flex items-start gap-3">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400" aria-hidden><Check className="w-4 h-4" /></span>
-                              <span className="text-sm">{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="mt-6 text-sm text-muted-foreground">Unlimited screener features included with selected plan.</p>
-                      </div>
-
-                      <div className="p-4">
-                        <h4 className="text-base font-semibold mb-3">Choose a plan</h4>
-
-                        <div className="grid grid-cols-2 gap-3">
-                          {(['day', 'week', 'month', 'admin'] as PeriodKey[]).map((k) => {
-                            const plan = (active.plans as any)[k];
-                            const numeric = parseNumeric(plan.price);
-                            const isPopular = plan.popular;
-                            const isContact = plan.price === 'Contact';
-                            return (
-                              <button
-                                key={k}
-                                onClick={() => setSelectedPeriod(k)}
-                                aria-pressed={selectedPeriod === k}
-                                className={cn(
-                                  'flex flex-col items-start gap-2 p-3 rounded-lg border transition-shadow',
-                                  selectedPeriod === k ? 'bg-gradient-to-br from-white/15 to-white/10 border-transparent shadow-lg' : 'bg-white/5 border-white/10 hover:shadow-md'
-                                )}
-                                aria-label={`Select ${k} plan`}
-                              >
-                                <div className="flex items-center justify-between w-full">
-                                    <div className="text-sm font-semibold">{k === 'day' ? 'Frozen' : k === 'week' ? 'Week' : k === 'month' ? 'Month' : 'Admin'}</div>
-                                  {isPopular && <div className="text-xs px-2 py-0.5 rounded-full bg-yellow-400 text-black font-bold">BEST</div>}
-                                </div>
-
-                                <div className="mt-1">
-                                  <div className="text-2xl font-extrabold">{plan.original && <span className="text-sm line-through text-muted-foreground mr-2">{plan.original}</span>}{plan.price}</div>
-                                  <div className="text-xs text-muted-foreground mt-1">{plan.label}</div>
-                                </div>
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        <div className="col-span-3 mt-6 flex gap-3">
-                            <button onClick={() => { /* trigger checkout */ }} className={cn("flex-1 py-3 rounded-xl font-bold", activePlan?.price === 'Contact' ? "bg-purple-600 hover:bg-purple-500 text-white" : "bg-gradient-to-r from-indigo-500 to-cyan-400 text-black")} aria-label="Pay now">
-                               {activePlan?.price === 'Contact' ? 'Contact Us' : 'Pay'}
-                            </button>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className="mt-10 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8" aria-label="Why choose us">
-            <div className="max-w-4xl mx-auto text-center mb-4">
-              <h2 className="text-2xl font-bold">Why choose our tools?</h2>
-              <p className="text-sm text-muted-foreground mt-2">Designed for pro gamers — secure, fast, and elegantly styled.</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center p-3"><h3 className="font-semibold">100% Undetected</h3><p className="text-xs text-muted-foreground mt-1">Advanced bypass tech</p></div>
-              <div className="text-center p-3"><h3 className="font-semibold">High Performance</h3><p className="text-xs text-muted-foreground mt-1">Low CPU & fast</p></div>
-              <div className="text-center p-3"><h3 className="font-semibold">Secure</h3><p className="text-xs text-muted-foreground mt-1">Regular updates</p></div>
-              <div className="text-center p-3"><h3 className="font-semibold">Easy to use</h3><p className="text-xs text-muted-foreground mt-1">One-click setup</p></div>
-            </div>
-          </section>
+    <button
+      onClick={handleClick} // Use custom handler for navigation/selection
+      disabled={isComingSoon} // Disable button if coming soon
+      className={cn(
+        'relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-lg transition-all duration-200 text-left w-full h-full text-center',
+        // Dark theme card styling matching the image
+        isComingSoon
+          ? 'bg-[#1a1a1a]/50 border border-[#2b2b2b]/50 cursor-not-allowed' // Coming Soon disabled state
+          : isSelected
+          ? 'ring-2 ring-blue-600 border-blue-600 bg-[#1a1a1a]' // Selected state
+          : 'bg-[#1a1a1a] hover:bg-[#1f1f1f] border border-[#2b2b2b] hover:border-[#3b3b3b]' // Default state
+      )}
+    >
+      {/* Discount Tag (Only for price tiles with discount) */}
+      {plan.discount && isPricePlan && (
+         <div 
+           className={cn(
+             "absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 text-[10px] font-bold px-2 py-0.5 rounded-full text-white",
+             is10Percent ? 'bg-blue-600' : 'bg-purple-600' // Using explicit colors matching the image
+           )}
+         >
+          -{plan.discount}
         </div>
-      </main>
+      )}
+
+      {/* Content for Contact Tile */}
+      {isContactTile ? (
+        <>
+          {/* Apply Space Grotesk here */}
+          <div className="text-xl font-bold uppercase tracking-wider text-blue-500 font-space-grotesk">{plan.period}</div>
+          <div className="text-xs text-white/60 mt-1">Custom/Lifetime Key</div>
+        </>
+      ) : isComingSoon ? (
+        // Content for Coming Soon Tile (Now showing N/A)
+        <>
+          <div className="text-sm font-semibold text-white/40 mb-1">
+            {plan.period}
+          </div>
+          {/* Apply Space Grotesk here */}
+          <div className="text-xl font-extrabold text-white/40 -mt-0.5 font-space-grotesk">
+            N/A
+          </div>
+        </>
+      ) : (
+        // Content for Pricing Tile
+        <>
+          {/* Duration/Period Text (Now simplified name: Frozen, Week, Month, Admin) */}
+          <div className="text-sm font-semibold text-white/70 mb-1">
+            {plan.period}
+          </div>
+          
+          {/* Original Price (Strikethrough) - Moved UP - Apply Space Grotesk here */}
+          {isDiscounted && (
+            <div className="text-xs line-through text-white/50 font-space-grotesk">
+              {plan.price}
+            </div>
+          )}
+          
+          {/* Discounted Price (Big) - Apply Space Grotesk here */}
+          <div className="text-2xl sm:text-3xl font-extrabold text-white -mt-0.5 font-space-grotesk">
+            {plan.discounted}
+          </div>
+        </>
+      )}
+    </button>
+  );
+};
+
+// Added `isPopular` prop to PricingCard
+const PricingCard = ({ title, features, plans, isPopular = false }: { title: string; features: string[]; plans: any[]; isPopular?: boolean; }) => {
+  // Find the first plan that is a 'price' type to set as default.
+  const defaultIndex = plans.findIndex(plan => plan.type === 'price');
+  const initialIndex = defaultIndex !== -1 ? defaultIndex : 0;
+  
+  const [selectedPlanIndex, setSelectedPlanIndex] = useState(initialIndex);
+  
+  const activePlan = plans[selectedPlanIndex];
+
+  const parseNumeric = (price: string) => {
+    const n = Number(price.replace(/[^0-9.]+/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  };
+  
+  const discountedTotal = parseNumeric(activePlan.discounted);
+  const originalTotal = parseNumeric(activePlan.price);
+
+  const showOriginalPriceInTotal = originalTotal !== discountedTotal;
+  const isContactPlan = activePlan.type === 'contact'; // Check for contact plan
+  const isComingSoonPlan = activePlan.type === 'coming_soon'; // Check for coming soon plan
+
+  return (
+    // Relative positioning needed for the absolute badge. Added h-full here for equal height.
+    // FIX: Removed max-w-sm to allow grid items-stretch to work correctly for equal height
+    <div className="relative w-full mx-auto flex flex-col h-full">
+      {/* Popular Badge (Sleek, professional design) - Fixed placement to avoid overlapping the neighbor card. 
+          Changed right-0 to right-5 to move it slightly inwards from the card edge.
+          Used -translate-y-1/2 for vertical centering on the border. */}
+      {isPopular && (
+        <div 
+          className="absolute top-0 right-5 transform -translate-y-1/2 
+                     bg-blue-600 text-white border border-blue-500
+                     text-xs font-bold uppercase tracking-wider px-4 py-1.5 
+                     rounded-full z-10" 
+        >
+          Popular
+        </div>
+      )}
+
+      {/* Styling based on the new image (dark card, border, specific padding) 
+          Used flex flex-col h-full to enable content stretching */}
+      <div className="bg-[#121212] p-5 rounded-xl border border-[#2b2b2b] shadow-xl w-full flex flex-col h-full text-white">
+        
+        {/* Title and Description - Now left-aligned */}
+        <div className="text-left mb-5">
+          {/* Apply Space Grotesk here for the card title */}
+          <h2 className="text-xl font-bold text-white mb-1 font-space-grotesk">{title}</h2>
+          <p className="text-xs text-white/60">All screener features — one price!</p>
+        </div>
+
+        {/* Feature List: Added font-space-grotesk to the feature text */}
+        <ul className="space-y-1.5 mb-6 flex-grow">
+          {features.map((f, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <Check className="w-4 h-4 text-lime-400 shrink-0 mt-0.5"/> {/* Lime color for checks matching image */}
+              {/* Added font-space-grotesk class here for consistency */}
+              <span className="text-sm text-white/80 font-space-grotesk">{f}</span>
+            </li>
+          ))}
+        </ul>
+        
+        {/* 2x2 Pricing Grid */}
+        <div className="grid grid-cols-2 gap-3 mb-6">
+          {plans.map((plan, index) => (
+            <PlanTile
+              key={index}
+              plan={plan}
+              isSelected={selectedPlanIndex === index}
+              onClick={() => setSelectedPlanIndex(index)}
+            />
+          ))}
+        </div>
+        
+        {/* Total Display (Horizontal alignment for prices) */}
+        <div className="flex justify-between items-center py-3 border-t border-[#2b2b2b]">
+          <span className="text-sm font-semibold text-white/80">Total</span>
+          
+          <div className="flex items-baseline space-x-2"> {/* Use items-baseline and space-x-2 for alignment */}
+            {isComingSoonPlan ? (
+              // Apply Space Grotesk here
+              <span className="text-xl font-bold text-white/40 font-space-grotesk">N/A</span>
+            ) : isContactPlan ? (
+              // Apply Space Grotesk here
+              <span className="text-xl font-bold text-white font-space-grotesk">Custom Quote</span>
+            ) : (
+              <>
+                {/* Original Price (Strikethrough) - Apply Space Grotesk here */}
+                {showOriginalPriceInTotal && (
+                  <span className="text-sm line-through text-red-500 font-space-grotesk"> {/* Changed text-white/50 to text-red-500 */}
+                    ${originalTotal.toFixed(2)}
+                  </span>
+                )}
+                {/* Discounted Price (Big) - Apply Space Grotesk here */}
+                <span className="text-xl font-bold text-white font-space-grotesk">${discountedTotal.toFixed(2)}</span> 
+              </>
+            )}
+          </div>
+        </div>
+        
+        {/* Pay Button - Full width, blue background */}
+        <div className="mt-4">
+          <button
+            onClick={() => { console.log('Initiating Payment...'); }}
+            // Button text changes based on plan type
+            className={cn(
+              "w-full py-3 rounded-lg text-white text-base font-bold transition-colors shadow-lg font-space-grotesk", // Added font-space-grotesk here
+              isComingSoonPlan
+                ? "bg-gray-700/50 cursor-not-allowed shadow-none" 
+                : isContactPlan
+                ? "bg-purple-600 hover:bg-purple-700 shadow-purple-600/30" // Contact buttons can be a different color
+                : "bg-blue-600 hover:bg-blue-700 shadow-blue-600/30"
+            )}
+            disabled={isComingSoonPlan} // Only disable if coming soon
+          >
+            {isComingSoonPlan ? 'Unavailable' : isContactPlan ? 'Contact Now' : 'Pay'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+export default function PCProductsPage() {
+  return (
+    // Setting up the dark background for the page
+    <div className="relative min-h-screen font-['Inter'] bg-black text-white">
+      {/* Space Grotesk Font Loading and Configuration */}
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+          /* font-space-grotesk class to apply the new font */
+          .font-space-grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+          }
+        `}
+      </style>
+      
+      <HomeHeader /> 
+      
+      {/* Main Content (Title, Description, and Cards) */}
+      <div className="py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto pt-24"> 
+          
+          {/* SEO Title and Description Block */}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
+              Aapki Gaming Needs ke Liye Best PC Products
+            </h1>
+            <p className="text-lg text-white/70 max-w-3xl mx-auto font-light">
+              Trusted ESP, Aimbot, aur Recoil Control solutions ke saath apne game ko level up karein. Humare sabse popular aur latest products ko dekhein.
+            </p>
+          </div>
+          
+          {/* Card Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch h-full"> 
+            {/* Vnhax VIP uses the NEW custom pricing data and is marked as Popular */}
+            <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
+            
+            {/* RedEye now uses the custom pricing data */}
+            <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
+            
+            {/* Anubis now uses the new custom pricing data */}
+            <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
+          </div>
+        </div>
+      </div>
       <NewsletterSection />
       <Footer />
     </div>
-  )
+  );
 }
