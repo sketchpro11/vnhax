@@ -219,14 +219,19 @@ export default function PricingSection() {
         /* base white liquid glass background – simple & clean corners */
         .liquid-glass {
           position: relative;
-          background: rgba(255, 255, 255, 0.96);
+          background: rgba(63, 94, 251, 0.1);
           backdrop-filter: blur(18px) saturate(130%);
           -webkit-backdrop-filter: blur(18px) saturate(130%);
-          border: 1px solid rgba(230, 230, 230, 0.95);
+          border: 1px solid rgba(63, 94, 251, 0.2);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
           border-radius: 24px;
           overflow: hidden;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .dark .liquid-glass {
+            background: rgba(63, 94, 251, 0.15);
+            border: 1px solid rgba(63, 94, 251, 0.25);
         }
 
         .liquid-glass:hover {
@@ -236,11 +241,15 @@ export default function PricingSection() {
 
         /* header neutral white glass – radius matches card */
         .liquid-header {
-          background: rgba(255, 255, 255, 0.96);
+          background: rgba(255, 255, 255, 0.05);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           border-bottom: 1px solid rgba(148, 163, 184, 0.22);
           border-radius: 24px 24px 0 0 !important;
+        }
+        
+        .dark .liquid-header {
+            background: rgba(0, 0, 0, 0.1);
         }
 
         /* middle card header – tinted colored glass */
@@ -252,6 +261,15 @@ export default function PricingSection() {
           );
           color: #020617;
           border-bottom-color: rgba(63, 94, 251, 0.35);
+        }
+        
+        .dark .liquid-header-popular {
+          color: #ffffff;
+        }
+        
+        .dark .liquid-header-popular h3,
+        .dark .liquid-header-popular span {
+          color: #ffffff;
         }
 
         .liquid-header-popular h3,
@@ -285,35 +303,12 @@ export default function PricingSection() {
           transform: translateY(-2px) scale(1.01);
         }
 
-        /* toggle */
-        .liquid-toggle {
-          background: rgba(255, 255, 255, 0.96);
-          border: 1px solid rgba(148, 163, 184, 0.5);
-          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-radius: 999px;
+        .dark .glass-cta {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
         }
 
-        .liquid-toggle .liquid-toggle-knob {
-          position: absolute;
-          top: 4px;
-          left: 4px;
-          width: calc(50% - 8px);
-          height: calc(100% - 8px);
-          background: linear-gradient(
-            180deg,
-            rgba(37, 99, 235, 0.98),
-            rgba(59, 130, 246, 0.95)
-          );
-          border-radius: 999px;
-          border: 1px solid rgba(15, 23, 42, 0.12);
-          box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        .liquid-toggle .liquid-toggle-knob[style] {
-          transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.2, 1);
-        }
 
         @media (prefers-reduced-motion: reduce) {
           .liquid-glass,
@@ -325,3 +320,4 @@ export default function PricingSection() {
     </div>
   );
 }
+
