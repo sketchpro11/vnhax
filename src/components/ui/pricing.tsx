@@ -9,6 +9,7 @@ import { useRef, useState } from "react";
 import { BorderBeam } from "@/components/ui/border-beam";
 import * as Pricing from "@/components/ui/pricing-card";
 import { Button } from "./button";
+import { Check } from "lucide-react";
 
 const plans = [
   {
@@ -260,10 +261,10 @@ export default function PricingSection() {
                   {plan.buttonText}
                 </Button>
 
-                <Pricing.List className="mt-2">
+                <Pricing.List>
                   {plan.includes.map((feature, i) => (
                     <Pricing.ListItem key={i}>
-                      <span className="h-2.5 w-2.5 bg-muted-foreground/50 rounded-full grid place-content-center mr-3" />
+                      <Check className="h-4 w-4 text-green-500 mr-2" />
                       <span>{feature}</span>
                     </Pricing.ListItem>
                   ))}
