@@ -64,7 +64,7 @@ const plans = [
       "24/7 Dedicated Support",
       "Intuitive HUD",
       "Auto-Config Presets",
-      "Priority Updates & Hotfixes",
+      "Priority Updates",
     ],
   },
 ];
