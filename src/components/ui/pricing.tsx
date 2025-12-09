@@ -149,7 +149,7 @@ export default function PricingSection() {
 
       <div 
         ref={scrollContainerRef}
-        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide px-[17.5vw] md:px-0"
+        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide px-[17.5vw] md:px-0 items-stretch"
       >
         {plans.map((plan, index) => (
           <TimelineContent
@@ -158,7 +158,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[65vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[65vw] md:w-full flex-shrink-0 snap-center h-full flex"
           >
             <Pricing.Card
               className={cn(
