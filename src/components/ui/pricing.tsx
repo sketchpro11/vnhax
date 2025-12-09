@@ -133,7 +133,7 @@ export default function PricingSection() {
         </TimelineContent>
       </article>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:grid-flow-row">
+      <div className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scroll-px-4 md:scroll-px-0 scrollbar-hide">
         {plans.map((plan, index) => (
           <TimelineContent
             key={plan.name}
@@ -141,7 +141,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-full h-full"
+            className="w-[90vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
@@ -219,8 +219,8 @@ export default function PricingSection() {
         .liquid-glass {
           position: relative;
           background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
           border: 1px solid rgba(255, 255, 255, 0.2);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
           overflow: hidden;
@@ -318,3 +318,4 @@ export default function PricingSection() {
     </div>
   );
 }
+
