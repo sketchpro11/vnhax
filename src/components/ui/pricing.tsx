@@ -1,3 +1,4 @@
+
 "use client";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
 import { TimelineContent } from "@/components/ui/timeline-animation";
@@ -157,7 +158,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[80vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[70vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
