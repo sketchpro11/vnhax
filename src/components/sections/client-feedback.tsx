@@ -232,7 +232,7 @@ function ClientFeedback() {
             {firstMarquee.map((testimonial) => (
               <div
                 key={`t1-${testimonial.id}`}
-                className={`bg-card/80 backdrop-blur-sm border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
+                className={`bg-white/80 dark:bg-black/50 backdrop-blur-sm border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
               >
                 <div className="flex mb-2">
                     <p className="sm:text-lg text-base font-bold font-headline text-foreground">{testimonial.productName}</p>
@@ -269,7 +269,7 @@ function ClientFeedback() {
             {secondMarquee.map((testimonial) => (
                <div
                   key={`t2-${testimonial.id}`}
-                  className={`bg-card/80 backdrop-blur-sm border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
+                  className={`bg-white/80 dark:bg-black/50 backdrop-blur-sm border border-border sm:w-[28rem] w-[20rem] sm:p-6 p-3 rounded-xl transition-all duration-300 h-full`}
                 >
                   <div className="flex mb-2">
                      <p className="sm:text-lg text-base font-bold font-headline text-foreground">{testimonial.productName}</p>
