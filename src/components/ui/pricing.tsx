@@ -181,7 +181,13 @@ export default function PricingSection() {
                   "liquid-header px-6 py-5",
                   plan.popular && "liquid-header-popular"
                 )}
+                style={plan.popular ? { 
+                  backgroundImage: 'url(https://iili.io/fRnRewv.png)',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                } : {}}
               >
+                 {plan.popular && <div className="absolute inset-0 bg-black/20" />}
                 <Pricing.Plan>
                   <Pricing.PlanName>{plan.name}</Pricing.PlanName>
                   {plan.popular && (
