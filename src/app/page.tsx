@@ -288,7 +288,9 @@ export default function Home() {
             </article>
         </section>
         
-        <PricingSection />
+        <div className="-mt-12">
+          <PricingSection />
+        </div>
         <ClientFeedback />
         <FaqSection />
         
