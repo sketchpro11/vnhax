@@ -133,7 +133,7 @@ export default function PricingSection() {
         </TimelineContent>
       </article>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:grid-flow-row">
         {plans.map((plan, index) => (
           <TimelineContent
             key={plan.name}
@@ -254,8 +254,8 @@ export default function PricingSection() {
         .liquid-header-popular {
           background: linear-gradient(
             145deg,
-            rgba(63, 94, 251, 0.25),
-            rgba(252, 70, 107, 0.25)
+            hsla(222, 89%, 60%, 0.25),
+            hsla(347, 96%, 63%, 0.25)
           );
           color: #020617;
           border-bottom-color: rgba(63, 94, 251, 0.35);
