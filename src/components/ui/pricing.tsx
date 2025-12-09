@@ -1,3 +1,4 @@
+
 "use client";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
 import { TimelineContent } from "@/components/ui/timeline-animation";
@@ -218,10 +219,10 @@ export default function PricingSection() {
         /* base white liquid glass background – simple & clean corners */
         .liquid-glass {
           position: relative;
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(12px) saturate(130%);
-          -webkit-backdrop-filter: blur(12px) saturate(130%);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(255, 255, 255, 0.7);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
           border-radius: 24px;
           overflow: hidden;
@@ -229,7 +230,7 @@ export default function PricingSection() {
         }
         
         .dark .liquid-glass {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -241,8 +242,8 @@ export default function PricingSection() {
         /* header neutral white glass – radius matches card */
         .liquid-header {
           background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 24px 24px 0 0 !important;
         }
