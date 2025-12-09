@@ -162,7 +162,7 @@ export default function PricingSection() {
           >
             <Pricing.Card
               className={cn(
-                "card-equal h-full",
+                "h-full",
                 plan.popular ? "z-20 animate-bg-color-change" : "z-10",
                 "bg-white/70 dark:bg-black/20"
               )}
@@ -226,13 +226,11 @@ export default function PricingSection() {
       {/* GLOBAL STYLES FOR LIQUID GLASS */}
       <style jsx global>{`
         /* equal card sizing */
-        .card-equal {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
         @media (min-width: 768px) {
           .card-equal {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             min-height: 540px;
           }
         }
