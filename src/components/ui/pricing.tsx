@@ -70,7 +70,6 @@ const plans = [
 ];
 
 export default function PricingSection() {
-  const [isYearly, setIsYearly] = useState(false);
   const pricingRef = useRef<HTMLDivElement>(null);
 
   const revealVariants = {
@@ -176,7 +175,7 @@ export default function PricingSection() {
 
                 <Pricing.Price>
                   <Pricing.MainPrice>
-                    ${isYearly ? plan.yearlyPrice : plan.price}
+                    ${plan.price}
                   </Pricing.MainPrice>
                   <Pricing.Period>/ Starting</Pricing.Period>
                 </Pricing.Price>
@@ -248,11 +247,11 @@ export default function PricingSection() {
         .liquid-header-popular {
           background: linear-gradient(
             145deg,
-            rgba(59, 130, 246, 0.25),
-            rgba(129, 140, 248, 0.2)
+            rgba(63, 94, 251, 0.25),
+            rgba(252, 70, 107, 0.25)
           );
           color: #020617;
-          border-bottom-color: rgba(59, 130, 246, 0.35);
+          border-bottom-color: rgba(63, 94, 251, 0.35);
         }
 
         .liquid-header-popular h3,
