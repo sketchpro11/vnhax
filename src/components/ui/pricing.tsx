@@ -69,63 +69,6 @@ const plans = [
   },
 ];
 
-const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
-  const [selected, setSelected] = useState("0");
-
-  const handleSwitch = (value: string) => {
-    setSelected(value);
-    onSwitch(value);
-  };
-
-  return (
-    <div className="flex justify-center">
-      <div
-        id="billingToggle"
-        className={cn(
-          "liquid-toggle relative z-10 mx-auto flex w-fit rounded-full p-1 overflow-hidden",
-          "bg-[rgba(255,255,255,0.9)]"
-        )}
-        role="switch"
-        aria-checked={selected === "1"}
-      >
-        <button
-          onClick={() => handleSwitch("0")}
-          className={cn(
-            "relative z-10 w-fit h-10 rounded-full sm:px-6 px-3 sm:py-2 py-1 font-medium transition-colors",
-            selected === "0" ? "text-white" : "text-foreground"
-          )}
-        >
-          {selected === "0" && (
-            <motion.span
-              layoutId={"switch"}
-              className="liquid-toggle-knob"
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            />
-          )}
-          <span className="relative">Monthly</span>
-        </button>
-
-        <button
-          onClick={() => handleSwitch("1")}
-          className={cn(
-            "relative z-10 w-fit h-10 flex-shrink-0 rounded-full sm:px-6 px-3 sm:py-2 py-1 font-medium transition-colors",
-            selected === "1" ? "text-white" : "text-foreground"
-          )}
-        >
-          {selected === "1" && (
-            <motion.span
-              layoutId={"switch"}
-              className="liquid-toggle-knob"
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            />
-          )}
-          <span className="relative flex items-center gap-2">Yearly</span>
-        </button>
-      </div>
-    </div>
-  );
-};
-
 export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
   const pricingRef = useRef<HTMLDivElement>(null);
@@ -146,9 +89,6 @@ export default function PricingSection() {
       opacity: 0,
     },
   };
-
-  const togglePricingPeriod = (value: string) =>
-    setIsYearly(Number.parseInt(value) === 1);
 
   return (
     <div className="mx-auto relative py-12 sm:py-16 px-4" ref={pricingRef}>
@@ -191,15 +131,6 @@ export default function PricingSection() {
         >
           Trusted by millions, We help teams all around the world, Explore which
           option is right for you.
-        </TimelineContent>
-
-        <TimelineContent
-          as="div"
-          animationNum={1}
-          timelineRef={pricingRef}
-          customVariants={revealVariants}
-        >
-          <PricingSwitch onSwitch={togglePricingPeriod} />
         </TimelineContent>
       </article>
 
@@ -264,7 +195,7 @@ export default function PricingSection() {
                 <Pricing.List>
                   {plan.includes.map((feature, i) => (
                     <Pricing.ListItem key={i}>
-                      <Check className="h-4 w-4 text-green-500 mr-2" />
+                       <Check className="h-4 w-4 text-green-500 mr-2" />
                       <span>{feature}</span>
                     </Pricing.ListItem>
                   ))}
