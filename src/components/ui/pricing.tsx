@@ -93,16 +93,15 @@ export default function PricingSection() {
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (container && window.innerWidth < 768) {
-      const card = container.querySelector('.snap-center') as HTMLElement;
-      if (card) {
-        // The second card is the one we want to center initially.
-        const secondCard = container.children[1] as HTMLElement;
-        if (secondCard) {
-            const cardWidth = secondCard.offsetWidth;
-            const containerWidth = container.offsetWidth;
-            const scrollLeft = secondCard.offsetLeft - (containerWidth - cardWidth) / 2;
-            container.scrollLeft = scrollLeft;
-        }
+      // The second card is the one we want to center initially (index 1).
+      const cardToCenter = container.children[1] as HTMLElement;
+      if (cardToCenter) {
+        const containerWidth = container.offsetWidth;
+        const cardWidth = cardToCenter.offsetWidth;
+        // Scroll to the starting position of the target card, then adjust
+        // to center it. The adjustment is half the container width minus half the card width.
+        const scrollLeft = cardToCenter.offsetLeft - (containerWidth - cardWidth) / 2;
+        container.scrollLeft = scrollLeft;
       }
     }
   }, []);
@@ -153,7 +152,7 @@ export default function PricingSection() {
 
       <div 
         ref={scrollContainerRef}
-        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide"
+        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide px-4 md:px-0"
       >
         {plans.map((plan, index) => (
           <TimelineContent
@@ -162,7 +161,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[70vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[65vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
@@ -205,7 +204,7 @@ export default function PricingSection() {
                 <Pricing.Description>{plan.description}</Pricing.Description>
               </Pricing.Header>
 
-              <Pricing.Body className="px-6 pb-6 pt-4 flex flex-col gap-4">
+              <Pricing.Body className="px-6 pb-6 pt-2 md:pt-4 flex flex-col gap-4">
                 <Button
                   variant={plan.buttonVariant}
                   className="w-full transition-all hover:scale-105 hover:shadow-lg glass-cta"
