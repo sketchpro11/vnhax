@@ -92,12 +92,12 @@ export default function PricingSection() {
 
   useEffect(() => {
     const container = scrollContainerRef.current;
-    if (container) {
-      // Check if we are on a mobile-like screen before scrolling
-      if (window.innerWidth < 768) {
-        const cardWidth = container.querySelector('.snap-center')?.clientWidth || 0;
-        // Center the second card (index 1)
-        const scrollLeft = cardWidth - (container.clientWidth - cardWidth) / 2;
+    if (container && window.innerWidth < 768) {
+      const card = container.querySelector('.snap-center') as HTMLElement;
+      if (card) {
+        const cardWidth = card.offsetWidth;
+        const gap = parseInt(getComputedStyle(container).gap) || 24;
+        const scrollLeft = (cardWidth + gap) - (container.clientWidth - cardWidth) / 2;
         container.scrollLeft = scrollLeft;
       }
     }
@@ -158,12 +158,13 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[65vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[80vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
-                "liquid-glass card-equal h-full",
-                plan.popular ? "z-20 animate-bg-color-change" : "z-10"
+                "card-equal h-full",
+                plan.popular ? "z-20 animate-bg-color-change" : "z-10",
+                "bg-white/70 dark:bg-black/20"
               )}
             >
               {plan.popular && (
@@ -239,10 +240,10 @@ export default function PricingSection() {
         /* base white liquid glass background – simple & clean corners */
         .liquid-glass {
           position: relative;
-          background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(4px);
-          -webkit-backdrop-filter: blur(4px);
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
           overflow: hidden;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
