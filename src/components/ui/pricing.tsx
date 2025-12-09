@@ -93,13 +93,10 @@ export default function PricingSection() {
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (container && window.innerWidth < 768) {
-      // The second card is the one we want to center initially (index 1).
       const cardToCenter = container.children[1] as HTMLElement;
       if (cardToCenter) {
         const containerWidth = container.offsetWidth;
         const cardWidth = cardToCenter.offsetWidth;
-        // Scroll to the starting position of the target card, then adjust
-        // to center it. The adjustment is half the container width minus half the card width.
         const scrollLeft = cardToCenter.offsetLeft - (containerWidth - cardWidth) / 2;
         container.scrollLeft = scrollLeft;
       }
@@ -107,7 +104,7 @@ export default function PricingSection() {
   }, []);
 
   return (
-    <div className="mx-auto relative py-12 sm:py-16 px-4" ref={pricingRef}>
+    <div className="mx-auto relative py-12 sm:py-16" ref={pricingRef}>
       <div className="absolute top-0 -z-10 h-96 w-screen [mask-image:radial-gradient(50%_50%,white,transparent)]">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:70px_80px]" />
         <SparklesComp
@@ -119,7 +116,7 @@ export default function PricingSection() {
         />
       </div>
 
-      <article className="text-center mb-6 pt-12 sm:pt-16 max-w-3xl mx-auto space-y-2 relative z-10">
+      <article className="text-center mb-6 pt-12 sm:pt-16 max-w-3xl mx-auto space-y-2 relative z-10 px-4">
         <h2 className="text-3xl sm:text-4xl font-headline font-medium text-black dark:text-white">
           <VerticalCutReveal
             splitBy="words"
@@ -152,7 +149,7 @@ export default function PricingSection() {
 
       <div 
         ref={scrollContainerRef}
-        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide px-4 md:px-0"
+        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide px-[17.5vw] md:px-0"
       >
         {plans.map((plan, index) => (
           <TimelineContent
@@ -204,7 +201,7 @@ export default function PricingSection() {
                 <Pricing.Description>{plan.description}</Pricing.Description>
               </Pricing.Header>
 
-              <Pricing.Body className="px-6 pb-6 pt-2 md:pt-4 flex flex-col gap-4">
+              <Pricing.Body className="px-6 pb-6 pt-0 md:pt-4 flex flex-col gap-4">
                 <Button
                   variant={plan.buttonVariant}
                   className="w-full transition-all hover:scale-105 hover:shadow-lg glass-cta"
