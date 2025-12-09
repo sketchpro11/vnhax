@@ -201,10 +201,10 @@ export default function PricingSection() {
                   <Pricing.MainPrice className={cn(plan.popular && 'text-white')}>
                     ${plan.price}
                   </Pricing.MainPrice>
-                  <Pricing.Period className={cn(plan.popular && 'text-white/80')}>/ Starting</Pricing.Period>
+                  <Pricing.Period className={cn(plan.popular && 'text-white')}>/ Starting</Pricing.Period>
                 </Pricing.Price>
 
-                <Pricing.Description className={cn(plan.popular && 'text-white/80')}>{plan.description}</Pricing.Description>
+                <Pricing.Description className={cn(plan.popular && 'text-white')}>{plan.description}</Pricing.Description>
               </Pricing.Header>
 
               <Pricing.Body className="px-6 pb-6 pt-0 md:pt-4 flex flex-col gap-4">
