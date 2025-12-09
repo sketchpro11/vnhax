@@ -11,7 +11,7 @@ export function NewsletterSection() {
         <section className="relative py-12 overflow-hidden">
             
             <div className="relative z-10 max-w-3xl mx-auto px-4">
-                <div className="bg-card/80 backdrop-blur-sm border border-border rounded-3xl relative">
+                <div className="bg-white/80 dark:bg-black/50 backdrop-blur-sm border border-border rounded-3xl relative">
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                         <motion.div
                             initial={{ opacity: 0, x: -100 }}
