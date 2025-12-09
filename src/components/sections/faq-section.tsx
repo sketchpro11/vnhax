@@ -201,7 +201,7 @@ const FaqSection = () => {
                         onClick={() => handleCategoryClick(category.category)}
                         className="w-full text-left"
                     >
-                        <Card className={`p-4 transition-all duration-300 group ${isActive ? 'bg-primary/10 border-primary/20' : 'bg-card hover:bg-muted/50'}`}>
+                        <Card className={`p-4 transition-all duration-300 group ${isActive ? 'bg-primary/10 border-primary/20' : 'bg-white/80 dark:bg-black/50 backdrop-blur-sm border-border hover:bg-muted/50'}`}>
                             <div className="flex items-center gap-4">
                                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary'}`}>
                                     <Icon className="w-5 h-5" />
@@ -290,7 +290,7 @@ const FaqSection = () => {
                                     >
                                         <AccordionItem 
                                             value={faq.question}
-                                            className={`border transition-all duration-300 rounded-xl overflow-hidden ${openQuestion === faq.question ? 'border-primary/50 bg-primary/5' : 'border-border bg-card'}`}
+                                            className={`border transition-all duration-300 rounded-xl overflow-hidden ${openQuestion === faq.question ? 'border-primary/50 bg-primary/5' : 'border-border bg-white/80 dark:bg-black/50 backdrop-blur-sm'}`}
                                         >
                                             <AccordionTrigger className="text-left font-headline text-base hover:no-underline px-6 py-4 text-foreground group">
                                                 <span className="flex-1 pr-4">{faq.question}</span>
@@ -310,7 +310,7 @@ const FaqSection = () => {
                                 ))}
                             </Accordion>
 
-                             <Card className="mt-8 bg-muted/30 border-dashed p-6 rounded-xl">
+                             <Card className="mt-8 bg-white/80 dark:bg-black/50 backdrop-blur-sm border-dashed p-6 rounded-xl">
                                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                                     <div className="flex items-center gap-4">
                                         <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
