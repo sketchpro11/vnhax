@@ -158,7 +158,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[70vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[65vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
@@ -229,7 +229,11 @@ export default function PricingSection() {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          min-height: 540px;
+        }
+        @media (min-width: 768px) {
+          .card-equal {
+            min-height: 540px;
+          }
         }
 
         /* base white liquid glass background – simple & clean corners */
