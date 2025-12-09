@@ -1,11 +1,10 @@
-
 "use client";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { BorderBeam } from "@/components/ui/border-beam";
 import * as Pricing from "@/components/ui/pricing-card";
 import { Button } from "./button";
@@ -71,6 +70,7 @@ const plans = [
 
 export default function PricingSection() {
   const pricingRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const revealVariants = {
     visible: (i: number) => ({
@@ -88,6 +88,19 @@ export default function PricingSection() {
       opacity: 0,
     },
   };
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (container) {
+      // Check if we are on a mobile-like screen before scrolling
+      if (window.innerWidth < 768) {
+        const cardWidth = container.querySelector('.snap-center')?.clientWidth || 0;
+        // Center the second card (index 1)
+        const scrollLeft = cardWidth - (container.clientWidth - cardWidth) / 2;
+        container.scrollLeft = scrollLeft;
+      }
+    }
+  }, []);
 
   return (
     <div className="mx-auto relative py-12 sm:py-16 px-4" ref={pricingRef}>
@@ -133,7 +146,10 @@ export default function PricingSection() {
         </TimelineContent>
       </article>
 
-      <div className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scroll-px-4 md:scroll-px-0 scrollbar-hide">
+      <div 
+        ref={scrollContainerRef}
+        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scroll-px-4 md:scroll-px-0 scrollbar-hide"
+      >
         {plans.map((plan, index) => (
           <TimelineContent
             key={plan.name}
@@ -141,7 +157,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[90vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[80vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
@@ -318,4 +334,3 @@ export default function PricingSection() {
     </div>
   );
 }
-
