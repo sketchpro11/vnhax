@@ -95,10 +95,14 @@ export default function PricingSection() {
     if (container && window.innerWidth < 768) {
       const card = container.querySelector('.snap-center') as HTMLElement;
       if (card) {
-        const cardWidth = card.offsetWidth;
-        const gap = parseInt(getComputedStyle(container).gap) || 24;
-        const scrollLeft = (cardWidth + gap) - (container.clientWidth - cardWidth) / 2;
-        container.scrollLeft = scrollLeft;
+        // The second card is the one we want to center initially.
+        const secondCard = container.children[1] as HTMLElement;
+        if (secondCard) {
+            const cardWidth = secondCard.offsetWidth;
+            const containerWidth = container.offsetWidth;
+            const scrollLeft = secondCard.offsetLeft - (containerWidth - cardWidth) / 2;
+            container.scrollLeft = scrollLeft;
+        }
       }
     }
   }, []);
@@ -149,7 +153,7 @@ export default function PricingSection() {
 
       <div 
         ref={scrollContainerRef}
-        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scroll-px-4 md:scroll-px-0 scrollbar-hide"
+        className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 place-items-stretch max-w-5xl gap-6 py-6 mx-auto relative z-10 md:overflow-visible scrollbar-hide"
       >
         {plans.map((plan, index) => (
           <TimelineContent
@@ -158,7 +162,7 @@ export default function PricingSection() {
             animationNum={2 + index}
             timelineRef={pricingRef}
             customVariants={revealVariants}
-            className="w-[80vw] md:w-full flex-shrink-0 snap-center h-full"
+            className="w-[70vw] md:w-full flex-shrink-0 snap-center h-full"
           >
             <Pricing.Card
               className={cn(
