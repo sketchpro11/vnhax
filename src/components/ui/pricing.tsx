@@ -1,4 +1,3 @@
-
 "use client";
 import { Sparkles as SparklesComp } from "@/components/ui/sparkles";
 import { TimelineContent } from "@/components/ui/timeline-animation";
@@ -219,10 +218,10 @@ export default function PricingSection() {
         /* base white liquid glass background – simple & clean corners */
         .liquid-glass {
           position: relative;
-          background: rgba(63, 94, 251, 0.1);
-          backdrop-filter: blur(18px) saturate(130%);
-          -webkit-backdrop-filter: blur(18px) saturate(130%);
-          border: 1px solid rgba(63, 94, 251, 0.2);
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(12px) saturate(130%);
+          -webkit-backdrop-filter: blur(12px) saturate(130%);
+          border: 1px solid rgba(255, 255, 255, 0.1);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
           border-radius: 24px;
           overflow: hidden;
@@ -230,8 +229,8 @@ export default function PricingSection() {
         }
         
         .dark .liquid-glass {
-            background: rgba(63, 94, 251, 0.15);
-            border: 1px solid rgba(63, 94, 251, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .liquid-glass:hover {
@@ -242,14 +241,15 @@ export default function PricingSection() {
         /* header neutral white glass – radius matches card */
         .liquid-header {
           background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 24px 24px 0 0 !important;
         }
         
         .dark .liquid-header {
             background: rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* middle card header – tinted colored glass */
