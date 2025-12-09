@@ -231,7 +231,6 @@ export default function PricingSection() {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 540px;
           }
         }
 
