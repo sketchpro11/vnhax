@@ -187,7 +187,7 @@ export default function PricingSection() {
                   backgroundPosition: 'center',
                 } : {}}
               >
-                 {plan.popular && <div className="absolute inset-0 bg-black/50" />}
+                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl" />}
                 <Pricing.Plan>
                   <Pricing.PlanName>{plan.name}</Pricing.PlanName>
                   {plan.popular && (
