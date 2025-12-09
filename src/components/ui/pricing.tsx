@@ -213,18 +213,16 @@ export default function PricingSection() {
           flex-direction: column;
           justify-content: space-between;
           min-height: 540px;
-          border-radius: 24px;
         }
 
         /* base white liquid glass background – simple & clean corners */
         .liquid-glass {
           position: relative;
           background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(4px);
-          -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border: 1px solid rgba(255, 255, 255, 0.2);
           box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-          border-radius: 24px;
           overflow: hidden;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
@@ -245,7 +243,6 @@ export default function PricingSection() {
           backdrop-filter: blur(4px);
           -webkit-backdrop-filter: blur(4px);
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 24px 24px 0 0 !important;
         }
         
         .dark .liquid-header {
@@ -321,4 +318,3 @@ export default function PricingSection() {
     </div>
   );
 }
-

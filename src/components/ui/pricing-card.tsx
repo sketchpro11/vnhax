@@ -6,7 +6,7 @@ function Card({ className, ...props }: React.ComponentProps<'div'>) {
  	return (
  		<div
  			className={cn(
- 				'bg-card relative w-full max-w-xs rounded-xl dark:bg-transparent',
+ 				'bg-card relative w-full max-w-xs rounded-3xl dark:bg-transparent',
  				'p-1.5 shadow-xl backdrop-blur-xl',
  				'dark:border-border/80 border',
  				className,
@@ -27,7 +27,7 @@ function Header({
  	return (
  		<div
  			className={cn(
- 				'bg-muted/30 dark:bg-muted/20 relative mb-4 rounded-xl border p-4 backdrop-blur-md',
+ 				'bg-muted/30 dark:bg-muted/20 relative mb-4 rounded-2xl border p-4 backdrop-blur-md',
  				className,
  			)}
  			{...props}
