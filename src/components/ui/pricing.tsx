@@ -178,7 +178,7 @@ export default function PricingSection() {
 
               <Pricing.Header
                 className={cn(
-                  "liquid-header px-6 py-5",
+                  "liquid-header px-6 py-5 relative overflow-hidden",
                   plan.popular && "liquid-header-popular"
                 )}
                 style={plan.popular ? { 
@@ -187,24 +187,26 @@ export default function PricingSection() {
                   backgroundPosition: 'center',
                 } : {}}
               >
-                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl" />}
-                <Pricing.Plan>
-                  <Pricing.PlanName className={cn(plan.popular && 'text-white font-bold')}>{plan.name}</Pricing.PlanName>
-                  {plan.popular && (
-                    <Pricing.Badge className="glass-badge">
-                      Most Popular
-                    </Pricing.Badge>
-                  )}
-                </Pricing.Plan>
+                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl z-0" />}
+                <div className="relative z-10">
+                  <Pricing.Plan>
+                    <Pricing.PlanName className={cn(plan.popular && 'text-white font-bold')}>{plan.name}</Pricing.PlanName>
+                    {plan.popular && (
+                      <Pricing.Badge className="glass-badge">
+                        Most Popular
+                      </Pricing.Badge>
+                    )}
+                  </Pricing.Plan>
 
-                <Pricing.Price>
-                  <Pricing.MainPrice className={cn(plan.popular && 'text-white font-bold')}>
-                    ${plan.price}
-                  </Pricing.MainPrice>
-                  <Pricing.Period className={cn(plan.popular && 'text-white font-bold')}>/ Starting</Pricing.Period>
-                </Pricing.Price>
+                  <Pricing.Price>
+                    <Pricing.MainPrice className={cn(plan.popular && 'text-white font-bold')}>
+                      ${plan.price}
+                    </Pricing.MainPrice>
+                    <Pricing.Period className={cn(plan.popular && 'text-white font-bold')}>/ Starting</Pricing.Period>
+                  </Pricing.Price>
 
-                <Pricing.Description className={cn(plan.popular && 'text-white font-bold')}>{plan.description}</Pricing.Description>
+                  <Pricing.Description className={cn(plan.popular && 'text-white font-bold')}>{plan.description}</Pricing.Description>
+                </div>
               </Pricing.Header>
 
               <Pricing.Body className="px-6 pb-6 pt-0 md:pt-4 flex flex-col gap-4">
@@ -282,7 +284,6 @@ export default function PricingSection() {
             hsla(222, 89%, 60%, 0.25),
             hsla(347, 96%, 63%, 0.25)
           );
-          color: #020617;
           border-bottom-color: rgba(63, 94, 251, 0.35);
         }
         
@@ -293,11 +294,6 @@ export default function PricingSection() {
         .dark .liquid-header-popular h3,
         .dark .liquid-header-popular span {
           color: #ffffff;
-        }
-
-        .liquid-header-popular h3,
-        .liquid-header-popular span {
-          color: #020617;
         }
 
         /* badge */
