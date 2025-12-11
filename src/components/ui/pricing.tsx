@@ -189,7 +189,7 @@ export default function PricingSection() {
               >
                  {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl" />}
                 <Pricing.Plan>
-                  <Pricing.PlanName className={cn(plan.popular && 'text-white')}>{plan.name}</Pricing.PlanName>
+                  <Pricing.PlanName className={cn(plan.popular && 'text-white font-bold')}>{plan.name}</Pricing.PlanName>
                   {plan.popular && (
                     <Pricing.Badge className="glass-badge">
                       Most Popular
@@ -198,13 +198,13 @@ export default function PricingSection() {
                 </Pricing.Plan>
 
                 <Pricing.Price>
-                  <Pricing.MainPrice className={cn(plan.popular && 'text-white')}>
+                  <Pricing.MainPrice className={cn(plan.popular && 'text-white font-bold')}>
                     ${plan.price}
                   </Pricing.MainPrice>
-                  <Pricing.Period className={cn(plan.popular && 'text-white')}>/ Starting</Pricing.Period>
+                  <Pricing.Period className={cn(plan.popular && 'text-white font-bold')}>/ Starting</Pricing.Period>
                 </Pricing.Price>
 
-                <Pricing.Description className={cn(plan.popular && 'text-white')}>{plan.description}</Pricing.Description>
+                <Pricing.Description className={cn(plan.popular && 'text-white font-bold')}>{plan.description}</Pricing.Description>
               </Pricing.Header>
 
               <Pricing.Body className="px-6 pb-6 pt-0 md:pt-4 flex flex-col gap-4">
