@@ -182,12 +182,11 @@ export default function PricingSection() {
                   plan.popular && "liquid-header-popular"
                 )}
                 style={plan.popular ? { 
-                  backgroundImage: 'url(https://iili.io/fRnRewv.png)',
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 } : {}}
               >
-                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl z-0" />}
+                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl z-0" style={{ backgroundImage: 'url(https://iili.io/fRnRewv.png)', backgroundSize: 'cover', backgroundPosition: 'center' }} />}
                 <div className="relative z-10">
                   <Pricing.Plan>
                     <Pricing.PlanName className={cn(plan.popular && 'text-white font-bold')}>{plan.name}</Pricing.PlanName>
@@ -306,6 +305,12 @@ export default function PricingSection() {
           color: #020617;
           font-weight: 600;
           font-size: 0.78rem;
+        }
+
+        .dark .glass-badge {
+          background: rgba(0, 0, 0, 0.7);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         /* CTA as glass button */
