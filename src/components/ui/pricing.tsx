@@ -14,7 +14,7 @@ import { Check } from "lucide-react";
 const plans = [
   {
     name: "Anubis BP",
-    description: "Stealth sniper kit — silent, precise takedowns",
+    description: "Stealth sniper kit — silent, precise takedowns now",
     price: 5,
     yearlyPrice: 50,
     buttonText: "Get started",
@@ -186,7 +186,7 @@ export default function PricingSection() {
                   backgroundPosition: 'center',
                 } : {}}
               >
-                 {plan.popular && <div className="absolute inset-0 bg-black/50 rounded-2xl z-0" style={{ backgroundImage: 'url(https://iili.io/fRnRewv.png)', backgroundSize: 'cover', backgroundPosition: 'center' }} />}
+                 <div className="absolute inset-0 bg-black/50 rounded-2xl z-0" style={plan.popular ? { backgroundImage: 'url(https://iili.io/fRnRewv.png)', backgroundSize: 'cover', backgroundPosition: 'center' } : {}} />
                 <div className="relative z-10">
                   <Pricing.Plan>
                     <Pricing.PlanName className={cn(plan.popular && 'text-white font-bold')}>{plan.name}</Pricing.PlanName>
@@ -344,3 +344,4 @@ export default function PricingSection() {
     </div>
   );
 }
+
