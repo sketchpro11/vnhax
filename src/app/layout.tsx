@@ -25,7 +25,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://iili.io" />
       </head>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}
           <Toaster />
         </ThemeProvider>
