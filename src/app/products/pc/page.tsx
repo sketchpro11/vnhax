@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 import HomeHeader from '../../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
+import Image from 'next/image';
 
 // --- Utility Functions & Components ---
 
@@ -31,7 +32,7 @@ const redeyeFeatures = [
   '24/7 Dedicated Support',
   'Intuitive HUD',
   'Auto-Config Presets',
-  'Priority Updates & Hotfixes',
+  'Priority Updates',
 ];
 
 const anubisFeatures = [
@@ -325,6 +326,16 @@ export default function PCProductsPage() {
             <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
                 Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
             </p>
+          </div>
+
+          <div className="mb-12">
+            <Image
+              src="https://iili.io/f7H6R19.png"
+              alt="PC Gaming Banner"
+              width={1920}
+              height={1080}
+              className="w-full h-auto rounded-2xl shadow-lg"
+            />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
