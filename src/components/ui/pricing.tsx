@@ -179,7 +179,6 @@ export default function PricingSection() {
               <Pricing.Header
                 className={cn(
                   "liquid-header px-6 py-5 relative overflow-hidden",
-                  plan.popular && "liquid-header-popular"
                 )}
                 style={plan.popular ? { 
                   backgroundSize: 'cover',
@@ -219,7 +218,7 @@ export default function PricingSection() {
                 <Pricing.List>
                   {plan.includes.map((feature, i) => (
                     <Pricing.ListItem key={i}>
-                       <Check className="h-4 w-4 text-green-500 mr-2" />
+                       <Check className="h-4 w-4 text-primary mr-2" />
                       <span>{feature}</span>
                     </Pricing.ListItem>
                   ))}
@@ -344,4 +343,5 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
