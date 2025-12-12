@@ -164,7 +164,7 @@ export default function PricingSection() {
               className={cn(
                 "h-full",
                 plan.popular ? "z-20 animate-bg-color-change" : "z-10",
-                "bg-white/70 dark:bg-black/20"
+                "bg-white dark:bg-black/20"
               )}
             >
               {plan.popular && (
@@ -343,5 +343,6 @@ export default function PricingSection() {
     </div>
   );
 }
+
 
 
