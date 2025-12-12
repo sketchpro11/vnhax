@@ -190,9 +190,9 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
-            <li key={i} className="flex items-start gap-2 break-words">
+            <li key={i} className="flex items-start gap-2">
               <Check className="w-4 h-4 text-primary shrink-0 mt-0.5"/> 
-              <span className="text-sm text-muted-foreground font-space-grotesk">{f}</span>
+              <span className="text-sm text-muted-foreground font-space-grotesk break-words">{f}</span>
             </li>
           ))}
         </ul>
@@ -257,18 +257,19 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4">
+        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center">
             <div className="absolute inset-0 -z-10 h-full w-full">
                 <Image
                     src="https://iili.io/f7H6R19.png"
                     alt="PC Gaming Banner"
                     fill
                     className="object-cover"
+                    priority
                 />
                 <div className="absolute inset-0 bg-black/60 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
             </div>
 
-            <div className="relative max-w-7xl mx-auto text-center">
+            <div className="relative max-w-7xl mx-auto">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
                     PC Gaming Products
                 </h1>
