@@ -79,8 +79,8 @@ const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolea
   const isComingSoon = plan.type === 'coming_soon';
   const isPricePlan = plan.type === 'price' || (!isContactTile && !isComingSoon);
   
-  const discountValue = plan.discount.replace('%', '');
-  const is10Percent = discountValue === '10' || discountValue === '13'; 
+  const discountValue = plan.discount ? plan.discount.replace('%', '') : '0';
+  const is10Percent = parseInt(discountValue) < 15;
 
   const handleClick = () => {
     if (isContactTile && plan.link) {
@@ -254,95 +254,36 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 export default function PCProductsPage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground font-['Inter'] overflow-hidden">
-        <div className="absolute inset-0 -z-0 h-full w-full dark:bg-[radial-gradient(#1d1d1d_1px,transparent_1px)] bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute inset-0 top-0 left-0 -z-10 h-full w-full bg-gradient-to-b dark:from-background/95 from-background via-transparent to-transparent"></div>
-        <div className="pointer-events-none absolute inset-0 -z-10 flex w-screen justify-end [mask-image:radial-gradient(transparent_5%,white)]">
-            <svg
-                width="1512"
-                height="1714"
-                viewBox="0 0 1512 1714"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="pointer-events-none absolute left-0 top-0 h-auto w-full lg:w-1/2 "
-            >
-                <g clipPath="url(#clip0_143_13)">
-                    <g filter="url(#filter0_f_143_13)">
-                        <path
-                            d="M1045.18 982.551C1129.83 903.957 204.996 477.237 -235.529 294L-339.645 584.211C59.2367 752.376 960.521 1061.15 1045.18 982.551Z"
-                            fill="currentColor"
-                            className="text-foreground/5 dark:text-foreground/10"
-                        ></path>
-                    </g>
-                </g>
-                <defs>
-                    <filter
-                        id="filter0_f_143_13"
-                        x="-595.645"
-                        y="38"
-                        width="1902.26"
-                        height="1213.13"
-                        filterUnits="userSpaceOnUse"
-                        colorInterpolationFilters="sRGB"
-                    >
-                        <feFlood
-                            floodOpacity="0"
-                            result="BackgroundImageFix"
-                        ></feFlood>
-                        <feBlend
-                            mode="normal"
-                            in="SourceGraphic"
-                            in2="BackgroundImageFix"
-                            result="shape"
-                        ></feBlend>
-                        <feGaussianBlur
-                            stdDeviation="64"
-                            result="effect1_foregroundBlur_143_13"
-                        ></feGaussianBlur>
-                    </filter>
-                    <clipPath id="clip0_143_13">
-                        <rect width="1512" height="1714" fill="white"></rect>
-                    </clipPath>
-                </defs>
-            </svg>
-        </div>
-      <style>
-        {`
-          @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
-          .font-space-grotesk {
-            font-family: 'Space Grotesk', sans-serif;
-          }
-        `}
-      </style>
-      
       <HomeHeader /> 
       
-      <main className="relative z-10 pt-28 sm:pt-32 lg:pt-48 pb-16 px-4"> 
-        <div className="max-w-7xl mx-auto"> 
-          
-          <div className="text-center mb-12 lg:mb-16">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
-                PC Gaming Products
-            </h1>
-            <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
-                Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
-            </p>
-          </div>
+      <main className="relative z-10"> 
+        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4">
+            <div className="absolute inset-0 -z-10 h-full w-full">
+                <Image
+                    src="https://iili.io/f7H6R19.png"
+                    alt="PC Gaming Banner"
+                    fill
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/60 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+            </div>
 
-          <div className="mb-12">
-            <Image
-              src="https://iili.io/f7H6R19.png"
-              alt="PC Gaming Banner"
-              width={1920}
-              height={1080}
-              className="w-full h-auto rounded-2xl shadow-lg"
-            />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
-            <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
-            <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
-            <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
-          </div>
+            <div className="relative max-w-7xl mx-auto text-center">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
+                    PC Gaming Products
+                </h1>
+                <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto font-light px-4 sm:px-0">
+                    Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
+                </p>
+            </div>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-4 py-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
+                <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
+                <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
+                <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
+            </div>
         </div>
       </main>
       <NewsletterSection />
