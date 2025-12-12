@@ -190,8 +190,8 @@ const PricingCard = ({ title, features, plans, isPopular = false }: { title: str
 
         <ul className="space-y-1.5 mb-6 flex-grow">
           {features.map((f, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5"/> 
+            <li key={i} className="flex items-start gap-2 break-words">
+              <Check className="w-4 h-4 text-primary shrink-0 mt-0.5"/> 
               <span className="text-sm text-muted-foreground font-space-grotesk">{f}</span>
             </li>
           ))}
