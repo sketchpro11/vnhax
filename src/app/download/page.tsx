@@ -608,10 +608,10 @@ export default function DownloadPage() {
 
         {/* Details Dialog - Glassy */}
         <Dialog open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
-          <DialogContent className="sm:max-w-[500px] rounded-2xl p-0 overflow-hidden gap-0 border-white/20 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl">
+          <DialogContent className="sm:max-w-md rounded-2xl p-0 overflow-hidden gap-0 border-white/20 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl">
             {selectedItem && (
               <>
-                <div className="p-6 bg-gradient-to-b from-white/50 to-transparent border-b border-border/50">
+                <div className="p-6 border-b border-border/50">
                   <div className="flex items-start gap-4">
                     <FileIcon icon={selectedItem.icon} />
                     <div>
