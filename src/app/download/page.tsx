@@ -619,6 +619,7 @@ export default function DownloadPage() {
             <NewsletterSection />
             </main>
         </div>
+        <Footer />
 
         {/* Details Dialog - Glassy */}
         <Dialog open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
@@ -689,7 +690,6 @@ export default function DownloadPage() {
             )}
           </DialogContent>
         </Dialog>
-        <Footer />
       </div>
     </TooltipProvider>
   );
