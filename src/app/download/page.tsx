@@ -328,7 +328,7 @@ export default function DownloadPage() {
           <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] opacity-60 dark:opacity-20 animate-pulse-slow delay-1000" />
         </div>
 
-        <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+        <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-32">
           
           {/* Header Section */}
           <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16">
