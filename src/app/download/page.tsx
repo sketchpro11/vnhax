@@ -319,7 +319,7 @@ export default function DownloadPage() {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20 overflow-x-hidden relative">
+      <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20 overflow-x-hidden">
         <HomeHeader />
         
         {/* Dynamic Background */}
@@ -340,7 +340,7 @@ export default function DownloadPage() {
                     transition={{ duration: 0.5 }}
                 >
                     <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground mb-4 drop-shadow-sm">
-                    Drivers & Tools <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Hub</span>
+                    Drivers & Tools
                     </h1>
                     <p className="text-lg text-muted-foreground leading-relaxed">
                     Securely download the latest drivers, bypass tools, and system utilities. 
