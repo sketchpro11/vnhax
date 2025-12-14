@@ -380,7 +380,7 @@ export default function DownloadPage() {
 
             {/* Toolbar - Glass UI */}
             <div
-                className="sticky top-20 z-40 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg shadow-black/5 rounded-2xl p-3 flex flex-col md:flex-row items-center gap-3 ring-1 ring-black/5 dark:ring-white/5"
+                className="sticky top-20 z-40 bg-white/40 dark:bg-black/30 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg shadow-black/5 rounded-2xl p-3 flex flex-col md:flex-row items-center gap-3 ring-1 ring-black/5 dark:ring-white/5"
             >
                 <div className="relative flex-1 w-full md:w-auto group">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -508,7 +508,7 @@ export default function DownloadPage() {
                         transition={{ duration: 0.2, ease: "easeInOut" }}
                         className={`
                             group relative 
-                            bg-white/60 dark:bg-slate-900/40 
+                            bg-white/40 dark:bg-black/30 
                             backdrop-blur-xl 
                             border border-white/40 dark:border-white/10 
                             shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] 
