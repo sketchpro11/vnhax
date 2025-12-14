@@ -328,7 +328,7 @@ export default function DownloadPage() {
           <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] opacity-60 dark:opacity-20 animate-pulse-slow delay-1000" />
         </div>
 
-        <div className="relative pt-16 sm:pt-32">
+        <div className="relative pt-20 sm:pt-32">
             <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
             
             {/* Header Section */}
@@ -339,7 +339,7 @@ export default function DownloadPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                 >
-                    <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-foreground mb-4 drop-shadow-sm">
+                    <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground mb-4 drop-shadow-sm">
                     Drivers & Tools <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Hub</span>
                     </h1>
                     <p className="text-lg text-muted-foreground leading-relaxed">
@@ -542,7 +542,7 @@ export default function DownloadPage() {
                         <div className={`flex items-start gap-4 w-full ${viewMode === "list" ? "sm:w-auto flex-1 items-center" : "mb-4"}`}>
                             <FileIcon icon={item.icon} />
                             <div className="min-w-0 flex-1 relative z-10">
-                            <h3 className="font-display font-semibold text-lg text-foreground w-full leading-tight mb-1 group-hover:text-primary transition-colors">
+                            <h3 className="font-headline font-semibold text-lg text-foreground w-full leading-tight mb-1 group-hover:text-primary transition-colors">
                                 {item.title}
                             </h3>
                             <p className={`text-sm text-muted-foreground leading-relaxed ${viewMode === 'grid' ? '' : 'line-clamp-2'}`}>
@@ -632,7 +632,7 @@ export default function DownloadPage() {
                   <div className="flex items-start gap-4">
                     <FileIcon icon={selectedItem.icon} />
                     <div>
-                      <DialogTitle className="text-xl font-display">{selectedItem.title}</DialogTitle>
+                      <DialogTitle className="text-xl font-headline">{selectedItem.title}</DialogTitle>
                       <DialogDescription className="mt-1.5 text-base">
                         {selectedItem.description}
                       </DialogDescription>
@@ -696,7 +696,3 @@ export default function DownloadPage() {
     </TooltipProvider>
   );
 }
-
-    
-
-    
