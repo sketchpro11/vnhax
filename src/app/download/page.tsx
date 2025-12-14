@@ -346,7 +346,6 @@ export default function DownloadPage() {
                 {/* WinRAR Password Block - Fully Responsive */}
                 <div className="w-full lg:w-auto shrink-0">
                     <div className="relative overflow-hidden group rounded-2xl border border-white/20 dark:border-white/10 bg-white/40 dark:bg-black/30 backdrop-blur-xl shadow-lg p-1">
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent pointer-events-none" />
                         <div className="relative flex flex-col sm:flex-row items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-3">
                         <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-1 sm:gap-0">
                             <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">WinRAR Password</span>
@@ -386,7 +385,7 @@ export default function DownloadPage() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                 <Input
                     placeholder="Search tools..."
-                    className="pl-10 bg-custom-f8f9fa dark:bg-custom-f8f9fa/10 border-transparent focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70"
+                    className="pl-10 bg-custom-f8f9fa dark:bg-black/30 border-transparent focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     aria-label="Search tools"
@@ -522,7 +521,7 @@ export default function DownloadPage() {
                         onClick={() => setSelectedItem(item)}
                         >
                         {/* Glass Shine Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent dark:from-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                         {/* Card Header / Icon & Text */}
                         <div className={`flex items-start gap-4 w-full ${viewMode === "list" ? "sm:w-auto flex-1 items-center" : "mb-4"}`}>
