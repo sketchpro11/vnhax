@@ -429,7 +429,7 @@ export default function DownloadPage() {
 
                 <div className="w-px h-6 bg-border/50 mx-2 hidden md:block" />
 
-                <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1.5 order-first md:order-last">
+                <div className="flex items-center bg-custom-f8f9fa dark:bg-custom-f8f9fa/10 rounded-xl p-1.5 order-first md:order-last">
                     <Tooltip>
                     <TooltipTrigger asChild>
                         <button
