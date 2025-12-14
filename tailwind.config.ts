@@ -77,6 +77,7 @@ export default {
           yellow: "hsl(var(--badge-yellow))",
           orange: "hsl(var(--badge-orange))",
         },
+        "custom-f8f9fa": "hsl(var(--custom-f8f9fa))",
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -1,5 +1,4 @@
  @tailwind base;
- @tailwind components;
  @tailwind utilities;
  
  @layer base {
@@ -50,6 +49,7 @@
     --drawer-hover: 210 40% 96%;
     --badge-yellow: 43 96% 56%;
     --badge-orange: 38 92% 50%;
+    --custom-f8f9fa: 210 16.7% 97.6%;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -91,6 +91,7 @@
     --drawer-hover: 220 13% 23%;
     --badge-yellow: 43 96% 56%;
     --badge-orange: 38 92% 50%;
+    --custom-f8f9fa: 210 16.7% 97.6%;
   }
 }
 
@@ -386,4 +387,5 @@
 
 
     
+
 
