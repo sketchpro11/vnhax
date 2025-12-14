@@ -50,6 +50,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import HomeHeader from "../header";
+import { NewsletterSection } from "@/components/ui/newsletter-section";
+import { Footer } from "@/components/ui/footer-section";
+
 
 // --- Mock Data ---
 type DownloadItem = {
@@ -316,6 +320,7 @@ export default function DownloadPage() {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20 overflow-x-hidden relative">
+        <HomeHeader />
         
         {/* Dynamic Background */}
         <div className="fixed inset-0 pointer-events-none z-0">
@@ -385,7 +390,7 @@ export default function DownloadPage() {
 
           {/* Toolbar - Glass UI */}
           <motion.div
-            className="sticky top-4 z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg shadow-black/5 rounded-2xl p-2 flex flex-col md:flex-row items-center gap-2 ring-1 ring-black/5 dark:ring-white/5"
+            className="sticky top-20 z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg shadow-black/5 rounded-2xl p-2 flex flex-col md:flex-row items-center gap-2 ring-1 ring-black/5 dark:ring-white/5"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -608,6 +613,7 @@ export default function DownloadPage() {
               </AnimatePresence>
             </div>
           )}
+          <NewsletterSection />
         </main>
 
         {/* Details Dialog - Glassy */}
@@ -679,6 +685,7 @@ export default function DownloadPage() {
             )}
           </DialogContent>
         </Dialog>
+        <Footer />
       </div>
     </TooltipProvider>
   );
