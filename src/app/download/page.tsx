@@ -328,11 +328,11 @@ export default function DownloadPage() {
           <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] opacity-60 dark:opacity-20 animate-pulse-slow delay-1000" />
         </div>
 
-        <div className="relative pt-20 sm:pt-32">
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+        <div className="relative">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-20 sm:pt-32 md:py-24">
             
             {/* Header Section */}
-            <header className="flex flex-col lg:flex-row gap-8 justify-between items-center mb-16">
+            <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16">
                 <div className="max-w-2xl text-center lg:text-left">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -616,10 +616,8 @@ export default function DownloadPage() {
                 </div>
                 )}
             </div>
-            <div className="mt-16">
-              <NewsletterSection />
-            </div>
             </main>
+            <NewsletterSection />
             <Footer />
         </div>
 
