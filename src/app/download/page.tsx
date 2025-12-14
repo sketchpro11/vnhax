@@ -332,8 +332,8 @@ export default function DownloadPage() {
             <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
             
             {/* Header Section */}
-            <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16">
-                <div className="max-w-2xl">
+            <header className="flex flex-col lg:flex-row gap-8 justify-between items-center mb-16">
+                <div className="max-w-2xl text-center lg:text-left">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
