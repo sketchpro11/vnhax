@@ -520,9 +520,6 @@ export default function DownloadPage() {
                         `}
                         onClick={() => setSelectedItem(item)}
                         >
-                        {/* Glass Shine Effect */}
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
                         {/* Card Header / Icon & Text */}
                         <div className={`flex items-start gap-4 w-full ${viewMode === "list" ? "sm:w-auto flex-1 items-center" : "mb-4"}`}>
                             <FileIcon icon={item.icon} />
@@ -608,7 +605,7 @@ export default function DownloadPage() {
 
         {/* Details Dialog - Glassy */}
         <Dialog open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
-          <DialogContent className="sm:max-w-md rounded-2xl p-0 overflow-hidden gap-0 border-white/20 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl">
+          <DialogContent className="max-w-[90vw] sm:max-w-md rounded-2xl p-0 overflow-hidden gap-0 border-white/20 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl">
             {selectedItem && (
               <>
                 <div className="p-6 border-b border-border/50">
