@@ -45,9 +45,9 @@ import {
 } from "@/components/ui/dialog";
 import {
   Tooltip,
-  TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  TooltipContent,
 } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import HomeHeader from "../header";
@@ -329,7 +329,7 @@ export default function DownloadPage() {
         </div>
 
         <div className="relative pt-24">
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-32">
             
             {/* Header Section */}
             <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16">
@@ -616,10 +616,12 @@ export default function DownloadPage() {
                 </div>
                 )}
             </div>
-            <NewsletterSection />
+            <div className="mt-16">
+              <NewsletterSection />
+            </div>
             </main>
+            <Footer />
         </div>
-        <Footer />
 
         {/* Details Dialog - Glassy */}
         <Dialog open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
