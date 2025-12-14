@@ -329,7 +329,7 @@ export default function DownloadPage() {
         </div>
 
         <div className="relative">
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-20 sm:pt-32 md:py-24">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-20 sm:pt-32 lg:pt-48">
             
             {/* Header Section */}
             <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16 mt-16">
@@ -379,11 +379,8 @@ export default function DownloadPage() {
             </header>
 
             {/* Toolbar - Glass UI */}
-            <motion.div
+            <div
                 className="sticky top-20 z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-lg shadow-black/5 rounded-2xl p-3 flex flex-col md:flex-row items-center gap-3 ring-1 ring-black/5 dark:ring-white/5"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
             >
                 <div className="relative flex-1 w-full md:w-auto group">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -463,7 +460,7 @@ export default function DownloadPage() {
                     </Tooltip>
                 </div>
                 </div>
-            </motion.div>
+            </div>
 
             {/* Content Area */}
             <div className="mt-8">
