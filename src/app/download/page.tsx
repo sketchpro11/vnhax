@@ -344,43 +344,38 @@ export default function DownloadPage() {
                 </div>
 
                 {/* WinRAR Password Block - Fully Responsive */}
-                <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="w-full lg:w-auto shrink-0"
-                >
-                <div className="relative overflow-hidden group rounded-2xl border border-white/20 dark:border-white/10 bg-white/40 dark:bg-black/30 backdrop-blur-xl shadow-lg p-1">
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent pointer-events-none" />
-                    <div className="relative flex flex-col sm:flex-row items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-3">
-                    <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-1 sm:gap-0">
-                        <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">WinRAR Password</span>
-                        <span className="font-mono text-xl sm:text-2xl font-bold tracking-widest text-foreground">123</span>
-                    </div>
-                    
-                    <div className="w-full sm:w-px h-px sm:h-8 bg-border/50" />
-                    
-                    <Button 
-                        size="sm" 
-                        variant="secondary" 
-                        className="w-full sm:w-auto rounded-xl hover:bg-white/50 dark:hover:bg-white/10 active:scale-95 transition-all gap-2 h-9 sm:h-10 font-medium"
-                        onClick={copyPassword}
-                    >
-                        {hasCopied ? (
-                            <>
-                                <Check className="w-4 h-4 text-emerald-500" />
-                                <span className="text-emerald-500">Copied</span>
-                            </>
-                        ) : (
-                            <>
-                                <Copy className="w-4 h-4" />
-                                <span>Copy</span>
-                            </>
-                        )}
-                    </Button>
+                <div className="w-full lg:w-auto shrink-0">
+                    <div className="relative overflow-hidden group rounded-2xl border border-white/20 dark:border-white/10 bg-white/40 dark:bg-black/30 backdrop-blur-xl shadow-lg p-1">
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent pointer-events-none" />
+                        <div className="relative flex flex-col sm:flex-row items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-3">
+                        <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-1 sm:gap-0">
+                            <span className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">WinRAR Password</span>
+                            <span className="font-mono text-xl sm:text-2xl font-bold tracking-widest text-foreground">123</span>
+                        </div>
+                        
+                        <div className="w-full sm:w-px h-px sm:h-8 bg-border/50" />
+                        
+                        <Button 
+                            size="sm" 
+                            variant="secondary" 
+                            className="w-full sm:w-auto rounded-xl hover:bg-white/50 dark:hover:bg-white/10 active:scale-95 transition-all gap-2 h-9 sm:h-10 font-medium"
+                            onClick={copyPassword}
+                        >
+                            {hasCopied ? (
+                                <>
+                                    <Check className="w-4 h-4 text-emerald-500" />
+                                    <span className="text-emerald-500">Copied</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Copy className="w-4 h-4" />
+                                    <span>Copy</span>
+                                </>
+                            )}
+                        </Button>
+                        </div>
                     </div>
                 </div>
-                </motion.div>
             </header>
 
             {/* Toolbar - Glass UI */}
