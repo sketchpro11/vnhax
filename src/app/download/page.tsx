@@ -329,10 +329,10 @@ export default function DownloadPage() {
         </div>
 
         <div className="relative">
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-0 lg:pt-32">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-8">
             
             {/* Header Section */}
-            <header className="flex flex-col lg:flex-row gap-8 justify-between items-center lg:items-center mb-16">
+            <header className="flex flex-col lg:flex-row gap-8 justify-between items-center mb-16">
                 <div className="max-w-2xl text-center lg:text-left">
                     <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground mb-4 drop-shadow-sm">
                     Drivers & Tools
