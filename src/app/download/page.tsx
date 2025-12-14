@@ -400,7 +400,7 @@ export default function DownloadPage() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                 <Input
                     placeholder="Search tools..."
-                    className="pl-10 bg-black/5 dark:bg-white/5 border-transparent hover:bg-black/5 dark:hover:bg-white/5 focus:bg-black/5 dark:focus:bg-white/5 focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70 backdrop-blur-sm"
+                    className="pl-10 bg-black/5 dark:bg-white/5 border-transparent hover:bg-black/5 dark:hover:bg-white/5 focus:bg-black/5 dark:focus:bg-white/5 focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     aria-label="Search tools"
