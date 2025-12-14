@@ -407,10 +407,10 @@ export default function DownloadPage() {
                 />
                 </div>
 
-                <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 hide-scrollbar pl-2 md:pl-0">
+                <div className="flex flex-wrap md:flex-nowrap items-center gap-2 w-full md:w-auto">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4">
+                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4 flex-1 md:flex-none">
                         <Filter className="w-4 h-4 text-muted-foreground" />
                         {selectedCategory || "Category"}
                         <ChevronDown className="w-3 h-3 ml-1 opacity-50" />
@@ -429,7 +429,7 @@ export default function DownloadPage() {
 
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4">
+                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4 flex-1 md:flex-none">
                         {sortBy === "newest" ? "Newest" : sortBy === "downloads" ? "Popular" : "Name"}
                         <ChevronDown className="w-3 h-3 ml-1 opacity-50" />
                     </Button>
@@ -441,9 +441,9 @@ export default function DownloadPage() {
                     </DropdownMenuContent>
                 </DropdownMenu>
 
-                <div className="w-px h-6 bg-border/50 mx-2" />
+                <div className="w-px h-6 bg-border/50 mx-2 hidden md:block" />
 
-                <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1.5">
+                <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-xl p-1.5 order-first md:order-last">
                     <Tooltip>
                     <TooltipTrigger asChild>
                         <button
