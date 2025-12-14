@@ -328,7 +328,7 @@ export default function DownloadPage() {
           <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] opacity-60 dark:opacity-20 animate-pulse-slow delay-1000" />
         </div>
 
-        <div className="relative pt-24 sm:pt-32">
+        <div className="relative pt-16 sm:pt-32">
             <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
             
             {/* Header Section */}
@@ -696,5 +696,7 @@ export default function DownloadPage() {
     </TooltipProvider>
   );
 }
+
+    
 
     
