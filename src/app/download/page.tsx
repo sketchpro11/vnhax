@@ -386,7 +386,7 @@ export default function DownloadPage() {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                 <Input
                     placeholder="Search tools..."
-                    className="pl-10 bg-custom-f8f9fa dark:bg-custom-f8f9fa border-transparent focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70"
+                    className="pl-10 bg-custom-f8f9fa dark:bg-custom-f8f9fa/10 border-transparent focus-visible:ring-0 h-11 rounded-xl transition-all placeholder:text-muted-foreground/70"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     aria-label="Search tools"
@@ -396,7 +396,7 @@ export default function DownloadPage() {
                 <div className="flex flex-wrap md:flex-nowrap items-center gap-2 w-full md:w-auto">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4 flex-1 md:flex-none">
+                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-custom-f8f9fa dark:hover:bg-custom-f8f9fa/10 gap-2 px-4 flex-1 md:flex-none">
                         <Filter className="w-4 h-4 text-muted-foreground" />
                         {selectedCategory || "Category"}
                         <ChevronDown className="w-3 h-3 ml-1 opacity-50" />
@@ -415,7 +415,7 @@ export default function DownloadPage() {
 
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 gap-2 px-4 flex-1 md:flex-none">
+                    <Button variant="ghost" size="sm" className="rounded-xl h-11 border border-transparent hover:border-black/5 dark:hover:border-white/5 hover:bg-custom-f8f9fa dark:hover:bg-custom-f8f9fa/10 gap-2 px-4 flex-1 md:flex-none">
                         {sortBy === "newest" ? "Newest" : sortBy === "downloads" ? "Popular" : "Name"}
                         <ChevronDown className="w-3 h-3 ml-1 opacity-50" />
                     </Button>
