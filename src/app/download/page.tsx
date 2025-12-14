@@ -619,8 +619,8 @@ export default function DownloadPage() {
             <div className="mt-16">
               <NewsletterSection />
             </div>
-            </main>
             <Footer />
+            </main>
         </div>
 
         {/* Details Dialog - Glassy */}
