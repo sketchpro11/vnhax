@@ -329,16 +329,11 @@ export default function DownloadPage() {
         </div>
 
         <div className="relative">
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-20 sm:pt-32 lg:pt-48 md:py-24">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-20 sm:pt-32 md:py-24">
             
             {/* Header Section */}
-            <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16">
+            <header className="flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center mb-16 mt-16">
                 <div className="max-w-2xl text-center lg:text-left">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
                     <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-foreground mb-4 drop-shadow-sm">
                     Drivers & Tools
                     </h1>
@@ -346,7 +341,6 @@ export default function DownloadPage() {
                     Securely download the latest drivers, bypass tools, and system utilities. 
                     Verified for performance and safety.
                     </p>
-                </motion.div>
                 </div>
 
                 {/* WinRAR Password Block - Fully Responsive */}
