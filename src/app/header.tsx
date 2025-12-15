@@ -326,7 +326,7 @@ export default function HomeHeader() {
                          className={cn(
                            "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
                            (pathname.startsWith(item.href) || isProductsOpen) &&
-                             "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
+                             "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-custom-f8f9fa"
                          )}
                        >
                          <span>{item.label}</span>
@@ -347,7 +347,7 @@ export default function HomeHeader() {
                         className={cn(
                           "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline outline-none",
                           (pathname.startsWith(item.href) || isLegalOpen) &&
-                            "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
+                            "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-custom-f8f9fa"
                         )}
                       >
                         <span>{item.label}</span>
@@ -369,7 +369,7 @@ export default function HomeHeader() {
                     className={cn(
                       "cursor-pointer gap-1 select-none p-2 dark:text-white dark:hover:text-primary hover:text-primary rounded-md transition-colors duration-200 flex items-center justify-center font-headline",
                       pathname.startsWith(item.href) &&
-                        "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-neutral-200"
+                        "dark:text-primary dark:border dark:border-blue-950 text-primary dark:bg-neutral-900 bg-custom-f8f9fa"
                     )}
                   >
                     <span>{item.label}</span>
