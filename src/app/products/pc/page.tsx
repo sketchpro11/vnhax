@@ -1,11 +1,12 @@
 
 'use client'
-import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import React from 'react';
+import { Check, ArrowRight } from 'lucide-react';
 import HomeHeader from '../../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 // --- Utility Functions & Components ---
 
@@ -46,207 +47,59 @@ const anubisFeatures = [
   'Customizable Aim Smoothing',
 ];
 
-// Plans data for Vnhax VIP
-const vnhaxPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$13', discount: '13%' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$25', discount: '16%' },
-  { period: 'Admin', duration: 'LifeTime', type: 'price', price: '$190', discounted: '$150', discount: '21%' },
-];
-
-// Plans data for RedEye
-const redeyePlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'price', price: '$5', discounted: '$5', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$15', discounted: '$15', discount: '' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$30', discounted: '$30', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
-];
-
-// Plans data for Anubis
-const anubisPlansData = [
-  { period: 'Frozen', duration: '1 Day', type: 'coming_soon', price: '', discounted: '', discount: '' },
-  { period: 'Week', duration: '7 Days', type: 'price', price: '$20', discounted: '$20', discount: '' },
-  { period: 'Month', duration: '30 Days', type: 'price', price: '$40', discounted: '$40', discount: '' },
-  { period: 'Contact', duration: 'LifeTime', type: 'contact', link: 'https://vnhax.site/contact-us/', price: '', discounted: '', discount: '' },
-];
-
-
 // --- Components ---
 
-const PlanTile = ({ plan, isSelected, onClick }: { plan: any, isSelected: boolean, onClick: () => void }) => {
-  const isDiscounted = plan.price !== plan.discounted;
-  const isContactTile = plan.type === 'contact';
-  const isComingSoon = plan.type === 'coming_soon';
-  const isPricePlan = plan.type === 'price' || (!isContactTile && !isComingSoon);
-  
-  const discountValue = plan.discount ? plan.discount.replace('%', '') : '0';
-  const is10Percent = parseInt(discountValue) < 15;
-
-  const handleClick = () => {
-    if (isContactTile && plan.link) {
-      window.open(plan.link, '_blank');
-    }
-    if (!isComingSoon) {
-      onClick();
-    }
-  };
-
+const PricingCard = ({ title, features, isPopular = false, description }: { title: string; features: string[]; isPopular?: boolean; description?: string }) => {
   return (
-    <button
-      onClick={handleClick}
-      disabled={isComingSoon}
+    <motion.div
+      whileHover={{ y: -5, scale: 1.02 }}
+      transition={{ type: 'spring', stiffness: 300 }}
       className={cn(
-        'relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-lg transition-all duration-200 text-left w-full h-full text-center',
-        isComingSoon
-          ? 'bg-muted/50 border border-border/50 cursor-not-allowed'
-          : isSelected
-          ? 'ring-2 ring-primary border-primary bg-muted'
-          : 'bg-muted/50 hover:bg-muted border border-border hover:border-border/50'
+        'relative w-full mx-auto flex flex-col h-full rounded-2xl border border-border/50 overflow-hidden bg-card/80 backdrop-blur-sm',
+        isPopular ? 'shadow-2xl shadow-primary/20' : 'shadow-lg'
       )}
     >
-      {plan.discount && isPricePlan && (
-         <div 
-           className={cn(
-             "absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 text-[10px] font-bold px-2 py-0.5 rounded-full text-white",
-             is10Percent ? 'bg-blue-600' : 'bg-purple-600'
-           )}
-         >
-          -{plan.discount}
-        </div>
-      )}
-
-      {isContactTile ? (
-        <>
-          <div className="text-xl font-bold uppercase tracking-wider text-primary font-space-grotesk">{plan.period}</div>
-          <div className="text-xs text-muted-foreground mt-1">Custom/Lifetime Key</div>
-        </>
-      ) : isComingSoon ? (
-        <>
-          <div className="text-sm font-semibold text-muted-foreground mb-1">
-            {plan.period}
-          </div>
-          <div className="text-xl font-extrabold text-muted-foreground/50 -mt-0.5 font-space-grotesk">
-            N/A
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="text-sm font-semibold text-muted-foreground mb-1">
-            {plan.period}
-          </div>
-          {isDiscounted && (
-            <div className="text-xs line-through text-muted-foreground/80 font-space-grotesk">
-              {plan.price}
-            </div>
-          )}
-          <div className="text-2xl sm:text-3xl font-extrabold text-foreground -mt-0.5 font-space-grotesk">
-            {plan.discounted}
-          </div>
-        </>
-      )}
-    </button>
-  );
-};
-
-const PricingCard = ({ title, features, plans, isPopular = false }: { title: string; features: string[]; plans: any[]; isPopular?: boolean; }) => {
-  const defaultIndex = plans.findIndex(plan => plan.type === 'price');
-  const initialIndex = defaultIndex !== -1 ? defaultIndex : 0;
-  
-  const [selectedPlanIndex, setSelectedPlanIndex] = useState(initialIndex);
-  
-  const activePlan = plans[selectedPlanIndex];
-
-  const parseNumeric = (price: string) => {
-    const n = Number(price.replace(/[^0-9.]+/g, ''));
-    return Number.isFinite(n) ? n : 0;
-  };
-  
-  const discountedTotal = parseNumeric(activePlan.discounted);
-  const originalTotal = parseNumeric(activePlan.price);
-
-  const showOriginalPriceInTotal = originalTotal !== discountedTotal;
-  const isContactPlan = activePlan.type === 'contact';
-  const isComingSoonPlan = activePlan.type === 'coming_soon';
-
-  return (
-    <div className="relative w-full mx-auto flex flex-col h-full">
       {isPopular && (
         <div 
-          className="absolute top-0 right-5 transform -translate-y-1/2 
-                     bg-primary text-primary-foreground border border-primary/50
+          className="absolute top-0 right-6 transform -translate-y-1/2 
+                     bg-primary text-primary-foreground 
                      text-xs font-bold uppercase tracking-wider px-4 py-1.5 
-                     rounded-full z-10" 
+                     rounded-full z-10 shadow-lg" 
         >
           Popular
         </div>
       )}
 
-      <div className="bg-card p-4 sm:p-5 rounded-xl border border-border shadow-lg w-full flex flex-col h-full text-card-foreground">
-        
-        <div className="text-left mb-5">
-          <h2 className="text-xl font-bold text-foreground mb-1 font-space-grotesk">{title}</h2>
-          <p className="text-xs text-muted-foreground">All screener features — one price!</p>
+      <div className="p-6 flex flex-col h-full">
+        <div className="text-left mb-6">
+          <h2 className="text-2xl font-bold text-foreground mb-2 font-space-grotesk">{title}</h2>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
 
-        <ul className="space-y-1.5 mb-6 flex-grow">
+        <ul className="space-y-3 mb-8 flex-grow">
           {features.map((f, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-primary shrink-0 mt-0.5"/> 
+            <li key={i} className="flex items-start gap-3">
+              <Check className="w-5 h-5 text-primary shrink-0 mt-0.5"/> 
               <span className="text-sm text-muted-foreground font-space-grotesk break-words">{f}</span>
             </li>
           ))}
         </ul>
-        
-        <div className="grid grid-cols-2 gap-3 mb-6">
-          {plans.map((plan, index) => (
-            <PlanTile
-              key={index}
-              plan={plan}
-              isSelected={selectedPlanIndex === index}
-              onClick={() => setSelectedPlanIndex(index)}
-            />
-          ))}
-        </div>
-        
-        <div className="flex justify-between items-center py-3 border-t border-border">
-          <span className="text-sm font-semibold text-muted-foreground">Total</span>
-          
-          <div className="flex items-baseline space-x-2"> 
-            {isComingSoonPlan ? (
-              <span className="text-xl font-bold text-muted-foreground/50 font-space-grotesk">N/A</span>
-            ) : isContactPlan ? (
-              <span className="text-xl font-bold text-foreground font-space-grotesk">Custom Quote</span>
-            ) : (
-              <>
-                {showOriginalPriceInTotal && (
-                  <span className="text-sm line-through text-red-500 font-space-grotesk">
-                    ${originalTotal.toFixed(2)}
-                  </span>
-                )}
-                <span className="text-xl font-bold text-foreground font-space-grotesk">${discountedTotal.toFixed(2)}</span> 
-              </>
-            )}
-          </div>
-        </div>
-        
-        <div className="mt-4">
+
+        <div className="mt-auto">
           <button
-            onClick={() => { console.log('Initiating Payment...'); }}
             className={cn(
-              "w-full py-3 rounded-lg text-base font-bold transition-colors shadow-lg font-space-grotesk hover-shimmer-button", 
-              isComingSoonPlan
-                ? "bg-muted cursor-not-allowed shadow-none text-muted-foreground" 
-                : isContactPlan
-                ? "bg-purple-600 text-white hover:bg-purple-700 shadow-purple-600/30" 
-                : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/30"
+              "w-full py-3.5 rounded-lg text-base font-bold transition-all duration-300 shadow-lg flex items-center justify-center gap-2 group", 
+              isPopular
+                ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-primary/30"
+                : "bg-muted text-foreground hover:bg-muted/80"
             )}
-            disabled={isComingSoonPlan}
           >
-            {isComingSoonPlan ? 'Unavailable' : isContactPlan ? 'Contact Now' : 'Pay'}
+            <span>Explore</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -260,7 +113,7 @@ export default function PCProductsPage() {
         <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center">
             <div className="absolute inset-0 -z-10 h-full w-full">
                 <Image
-                    src="https://iili.io/f7H6R19.png"
+                    src="https://iili.io/fRnRewv.png"
                     alt="PC Gaming Banner"
                     fill
                     className="object-cover"
@@ -281,9 +134,9 @@ export default function PCProductsPage() {
 
         <div className="max-w-7xl mx-auto px-4 py-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch"> 
-                <PricingCard title="Vnhax VIP" features={vnhaxFeatures} plans={vnhaxPlansData} isPopular={true} />
-                <PricingCard title="RedEye" features={redeyeFeatures} plans={redeyePlansData} />
-                <PricingCard title="Anubis" features={anubisFeatures} plans={anubisPlansData} />
+                <PricingCard title="Vnhax VIP" features={vnhaxFeatures} description="The ultimate all-in-one optimizer." isPopular={true} />
+                <PricingCard title="RedEye" features={redeyeFeatures} description="Full map awareness toolkit." />
+                <PricingCard title="Anubis" features={anubisFeatures} description="Stealth-focused precision tools." />
             </div>
         </div>
       </main>
