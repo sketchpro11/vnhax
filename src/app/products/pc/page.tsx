@@ -10,6 +10,10 @@ import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
+
+const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
+
 
 // --- Utility Functions & Components ---
 
@@ -121,6 +125,7 @@ export default function PCProductsPage() {
               ))}
             </div>
         </div>
+        <PricingSection />
       </main>
       <NewsletterSection />
       <Footer />
