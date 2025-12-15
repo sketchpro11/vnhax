@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "blog-1",
+      "description": "Abstract visualization of network connections and data streams.",
+      "imageUrl": "https://images.unsplash.com/photo-1690029670479-9fee2fa120eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuZXR3b3JrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzY1NzY2NDkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network abstract"
+    },
+    {
+      "id": "blog-2",
+      "description": "A sleek gaming setup with a powerful PC, multiple monitors, and vibrant RGB lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1632064824547-e77c36851495?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2FtaW5nJTIwc2V0dXB8ZW58MHx8fHwxNzY1NzMzOTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming setup"
+    },
+    {
+      "id": "blog-3",
+      "description": "A smartphone screen displaying a secure lock icon, symbolizing mobile security.",
+      "imageUrl": "https://images.unsplash.com/photo-1726463276806-63a1e75ccb66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2JpbGUlMjBzZWN1cml0eXxlbnwwfHx8fDE3NjU4MjM5NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile security"
+    },
+    {
+      "id": "blog-4",
+      "description": "A computer screen showing a software update progress bar.",
+      "imageUrl": "https://images.unsplash.com/photo-1758780691544-d11ce61aae47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb2Z0d2FyZSUyMHVwZGF0ZXxlbnwwfHx8fDE3NjU4MjM5NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "software update"
+    },
+    {
+      "id": "blog-5",
+      "description": "A diverse group of gamers collaborating and having fun together.",
+      "imageUrl": "https://images.unsplash.com/photo-1725272373177-c838b95e9d21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2FtaW5nJTIwY29tbXVuaXR5fGVufDB8fHx8MTc2NTc3MzEzMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming community"
+    },
+    {
+      "id": "blog-6",
+      "description": "A digital shield protecting a computer, representing cybersecurity and privacy.",
+      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY1ODIzOTU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital security"
+    }
+  ]
 }

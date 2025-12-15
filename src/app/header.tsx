@@ -250,7 +250,7 @@ export default function HomeHeader() {
       icon: <Image src="https://iili.io/KNa2wCB.png" alt="Products" width={20} height={20} />
     },
     { href: "/courses", label: "Courses", icon: <Image src="https://iili.io/KNa2WTx.png" alt="Courses" width={20} height={20} /> },
-    { href: "/free-tools", label: "Free Tools", icon: <Image src="https://iili.io/KNa2hQV.png" alt="Free Tools" width={20} height={20} /> },
+    { href: "/blog", label: "Blog", icon: <Image src="https://iili.io/KNa2hQV.png" alt="Blog" width={20} height={20} /> },
     { 
       href: "/legal", 
       label: "Legal",
@@ -544,6 +544,9 @@ export default function HomeHeader() {
 
     
 
+
+
+    
 
 
     
