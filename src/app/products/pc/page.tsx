@@ -104,27 +104,7 @@ export default function PCProductsPage() {
             </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 py-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"> 
-              {productCards.map((card) => (
-                <Link href={card.href} key={card.title}>
-                  <Card className="dark:bg-[#09090B] dark:border-[#F9FAFB]/10 hover:bg-accent transition-colors h-full border-transparent hover:border-border relative overflow-hidden group hover:shadow-lg bg-white">
-                    <div className="absolute inset-0 z-0 opacity-100 transition-opacity duration-300">
-                      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:24px_24px] opacity-20 group-hover:opacity-100 transition-opacity duration-300"></div>
-                       <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                    <CardHeader className="relative z-10 h-full flex flex-col justify-between">
-                      <div>{card.icon}</div>
-                      <div>
-                        <CardTitle className="pb-1 font-headline">{card.title}</CardTitle>
-                        <CardDescription className="font-headline">{card.description}</CardDescription>
-                      </div>
-                    </CardHeader>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-        </div>
+        
         <PricingSection />
       </main>
       <NewsletterSection />
