@@ -57,7 +57,7 @@ const productCards = [
     popular: false,
   },
   {
-    title: "Anubis",
+    title: "PC PRODUCTS",
     description: "Stealth-focused precision tools.",
      features: [
       'Silent Aimbot',
@@ -85,7 +85,7 @@ export default function PCProductsPage() {
         <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center">
             <div className="absolute inset-0 -z-10 h-full w-full">
                 <Image
-                    src="https://iili.io/fRnRewv.png"
+                    src="https://iili.io/fcCq6aj.jpg"
                     alt="PC Gaming Banner"
                     fill
                     className="object-cover"
