@@ -82,15 +82,35 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative pt-32 sm:pt-40 lg:pt-48 pb-16 px-4 text-center">
-            <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.1),rgba(255,255,255,0))]"></div>
-            <div className="max-w-3xl mx-auto">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
+        <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-center px-4 overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                <Image 
+                    src="https://iili.io/fcCq6aj.jpg"
+                    alt="PC Gaming Products"
+                    fill
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/50" />
+            </div>
+            <div className="relative z-10 max-w-3xl mx-auto">
+                <motion.h1 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 font-headline tracking-tight" 
+                    style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
+                >
                     PC Gaming Products
-                </h1>
-                <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+                </motion.h1>
+                <motion.p 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="text-base md:text-lg text-white/90 max-w-2xl mx-auto" 
+                    style={{ textShadow: '0 1px 5px rgba(0,0,0,0.5)' }}
+                >
                     Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
-                </p>
+                </motion.p>
             </div>
         </section>
         
