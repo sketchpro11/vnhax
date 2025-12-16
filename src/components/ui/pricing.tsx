@@ -106,12 +106,12 @@ export default function PricingSection() {
   return (
     <div className="mx-auto relative py-12 sm:py-16" ref={pricingRef}>
       <div className="absolute top-0 -z-10 h-96 w-screen [mask-image:radial-gradient(50%_50%,white,transparent)]">
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:70px_80px]" />
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:70px_80px] opacity-50 dark:opacity-100" />
         <SparklesComp
           density={1800}
           direction="bottom"
           speed={1}
-          color="#FFFFFF"
+          color="hsl(var(--foreground))"
           className="absolute inset-x-0 bottom-0 h-full w-full [mask-image:radial-gradient(50%_50%,white,transparent_85%)]"
         />
       </div>
@@ -164,7 +164,7 @@ export default function PricingSection() {
               className={cn(
                 "h-full",
                 plan.popular ? "z-20 animate-bg-color-change" : "z-10",
-                "bg-white dark:bg-black/20"
+                "bg-white/60 dark:bg-black/20"
               )}
             >
               {plan.popular && (
@@ -178,7 +178,8 @@ export default function PricingSection() {
 
               <Pricing.Header
                 className={cn(
-                  "liquid-header px-6 py-5 relative overflow-hidden",
+                  "px-6 py-5 relative overflow-hidden",
+                  plan.popular ? 'dark:bg-transparent' : 'bg-muted/30 dark:bg-muted/20'
                 )}
                 style={plan.popular ? { 
                   backgroundSize: 'cover',
@@ -200,10 +201,10 @@ export default function PricingSection() {
                     <Pricing.MainPrice className={cn(plan.popular && 'text-white font-bold')}>
                       ${plan.price}
                     </Pricing.MainPrice>
-                    <Pricing.Period className={cn(plan.popular && 'text-white font-bold')}>/ Starting</Pricing.Period>
+                    <Pricing.Period className={cn(plan.popular ? 'text-white/80 font-medium' : 'text-foreground/80')}>/ Starting</Pricing.Period>
                   </Pricing.Price>
 
-                  <Pricing.Description className={cn(plan.popular && 'text-white font-bold')}>{plan.description}</Pricing.Description>
+                  <Pricing.Description className={cn(plan.popular ? 'text-white/90' : 'text-muted-foreground')}>{plan.description}</Pricing.Description>
                 </div>
               </Pricing.Header>
 
@@ -343,6 +344,3 @@ export default function PricingSection() {
     </div>
   );
 }
-
-
-
