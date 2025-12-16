@@ -82,23 +82,16 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center">
-            <div className="absolute inset-0 -z-10 h-full w-full">
-                <Image
-                    src="https://iili.io/fcCq6aj.jpg"
-                    alt="PC Gaming Banner"
-                    fill
-                    className="object-cover"
-                    priority
-                />
-                <div className="absolute inset-0 bg-black/30 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4">
+             <div className="absolute inset-0 -z-10 h-full w-full dark:bg-black bg-white dark:bg-grid-white/[0.05] bg-grid-black/[0.05] flex items-center justify-center">
+              <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
             </div>
 
-            <div className="relative max-w-7xl mx-auto">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
+            <div className="relative max-w-7xl mx-auto text-center">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
                     PC Gaming Products
                 </h1>
-                <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto font-light px-4 sm:px-0">
+                <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
                     Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
                 </p>
             </div>
