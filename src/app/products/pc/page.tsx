@@ -91,7 +91,7 @@ export default function PCProductsPage() {
                     className="object-cover"
                     priority
                 />
-                <div className="absolute inset-0 bg-black/60 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-black/30 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
             </div>
 
             <div className="relative max-w-7xl mx-auto">
