@@ -82,21 +82,13 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center h-[60vh] lg:h-[80vh]">
-            <Image
-                src="https://iili.io/fcCq6aj.jpg"
-                alt="PC Gaming Products"
-                layout="fill"
-                objectFit="cover"
-                className="absolute inset-0 -z-10"
-            />
-            <div className="absolute inset-0 bg-black/50 -z-10" />
-
-            <div className="relative max-w-7xl mx-auto text-center">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>
+        <section className="relative pt-32 sm:pt-40 lg:pt-48 pb-16 px-4 text-center">
+            <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.1),rgba(255,255,255,0))]"></div>
+            <div className="max-w-3xl mx-auto">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
                     PC Gaming Products
                 </h1>
-                <p className="text-sm md:text-base text-white/90 max-w-xl mx-auto font-light px-4 sm:px-0" style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>
+                <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
                     Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
                 </p>
             </div>
