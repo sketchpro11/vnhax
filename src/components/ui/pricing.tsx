@@ -13,7 +13,7 @@ import { Check } from "lucide-react";
 
 const plans = [
   {
-    name: "Anubis BP",
+    name: "PC PRODUCTS",
     description: "Stealth sniper kit — silent, precise takedowns now",
     price: 5,
     yearlyPrice: 50,
