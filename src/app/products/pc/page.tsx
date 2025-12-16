@@ -82,21 +82,25 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4">
-             <div className="absolute inset-0 -z-10 h-full w-full dark:bg-black bg-white dark:bg-grid-white/[0.05] bg-grid-black/[0.05] flex items-center justify-center">
-              <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
-            </div>
+        <section className="relative pt-28 sm:pt-32 lg:pt-48 pb-16 px-4 flex items-center justify-center text-center h-[60vh] lg:h-[80vh]">
+            <Image
+                src="https://iili.io/fcCq6aj.jpg"
+                alt="PC Gaming Products"
+                layout="fill"
+                objectFit="cover"
+                className="absolute inset-0 -z-10"
+            />
+            <div className="absolute inset-0 bg-black/50 -z-10" />
 
             <div className="relative max-w-7xl mx-auto text-center">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground mb-3 font-space-grotesk tracking-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>
                     PC Gaming Products
                 </h1>
-                <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto font-light px-4 sm:px-0">
+                <p className="text-sm md:text-base text-white/90 max-w-xl mx-auto font-light px-4 sm:px-0" style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>
                     Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
                 </p>
             </div>
         </section>
-
         
         <PricingSection />
       </main>
