@@ -82,7 +82,7 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative bg-[#1a1a1a] text-white min-h-[90vh] lg:min-h-screen flex items-center overflow-hidden">
+        <section className="relative bg-[#1a1a1a] text-white py-24 lg:py-32 flex items-center overflow-hidden">
           <div className="absolute top-0 right-0 h-full w-1/2 bg-[#d73c3c]" />
           
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 items-center gap-8">
@@ -142,5 +142,3 @@ export default function PCProductsPage() {
     </div>
   );
 }
-
-    
