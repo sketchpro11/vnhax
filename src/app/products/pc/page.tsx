@@ -1,80 +1,16 @@
 
 'use client'
 import React from 'react';
-import { Check, ArrowRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import HomeHeader from '../../header';
 import { NewsletterSection } from '@/components/ui/newsletter-section';
 import { Footer } from '@/components/ui/footer-section';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Laptop, Smartphone, Tablet } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
 const PricingSection = dynamic(() => import('@/components/ui/pricing'), { loading: () => null });
-
-
-// --- Utility Functions & Components ---
-
-// Custom cn utility function to replace external import
-const cn = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
-
-// --- Data ---
-const productCards = [
-  {
-    title: "Vnhax VIP",
-    description: "The ultimate all-in-one optimizer.",
-    features: [
-      '100% Safe & Secure',
-      'Special Kill Effects',
-      'Best Recoil Control',
-      'ESP, Skins & Aimbot',
-      'Integrated Emulator Bypass',
-      'Easy One-Click Setup',
-      'Regular Undetected Updates',
-      'Low Resource Usage',
-    ],
-    icon: <Laptop />,
-    href: "/products/pc/vnhax-vip",
-    popular: true,
-  },
-  {
-    title: "Redeye",
-    description: "Full map awareness toolkit.",
-    features: [
-      'Players, Bots & Airdrop ESP',
-      'HWID Spoofer & Emulator Bypass',
-      'Aimbot & Recoil Control',
-      'Radar & Item Visuals',
-      '24/7 Dedicated Support',
-      'Intuitive HUD',
-      'Auto-Config Presets',
-      'Priority Updates',
-    ],
-    icon: <Smartphone />,
-    href: "/products/pc/redeye",
-    popular: false,
-  },
-  {
-    title: "PC PRODUCTS",
-    description: "Stealth-focused precision tools.",
-     features: [
-      'Silent Aimbot',
-      'Aimbot FOV value',
-      'Draw FOV as Circle',
-      'Skip Knocked Enemies',
-      'Show Current Aim Position',
-      'Draw Line to Target Bone',
-      'Low CPU Usage',
-      'Customizable Aim Smoothing',
-    ],
-    icon: <Tablet />,
-    href: "/products/pc/anubis",
-    popular: false,
-  },
-];
-
 
 export default function PCProductsPage() {
   return (
@@ -82,7 +18,7 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative w-full pt-32 px-4 h-screen flex items-center justify-center">
+        <section className="relative w-full pt-32 px-4 flex items-center justify-center">
             <div className="container mx-auto h-full">
                 <div className="grid lg:grid-cols-2 items-center gap-8 w-full h-full">
                     <motion.div 
