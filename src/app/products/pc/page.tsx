@@ -18,7 +18,7 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative w-full pt-32 px-4 flex items-center justify-center">
+        <section className="relative w-full pt-32 flex items-center justify-center">
             <div className="container mx-auto h-full">
                 <div className="grid lg:grid-cols-2 items-center gap-8 w-full h-full">
                     <motion.div 
