@@ -40,7 +40,7 @@ const productCards = [
     popular: true,
   },
   {
-    title: "RedEye",
+    title: "Redeye",
     description: "Full map awareness toolkit.",
     features: [
       'Players, Bots & Airdrop ESP',
@@ -104,19 +104,6 @@ export default function PCProductsPage() {
                     Unlock your potential with our suite of premium tools. Find the perfect product to elevate your gameplay.
                 </motion.p>
             </div>
-            <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="relative mt-12 w-full max-w-4xl aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 border border-border mx-auto"
-            >
-                <Image 
-                    src="https://iili.io/fcCq6aj.jpg"
-                    alt="PC Gaming Products Showcase"
-                    fill
-                    className="object-cover"
-                />
-            </motion.div>
         </section>
         
         <PricingSection />
