@@ -84,36 +84,31 @@ export default function PCProductsPage() {
       <main className="relative z-10"> 
         <section className="relative w-full pt-32 pb-16 px-4">
           <div className="container mx-auto">
-              <div className="relative rounded-2xl overflow-hidden">
-                  <div className="absolute inset-0 flex">
-                      <div className="w-full lg:w-1/2 bg-[#1a1a1a]"></div>
-                      <div className="w-full lg:w-1/2 bg-[#d73c3c]"></div>
-                  </div>
-                  
+              <div className="relative rounded-2xl border bg-card shadow-sm">
                   <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex items-center py-16">
                       <div className="grid lg:grid-cols-2 items-center gap-8 w-full">
                           <motion.div 
                               initial={{ opacity: 0, x: -50 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ duration: 0.8, ease: "easeOut" }}
-                              className="text-white text-center lg:text-left"
+                              className="text-foreground text-center lg:text-left"
                           >
-                              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-wider font-headline" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.5)' }}>
+                              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-wider font-headline">
                                   Connect to a world of gaming wonders
                               </h1>
-                              <p className="mt-4 text-base md:text-lg text-gray-300 max-w-lg mx-auto lg:mx-0">
+                              <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-lg mx-auto lg:mx-0">
                                   It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum.
                               </p>
                               
                               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
-                                  <button className="flex items-center gap-3 text-lg font-semibold hover:text-orange-400 transition-colors">
-                                      <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                                  <button className="flex items-center gap-3 text-lg font-semibold hover:text-primary transition-colors">
+                                      <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
                                           <Play className="w-5 h-5 text-white fill-white" />
                                       </div>
                                       <span>WATCH GAME PLAY</span>
                                   </button>
                                   <Link href="/signup">
-                                      <button className="bg-orange-500 text-white font-bold py-3 px-8 rounded-md hover:bg-orange-600 transition-colors text-lg">
+                                      <button className="bg-primary text-primary-foreground font-bold py-3 px-8 rounded-md hover:bg-primary/90 transition-colors text-lg">
                                           Join
                                       </button>
                                   </Link>
@@ -125,20 +120,23 @@ export default function PCProductsPage() {
                                   <svg className="h-4 w-auto" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h7.5v7.5H0V0zm8.5 0H16v7.5H8.5V0zM0 8.5h7.5V16H0V8.5zm8.5 8.5H16V8.5H8.5V17z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
                               </div>
                           </motion.div>
-                          <div className="relative h-full flex items-center justify-center">
+                          <div className="relative h-full flex items-end justify-center">
                              <motion.div 
                                 initial={{ opacity: 0, x: 50 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.8, ease: "easeOut" }}
                                 className="relative hidden lg:block"
                             >
-                                <Image 
-                                    src="https://iili.io/fcOfbUb.png" 
-                                    alt="Gaming Character"
-                                    width={500}
-                                    height={600}
-                                    className="relative z-10 object-contain max-h-[60vh]"
-                                />
+                                <div className="relative">
+                                    <Image 
+                                        src="https://iili.io/fcOfbUb.png" 
+                                        alt="Gaming Character"
+                                        width={500}
+                                        height={600}
+                                        className="relative z-10 object-contain max-h-[60vh]"
+                                    />
+                                    <div className="absolute bottom-0 left-0 right-0 h-px bg-border"></div>
+                                </div>
                             </motion.div>
                           </div>
                       </div>
