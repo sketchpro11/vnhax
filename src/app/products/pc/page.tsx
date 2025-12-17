@@ -1,3 +1,4 @@
+
 'use client'
 import React from 'react';
 import { Play } from 'lucide-react';
@@ -71,7 +72,11 @@ export default function PCProductsPage() {
                     </div>
                 </div>
             </div>
-             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-20 border-t border-x rounded-t-full border-border"></div>
+             <div className="absolute bottom-0 left-0 right-0 w-full h-20">
+                <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-full">
+                    <path d="M0 80C360 80 360 0 720 0S1080 80 1440 80V81H0V80Z" className="fill-border" />
+                </svg>
+            </div>
         </section>
       </main>
       <NewsletterSection />
