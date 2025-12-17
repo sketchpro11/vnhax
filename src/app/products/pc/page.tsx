@@ -82,7 +82,7 @@ export default function PCProductsPage() {
       <HomeHeader /> 
       
       <main className="relative z-10"> 
-        <section className="relative w-full pt-32 pb-16 px-4">
+        <section className="relative w-full pt-32 px-4">
           <div className="container mx-auto">
               <div className="relative rounded-2xl border bg-card shadow-sm">
                   <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex items-center py-16">
@@ -117,7 +117,7 @@ export default function PCProductsPage() {
                               <div className="mt-8 flex items-center justify-center lg:justify-start gap-6">
                                   <svg className="h-6 w-auto" viewBox="0 0 49 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M43.34 14.19v-1.12h-2.1v1.12h2.1zM34.8 17.55c-1.82 0-3.29-1.5-3.29-3.36s1.47-3.36 3.29-3.36c1.82 0 3.29 1.5 3.29 3.36.02 1.86-1.45 3.36-3.29 3.36zm0-5.6c-1.21 0-2.17 1-2.17 2.24s.96 2.24 2.17 2.24c1.21 0 2.17-1 2.17-2.24 0-1.24-.96-2.24-2.17-2.24zM47.74 10.83v6.72h-1.12v-2.1h-2.1v2.1h-1.12v-6.72h1.12v2.94h2.1v-2.94h1.12zM28.01 10.83h1.12v6.72h-1.12v-6.72zM27.27 15.39c0 .7-.46 1.12-.95 1.12h-2.1v1.05h-1.12v-6.72h3.2c.58 0 1.05.45 1.05 1.05v3.5zm-1.12-2.38v-1.12h-2.07v4.62h2.07v-1.12h-1.07v-1.26h1.07v-1.12zM15.83 17.55c-1.82 0-3.29-1.5-3.29-3.36s1.47-3.36 3.29-3.36c1.82 0 3.29 1.5 3.29 3.36.02 1.86-1.45 3.36-3.29 3.36zm0-5.6c-1.21 0-2.17 1-2.17 2.24s.96 2.24 2.17 2.24c1.21 0 2.17-1 2.17-2.24 0-1.24-.96-2.24-2.17-2.24zM8.37 11.95v-1.12h1.05v1.12H8.37zm-2.07 1.12h-1.1v-1.1h1.1v1.1zm2.07 1.12v-1.12h-2.1v1.12h2.1zM0 10.83h1.12v1.12H0v-1.12zm9.42 2.24v-2.24h-1.1v2.24h1.1zM4.17 10.83h1.12v6.72H4.17v-6.72zM11.59 10.83H10.5v6.72h1.09v-6.72z" fill="currentColor"></path></svg>
                                   <svg className="h-4 w-auto" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 1h-13L.07 8.24l1.43 6.76h13l1.43-6.76L14.5 1zM9.25 11.5H6.75l-1-4h4.5l-1 4z" fill="currentColor"></path></svg>
-                                  <svg className="h-4 w-auto" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h7.5v7.5H0V0zm8.5 0H16v7.5H8.5V0zM0 8.5h7.5V16H0V8.5zm8.5 8.5H16V8.5H8.5V17z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                  <svg className="h-4 w-auto" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h7.5v7.5H0V0zm8.5 0H16v7.5H8.5V0zM0 8.5h7.5V16H0V8.5zm8.5 8.5H16V8.5H8.5V17z" fillRule="evenodd" clipRule="evenodd"></path></svg>
                               </div>
                           </motion.div>
                           <div className="relative h-full flex items-end justify-center">
